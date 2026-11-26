@@ -40,3 +40,4 @@ Follow-up:
 **A false alarm of my own:** after the split I compared the six-shape results before and after by row position and found 16 of 24 rows "changed". The rows had only changed order, because `BLENDER_SHAPE_NAMES` now lists the shapes in the page's order. Compared by shape, image size and grid, all 24 rows are identical (largest change 0).
 
 Checks after the follow-up: `npm test` (186), `npm run typecheck`, `npm run build`, `npm run experiment:shapes` (numbers identical by key; the tracked file restored).
+- The regenerated model files `docs/fixtures/blender-head-model.obj` and `blender-torso-model.obj` differ only in the order of their face lines (Blender's cylinder primitive does not number faces in a fixed order between runs); the vertices and the set of faces are the same.
