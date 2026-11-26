@@ -27,7 +27,7 @@ const METHODS: Method[] = [
 interface Case { name: string; occ: Uint8Array; dims: Dims; size: Size; repeats: number }
 
 function fromViews(name: string, front: any, side: any, top: any, n: number): Case {
-  const views = validateViews({ front, side: { camera: 'left', mask: side }, ...(top ? { top } : {}) });
+  const views = validateViews({ front, side: { camera: 'left', mask: side }, ...(top ? { top } : {}) }, { twoViewMode: true });
   const dims = { nx: n, ny: n, nz: n };
   const r = reconstructHull(views, { dims });
   return { name, occ: r.occupancy, dims, size: r.size, repeats: n >= 96 ? 3 : 5 };

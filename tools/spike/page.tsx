@@ -63,7 +63,7 @@ function Page() {
   const [wire, setWire] = useState(false);
   const meshes = useMemo(() => {
     const m = fixture === 'head' ? headMasks(2) : steppedMasks();
-    const views = validateViews({ front: m.front, side: { camera: 'left', mask: m.side } });
+    const views = validateViews({ front: m.front, side: { camera: 'left', mask: m.side } }, { twoViewMode: true });
     const dims = fixture === 'head' ? { nx: n, ny: n, nz: n } : { nx: 8, ny: 8, nz: 8 };
     const r = reconstructHull(views, { dims });
     return {

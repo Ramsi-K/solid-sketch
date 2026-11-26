@@ -39,7 +39,7 @@ it('measure limits', () => {
   };
 
   // 1. Full box hull, growing resolution.
-  const fullViews = validateViews({ front: fullMask(8), side: { camera: 'left', mask: fullMask(8) } });
+  const fullViews = validateViews({ front: fullMask(8), side: { camera: 'left', mask: fullMask(8) } }, { twoViewMode: true });
   const full: unknown[] = [];
   for (const n of [64, 128, 192, 256]) {
     const dims = { nx: n, ny: n, nz: n };
@@ -51,7 +51,7 @@ it('measure limits', () => {
 
   // 2. The head: what a real shape costs.
   const hm = headMasks();
-  const headViews = validateViews({ front: hm.front, side: { camera: 'left', mask: hm.side } });
+  const headViews = validateViews({ front: hm.front, side: { camera: 'left', mask: hm.side } }, { twoViewMode: true });
   const head: unknown[] = [];
   for (const n of [64, 128, 192, 256]) {
     const dims = { nx: n, ny: n, nz: n };

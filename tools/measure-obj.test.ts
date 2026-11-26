@@ -47,7 +47,7 @@ it('measure the OBJ writer', () => {
   // A real shape at the largest allowed grid.
   {
     const h = headMasks(2);
-    const r = reconstructHull(validateViews({ front: h.front, side: { camera: 'left', mask: h.side } }), { dims: { nx: 256, ny: 256, nz: 256 } });
+    const r = reconstructHull(validateViews({ front: h.front, side: { camera: 'left', mask: h.side } }, { twoViewMode: true }), { dims: { nx: 256, ny: 256, nz: 256 } });
     measure('head v2 256^3', buildMesh(r.occupancy, r.dims, r.size));
   }
   out.rows = rows;

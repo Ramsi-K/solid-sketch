@@ -16,7 +16,7 @@ import { validateViews } from './views';
 import type { Dims } from './convention';
 
 const full = (w: number, h: number): Mask => validateMask({ width: w, height: h, data: new Uint8Array(w * h).fill(1) });
-const fullViews = () => validateViews({ front: full(4, 4), side: { camera: 'left', mask: full(4, 4) } });
+const fullViews = () => validateViews({ front: full(4, 4), side: { camera: 'left', mask: full(4, 4) } }, { twoViewMode: true });
 const idx = (i: number, j: number, k: number, d: Dims) => (j * d.nz + k) * d.nx + i;
 
 describe('voxel cap (R7.3)', () => {

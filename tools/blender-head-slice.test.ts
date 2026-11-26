@@ -12,7 +12,7 @@ import { pixelAt, tightFrame } from '../src/reconstruction/mask';
 it('slice drawing', () => {
   const n = 128;
   const { front, side, top } = blenderHeadMasks(1024);
-  const views = validateViews({ front, side: { camera: 'left', mask: side } });
+  const views = validateViews({ front, side: { camera: 'left', mask: side } }, { twoViewMode: true });
   const views3 = validateViews({ front, side: { camera: 'left', mask: side }, top });
   const dims = { nx: n, ny: n, nz: n };
   const hull = reconstructHull(views, { dims });

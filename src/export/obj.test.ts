@@ -124,7 +124,7 @@ describe('round trip (R9.4)', () => {
 
   it('the three fixtures, the head at 64^3 and the assumed round section', () => {
     const v = (f: unknown, s: unknown, t?: unknown) =>
-      validateViews({ front: f, side: { camera: 'left', mask: s }, ...(t ? { top: t } : {}) } as Parameters<typeof validateViews>[0]);
+      validateViews({ front: f, side: { camera: 'left', mask: s }, ...(t ? { top: t } : {}) } as Parameters<typeof validateViews>[0], { twoViewMode: true });
     const c = cubeMasks();
     const st = steppedMasks();
     const h = headMasks(2);
@@ -147,7 +147,7 @@ describe('round trip (R9.4)', () => {
 describe('parts and determinism', () => {
   it('parts join to the same text, and no part is larger than 20,000 lines', () => {
     const h = headMasks(2);
-    const r = reconstructHull(validateViews({ front: h.front, side: { camera: 'left', mask: h.side } }), { dims: { nx: 96, ny: 96, nz: 96 } });
+    const r = reconstructHull(validateViews({ front: h.front, side: { camera: 'left', mask: h.side } }, { twoViewMode: true }), { dims: { nx: 96, ny: 96, nz: 96 } });
     const mesh = buildMesh(r.occupancy, r.dims, r.size);
     const parts = objParts(mesh, { height: 1 });
     expect(parts.length).toBeGreaterThan(2);

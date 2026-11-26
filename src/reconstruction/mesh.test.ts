@@ -258,7 +258,7 @@ describe('empty, size and input checks', () => {
 describe('fixtures are closed, manifold and exact (R8.3)', () => {
   const full = (w: number, h: number) => ({ width: w, height: h, data: new Uint8Array(w * h).fill(1) });
   const v = (front: unknown, side: unknown, top?: unknown) =>
-    validateViews({ front, side: { camera: 'left', mask: side }, ...(top ? { top } : {}) } as Parameters<typeof validateViews>[0]);
+    validateViews({ front, side: { camera: 'left', mask: side }, ...(top ? { top } : {}) } as Parameters<typeof validateViews>[0], { twoViewMode: true });
 
   function check(views: ReturnType<typeof validateViews>, dims: Dims) {
     const r = reconstructHull(views, { dims });

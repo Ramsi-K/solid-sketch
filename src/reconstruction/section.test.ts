@@ -11,7 +11,7 @@ import type { Dims } from './convention';
 const full = (w: number, h: number): Mask => validateMask({ width: w, height: h, data: new Uint8Array(w * h).fill(1) });
 const row = (bits: number[]): Mask => validateMask({ width: bits.length, height: 1, data: bits });
 const views = (front: Mask, side: Mask, top?: Mask) =>
-  validateViews({ front, side: { camera: 'left', mask: side }, ...(top ? { top } : {}) });
+  validateViews({ front, side: { camera: 'left', mask: side }, ...(top ? { top } : {}) }, { twoViewMode: true });
 const at = (occ: Uint8Array, dims: Dims, i: number, j: number, k: number) => occ[voxelIndex(i, j, k, dims)] === 1;
 
 describe('hand-computed rounding', () => {

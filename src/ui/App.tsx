@@ -1,88 +1,101 @@
 import { useMemo, useState } from 'react';
-import { FIXTURES, loadFixture, type FixtureId, type HeadResolution } from './fixtureCatalog';
 import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshView';
-import { buildMesh } from '../reconstruction/mesh';
+import { EXAMPLES, ROUNDED_TIP, TWO_VIEW_TIP, runExample, type ExampleId } from './examples';
+import { useExample } from './useExample';
 import { MaskThumb } from './MaskThumb';
-import { AxisLegend, CameraButtons, ResolutionButtons, ShadeButtons } from './viewControls';
+import { AxisLegend, CameraButtons, ExampleButtons, GridButtons, ShadeButtons, Switch } from './viewControls';
+
+const fmt = (n: number) => n.toLocaleString('en-US');
 
 export function App() {
-  const [id, setId] = useState<FixtureId>('head');
-  const [headN, setHeadN] = useState<HeadResolution>(64);
+  const [id, setId] = useState<ExampleId>('head');
+  const info = EXAMPLES.find((e) => e.id === id)!;
+  const [grid, setGrid] = useState(64);
+  const [twoViewMode, setTwoViewMode] = useState(false);
+  const [rounded, setRounded] = useState(false);
   const [mode, setMode] = useState<ShadeMode>('solid');
   const [request, setRequest] = useState<CameraRequest>({ preset: 'reset', nonce: 0 });
-  const fixture = useMemo(() => loadFixture(id, headN), [id, headN]);
-  const r = fixture.result;
-  const mesh = useMemo(() => buildMesh(r.occupancy, r.dims, r.size), [r]);
+  const { masks, loadedId, loading, error } = useExample(id);
+  const n = info.grids.includes(grid) ? grid : info.grids[0]!;
+  const run = useMemo(() => (masks ? runExample(masks, { grid: n, twoViewMode, rounded }) : null), [masks, n, twoViewMode, rounded]);
+  const shown = EXAMPLES.find((e) => e.id === loadedId) ?? info;
 
   return (
     <main className="page">
       <header>
         <h1>Solid Sketch: preview</h1>
-        <p className="lead">The surfaced strict hull: the shape the drawings agree on, as a closed mesh.</p>
-        <a className="btn link-btn" href="compare.html" title="Compare: see the strict hull next to an assumed round section.">
-          Compare strict hull and assumed round section
+        <p className="lead">The shape your front, side and top drawings agree on, as a closed mesh.</p>
+        <a className="btn link-btn" href="compare.html" title="Compare: see the strict hull next to the rounded shape.">
+          Compare with rounded shapes
         </a>
       </header>
 
-      <section className="row" aria-label="Choose an example">
-        {FIXTURES.map((f) => (
-          <button key={f.id} className={`btn${f.id === id ? ' on' : ''}`} title={f.tip} onClick={() => setId(f.id)} aria-pressed={f.id === id}>
-            {f.label}
-          </button>
-        ))}
+      <ExampleButtons value={id} onValue={setId} />
+
+      <section className="row" aria-label="Options">
+        <Switch label="Rounded shapes" tip={ROUNDED_TIP} on={rounded} onChange={setRounded} />
+        <Switch label="Two-view mode" tip={TWO_VIEW_TIP} on={twoViewMode} onChange={setTwoViewMode} />
       </section>
 
       <section className="grid">
         <div className="stage">
-          <MeshView mesh={mesh} size={r.size} mode={mode} request={request} resetKey={id} label={`${fixture.label}, strict hull`} />
+          {run ? (
+            <MeshView mesh={run.mesh} size={run.result.size} mode={mode} request={request} resetKey={loadedId ?? ''} label={`${shown.label}, ${rounded ? 'assumed round section' : 'strict hull'}`} />
+          ) : (
+            <div className="voxel-host placeholder">{error ? `Could not load the example: ${error}` : 'Loading the example.'}</div>
+          )}
           <CameraButtons request={request} onRequest={setRequest} />
           <div className="row">
             <ShadeButtons mode={mode} onMode={setMode} />
-            {id === 'head' && <ResolutionButtons value={headN} onValue={setHeadN} />}
+            <GridButtons values={info.grids} value={n} onValue={setGrid} />
           </div>
           <AxisLegend />
         </div>
 
         <aside className="side">
-          <h2>{fixture.label}</h2>
-          <p>{fixture.description}</p>
-          {fixture.limitation && <p className="warn">{fixture.limitation}</p>}
-          <div className="thumbs">
-            <MaskThumb mask={fixture.masks.front} label="Front" note="Seen from +Z." />
-            <MaskThumb mask={fixture.masks.side} label="Left side" note="Seen from +X. The face is on the left." />
-            {fixture.masks.top && <MaskThumb mask={fixture.masks.top} label="Top" note="Seen from above. Top of image is the back." />}
-          </div>
-          <dl className="facts">
-            <dt>Views used</dt>
-            <dd>{r.viewsUsed.join(', ')}</dd>
-            <dt>Constraint</dt>
-            <dd>{r.constraint}</dd>
-            <dt>Grid</dt>
-            <dd>
-              {r.dims.nx} x {r.dims.ny} x {r.dims.nz} voxels, {r.count.toLocaleString('en-US')} filled
-            </dd>
-            <dt>Mesh</dt>
-            <dd>
-              {mesh.vertexCount.toLocaleString('en-US')} vertices, {mesh.triangleCount.toLocaleString('en-US')} triangles
-            </dd>
-            <dt>Size</dt>
-            <dd>
-              width {r.size.W.toFixed(2)}, height {r.size.H.toFixed(2)}, depth {r.size.D.toFixed(2)}
-            </dd>
-            <dt>Status</dt>
-            <dd>{r.status}</dd>
-          </dl>
-          {r.notes.map((n) => (
-            <p key={n} className="note">
-              {n}
-            </p>
-          ))}
-          {r.warnings.map((w) => (
-            <p key={w} className="warn">
-              {w}
-            </p>
-          ))}
-          <p className="note">Silhouettes do not recover eye sockets, nostrils, mouth detail or other internal features.</p>
+          <h2>{shown.label}</h2>
+          {loading && <p className="note">Loading {info.label.toLowerCase()}.</p>}
+          <p>{shown.description}</p>
+          {run && (
+            <>
+              {run.result.warnings.map((w) => (
+                <p key={w} className="warn">
+                  {w}
+                </p>
+              ))}
+              {rounded && <p className="warn">Rounded shapes is on: each slice is rounded into an oval. This is an assumption, not something the drawings show.</p>}
+            </>
+          )}
+          {masks && (
+            <div className="thumbs">
+              <MaskThumb mask={masks.front} label="Front" note="Seen from +Z." />
+              <MaskThumb mask={masks.side} label="Left side" note="Seen from +X. The face is on the left." />
+              <MaskThumb mask={masks.top} label="Top" note={twoViewMode ? 'Not used in two-view mode.' : 'Seen from above. Top of image is the back.'} />
+            </div>
+          )}
+          {run && (
+            <dl className="facts">
+              <dt>Views used</dt>
+              <dd>{run.result.viewsUsed.join(', ')}</dd>
+              <dt>Shape</dt>
+              <dd>{rounded ? 'assumed round section' : 'strict hull'}</dd>
+              <dt>Grid</dt>
+              <dd>
+                {n} x {n} x {n} voxels, {fmt(run.result.count)} filled
+              </dd>
+              <dt>Mesh</dt>
+              <dd>
+                {fmt(run.mesh.vertexCount)} vertices, {fmt(run.mesh.triangleCount)} triangles
+              </dd>
+              <dt>Size</dt>
+              <dd>
+                width {run.result.size.W.toFixed(2)}, height {run.result.size.H.toFixed(2)}, depth {run.result.size.D.toFixed(2)}
+              </dd>
+              <dt>Status</dt>
+              <dd>{run.result.status}</dd>
+            </dl>
+          )}
+          <p className="note">Silhouettes do not recover eye sockets, nostrils, mouth detail, or anything hidden inside, such as the inside of a cup.</p>
         </aside>
       </section>
     </main>

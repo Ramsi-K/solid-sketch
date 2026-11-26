@@ -49,7 +49,7 @@ it('six shapes', () => {
     for (const size of IMAGE_SIZES) {
       const { front, side, top } = blenderMasks(name, size);
       const sets = {
-        two: validateViews({ front, side: { camera: 'left', mask: side } }),
+        two: validateViews({ front, side: { camera: 'left', mask: side } }, { twoViewMode: true }),
         three: validateViews({ front, side: { camera: 'left', mask: side }, top }),
       };
       for (const n of GRIDS) {

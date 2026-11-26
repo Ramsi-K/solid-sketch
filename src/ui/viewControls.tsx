@@ -1,6 +1,6 @@
-/** Shared camera, shading and resolution buttons for the preview pages. */
+/** Shared buttons for the preview pages: examples, camera, shading, grid, and on/off switches. */
 import type { CameraPreset, CameraRequest, ShadeMode } from '../preview/MeshView';
-import { HEAD_RESOLUTIONS, type HeadResolution } from './fixtureCatalog';
+import { EXAMPLES, type ExampleId } from './examples';
 
 const PRESETS: ReadonlyArray<{ id: CameraPreset; label: string; tip: string; icon: string }> = [
   { id: 'front', label: 'Front', tip: 'Front: look from the front (+Z).', icon: 'M6 6h22v22H6z' },
@@ -9,6 +9,18 @@ const PRESETS: ReadonlyArray<{ id: CameraPreset; label: string; tip: string; ico
   { id: 'iso', label: 'Isometric', tip: 'Isometric: look along the corner diagonal.', icon: 'M17 4l12 7v12l-12 7-12-7V11z' },
   { id: 'reset', label: 'Reset', tip: 'Reset: return to the starting angle.', icon: 'M8 17a9 9 0 1 0 3-6.7M8 6v5h5' },
 ];
+
+export function ExampleButtons({ value, onValue }: { value: ExampleId; onValue: (id: ExampleId) => void }) {
+  return (
+    <section className="row" aria-label="Choose an example">
+      {EXAMPLES.map((e) => (
+        <button key={e.id} className={`btn${e.id === value ? ' on' : ''}`} title={e.tip} aria-pressed={e.id === value} onClick={() => onValue(e.id)}>
+          {e.label}
+        </button>
+      ))}
+    </section>
+  );
+}
 
 export function CameraButtons({ request, onRequest }: { request: CameraRequest; onRequest: (r: CameraRequest) => void }) {
   return (
@@ -38,15 +50,29 @@ export function ShadeButtons({ mode, onMode }: { mode: ShadeMode; onMode: (m: Sh
   );
 }
 
-export function ResolutionButtons({ value, onValue }: { value: HeadResolution; onValue: (n: HeadResolution) => void }) {
+export function GridButtons({ values, value, onValue }: { values: readonly number[]; value: number; onValue: (n: number) => void }) {
+  if (values.length < 2) return null;
   return (
-    <div className="row" role="group" aria-label="Head grid">
-      {HEAD_RESOLUTIONS.map((n) => (
-        <button key={n} className={`btn${value === n ? ' on' : ''}`} aria-pressed={value === n} title={`Grid ${n}: rebuild the head on a ${n} x ${n} x ${n} grid.`} onClick={() => onValue(n)}>
+    <div className="row" role="group" aria-label="Grid">
+      {values.map((n) => (
+        <button key={n} className={`btn${value === n ? ' on' : ''}`} aria-pressed={value === n} title={`Grid ${n}: rebuild on a ${n} x ${n} x ${n} grid.`} onClick={() => onValue(n)}>
           {n} grid
         </button>
       ))}
     </div>
+  );
+}
+
+/** An on/off switch drawn as a button with a track and a knob. */
+export function Switch({ label, tip, on, onChange }: { label: string; tip: string; on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <button className={`btn switch${on ? ' on' : ''}`} role="switch" aria-checked={on} title={tip} onClick={() => onChange(!on)}>
+      <svg width="52" height="34" viewBox="0 0 52 34" aria-hidden="true">
+        <rect x="2" y="6" width="48" height="22" rx="11" fill={on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2.5" />
+        <circle cx={on ? 39 : 13} cy="17" r="8" fill={on ? '#1d1b16' : 'currentColor'} />
+      </svg>
+      {label}: {on ? 'on' : 'off'}
+    </button>
   );
 }
 

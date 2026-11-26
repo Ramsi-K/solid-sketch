@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fc from 'fast-check';
-import { reconstructHull, voxelIndex, TWO_VIEW_NOTE, type HullResult } from './hull';
+import { reconstructHull, voxelIndex, TWO_VIEW_WARNING, type HullResult } from './hull';
 import { flipVertical, mirrorHorizontal, validateMask, type Mask } from './mask';
 import { parseViewList, validateViews, type RawMask } from './views';
 import type { Dims, Frame } from './convention';
@@ -22,7 +22,7 @@ function forEachVoxel(dims: Dims, fn: (i: number, j: number, k: number) => void)
 }
 
 function hull(front: Mask, side: Mask, top?: Mask, dims: Dims = D8, extra: Record<string, unknown> = {}) {
-  const views = validateViews({ front, side: { camera: 'left', mask: side }, ...(top ? { top } : {}) });
+  const views = validateViews({ front, side: { camera: 'left', mask: side }, ...(top ? { top } : {}) }, { twoViewMode: true });
   return reconstructHull(views, { dims, ...extra });
 }
 
@@ -158,8 +158,8 @@ describe('subset, order and determinism properties (R5.5)', () => {
   it('a right-side view of the mirrored mask gives the same occupancy as the left-side view', () => {
     fc.assert(
       fc.property(maskArb, maskArb, dimsArb, (front, side, dims) => {
-        const left = reconstructHull(validateViews({ front, side: { camera: 'left', mask: side } }), { dims });
-        const right = reconstructHull(validateViews({ front, side: { camera: 'right', mask: mirrorHorizontal(side) } }), { dims });
+        const left = reconstructHull(validateViews({ front, side: { camera: 'left', mask: side } }, { twoViewMode: true }), { dims });
+        const right = reconstructHull(validateViews({ front, side: { camera: 'right', mask: mirrorHorizontal(side) } }, { twoViewMode: true }), { dims });
         expect(Array.from(right.occupancy)).toEqual(Array.from(left.occupancy));
       }),
       { numRuns: 60 },
@@ -193,28 +193,30 @@ describe('subset, order and determinism properties (R5.5)', () => {
 describe('reported views, constraint level and ambiguity note (R5.3, R5.4)', () => {
   const m = steppedMasks();
 
-  it('front + side is two-view: lists the views and carries the note, with no error', () => {
+  it('front + side (two-view mode) lists the views and carries the two-view warning, with no error', () => {
     const r = hull(m.front, m.side);
     expect(r.viewsUsed).toEqual(['front', 'side']);
     expect(r.constraint).toBe('two-view');
-    expect(r.notes).toEqual([TWO_VIEW_NOTE]);
-    expect(r.notes[0]).toContain('round and square');
+    expect(r.warnings[0]).toBe(TWO_VIEW_WARNING);
+    expect(r.warnings[0]).toContain('too big');
+    expect(r.warnings[0]).toContain('strips');
+    expect(r.warnings[0]).toContain('top view');
     expect(r.status).toBe('ok');
   });
 
-  it('front + side + top is three-view with no ambiguity note', () => {
+  it('front + side + top is three-view with no two-view warning', () => {
     const r = hull(m.front, m.side, m.top);
     expect(r.viewsUsed).toEqual(['front', 'side', 'top']);
     expect(r.constraint).toBe('three-view');
-    expect(r.notes).toEqual([]);
+    expect(r.warnings).not.toContain(TWO_VIEW_WARNING);
   });
 
-  it('property: any valid two-view input is flagged two-view with the note and never throws', () => {
+  it('property: any valid two-view input is flagged two-view with the warning and never throws', () => {
     fc.assert(
       fc.property(maskArb, maskArb, dimsArb, (front, side, dims) => {
         const r = hull(front, side, undefined, dims);
         expect(r.constraint).toBe('two-view');
-        expect(r.notes).toContain(TWO_VIEW_NOTE);
+        expect(r.warnings).toContain(TWO_VIEW_WARNING);
       }),
       { numRuns: 50 },
     );
@@ -236,7 +238,7 @@ describe('reported views, constraint level and ambiguity note (R5.3, R5.4)', () 
 
   it('rejects an invalid resolution by name', () => {
     const c = cubeMasks();
-    const views = validateViews({ front: c.front, side: { camera: 'left', mask: c.side } });
+    const views = validateViews({ front: c.front, side: { camera: 'left', mask: c.side } }, { twoViewMode: true });
     for (const bad of [0, -1, 2.5, NaN, Infinity]) {
       try {
         reconstructHull(views, { dims: { nx: 4, ny: bad, nz: 4 } });

@@ -37,9 +37,10 @@ export interface HullResult {
   readonly count: number;
 }
 
-export const TWO_VIEW_NOTE =
-  'Front and side only. Each horizontal slice is the front width times the side depth at that height, ' +
-  'so round and square sections look the same. A top view would trim the corners.';
+export const TWO_VIEW_WARNING =
+  'Two-view mode: no top view. Each horizontal slice is the front width times the side depth, so the result ' +
+  'is too big, and narrow parts such as ears, arms or a nose become strips as deep as the whole object. ' +
+  'Adding a top view fixes most of it.';
 
 export function voxelIndex(i: number, j: number, k: number, dims: Dims): number {
   return (j * dims.nz + k) * dims.nx + i;
@@ -56,7 +57,7 @@ export function reconstructHull(views: ValidatedViews, options: HullOptions): Hu
   };
   const { size } = sizeFromFrames(options.height ?? 1, frames.front, frames.side, options.depth);
 
-  const warnings = [...views.warnings];
+  const warnings = views.top ? [...views.warnings] : [TWO_VIEW_WARNING, ...views.warnings];
   if (views.top && frames.top) {
     const w = topAspectWarning(frames.top, size);
     if (w) warnings.push(w);
@@ -100,7 +101,7 @@ export function reconstructHull(views: ValidatedViews, options: HullOptions): Hu
     size,
     viewsUsed: views.top ? ['front', 'side', 'top'] : ['front', 'side'],
     constraint,
-    notes: constraint === 'two-view' ? [TWO_VIEW_NOTE] : [],
+    notes: [],
     warnings,
     status: count === 0 ? 'empty intersection' : 'ok',
     count,

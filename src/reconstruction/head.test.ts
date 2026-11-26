@@ -54,7 +54,7 @@ describe('the v1 nose defect and the v2 correction (fixture only, not the algori
     const dims = { nx: 48, ny: 48, nz: 48 };
     const pieces = (version: 1 | 2) => {
       const m = headMasks(version);
-      const views = validateViews({ front: m.front, side: { camera: 'left', mask: m.side } });
+      const views = validateViews({ front: m.front, side: { camera: 'left', mask: m.side } }, { twoViewMode: true });
       const r = reconstructHull(views, { dims });
       return componentSizes(r.occupancy, dims.nx, dims.ny, dims.nz).length;
     };
@@ -99,7 +99,7 @@ describe('head fixture matches its written description', () => {
 describe('head hull from front and side only', () => {
   const { front, side } = headMasks();
   const dims = { nx: 48, ny: 48, nz: 48 };
-  const views = validateViews({ front, side: { camera: 'left', mask: side } });
+  const views = validateViews({ front, side: { camera: 'left', mask: side } }, { twoViewMode: true });
   const r = reconstructHull(views, { dims });
 
   it('reconstructs, is two-view, and is deterministic', () => {

@@ -71,7 +71,7 @@ it('Blender head: image size x grid size, two views and three views', () => {
   const rows: Record<string, unknown>[] = [];
   for (const size of IMAGE_SIZES) {
     const { front, side, top } = blenderHeadMasks(size);
-    const two = validateViews({ front, side: { camera: 'left', mask: side } });
+    const two = validateViews({ front, side: { camera: 'left', mask: side } }, { twoViewMode: true });
     const three = validateViews({ front, side: { camera: 'left', mask: side }, top });
     for (const n of GRIDS) {
       const dims = { nx: n, ny: n, nz: n };

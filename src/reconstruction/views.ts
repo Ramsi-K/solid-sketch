@@ -56,7 +56,15 @@ export function sideMismatchFraction(a: Mask, b: Mask, n = 64): number {
   return diff / na.length;
 }
 
-export function validateViews(input: ViewSetInput): ValidatedViews {
+export interface ViewOptions {
+  /**
+   * Accept front and side without a top view. Off by default: the normal path needs all three
+   * views, because front and side alone overestimate the shape (Checkpoint C).
+   */
+  readonly twoViewMode?: boolean;
+}
+
+export function validateViews(input: ViewSetInput, options: ViewOptions = {}): ValidatedViews {
   if (!input.front) {
     throw new ReconstructionError(
       'missing-view',
@@ -69,6 +77,14 @@ export function validateViews(input: ViewSetInput): ValidatedViews {
       'missing-view',
       'A side view is required. Supply a left-side or right-side silhouette.',
       'side',
+    );
+  }
+  if (!input.top && !options.twoViewMode) {
+    throw new ReconstructionError(
+      'missing-view',
+      'A top view is required. Supply a top silhouette, or turn on two-view mode to use front and side only ' +
+        '(the result will be too big, and narrow parts become strips).',
+      'top',
     );
   }
   const camera = input.side.camera;
