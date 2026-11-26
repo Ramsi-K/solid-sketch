@@ -96,7 +96,7 @@ Named transformation tests (R6.3) each assert the exact difference from the form
 
 **Head** (front and side only). The size and shape are chosen so that the result is judged by eye. Units are fractions of a 256×256 frame, `v` from the top.
 
-- Front: union of a head ellipse (center `(0.5, 0.40)`, half-axes `(0.30, 0.34)`), a jaw ellipse (center `(0.5, 0.62)`, half-axes `(0.20, 0.22)`), a neck rectangle (`x` 0.42 to 0.58, `v` 0.78 to 0.95), and two small ear ellipses (centers `(0.19, 0.42)` and `(0.81, 0.42)`, half-axes `(0.04, 0.08)`).
+- Front: union of a head ellipse (center `(0.5, 0.38)`, half-axes `(0.30, 0.34)`), a jaw ellipse (center `(0.5, 0.62)`, half-axes `(0.20, 0.22)`), a neck rectangle (`x` 0.42 to 0.58, `v` 0.78 to 0.95), and two small ear ellipses (centers `(0.19, 0.42)` and `(0.81, 0.42)`, half-axes `(0.04, 0.08)`).
 - Side (canonical left-side view, face on the image left): union of a cranium ellipse (center `(0.52, 0.38)`, half-axes `(0.34, 0.34)`), a jaw ellipse (center `(0.42, 0.62)`, half-axes `(0.18, 0.18)`), a nose wedge (triangle `(0.12, 0.45)`, `(0.04, 0.55)`, `(0.16, 0.58)`), a chin bump (ellipse center `(0.24, 0.74)`, half-axes `(0.08, 0.06)`), and a neck rectangle (`u` 0.44 to 0.66, `v` 0.78 to 0.95).
 
 These numbers are the recorded v1 inputs of a fixed fixture, stored as data in `fixtures.ts` with `HEAD_FIXTURE_VERSION = 1`. A test renders the masks at 256×256 and compares a hash, so the masks cannot change silently. The head has no ground-truth occupancy. It is tested for closed mesh, finite coordinates, determinism, bounds and a nose that extends in +Z beyond the cranium.

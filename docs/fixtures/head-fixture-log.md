@@ -1,0 +1,44 @@
+# Head fixture log
+
+The head fixture is a fixed, versioned test input (requirement R11.6, R11.7). Its construction data lives in `src/reconstruction/fixtures.ts`. A test (`src/reconstruction/head.test.ts`) fails if the generated masks change without a version bump.
+
+## Revision rule
+- Change the fixture only to fix a defect in the fixture itself, for example a mask that does not match its written description.
+- Never change it to make an algorithm, a mesh method or a section assumption look better.
+- Every revision gets an entry here: date, what changed, why, and the results from the previous version kept next to the new ones. Bump `HEAD_FIXTURE_VERSION` and the recorded hash together.
+
+## v1 (2026-11-27)
+Two masks, 256 x 256, shapes in fractions of the image, v measured from the top. A pixel is inside when its center is inside a shape.
+
+| View | Shape | Center (x, v) or bounds | Half-axes |
+|---|---|---|---|
+| Front | Head ellipse | (0.50, 0.38) | (0.30, 0.34) |
+| Front | Jaw ellipse | (0.50, 0.62) | (0.20, 0.22) |
+| Front | Neck rectangle | x 0.42 to 0.58, v 0.78 to 0.95 | |
+| Front | Left ear ellipse (image left) | (0.19, 0.42) | (0.04, 0.08) |
+| Front | Right ear ellipse (image right) | (0.81, 0.42) | (0.04, 0.08) |
+| Side (canonical left-side view, face on the image left) | Cranium ellipse | (0.52, 0.38) | (0.34, 0.34) |
+| Side | Jaw ellipse | (0.42, 0.62) | (0.18, 0.18) |
+| Side | Nose wedge (triangle) | (0.12, 0.45), (0.04, 0.55), (0.16, 0.58) | |
+| Side | Chin bump ellipse | (0.24, 0.74) | (0.08, 0.06) |
+| Side | Neck rectangle | u 0.44 to 0.66, v 0.78 to 0.95 | |
+
+Recorded hash (FNV-1a 32-bit over the front mask bytes, then the side mask bytes): `4bf5bfb0`.
+
+### What was settled before v1 was recorded
+The design first sketched the front head ellipse at center v 0.40. Before any reconstruction result had been looked at, it was moved to 0.38 so that the top of the head in the front view (v 0.04) lines up with the top of the cranium in the side view (v 0.04). Both views are mapped to the same physical height by their tight frames, so a 2% mismatch in the top would have been a defect in the fixture itself and not an algorithm result. `design.md` section 6 was updated to match. This is a pre-v1 correction and not a revision.
+
+### Known properties of v1 (recorded, not tuned)
+- The fixture has no ground-truth occupancy. It is checked for matching its description, a deterministic hash, a nose that reaches further toward the face than the cranium does, and a head wider at ear height than at the neck.
+- Eye sockets, nostrils and the mouth are not part of the silhouette and cannot be recovered from it.
+
+## Finding after the first look at v1 (2026-11-27), no revision made yet
+Looking at the voxel diagnostic page (task 6, Checkpoint A) showed that the side mask of v1 has two separate pieces: the cranium and neck (28,836 pixels) and the nose wedge on its own (475 pixels). The wedge spans x 0.04 to 0.16, while the cranium's face edge at nose height is about x 0.20, so a gap of roughly 0.04 separates them. A nose that floats in front of the face does not match the written description "nose wedge" on a face, so this is a defect in the fixture itself and not an algorithm result.
+
+Effect on the v1 reconstruction (front and side only, 64 x 64 x 64): the voxel result has two 6-connected pieces, 108,678 voxels for the head and 2,056 voxels for a detached slab in front of the face. The slab is as wide as the head at nose height, because the front silhouette is wide there.
+
+Evidence kept for v1: screenshots in `docs/kiro-workflows/reconstruction-core/task-6/screenshots/`.
+
+Proposed v2, for Ramsi to approve before any change: move the nose triangle so its back edge overlaps the face edge, for example `(0.17, 0.45), (0.04, 0.55), (0.20, 0.58)`. Per the revision rule, the v1 results above stay in this log next to the v2 results, the version number and hash change together, and the change is made only to fix the defect.
+
+What this does not claim: that v2 will look better. With only front and side silhouettes, the nose will still be as wide as the head at that height (the two-view ambiguity). That is the problem the rounded-section comparison (Checkpoint B and C) is meant to examine.
