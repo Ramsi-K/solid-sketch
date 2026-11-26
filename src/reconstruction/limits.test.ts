@@ -63,21 +63,30 @@ describe('voxel cap (R7.3)', () => {
 describe('hull and section refuse an oversized request before allocating the volume', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('hull: errors with a LimitError and constructs no typed array as large as the volume', () => {
-    const made: number[] = [];
-    const Real = Uint8Array;
-    class Spy extends Real {
-      constructor(...args: unknown[]) {
-        // @ts-expect-error forwarding constructor arguments
-        super(...args);
-        made.push(this.length);
-      }
-    }
-    vi.stubGlobal('Uint8Array', Spy);
+  it('hull: errors with a LimitError and constructs no typed array as large as the volume, of any kind', () => {
+    // Build the inputs first: the spy must see only what the hull itself allocates.
     const views = fullViews();
+    // Spy on every typed array class the hull could use, so moving the check after any table fails this.
+    const made: number[] = [];
+    const spyOn = (name: 'Uint8Array' | 'Int32Array' | 'Float32Array' | 'Uint32Array') => {
+      const Real = globalThis[name] as unknown as new (...a: unknown[]) => { length: number };
+      class Spy extends (Real as new (...a: unknown[]) => object) {
+        constructor(...args: unknown[]) {
+          super(...args);
+          made.push((this as unknown as { length: number }).length);
+        }
+      }
+      vi.stubGlobal(name, Spy);
+    };
+    for (const n of ['Uint8Array', 'Int32Array', 'Float32Array', 'Uint32Array'] as const) spyOn(n);
     const limits = { maxVoxels: 1000, maxTriangles: 1e9 };
     expect(() => reconstructHull(views, { dims: { nx: 11, ny: 11, nz: 11 }, limits })).toThrow(LimitError);
-    expect(Math.max(0, ...made)).toBeLessThan(11 * 11 * 11);
+    expect(Math.max(0, ...made)).toBeLessThan(11);
+  });
+
+  it('hull: a huge single axis is rejected before its lookup table is built', () => {
+    // 1e9 on one axis would need a 4 GB table if the check ran after it.
+    expect(() => reconstructHull(fullViews(), { dims: { nx: 1e9, ny: 1, nz: 1 } })).toThrow(LimitError);
   });
 
   it('section: the same cap applies through the hull', () => {
@@ -161,9 +170,9 @@ describe('exposed faces and the triangle cap (R7.2, R7.4)', () => {
       expect(e).toBeInstanceOf(LimitError);
       const err = e as LimitError;
       expect(err.code).toBe('triangle-cap');
-      expect(err.limit).toBe(1_500_000);
+      expect(err.limit).toBe(1_200_000);
       expect(err.requested).toBe(6 * n ** 3);
-      expect(err.message).toContain('1,500,000');
+      expect(err.message).toContain('1,200,000');
       expect(err.message).toContain('100,663,296');
     }
   });

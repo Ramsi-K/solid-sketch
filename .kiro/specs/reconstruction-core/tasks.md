@@ -69,13 +69,16 @@ Three **review checkpoints** (A, B, C) stop the work for Ramsi's judgment. Spec 
   - If the choice is not option A, update design §10 before implementing.
   - Implement `mesh.ts` for the chosen method: outward winding, finite coordinates, valid indices, no zero-area triangles, empty occupancy gives an empty mesh, deterministic bytes.
   - Implement and test the edge-touch, corner-touch and one-voxel-thin rules.
+  - Wire `assertTriangleBudget` (Task 8) after the hull and before any mesh buffer is allocated, with a test that a rejected request allocates no mesh buffer (R7.4).
+  - Re-measure peak memory with the real mesher (`npm run measure:limits`), using the real vertex count. If the method is not culled faces with shared quad corners, use up to 3 vertices per triangle. Record the numbers in the spike notes and in design section 9 (R7.1, R7.6).
   - Tests: closed on cube, stepped and head including boundary contact; solid box has exact bounds and every edge shared by two triangles; face counts asserted only now that the method is chosen.
-  - _Requirements: R8_
+  - _Requirements: R7.1, R7.4, R7.6, R8_
 
 - [ ] 10. OBJ export and round trip
   - `src/export/obj.ts`: header comment (axes, units, scale), `v` and `f` lines, chunked build; test helper that parses counts and bounds.
   - Tests: serialize then parse gives equal vertex count, face count and bounds on random meshes and on the three fixtures.
-  - _Requirements: R9.1, R9.2, R9.4_
+  - Re-measure peak memory for the real OBJ writer at the triangle cap, and build the file as `Blob` parts if the text-join peak is too close to the 512 MB budget. If the real measurement leaves too little margin, lower `maxTriangles` and record why (R7.1).
+  - _Requirements: R7.1, R9.1, R9.2, R9.4_
 
 - [ ] 11. Mesh viewer and surfaced head preview
   - Replace the cubes with a surfaced mesh viewer: solid and wireframe, orbit, reset camera, front, side, top and isometric presets.
@@ -113,7 +116,7 @@ Three **review checkpoints** (A, B, C) stop the work for Ramsi's judgment. Spec 
 | R4 Size and depth | 2, 4, 12 |
 | R5 Visual hull | 5 |
 | R6 Fixtures | 5, 6 |
-| R7 Limits | 3, 8 |
+| R7 Limits | 3, 8, 9, 10 |
 | R8 Mesh | 9 |
 | R9 OBJ | 10, 12 |
 | R10 Rounded sections | 7, 11 |

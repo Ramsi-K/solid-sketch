@@ -134,21 +134,23 @@ Initial values to measure and adjust in the limits task. They are not promises.
 | Item | Starting value | Reason |
 |---|---|---|
 | Voxel cap | 2^24 (256³) | occupancy `Uint8Array` is 16 MB |
-| Triangle cap | 1,500,000 | index buffer 18 MB, positions up to about 9 MB |
+| Triangle cap | 1,200,000 (lowered from a starting 1,500,000 after measurement, see below) | index buffer 14 MB, positions up to 41 MB, OBJ text about 133 MB |
 | Peak budget | 512 MB for core buffers | leaves room on a 16 GB machine with the IDE open |
 | UI default resolution | 96³ | quick response, adjustable up to the caps |
 
-**Measured (task 8, `npm run measure:limits`, numbers in `docs/kiro-workflows/reconstruction-core/task-8/measurements.json`).** Node 22.14 on Windows, 15.7 GB RAM. The starting values above are kept as the final caps.
+**Measured (task 8, `npm run measure:limits`, numbers in `docs/kiro-workflows/reconstruction-core/task-8/measurements.json`).** Node 22.14 on Windows, 15.7 GB RAM. Times vary about 2x between runs, counts do not.
 
 | Measurement | Result |
 |---|---|
-| Strict hull, full box, 256^3 | 157 ms, 16 MB occupancy, 786,432 triangles for a plain box (6 n^2 faces, one quad per face, not merged) |
+| Strict hull, full box, 256^3 | 157 to 371 ms, 16 MB occupancy, 786,432 triangles for a plain box (6 n^2 faces, one quad per face, not merged) |
 | Head (strict hull) at 64 / 128 / 192 / 256 | 38,120 / 156,544 / 352,460 / 628,560 triangles, all under the cap |
-| Head (assumed round section, exponent 2) at 256 | 596,248 triangles, 247 ms |
-| Checkerboard at 256^3 | needs 100,663,296 triangles; rejected in 63 ms, before any mesh buffer exists |
-| Synthetic worst case at the triangle cap (positions at the unwelded upper bound, indices, OBJ text built in chunks) | 34 MB positions, 17 MB indices, 122 MB OBJ text; peak 424.5 MB above the process baseline, inside the 512 MB budget but at 83% of it |
+| Head (assumed round section, exponent 2) at 256 | 596,248 triangles |
+| Checkerboard at 256^3 | needs 100,663,296 triangles; rejected in 63 to 98 ms, before any mesh buffer exists |
+| Synthetic worst case at 1,500,000 triangles, 3 vertices per triangle (no sharing at all) | peak **527.5 MB** above the process baseline: over the 512 MB budget |
+| Synthetic worst case at 1,500,000 triangles, 2 vertices per triangle (shared quad corners) | peak 424.5 MB (one reviewer re-run: 411.4 MB): inside the budget at 83% |
+| Synthetic worst case at **1,200,000** triangles, 3 vertices per triangle | 41 MB positions, 14 MB indices, 133 MB OBJ text, peak **429.9 MB**: inside the budget at 84% |
 
-The last row uses synthetic buffers, because the real mesher and OBJ writer do not exist yet. It is repeated with real code in tasks 9 and 10. Building the OBJ as chunks and then joining holds the text twice for a moment; if the real measurement is tighter than this, the OBJ writer should hand `Blob` parts to the download instead of joining one string, or the triangle cap should drop.
+**Decision: the triangle cap is 1,200,000.** The first measurement used 2 vertices per triangle and looked fine at 1,500,000. The task review pointed out that this bound only holds for shared quad corners. Re-running at the true worst case of 3 vertices per triangle broke the budget (527.5 MB), so the cap was lowered. A 256^3 plain box (786,432 triangles) and the head at 256^3 (628,560) still fit. The cap is still provisional: tasks 9 and 10 repeat the measurement with the real mesher and the real OBJ writer, and may lower it again. The mesh and OBJ numbers above are from synthetic buffers of the worst-case size. If the real peak is tight, the OBJ writer should hand `Blob` parts to the download instead of joining one string (the join holds the text twice for a moment).
 
 Before any allocation: validate numbers (R7.5), compare `nx*ny*nz` with the voxel cap (R7.3). After the hull and before the mesh: count exposed faces in one pass over `occ` with no allocation, convert to a triangle count (2 per face), compare with the triangle cap (R7.4). OBJ text is built in chunks (array of strings joined once, or a `Blob` of parts) so the full text is held once. The limits task measures peak heap with `process.memoryUsage()` at the caps on a checkerboard and on a full box, and records the numbers in the DevLog.
 

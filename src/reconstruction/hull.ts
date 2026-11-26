@@ -14,7 +14,10 @@ export interface HullOptions {
   readonly depth?: number;
   /** Per-view frames. Default is the tight bounding box of each silhouette. */
   readonly frames?: Partial<Record<ViewName, Frame>>;
-  /** Size limits. Default is LIMITS from limits.ts. Tests pass small values. */
+  /**
+   * Size limits. Default is LIMITS from limits.ts. Tests pass small values. Never forward this from
+   * page input or from a worker message: it can raise the cap.
+   */
   readonly limits?: Limits;
 }
 

@@ -1,0 +1,42 @@
+{
+  "task": 8,
+  "commit": "42d897e",
+  "verdict": "approved",
+  "findings": [
+    {
+      "severity": "minor",
+      "file": ".kiro/specs/reconstruction-core/tasks.md",
+      "summary": "Tasks 9 and 10 do not list wiring assertTriangleBudget before mesh buffers, re-measuring peak memory with the real mesher and OBJ writer (Blob parts), or R7 in their requirement lines. Only design section 9 and the notes carry the promise, so R7.1 and R7.4 can stay half-done without a task failing."
+    },
+    {
+      "severity": "minor",
+      "file": ".kiro/specs/reconstruction-core/design.md",
+      "summary": "Section 9 synthetic row calls V=2T the 'unwelded upper bound'. That holds only for one separate quad per face. A 3-vertices-per-triangle mesh needs 3T vertices, roughly 50 MB more, which would put the synthetic peak near the 512 MB budget. Re-run with 3T in Task 9 if the method is not option A."
+    },
+    {
+      "severity": "minor",
+      "file": "src/reconstruction/limits.test.ts",
+      "summary": "The no-allocation spy watches only Uint8Array. Moving assertVoxelBudget below the Int32Array lookup tables in hull.ts still passes, so nx=1e9 could allocate a 4 GB table before rejection. Current code is correct; extend the spy to Int32Array to pin it."
+    },
+    {
+      "severity": "note",
+      "file": "src/reconstruction/limits.ts",
+      "summary": "j-direction boundary guards in countExposedFaces are redundant because out-of-range typed-array reads are undefined; three mutations of them survive as equivalent mutants. i and k guards are necessary and caught."
+    },
+    {
+      "severity": "note",
+      "file": "docs/kiro-workflows/reconstruction-core/task-8/measurements.json",
+      "summary": "Counts reproduce exactly on re-run; times vary about 2x (full-box 256 hull 156.5 ms vs 370.8 ms). Synthetic peak increase was 411.4 MB (80%) in my run vs 424.5 MB (83%) recorded. maxRSS is cumulative per process, so the head rows' peakRssMB include earlier phases; the quoted synthetic row is attributable."
+    },
+    {
+      "severity": "note",
+      "file": "src/reconstruction/hull.ts",
+      "summary": "HullOptions.limits can raise the cap. No UI code passes it. A future worker message must not forward it from page input."
+    },
+    {
+      "severity": "note",
+      "file": ".kiro/specs/reconstruction-core/design.md",
+      "summary": "Design section 9 says the caps are kept as final and also that they may drop after Tasks 9 and 10. Treat 1,500,000 triangles as provisional until the real OBJ writer is measured."
+    }
+  ]
+}

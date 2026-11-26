@@ -86,11 +86,12 @@ it('measure limits', () => {
     out.checkerboard256 = { buildMs: build.ms, rejectMs: check.ms, message, ...mem() };
   }
 
-  // 4. Synthetic worst case at the triangle cap: unwelded upper bound of vertices (2 per triangle),
-  //    index buffer, and OBJ text built in chunks and joined once.
+  // 4. Synthetic worst case at the triangle cap: unwelded upper bound of vertices (3 per triangle),
+  //    index buffer, and OBJ text built in chunks and joined once. The vertex upper bound is 3 per triangle
+  //    (no sharing at all); a mesh of separate quads would need only 2 per triangle.
   {
     const T = LIMITS.maxTriangles;
-    const V = 2 * T;
+    const V = 3 * T; // true worst case: no vertex shared between triangles
     const before = mem();
     const t0 = performance.now();
     const positions = new Float32Array(3 * V);

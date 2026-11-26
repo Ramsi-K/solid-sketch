@@ -18,7 +18,7 @@ export interface Limits {
 
 export const LIMITS: Limits = {
   maxVoxels: 2 ** 24, // 256 x 256 x 256, a 16 MiB occupancy array
-  maxTriangles: 1_500_000,
+  maxTriangles: 1_200_000,
 };
 
 /** Memory budget for the core's own buffers (occupancy, extraction buffers, mesh, OBJ text). */
