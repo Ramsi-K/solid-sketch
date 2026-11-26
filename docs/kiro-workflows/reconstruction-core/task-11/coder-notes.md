@@ -1,6 +1,6 @@
 # Task 11: Mesh viewer and surfaced head preview
 
-Written by the orchestrator session. The independent review is `review.md` and `review.json` next to this file. This review also covers the two small post-review edits to Task 10 in commit `359558c` (`sanitizeComment` for every line separator, and the exact part-count test). **Checkpoint C** (Ramsi's usefulness decision) comes after the review.
+Written by the orchestrator session. The independent review is `review-round-1.md` and `review-round-1.json` (first pass) and `review-round-2.md` and `review-round-2.json` (follow-up) next to this file. This review also covers the two small post-review edits to Task 10 in commit `359558c` (`sanitizeComment` for every line separator, and the exact part-count test). **Checkpoint C** (Ramsi's usefulness decision) comes after the review.
 
 ## Done
 - `src/preview/MeshView.tsx`: a Three.js viewer for a `Mesh`: solid (flat shaded) or wireframe, orbit, camera presets Front, Left side, Top, Isometric (the (1, 1, 1) direction) and Reset (the starting angle), optional shared pose for linked views, axis arrows and the volume box. The key light rides with the camera so every side stays readable. It never changes the mesh. GPU resources are freed on every rebuild and on unmount.
@@ -37,3 +37,20 @@ I am not deciding adoption. That is Ramsi's call at Checkpoint C.
 
 ## Checks run
 - `npm test`: 12 files, 177 tests. `npm run typecheck`, `npm run build`, `npm run check:deps`.
+
+## After review round 1 (commit `65fcaee`)
+Verdict: **changes-requested**, by a separate reviewer agent, run after the commit. One blocker, two minor findings, one note. The code was judged sound.
+
+The reviewer also tested what I had not: **dragging** works in both directions on the compare page, and the counts on the page match the reconstruction. The 128 grid click took about 0.57 s on `/` and 1.1 s on `/compare.html` (software GL in the reviewer's run).
+
+Follow-up:
+1. **Blocker fixed: 9 of the 12 required screenshots were missing**, the same kind of gap as the Task 6 review. Added with one scripted Playwright MCP run on `/compare.html` at 1500x1100:
+   - Head, wireframe, 64 grid: `c-head-64-wire-front.png`, `c-head-64-wire-left.png`, `c-head-64-wire-top.png`.
+   - Stepped, two views, solid: `c-steps2-solid-front.png`, `c-steps2-solid-left.png`, `c-steps2-solid-top.png`.
+   - Stepped, two views, wireframe: `c-steps2-wire-front.png`, `c-steps2-wire-left.png`, `c-steps2-wire-top.png`.
+   - With the existing head solid front, left and top at 128, all 12 combinations exist. I looked at two of the new ones myself: the head wireframe from the side and the stepped solid from the top (the round section cuts the corners of each slice).
+2. **Minor, correcting my own description of the ear fins.** I wrote that the assumed round section "turns each ear into a fin". The reviewer showed the strict hull **already** has the same full-depth ear slab: each ear's narrow front width times the head's full depth at that height. It is visible as a ridge in the strict hull's iso view and along its top-view rectangle. Rounding does not create the fin; it carves away the head around it, so the slab stands out as a lens-shaped blade. **For Checkpoint C: the ear fin is a two-view problem of the strict hull, made more visible by rounding, not caused by it.** The same mechanism makes the nose a full-width ledge.
+3. Minor: "I did not test dragging" is now answered: the reviewer tested it and it works.
+4. Note, not changed here: the grid buttons show no loading or stale state. Task 12 adds states.
+
+Also covered by this review: the Task 10 follow-up in `359558c` (both mutations confirmed failing by the reviewer).
