@@ -102,7 +102,7 @@ Three **review checkpoints** (A, B, C) stop the work for Ramsi's judgment. Spec 
   - Validate: Playwright: load an example, move depth, export, check the downloaded file matches the displayed mesh; make an input stale and confirm export is blocked; empty intersection message.
   - _Requirements: R4.4, R9.2, R9.3, R12.3, R12.4_
 
-- [ ] 14. Blender development acceptance check
+- [x] 14. Blender development acceptance check
   - Script the check (`tools/blender-check.md` plus the Python snippet run through the Blender MCP): read the importer's enum identifiers from the installed Blender, import with `forward_axis = NEGATIVE_Z`, `up_axis = Y`, record the settings used.
   - Compare dimensions, the three axis directions and at least three landmark vertices with an independently computed expected list (stepped fixture; also the Blender head's exported mesh against its own model's bounds).
   - Save screenshots, measured values and settings to `docs/kiro-workflows/reconstruction-core/blender-check/`. Show the step only in views where the fixture exposes it (design §12).

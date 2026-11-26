@@ -1,0 +1,4 @@
+{"task": 14, "commit": "362707f", "verdict": "approved", "findings": [
+{"severity": "note", "file": "tools/blender/blender-check-screens.py", "summary": "Leaves the Blender window on the check scene; blender-check.md step 4 switches back. Default scene data is untouched."},
+{"severity": "note", "file": "docs/kiro-workflows/reconstruction-core/task-14/coder-notes.md", "summary": "Head back-band criterion was changed after seeing data; disclosed, and middles agree to 0.05 voxel."}
+]}
