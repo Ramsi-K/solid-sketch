@@ -1,0 +1,12 @@
+{
+  "name": "solid-sketch",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Turn aligned front/side/top silhouettes into an exportable 3D mesh in the browser.",
+  "scripts": {
+    "check:kiro": "node tools/check-kiro-not-ignored.mjs",
+    "reap-shells": "node tools/reap-shells.mjs --clean"
+  }
+}

@@ -20,3 +20,6 @@ Add one line per concrete example, with a repo path as proof.
 
 | Kiro feature | What it did | Evidence |
 |---|---|---|
+| Hooks | Shell-leak guard, `.kiro` ignore check, DevLog reminder, tests on save | `.kiro/hooks/`, `tools/reap-shells.mjs`, `tools/check-kiro-not-ignored.mjs` |
+| Steering | DevLog rules | `.kiro/steering/devlog.md` |
+| MCP | Blender MCP connected (Blender 5.2.3 LTS) | `DEVLOG.md` |

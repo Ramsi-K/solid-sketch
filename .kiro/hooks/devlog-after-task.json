@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "devlog-after-task",
+      "description": "After each spec task, record what happened in DEVLOG.md so the Kiro write-up is built as we go.",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task just finished. Append a short entry to the top of DEVLOG.md following .kiro/steering/devlog.md: what the task did, which Kiro features were used (spec, hooks, MCP, steering, powers), anything that failed or surprised us, and what is next. Use specific names and numbers. Do not mention any other AI tools. If the task changed nothing worth logging, say so in one line instead of padding."
+      }
+    }
+  ]
+}

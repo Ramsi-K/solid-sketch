@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-on-save",
+      "description": "Run tests when reconstruction, alignment, input or export code changes, so geometry and export bugs show up immediately. Skips until Vitest is installed, and never runs two at once.",
+      "trigger": "PostFileSave",
+      "matcher": "src[\\\\/](reconstruction|alignment|input|export)[\\\\/].*\\.tsx?$",
+      "action": {
+        "type": "command",
+        "command": "node tools/run-tests-on-save.mjs"
+      },
+      "timeout": 120
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "guard-kiro-not-ignored",
+      "description": "Hackathon rule: .kiro/ must be committed. Fail loudly if .gitignore ever ignores it.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])\\.gitignore$",
+      "action": {
+        "type": "command",
+        "command": "node tools/check-kiro-not-ignored.mjs"
+      },
+      "timeout": 30
+    }
+  ]
+}
