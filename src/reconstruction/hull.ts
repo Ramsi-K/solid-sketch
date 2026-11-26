@@ -4,6 +4,7 @@ import { pixelAt, tightFrame } from './mask';
 import { sizeFromFrames, topAspectWarning } from './sizing';
 import type { ValidatedViews } from './views';
 import { validateDims } from './validate';
+import { assertVoxelBudget, type Limits } from './limits';
 
 export interface HullOptions {
   readonly dims: Dims;
@@ -13,6 +14,8 @@ export interface HullOptions {
   readonly depth?: number;
   /** Per-view frames. Default is the tight bounding box of each silhouette. */
   readonly frames?: Partial<Record<ViewName, Frame>>;
+  /** Size limits. Default is LIMITS from limits.ts. Tests pass small values. */
+  readonly limits?: Limits;
 }
 
 export type ConstraintLevel = 'two-view' | 'three-view';
@@ -41,6 +44,7 @@ export function voxelIndex(i: number, j: number, k: number, dims: Dims): number 
 
 export function reconstructHull(views: ValidatedViews, options: HullOptions): HullResult {
   const dims = validateDims(options.dims);
+  assertVoxelBudget(dims, options.limits); // before any allocation (R7.3)
   const { nx, ny, nz } = dims;
   const frames = {
     front: options.frames?.front ?? tightFrame(views.front),

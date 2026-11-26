@@ -138,6 +138,18 @@ Initial values to measure and adjust in the limits task. They are not promises.
 | Peak budget | 512 MB for core buffers | leaves room on a 16 GB machine with the IDE open |
 | UI default resolution | 96³ | quick response, adjustable up to the caps |
 
+**Measured (task 8, `npm run measure:limits`, numbers in `docs/kiro-workflows/reconstruction-core/task-8/measurements.json`).** Node 22.14 on Windows, 15.7 GB RAM. The starting values above are kept as the final caps.
+
+| Measurement | Result |
+|---|---|
+| Strict hull, full box, 256^3 | 157 ms, 16 MB occupancy, 786,432 triangles for a plain box (6 n^2 faces, one quad per face, not merged) |
+| Head (strict hull) at 64 / 128 / 192 / 256 | 38,120 / 156,544 / 352,460 / 628,560 triangles, all under the cap |
+| Head (assumed round section, exponent 2) at 256 | 596,248 triangles, 247 ms |
+| Checkerboard at 256^3 | needs 100,663,296 triangles; rejected in 63 ms, before any mesh buffer exists |
+| Synthetic worst case at the triangle cap (positions at the unwelded upper bound, indices, OBJ text built in chunks) | 34 MB positions, 17 MB indices, 122 MB OBJ text; peak 424.5 MB above the process baseline, inside the 512 MB budget but at 83% of it |
+
+The last row uses synthetic buffers, because the real mesher and OBJ writer do not exist yet. It is repeated with real code in tasks 9 and 10. Building the OBJ as chunks and then joining holds the text twice for a moment; if the real measurement is tighter than this, the OBJ writer should hand `Blob` parts to the download instead of joining one string, or the triangle cap should drop.
+
 Before any allocation: validate numbers (R7.5), compare `nx*ny*nz` with the voxel cap (R7.3). After the hull and before the mesh: count exposed faces in one pass over `occ` with no allocation, convert to a triangle count (2 per face), compare with the triangle cap (R7.4). OBJ text is built in chunks (array of strings joined once, or a `Blob` of parts) so the full text is held once. The limits task measures peak heap with `process.memoryUsage()` at the caps on a checkerboard and on a full box, and records the numbers in the DevLog.
 
 ## 10. Surface extraction spike (R8.7)

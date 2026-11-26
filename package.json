@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "check:kiro": "node tools/check-kiro-not-ignored.mjs",
     "check:deps": "node tools/check-deps.mjs",
-    "reap-shells": "node tools/reap-shells.mjs --clean"
+    "reap-shells": "node tools/reap-shells.mjs --clean",
+    "measure:limits": "vitest run --config tools/vitest.measure.config.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

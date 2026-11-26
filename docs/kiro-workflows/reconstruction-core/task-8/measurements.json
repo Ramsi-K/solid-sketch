@@ -1,0 +1,180 @@
+{
+  "when": "2026-11-26T09:59:19.417Z",
+  "machine": {
+    "platform": "win32",
+    "node": "v22.14.0",
+    "cpus": 20,
+    "totalMemGB": 15.7
+  },
+  "limits": {
+    "maxVoxels": 16777216,
+    "maxTriangles": 1500000,
+    "peakBudgetMB": 512
+  },
+  "baseline": {
+    "rssMB": 56.2,
+    "arrayBuffersMB": 0.7,
+    "heapUsedMB": 11.6,
+    "peakRssMB": 56.2
+  },
+  "fullBox": [
+    {
+      "n": 64,
+      "voxels": 262144,
+      "hullMs": 8.1,
+      "occupancyMB": 0.3,
+      "faces": 24576,
+      "triangles": 49152,
+      "countFacesMs": 5.1,
+      "rssMB": 56.7,
+      "arrayBuffersMB": 0.9,
+      "heapUsedMB": 11.7,
+      "peakRssMB": 57.3
+    },
+    {
+      "n": 128,
+      "voxels": 2097152,
+      "hullMs": 21.2,
+      "occupancyMB": 2,
+      "faces": 98304,
+      "triangles": 196608,
+      "countFacesMs": 10,
+      "rssMB": 58.8,
+      "arrayBuffersMB": 2.9,
+      "heapUsedMB": 11.7,
+      "peakRssMB": 59.8
+    },
+    {
+      "n": 192,
+      "voxels": 7077888,
+      "hullMs": 69.9,
+      "occupancyMB": 6.8,
+      "faces": 221184,
+      "triangles": 442368,
+      "countFacesMs": 29,
+      "rssMB": 66.1,
+      "arrayBuffersMB": 9.7,
+      "heapUsedMB": 11.8,
+      "peakRssMB": 66.4
+    },
+    {
+      "n": 256,
+      "voxels": 16777216,
+      "hullMs": 156.5,
+      "occupancyMB": 16,
+      "faces": 393216,
+      "triangles": 786432,
+      "countFacesMs": 67.1,
+      "rssMB": 82.1,
+      "arrayBuffersMB": 25.7,
+      "heapUsedMB": 11.8,
+      "peakRssMB": 82.1
+    }
+  ],
+  "head": [
+    {
+      "n": 64,
+      "hullMs": 7.3,
+      "voxels": 111904,
+      "strictTriangles": 38120,
+      "strictUnderCap": true,
+      "sectionMs": 15.6,
+      "sectionVoxels": 88140,
+      "sectionTriangles": 34496,
+      "sectionUnderCap": true,
+      "rssMB": 84.1,
+      "arrayBuffersMB": 23.9,
+      "heapUsedMB": 10.3,
+      "peakRssMB": 87.2
+    },
+    {
+      "n": 128,
+      "hullMs": 16.1,
+      "voxels": 894054,
+      "strictTriangles": 156544,
+      "strictUnderCap": true,
+      "sectionMs": 53.6,
+      "sectionVoxels": 702678,
+      "sectionTriangles": 146936,
+      "sectionUnderCap": true,
+      "rssMB": 89.8,
+      "arrayBuffersMB": 29.9,
+      "heapUsedMB": 9.9,
+      "peakRssMB": 91.1
+    },
+    {
+      "n": 192,
+      "hullMs": 41.1,
+      "voxels": 3008520,
+      "strictTriangles": 352460,
+      "strictUnderCap": true,
+      "sectionMs": 101.9,
+      "sectionVoxels": 2364236,
+      "sectionTriangles": 332780,
+      "sectionUnderCap": true,
+      "rssMB": 108.1,
+      "arrayBuffersMB": 50.2,
+      "heapUsedMB": 10.8,
+      "peakRssMB": 108.1
+    },
+    {
+      "n": 256,
+      "hullMs": 98.9,
+      "voxels": 7135058,
+      "strictTriangles": 628560,
+      "strictUnderCap": true,
+      "sectionMs": 246.9,
+      "sectionVoxels": 5605690,
+      "sectionTriangles": 596248,
+      "sectionUnderCap": true,
+      "rssMB": 110.1,
+      "arrayBuffersMB": 55,
+      "heapUsedMB": 10.7,
+      "peakRssMB": 124.2
+    }
+  ],
+  "checkerboard256": {
+    "buildMs": 28.9,
+    "rejectMs": 63.4,
+    "message": "This shape would need 100,663,296 triangles. The limit is 1,500,000. Lower the resolution or simplify the silhouettes.",
+    "rssMB": 127.6,
+    "arrayBuffersMB": 71,
+    "heapUsedMB": 10.7,
+    "peakRssMB": 128.5
+  },
+  "syntheticAtTriangleCap": {
+    "note": "Synthetic buffers of worst-case size. Real mesh and OBJ code is measured again in tasks 9 and 10.",
+    "triangles": 1500000,
+    "verticesUpperBound": 3000000,
+    "positionsMB": 34.3,
+    "indicesMB": 17.2,
+    "objTextMB": 122.3,
+    "totalMs": 2863,
+    "beforeBuffers": {
+      "rssMB": 127.6,
+      "arrayBuffersMB": 71,
+      "heapUsedMB": 10.7,
+      "peakRssMB": 128.5
+    },
+    "afterBuffers": {
+      "rssMB": 129.8,
+      "arrayBuffersMB": 67.8,
+      "heapUsedMB": 12.8,
+      "peakRssMB": 129.8
+    },
+    "afterObj": {
+      "rssMB": 480.7,
+      "arrayBuffersMB": 51.6,
+      "heapUsedMB": 349.5,
+      "peakRssMB": 480.7
+    },
+    "peakIncreaseOverBaselineMB": 424.5,
+    "withinBudget": true
+  },
+  "final": {
+    "rssMB": 480.7,
+    "arrayBuffersMB": 51.6,
+    "heapUsedMB": 349.5,
+    "peakRssMB": 480.7
+  }
+}
