@@ -123,6 +123,16 @@ describe('top view aspect warning (R4.5)', () => {
     expect(w).toContain('50%');
   });
 
+  it('also warns when the top view is narrower than W : D (sign of the difference does not matter)', () => {
+    // W : D = 0.6667; this top frame is 100 / 300 = 0.3333, which is 50% below.
+    const w = topAspectWarning({ x: 0, y: 0, w: 100, h: 300 }, size);
+    expect(w).not.toBeNull();
+    expect(w).toContain('0.33');
+    expect(w).toContain('50%');
+    // Narrower by 2% stays quiet.
+    expect(topAspectWarning({ x: 0, y: 0, w: 196, h: 300 }, size)).toBeNull();
+  });
+
   it('the tolerance is 5% and the boundary is respected (property)', () => {
     expect(TOP_ASPECT_TOLERANCE).toBe(0.05);
     fc.assert(

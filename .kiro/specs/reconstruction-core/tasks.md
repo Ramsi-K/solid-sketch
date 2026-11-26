@@ -41,7 +41,7 @@ Three **review checkpoints** (A, B, C) stop the work for Ramsi's judgment. Spec 
   - `hull.ts` per design §5, returning occupancy, views used, constraint level (`two-view` or `three-view`), notes, warnings and status (`ok` or `empty intersection`).
   - Independent brute-force reference in the tests (second copy of the formulas).
   - `fixtures.ts`: cube and stepped masks with the expected-occupancy formulas from design §6.
-  - Tests: hull equals the brute-force reference on random small cases; adding top never adds voxels; view order does not matter; deterministic; stepped two-view (248) and three-view (218) match the formulas voxel by voxel; the four named transformations produce the exact expected differences; empty intersection; boundary-touching silhouette; `two-view` always carries the ambiguity note and no error; network-stub property for R1.2.
+  - Tests: occupancy is identical for any positive depth D, and only the physical z coordinates change (R4.4, deferred from Task 4); hull equals the brute-force reference on random small cases; adding top never adds voxels; view order does not matter; deterministic; stepped two-view (248) and three-view (218) match the formulas voxel by voxel; the four named transformations produce the exact expected differences; empty intersection; boundary-touching silhouette; `two-view` always carries the ambiguity note and no error; network-stub property for R1.2.
   - _Requirements: R1.2, R5, R6.1 to R6.3, R6.5, R6.6_
 
 - [ ] 6. Fixed head fixture and voxel diagnostic page

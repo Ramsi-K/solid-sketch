@@ -2,6 +2,14 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 4 sizing and depth
+
+- Task 4 (`src/reconstruction/sizing.ts`, 13 tests): width from the front frame aspect, default depth from the side frame aspect, adjustable depth. Voxel z coordinates scale by `D / D0` while x and y stay fixed. A top view whose aspect differs from `W : D` by more than 5% gets a warning with both ratios.
+- A failing test found a real bug straight away: `D ?? D0` made a `null` depth silently fall back to the default. Only `undefined` now means "use the default".
+- The separate reviewer agent approved it, and its mutation checks found a gap my tests missed: removing `Math.abs` in the top-view warning survived all 12 tests, because no test used a top view narrower than `W : D`. I added the test, re-ran the mutation myself, and it now fails as it should.
+- The review also caught a dropped promise: I had deferred "occupancy is unchanged by D" to Task 5 in my notes, but Task 5's test list in `tasks.md` did not include it. It does now.
+- Records: `docs/kiro-workflows/reconstruction-core/task-4/`.
+
 ## 2026-11-27: Task 3 masks, generators and view validation
 
 - Task 3: `mask.ts` (validation, mirror and flip, tight frame, rectangle, ellipse, polygon and union generators), `views.ts` (front plus one side required, right-side view mirrored to the canonical orientation, opposite-side mismatch warning above 2%, `parseViewList` rejecting unknown names and duplicates) and `validate.ts` (resolution values). 37 new tests, 48 in total.
