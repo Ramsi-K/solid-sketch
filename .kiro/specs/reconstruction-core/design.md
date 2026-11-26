@@ -148,7 +148,7 @@ Initial values to measure and adjust in the limits task. They are not promises.
 | Checkerboard at 256^3 | needs 100,663,296 triangles; rejected in 63 to 98 ms, before any mesh buffer exists |
 | Synthetic worst case at 1,500,000 triangles, 3 vertices per triangle (no sharing at all) | peak **527.5 MB** above the process baseline: over the 512 MB budget |
 | Synthetic worst case at 1,500,000 triangles, 2 vertices per triangle (shared quad corners) | peak 424.5 MB (one reviewer re-run: 411.4 MB): inside the budget at 83% |
-| Synthetic worst case at **1,200,000** triangles, 3 vertices per triangle | 41 MB positions, 14 MB indices, 133 MB OBJ text, peak **429.9 MB**: inside the budget at 84% |
+| Synthetic worst case at **1,200,000** triangles, 3 vertices per triangle | 41 MB positions, 14 MB indices, 133 MB OBJ text, peak **429.9 MB**: inside the budget at 84% (a reviewer's own re-run gave 442.5 MB, 86%; treat the margin as about 14 to 16%) |
 
 **Decision: the triangle cap is 1,200,000.** The first measurement used 2 vertices per triangle and looked fine at 1,500,000. The task review pointed out that this bound only holds for shared quad corners. Re-running at the true worst case of 3 vertices per triangle broke the budget (527.5 MB), so the cap was lowered. A 256^3 plain box (786,432 triangles) and the head at 256^3 (628,560) still fit. The cap is still provisional: tasks 9 and 10 repeat the measurement with the real mesher and the real OBJ writer, and may lower it again. The mesh and OBJ numbers above are from synthetic buffers of the worst-case size. If the real peak is tight, the OBJ writer should hand `Blob` parts to the download instead of joining one string (the join holds the text twice for a moment).
 

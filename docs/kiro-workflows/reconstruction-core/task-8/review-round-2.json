@@ -1,0 +1,28 @@
+{
+  "task": 8,
+  "round": 2,
+  "commit": "f12dd1c",
+  "verdict": "approved",
+  "findings": [
+    {
+      "severity": "minor",
+      "file": "src/reconstruction/limits.test.ts",
+      "summary": "The 1e9 single-axis test fails only by the 5 s test timeout when the budget check is moved after the lookup tables (13.5 s of allocation, no crash, no RangeError). It still guards the order, but a failure would read as a timeout rather than an allocation problem."
+    },
+    {
+      "severity": "note",
+      "file": "docs/kiro-workflows/reconstruction-core/task-8/measurements.json",
+      "summary": "Reviewer re-run of the synthetic worst case at 1,200,000 triangles, 3 vertices per triangle: 442.5 MB over baseline (86%) versus 429.9 MB (84%) recorded. Still within 512 MB. Treat the margin as about 14 to 16%."
+    },
+    {
+      "severity": "note",
+      "file": "tools/measure-limits.test.ts",
+      "summary": "Harness uses V = 3 * T as claimed. Running npm run measure:limits overwrites the tracked measurements.json; reviewer restored it with git checkout."
+    },
+    {
+      "severity": "note",
+      "file": "docs/kiro-workflows/reconstruction-core/task-8/coder-notes.md",
+      "summary": "Notes are accurate, including the admitted spy-test input-order mistake. The post-follow-up check list omits npm run build, which the reviewer ran and which passed."
+    }
+  ]
+}

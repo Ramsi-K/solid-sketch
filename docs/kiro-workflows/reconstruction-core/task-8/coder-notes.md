@@ -47,3 +47,10 @@ One more thing the re-measurement showed: building the synthetic OBJ text for 4.
 
 ## Checks run after the follow-up
 - `npm test`, `npm run typecheck`, `npm run check:deps`, `npm run measure:limits`.
+
+## After review round 2 (commit `f12dd1c`)
+Verdict: **approved**, by a separate reviewer agent, run after the commit. No blockers; round 1 is closed.
+- The reviewer ran the measurement itself at the new cap: 442.5 MB over baseline (86% of 512 MB) against my recorded 429.9 MB. Still inside the budget. The design now says the margin is about 14 to 16%, not a precise figure.
+- The reviewer confirmed the harness uses 3 vertices per triangle, that nothing stale mentions 1,500,000 outside labelled history, and that moving the budget check after the lookup tables fails both new tests.
+- Minor, left as is: the 1e9 single-axis test fails only through the 5 s test timeout when the order is broken (the allocation took 13.5 s, no crash, no RangeError). It still guards the order, and the spy test fails fast with a clear message.
+- Notes: `npm run measure:limits` overwrites the tracked `measurements.json`, so a re-run changes the file (the reviewer restored it). The post-follow-up check list above omits `npm run build`, which also passes.

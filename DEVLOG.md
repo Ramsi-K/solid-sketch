@@ -2,6 +2,15 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 8 size limits, and a measurement that broke my own budget
+
+- Task 8 (`src/reconstruction/limits.ts`, 15 tests, 135 in total): the resolution cap is 256^3 (16,777,216 voxels) and the hull checks it before allocating anything. A 256^3 checkerboard would need 100,663,296 triangles; an exposed-face counter finds that in about 60 to 100 ms without allocating, so it can be rejected before any mesh buffer exists. Errors state the limit and the request.
+- Measured on this machine (15.7 GB, Windows, Node 22.14): the head at 256^3 needs 628,560 triangles (strict hull) or 596,248 (assumed round section); a plain 256^3 box needs 786,432. Numbers: `docs/kiro-workflows/reconstruction-core/task-8/measurements.json`.
+- **The measurement caught my own mistake.** I first sized the worst case at 2 vertices per triangle and kept a 1,500,000-triangle cap at 83% of the 512 MB budget. The reviewer pointed out that bound only holds if triangles share quad corners. At the true worst case of 3 vertices per triangle the peak was 527.5 MB, over the budget. I lowered the cap to 1,200,000 (429.9 MB, 84%; the reviewer's re-run gave 442.5 MB, 86%). Real shapes still fit.
+- The review also found that tasks 9 and 10 did not carry the memory follow-ups, so they could have been skipped without any task failing. They are in `tasks.md` now. And my no-allocation spy watched only one array type; I extended it to four and re-ran the mutation myself (moving the check after the lookup tables now fails both tests). My first version of the new spy test counted its own input arrays; fixed.
+- Still provisional: the mesh and OBJ memory numbers use synthetic buffers of the worst-case size. Tasks 9 and 10 repeat them with real code. The synthetic OBJ build took about 4 s at the cap (12.5 s at the old cap), so the real writer's speed has to be checked in task 10.
+- Records: `docs/kiro-workflows/reconstruction-core/task-8/`. Used: Vitest properties, a separate measurement config (`npm run measure:limits`), the separate reviewer agent twice.
+
 ## 2026-11-27: Task 7 rounded-section experiment, and a camera bug a review caught
 
 - Task 7: `src/reconstruction/section.ts` (14 tests, 120 in total) is an experiment kept apart from the strict hull. At each height it rounds every front run and side run into a superellipse with an exponent you choose (2 is an ellipse). The result is always a subset of the strict hull, a larger exponent never removes voxels, and exponent 1000 equals the strict hull. `/compare.html` shows the strict hull and the "assumed round section" side by side with linked cameras and an exponent slider. The right panel is labeled as an assumption everywhere it appears.
