@@ -4,6 +4,7 @@ dist/
 
 # Local scratch work and uploads (never commit)
 scratch/
+/.research/
 
 # Local workflow task records. Published copies live in docs/kiro-workflows/
 .agents/
