@@ -61,3 +61,10 @@ The v2 hash was recorded from the first generation of the v2 masks, with no tuni
 
 ### What v2 does not fix, on purpose
 With front and side only, the nose is still as wide as the head at nose height: the side view gives its depth, the front view gives its width, and the strict hull combines them into a wide ledge across the face (visible in `v2-head-iso.png`). That is the two-view ambiguity, not a fixture defect. The voxel page keeps this limitation visible for the head, and it stays on the table for Checkpoints B and C.
+
+## Finding at Checkpoint C (2026-11-27): thin lines at the 96 and 128 grids, caused by v2's ears
+Ramsi spotted two thin lines beside the head in the assumed round section, on every exponent, at the 96 and 128 grids and not at 64 (`/compare.html`, top view).
+
+Cause, measured: v2 draws each ear as a separate ellipse that only just touches the head ellipse. At a few rows near the bottom of the ears they do not meet, leaving a gap of one or two pixels in the front mask. Counting front rows where an ear is a separate stretch of pixels from the head: **0 rows at the 64 grid, 1 at 96, 3 at 128**. At 64 a voxel is wider than the gap, so the gap disappears. At 96 and 128 the ear in those rows is its own piece, and the assumed round section shapes it as a thin, full-depth blade (explanation in the DevLog). The strict hull has the same ear slab, hidden inside its boxy outline.
+
+This is a defect in the drawing, the same kind as the v1 nose: shapes placed by numbers and never checked for overlap. Ramsi asked for the drawings to be made in Blender instead. Plan: build the head from overlapping primitives by script in Blender, render exact orthographic front and side silhouettes from that one model, add it as a new fixture next to v2, test it, and report before anything replaces v2.

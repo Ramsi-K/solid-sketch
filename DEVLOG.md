@@ -2,6 +2,13 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Checkpoint C finding: my head drawing has gaps again
+
+- At Checkpoint C, Ramsi spotted two thin lines beside the head in the assumed round section at the 96 and 128 grids, but not at 64. **The cause is my fixture drawing, for the second time.** I drew the ears as separate ovals that only just touch the head, so near the bottom of the ears there is a one- or two-pixel gap. Measured: front rows where an ear is separate from the head: 0 at the 64 grid, 1 at 96, 3 at 128.
+- I first explained the mechanism and offered method changes, before saying plainly that the trigger was my drawing. Ramsi called that out. I should have led with it.
+- Ramsi's direction: make the test drawings in Blender. Build the head from overlapping shapes by script, render the front and side silhouettes from that one model, test that, report, then discuss the fix. Logged in `docs/fixtures/head-fixture-log.md`. No AI generation or downloaded assets: primitives and a script only.
+- Checkpoint C is paused until this is done.
+
 ## 2026-11-27: Task 11 surfaced viewer, and a correction about the ear fins
 
 - Task 11: a surfaced mesh viewer (`src/preview/MeshView.tsx`) replaced the voxel cubes. It has solid and wireframe modes, front, left side, top, isometric and reset cameras, linked cameras on `/compare.html`, and a 64, 96 or 128 grid for the head. The compare page now shows the strict hull and the assumed round section as real meshes. No console errors. Screenshots: `docs/kiro-workflows/reconstruction-core/task-11/screenshots/`.
