@@ -11,7 +11,7 @@ Write the convention once. Preview and export share it.
   - Left-side view (camera at +X looking toward -X; the character's left side): u → -Z, v → -Y. The face (+Z) is on the image left. This is the canonical side orientation.
   - Right-side view (camera at -X looking toward +X): u → +Z, v → -Y. Convert to canonical by horizontal mirroring.
   - Top (camera at +Y looking down, image top is -Z): u → +X, v → +Z.
-- **Independent constraints:** front, one side, optional top. An opposite side view is mirrored and used only for a consistency warning.
+- **Independent constraints:** front, one side and top. Front and side alone only in an explicit two-view mode, with a warning. An opposite side view is mirrored and used only for a consistency warning.
 - **Sampling:** project each voxel center to a view; sample the mask nearest-pixel. A center outside the mask image is outside the mask. A voxel is kept if and only if every independent view marks it inside.
 - **Mask:** boolean, true = inside the silhouette. A mask with no true pixels is rejected.
 - **Determinism:** same inputs produce identical occupancy and identical mesh bytes. View order does not change occupancy.

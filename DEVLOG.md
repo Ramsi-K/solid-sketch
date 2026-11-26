@@ -2,6 +2,13 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Spec 1 revised after Checkpoint C
+
+- Ramsi approved the revision: **front, side and top are required** on the normal path; front plus side is an explicit two-view mode with a warning; rounding is an off-by-default **Rounded shapes** switch (exponent 2); the Blender test shapes become the built-in examples, loaded only when picked; the README gets a section on what happens without a top view (new requirement R14).
+- Changed: `.kiro/specs/reconstruction-core/requirements.md` (R3, R5, R6, R10, R11, R12, new R14, a revision note in the introduction), `design.md` (new section 16), `tasks.md` (tasks 1 to 11 ticked; new task 12 for the revision; old 12 to 14 became 13 to 15), and the steering files `product.md` and `reconstruction.md`, which still said the top view was optional.
+- Ramsi saw a "lathe" option in another tool and asked whether it is useful. Written up in `docs/ideas.md`: our rounding already gives a lathe result on single-piece round slices (the bottle came within 1%), so the useful parts would be revolving from one profile (fewer drawings) and a wall thickness for hollow objects, which silhouettes can never see. Not scheduled.
+- Blog idea recorded in `docs/ideas.md`, with a short draft at `docs/blog/drafts/third-drawing.md` for Ramsi to edit.
+
 ## 2026-11-27: Six Blender shapes: rounding helps round things and wrecks boxy ones
 
 - Ramsi asked whether rounding only helps heads. I extended the Blender script to six shapes built from primitives (head, a torso with arms, bottle, mug, crate, chair), each rendered from front, side and top, with its true shape as ground truth. Records and chart: `docs/kiro-workflows/reconstruction-core/checkpoint-c/` (`shapes-chart.svg`).

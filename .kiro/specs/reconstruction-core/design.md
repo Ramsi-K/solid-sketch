@@ -236,6 +236,20 @@ Per `tech.md`: affected tests during iteration, full suite once before review.
 13. Blender check on stepped and head, records saved.
 14. Playwright run, DevLog, workflow records.
 
+## 16. Checkpoint C revision (2026-11-27, approved by Ramsi)
+
+Evidence: `docs/kiro-workflows/reconstruction-core/checkpoint-c/README.md`.
+
+**Views.** `validateViews` requires front, side and top. A new option `{ twoViewMode: true }` accepts front and side alone. The missing-top error names the top view and says two-view mode exists. The opposite side stays optional. `hull.ts`'s two-view note becomes a warning that says the result is too big and that narrow parts become strips as deep as the whole object.
+
+**Why a narrow part becomes a strip.** At one height, the front view gives each part's width, but the side view gives only the depth of everything at that height together. A part that is its own piece in the front view (an ear tip, an arm) therefore gets the whole object's depth. The strict hull makes it a full-depth strip; the round section makes it a full-depth oval. The top view gives each part's depth at its width and removes most of it. The slice picture `checkpoint-c/slice.png` shows this.
+
+**Rounded shapes switch.** `section.ts` is unchanged. The pages show a "Rounded shapes" switch, off by default, exponent 2; the compare page keeps the slider. Measured on six shapes with three views: helps head (15% to 3.7% extra) and torso (17% to 5.7%), small help on the bottle, slightly worse on the mug (handle shaved), cuts away 21% of the crate and 19% of the chair.
+
+**Examples.** The Blender test shapes (`tools/blender/make-shape-fixtures.py`, data in `src/reconstruction/fixtures-data/`) become the built-in examples next to the cube and the stepped fixture. `blenderFixtures.ts` imports all six JSON files statically, which is fine for tests; for the pages the data is loaded with a dynamic `import()` when a shape is picked, so it is not in the first-load bundle. The hand-placed head v1 and v2 stay in tests and in `docs/fixtures/head-fixture-log.md`.
+
+**Measuring.** `npm run experiment:shapes` compares every shape with its true model. A strict hull can never be smaller than the real object, so "missing" volume in a strict-hull result is the measurement's own error floor (0 to 0.4% at the 64 grid; up to 7% for the chair's thin parts at the 128 grid).
+
 ## 15. Risks and open decisions
 
 - **Opposite side handling (decided here, change if wrong):** consistency warning only, never an occupancy constraint.

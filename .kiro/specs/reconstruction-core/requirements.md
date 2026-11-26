@@ -4,9 +4,11 @@
 
 Prove the core of Solid Sketch: turn artist silhouettes into a closed 3D mesh, look at it on localhost, export it as OBJ, and confirm during development that the OBJ opens correctly in Blender.
 
-**Target:** a useful, editable base form from ordinary artist reference sheets. The normal input is a **front view plus one side view**. A top view and the opposite side view are optional. Silhouettes do not recover internal facial features such as eye sockets, nostrils or mouths, and this spec does not promise them.
+**Target:** a useful, editable base form from ordinary artist reference sheets. The normal input is a **front view, one side view and a top view**. Front plus side alone is allowed only as an explicitly chosen two-view mode, with a warning. The opposite side view is optional. Silhouettes do not recover internal facial features such as eye sockets, nostrils or mouths, and this spec does not promise them.
 
-Inputs in this spec are procedural masks generated in code. Image import, the alignment UI, the worker and smoothing belong to later specs. A procedural head example is part of this spec so that usefulness can be judged before the full interface is built.
+**Revised at Checkpoint C (2026-11-27), approved by Ramsi.** The spec first made the top view optional. Tests on six shapes built in Blender showed that front plus side alone overestimates volume by 28 to 53% on non-boxy shapes and turns narrow parts (ear tips, arms, the nose) into strips as deep as the whole object, while adding the top view cuts that to between 1.6 and 17%. Evidence: `docs/kiro-workflows/reconstruction-core/checkpoint-c/`. The rounded-section experiment became an off-by-default switch for rounded shapes.
+
+Inputs in this spec are procedural masks generated in code and silhouettes rendered by script from simple models built in Blender. Image import, the alignment UI, the worker and smoothing belong to later specs.
 
 ## Glossary
 
@@ -19,6 +21,9 @@ Inputs in this spec are procedural masks generated in code. Image import, the al
 - **Occupancy:** the set of voxels retained by the reconstruction.
 - **Strict hull:** the voxels whose projected centers are inside every independent view.
 - **Section assumption:** an explicit artist-chosen cross-section shape (for example elliptical) applied on top of the strict hull. It is an assumption, not a recovered fact.
+- **Rounded shapes switch:** the user-facing control that turns the section assumption on. Off by default.
+- **Two-view mode:** reconstruction from front and side without a top view, chosen explicitly by the user.
+- **Blender test shapes:** head, torso, bottle, mug, crate and chair, built from primitives by `tools/blender/make-shape-fixtures.py`, with front, side and top silhouettes and the true shape as data.
 - **Convention:** the definition of axes, view mapping and sampling in `.kiro/steering/reconstruction.md`.
 - **Closed mesh:** every edge is shared by exactly two triangles.
 
@@ -42,19 +47,20 @@ Inputs in this spec are procedural masks generated in code. Image import, the al
 *Property-test ideas:* (a) for any voxel center, projection to each view gives the independently expected 2D position; (b) the voxels that project to one pixel form a rectangle in the two in-view axes times the full ray along the depth axis (the pixel footprint).
 
 ### R3. Views and input validation
-**User story:** As an artist, I want to supply a front and one side view without needing a top drawing, so that ordinary reference sheets work.
+**User story:** As an artist, I want to supply front, side and top drawings, and still be able to try front and side alone, so that I get the best shape by default and know what I lose without the top view.
 
-1. THE SYSTEM SHALL require a front view and one side view, and SHALL accept an optional top view and an optional opposite-side view.
-2. THE SYSTEM SHALL accept the side view as either a left-side view (camera at +X) or a right-side view (camera at -X) and SHALL convert it to the canonical side orientation by the convention.
-3. THE SYSTEM SHALL NOT count the left and right side views as independent constraints. WHEN an opposite-side view is supplied, THE SYSTEM SHALL mirror it, compare it with the main side view, and report the fraction of differing pixels as a consistency warning. The main side view alone SHALL determine occupancy.
-4. IF the front view or the side view is missing, THEN THE SYSTEM SHALL reject the request with a clear error naming the missing view.
-5. IF a mask width or height is zero, negative, fractional, non-finite or not a number, THEN THE SYSTEM SHALL reject it with an error naming the field.
-6. IF a mask array length does not equal width × height, THEN THE SYSTEM SHALL reject it with an error stating both numbers.
-7. IF a mask has no true pixels, THEN THE SYSTEM SHALL reject it with an error naming the view.
-8. IF a view name is not valid or a view is supplied more than once, THEN THE SYSTEM SHALL reject the input with an error naming the view.
-9. THE SYSTEM SHALL provide procedural mask generators for a rectangle, an ellipse, a polygon and unions of those shapes, so that fixtures are exact and known.
+1. THE SYSTEM SHALL require a front view, one side view and a top view, and SHALL accept an optional opposite-side view.
+2. WHERE the user explicitly chooses two-view mode, THE SYSTEM SHALL accept a front view and one side view without a top view.
+3. THE SYSTEM SHALL accept the side view as either a left-side view (camera at +X) or a right-side view (camera at -X) and SHALL convert it to the canonical side orientation by the convention.
+4. THE SYSTEM SHALL NOT count the left and right side views as independent constraints. WHEN an opposite-side view is supplied, THE SYSTEM SHALL mirror it, compare it with the main side view, and report the fraction of differing pixels as a consistency warning. The main side view alone SHALL determine occupancy.
+5. IF the front view, the side view, or (outside two-view mode) the top view is missing, THEN THE SYSTEM SHALL reject the request with a clear error naming the missing view, and for a missing top view SHALL say that two-view mode is available.
+6. IF a mask width or height is zero, negative, fractional, non-finite or not a number, THEN THE SYSTEM SHALL reject it with an error naming the field.
+7. IF a mask array length does not equal width × height, THEN THE SYSTEM SHALL reject it with an error stating both numbers.
+8. IF a mask has no true pixels, THEN THE SYSTEM SHALL reject it with an error naming the view.
+9. IF a view name is not valid or a view is supplied more than once, THEN THE SYSTEM SHALL reject the input with an error naming the view.
+10. THE SYSTEM SHALL provide procedural mask generators for a rectangle, an ellipse, a polygon and unions of those shapes, so that fixtures are exact and known.
 
-*Property-test ideas:* for generated values from valid and invalid classes (zero, negative, fractional, NaN, Infinity, wrong length, empty mask, duplicate view, missing front, missing side) the system accepts exactly the valid class and the error names the offending field; a mask mirrored twice equals the original; generator masks have the analytically expected pixel counts.
+*Property-test ideas:* for generated values from valid and invalid classes (zero, negative, fractional, NaN, Infinity, wrong length, empty mask, duplicate view, missing front, missing side, missing top with and without two-view mode) the system accepts exactly the valid class and the error names the offending field; a mask mirrored twice equals the original; generator masks have the analytically expected pixel counts.
 
 ### R4. Physical width, height and depth
 **User story:** As an artist, I want predictable physical size and an adjustable depth, so that I can fit the form to my character.
@@ -63,20 +69,20 @@ Inputs in this spec are procedural masks generated in code. Image import, the al
 2. THE SYSTEM SHALL derive the width W from H and the aspect ratio of the front frame, and the default depth D from H and the aspect ratio of the side frame.
 3. THE SYSTEM SHALL treat the front and side views as showing the same physical height H. THE SYSTEM SHALL NOT require their pixel heights or framing to match. The tight silhouette bounds are the starting default frames; alignment controls in a later spec let users reconcile differing framing.
 4. THE SYSTEM SHALL accept an adjustable overall depth D (positive and finite). WHEN D changes, THE SYSTEM SHALL scale the side profile along the depth axis only. This stretches or compresses the profile horizontally and preserves the silhouette pattern, but not its original proportions. The voxel occupancy SHALL stay unchanged.
-5. WHERE a top view is supplied, THE SYSTEM SHALL frame it to W × D and SHALL warn when the aspect ratio of its frame differs from W : D by more than a stated tolerance.
+5. WHEN a top view is used, THE SYSTEM SHALL frame it to W × D and SHALL warn when the aspect ratio of its frame differs from W : D by more than a stated tolerance.
 
 *Property-test ideas:* for any positive D the occupancy is identical to the occupancy at the default depth, every mesh z coordinate is scaled by D divided by the default depth, and x and y coordinates are unchanged; W / H always equals the front frame's aspect ratio.
 
 ### R5. Visual hull and reported ambiguity
-**User story:** As an artist, I want the shape that my views agree on, with a clear note on what is still ambiguous, so that front plus side is treated as a normal case and not as a failure.
+**User story:** As an artist, I want the shape that my views agree on, and a clear warning when I left out the top view, so that I know why a two-view result is too big.
 
 1. WHEN a valid set of views is supplied with a volume and resolution, THE SYSTEM SHALL retain a voxel if and only if its projected center lies inside the mask of every independent supplied view (front, side, and top when present).
 2. THE SYSTEM SHALL treat a voxel whose projected center falls outside a view's mask image as outside that mask.
 3. THE SYSTEM SHALL return the list of views used and a constraint level of `two-view` (front and side) or `three-view` (front, side and top).
-4. WHEN the constraint level is `two-view`, THE SYSTEM SHALL return an informational note, not an error, saying that each horizontal slice is the product of the front and side extents at that height, so the cross-section is not determined (a round and a square section look identical) and the top view would trim it.
+4. WHEN the constraint level is `two-view`, THE SYSTEM SHALL return a warning, not an error, saying that without a top view each horizontal slice is the front width times the side depth, so the result is too big and narrow parts such as ears, arms or a nose become strips as deep as the whole object; and that adding a top view fixes most of it.
 5. THE SYSTEM SHALL return identical occupancy for identical inputs, regardless of the order in which views are supplied.
 
-*Property-test ideas:* (a) occupancy equals an independently written brute-force reference; (b) adding a top view never adds voxels; (c) permuting supplied views leaves occupancy unchanged; (d) two runs give identical results; (e) a `two-view` result always carries the ambiguity note and never an error.
+*Property-test ideas:* (a) occupancy equals an independently written brute-force reference; (b) adding a top view never adds voxels; (c) permuting supplied views leaves occupancy unchanged; (d) two runs give identical results; (e) a `two-view` result always carries the two-view warning and never an error.
 
 ### R6. Fixtures with independently known answers
 **User story:** As a developer, I want fixtures whose correct occupancy is known without the reconstruction code, so that swapped axes, mirroring and offsets show up in tests.
@@ -84,7 +90,7 @@ Inputs in this spec are procedural masks generated in code. Image import, the al
 1. THE SYSTEM SHALL include a cube fixture whose reconstructed bounds equal the expected size within one voxel.
 2. THE SYSTEM SHALL include an asymmetric stepped fixture whose expected occupancy is stated as formulas in the design, independent of the reconstruction code, and SHALL test it with front and side only, and with front, side and top.
 3. THE SYSTEM SHALL include tests that apply specific named transformations to the stepped fixture, each chosen because it changes the expected occupancy: swapping front and side, mirroring the front horizontally, mirroring the side horizontally, flipping the top vertically. Each test SHALL assert the exact expected change.
-4. THE SYSTEM SHALL demonstrate reconstruction from front and side only on the stepped fixture and on the head fixture (R11), reporting the views used and the ambiguity note.
+4. THE SYSTEM SHALL demonstrate reconstruction from front, side and top on the Blender test shapes (R11), and from front and side only in two-view mode on the stepped fixture and the Blender head, reporting the views used and the two-view warning.
 5. WHEN the intersection of the masks is empty, THE SYSTEM SHALL return an empty occupancy with an `empty intersection` status, not an error or crash.
 6. WHEN a silhouette touches the edge of its frame, THE SYSTEM SHALL reconstruct without reading outside the array.
 
@@ -107,7 +113,7 @@ Inputs in this spec are procedural masks generated in code. Image import, the al
 
 1. WHEN occupancy is non-empty, THE SYSTEM SHALL produce a triangle mesh with positions, indices and outward-facing winding.
 2. THE SYSTEM SHALL produce only finite coordinates, in-range indices and no zero-area triangles.
-3. THE SYSTEM SHALL produce a closed mesh for the cube, stepped and head fixtures, including when a shape touches the volume boundary.
+3. THE SYSTEM SHALL produce a closed mesh for the cube, stepped and head fixtures and the Blender test shapes, including when a shape touches the volume boundary.
 4. THE SYSTEM SHALL define in the design how difficult voxel configurations are handled (voxels touching only along an edge or at a corner, and one-voxel-thin features), and SHALL test each rule.
 5. WHEN occupancy is empty, THE SYSTEM SHALL return an empty mesh with no vertices and no triangles, without crashing, and the preview and export SHALL show a clear empty-result message.
 6. THE SYSTEM SHALL produce identical mesh data for identical occupancy.
@@ -125,35 +131,34 @@ Inputs in this spec are procedural masks generated in code. Image import, the al
 
 *Property-test idea:* for random meshes, serialize then parse gives equal counts and bounds within tolerance.
 
-### R10. Feasibility test: artist-selected rounded sections
-**User story:** As an artist, I want to see whether an assumed rounded cross-section gives a more useful base form than the boxy strict hull, before the app commits to that method.
+### R10. Rounded shapes switch
+**User story:** As an artist drawing a character or a round object, I want to turn on rounded cross-sections, and as an artist drawing a box or a chair, I want them off, so that the assumption matches what I drew.
 
 1. THE SYSTEM SHALL keep the strict hull (R5) as the default and as a separate code path from any section assumption.
-2. THE SYSTEM SHALL provide an experimental section assumption in which, at each height, the cross-section inside each front and side extent is a superellipse with an artist-chosen exponent (2 = ellipse, large = approaching the strict hull's rectangle).
-3. THE SYSTEM SHALL label results that use a section assumption as "assumed round section" wherever they appear, and SHALL NOT present them as recovered shape.
+2. THE SYSTEM SHALL provide a "Rounded shapes" switch, off by default. WHEN it is on, at each height the cross-section inside each front and side extent SHALL be a superellipse with exponent 2 by default (2 = ellipse, large = approaching the strict hull's rectangle).
+3. THE SYSTEM SHALL label results that use the switch as "assumed round section" wherever they appear, and SHALL NOT present them as recovered shape. The switch's tooltip SHALL say that it can help characters and round objects and will cut away parts of boxy objects.
 4. THE SYSTEM SHALL ensure the assumed-section occupancy is a subset of the strict hull occupancy for the same inputs.
-5. THE SYSTEM SHALL provide a localhost comparison showing the strict hull and the assumed round section side by side on the head fixture and the stepped fixture, with the same camera. The comparison SHALL first appear as a voxel diagnostic and SHALL appear again on surfaced meshes at the mesh checkpoint.
-6. THE method SHALL NOT be adopted into the product until Ramsi has judged the surfaced comparison. The voxel comparison is a diagnostic only and SHALL NOT decide adoption. The decision and its reasons SHALL be recorded in the DevLog.
+5. THE SYSTEM SHALL keep the comparison page showing the strict hull and the assumed round section side by side with the same camera.
+6. **Decision record.** Checkpoint C (2026-11-27): Ramsi decided from the surfaced comparison and the six-shape test to keep rounding as an off-by-default switch. With three views, exponent 2 took the head from 15% to 3.7% extra volume and the torso from 17% to 5.7%, and cut away 21% of the crate and 19% of the chair. Recorded in the DevLog.
 
-*Property-test ideas:* assumed-section occupancy is a subset of the strict hull; at a very large exponent it equals the strict hull on fixtures within one voxel layer; for exponent 2 on a single-interval row, every retained voxel satisfies the ellipse inequality.
+*Property-test ideas:* assumed-section occupancy is a subset of the strict hull; at a very large exponent it equals the strict hull on fixtures within one voxel layer; for exponent 2 on a single-interval row, every retained voxel satisfies the ellipse inequality; the switch off gives exactly the strict hull.
 
-### R11. Head feasibility example, early
-**User story:** As Ramsi, I want to see a head built from front and side silhouettes early, so that I can spot problems before the interface is built, and judge usefulness on a surfaced mesh before the app expands.
+### R11. Head fixture history and Blender test shapes
+**User story:** As Ramsi, I want test shapes whose drawings agree with each other and whose true shape is known, so that I can judge the method on clean input and measure it.
 
-1. THE SYSTEM SHALL include a procedural head fixture made only from front and side masks (no top view), built from ellipses, polygons and their unions.
-2. THE SYSTEM SHALL show the head result, the views used and the ambiguity note, in both the strict hull and the assumed round section, first as a voxel diagnostic page before the surface extractor exists. The voxel page is a diagnostic. THE SYSTEM SHALL NOT use cubes alone to decide usefulness.
-3. THE SYSTEM SHALL state on that page that silhouettes do not recover eye sockets, nostrils, mouth detail or other internal features.
-4. THE SYSTEM SHALL export the head to OBJ and SHALL pass the Blender check (R13) on it.
-5. WHEN the mesh checkpoint is reached, THE SYSTEM SHALL provide a simple surfaced head preview (solid and wireframe, orbitable) of the strict hull and the assumed round section, and the usefulness decision SHALL be made from that preview.
-6. THE head fixture SHALL be fixed and versioned. Its construction parameters SHALL be recorded as data with a version number, and a test SHALL fail if the generated masks change without a version bump.
-7. WHEN the head fixture is revised, THE revision SHALL be recorded in `docs/fixtures/head-fixture-log.md` with the date, what changed and why. A revision SHALL be made only to fix a defect in the fixture itself (for example, a mask that does not match its written description), SHALL NOT be made to make an algorithm look more successful, and SHALL keep the results from the previous version alongside the new ones.
+1. THE SYSTEM SHALL include the Blender test shapes (head, torso, bottle, mug, crate, chair), each generated by `tools/blender/make-shape-fixtures.py` from primitives only, with front, side and top silhouettes rendered from the one model and the model's true inside intervals. The data SHALL NOT be edited by hand.
+2. THE SYSTEM SHALL keep the hand-placed head fixture versions v1 and v2 and their recorded hashes and evidence as history. Revisions follow `docs/fixtures/head-fixture-log.md`: only to fix a defect in the fixture, never to make an algorithm look better, with previous results kept.
+3. THE SYSTEM SHALL state, wherever a head is shown, that silhouettes do not recover eye sockets, nostrils, mouth detail or other internal features.
+4. THE SYSTEM SHALL export the Blender head to OBJ and SHALL pass the Blender check (R13) on it.
+5. THE SYSTEM SHALL measure each Blender test shape against its true shape (overlap, extra volume and missing volume) in a repeatable experiment (`npm run experiment:shapes`), and SHALL record the measurement's own error floor.
+6. THE SYSTEM SHALL load the Blender test shape data only when the user picks that shape, so that the data does not slow down the first page load.
 
 ### R12. Feasibility preview on localhost
 **User story:** As Ramsi, I want to see the result running, so that I can judge it without reading code.
 
-1. THE SYSTEM SHALL provide a localhost page that loads the cube, stepped and head fixtures with one click each.
-2. THE SYSTEM SHALL show the input masks and the resulting mesh in an orbitable 3D view with solid and wireframe modes and a reset-camera action.
-3. THE SYSTEM SHALL provide a depth control (R4.4), the views used, the ambiguity note when only two views are used, an export button, and a visible empty-result message.
+1. THE SYSTEM SHALL provide a localhost page that loads the Blender test shapes, the cube and the stepped fixture with one click each.
+2. THE SYSTEM SHALL show the front, side and top input masks and the resulting mesh in an orbitable 3D view with solid and wireframe modes and a reset-camera action.
+3. THE SYSTEM SHALL provide a two-view mode toggle that shows the two-view warning, the Rounded shapes switch (R10), a depth control (R4.4), the views used, an export button, and a visible empty-result message.
 4. THE SYSTEM SHALL follow `.kiro/steering/design.md`. Detailed controls are left to later specs.
 
 ### R13. Development acceptance check: Blender import
@@ -167,3 +172,11 @@ This is a check performed during development, not a feature of the app. Kiro may
 
 ## Out of scope for this spec
 Image import, background removal, alignment UI, Web Worker, progress and cancel, smoothing, GLB, vertex colors, hosting on itch.io, and detailed UI controls.
+
+### R14. README: what happens without a top view
+**User story:** As a judge or an artist reading the README, I want to see why the top view matters, so that I understand the two-view warning.
+
+1. THE README SHALL explain, with pictures from the project's own runs, what happens in two-view mode: the slice view of the ear strips, the six-shape chart, and a short explanation of why a narrow part in the front view takes the whole object's depth from the side view.
+2. THE README SHALL explain when the Rounded shapes switch helps and when it hurts, with the measured numbers.
+3. THE README SHALL NOT name or compare other products.
+
