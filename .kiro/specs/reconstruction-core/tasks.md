@@ -96,7 +96,7 @@ Three **review checkpoints** (A, B, C) stop the work for Ramsi's judgment. Spec 
   - Validate: Playwright screenshots of a Blender shape with three views, in two-view mode with the warning, and with the switch on.
   - _Requirements: R3, R5.4, R6.4, R10, R11.1, R11.6, R12.1 to R12.3_
 
-- [ ] 13. Preview page controls and states
+- [-] 13. MOVED to Spec 3 (`.kiro/specs/app/`): preview page controls and states
   - Depth control (changes only z, no reconstruction), views-used list and two-view warning, export button, stale state (export disabled unless "Export older result" is chosen), empty-result message.
   - Follow `.kiro/steering/design.md`: text at least 17px, icons at least 34px, short plain tooltips.
   - Validate: Playwright: load an example, move depth, export, check the downloaded file matches the displayed mesh; make an input stale and confirm export is blocked; empty intersection message.
@@ -109,7 +109,7 @@ Three **review checkpoints** (A, B, C) stop the work for Ramsi's judgment. Spec 
   - This is a development check. The app has no connection to Blender or MCP.
   - _Requirements: R11.4, R13_
 
-- [ ] 15. README, end-to-end run and wrap-up
+- [-] 15. MOVED: the README section to Spec 5 (`.kiro/specs/submission/`), the end-to-end runs to Spec 3 (`.kiro/specs/app/`). README, end-to-end run and wrap-up
   - README section "What happens without a top view": the slice picture of the ear strips, the six-shape chart, a plain explanation, and when the Rounded shapes switch helps or hurts, with the measured numbers. No other products named (R14).
   - A few purposeful Playwright runs: example, depth change, two-view warning, Rounded shapes switch, wireframe, export download, re-import of the downloaded OBJ.
   - Full test suite once, then one final review. Fix real findings only.
@@ -134,6 +134,9 @@ Three **review checkpoints** (A, B, C) stop the work for Ramsi's judgment. Spec 
 | R12 Preview | 6, 11, 12, 13 |
 | R13 Blender check | 14 |
 | R14 README | 15 |
+
+## Spec split (2026-11-27)
+Spec 1 had grown past the reconstruction core. Ramsi asked for separate specs, each run as a workflow with the orchestrator coordinating. Spec 1 now ends with task 14 (the Blender import check). Moved out: task 13 and the end-to-end runs to Spec 3 `app`; the README section (R14) and the wrap-up to Spec 5 `submission`. Specs: 1 `reconstruction-core`, 2 `image-input`, 3 `app`, 4 `shape-options`, 5 `submission`.
 
 ## Checkpoint C outcome (2026-11-27)
 Ramsi decided: front, side and top are required on the normal path, front plus side stays available as an explicit two-view mode with a warning, and rounding stays as an off-by-default switch for rounded shapes. Evidence: `docs/kiro-workflows/reconstruction-core/checkpoint-c/`. Requirements R3, R5, R6, R10, R11, R12 and R14 were revised accordingly. Spec 2 may start once tasks 12 to 15 are done.

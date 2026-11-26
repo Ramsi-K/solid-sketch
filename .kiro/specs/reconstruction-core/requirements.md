@@ -173,7 +173,7 @@ This is a check performed during development, not a feature of the app. Kiro may
 ## Out of scope for this spec
 Image import, background removal, alignment UI, Web Worker, progress and cancel, smoothing, GLB, vertex colors, hosting on itch.io, and detailed UI controls.
 
-### R14. README: what happens without a top view
+### R14. MOVED to Spec 5 (`.kiro/specs/submission/`). README: what happens without a top view
 **User story:** As a judge or an artist reading the README, I want to see why the top view matters, so that I understand the two-view warning.
 
 1. THE README SHALL explain, with pictures from the project's own runs, what happens in two-view mode: the slice view of the ear strips, the six-shape chart, and a short explanation of why a narrow part in the front view takes the whole object's depth from the side view.
