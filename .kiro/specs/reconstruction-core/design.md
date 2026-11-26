@@ -1,0 +1,224 @@
+# Design: Reconstruction core (Spec 1)
+
+Requirements: `requirements.md` (R1 to R13). Conventions: `.kiro/steering/reconstruction.md`.
+
+## 1. Approach in one paragraph
+
+A pure TypeScript core turns a front mask, a side mask and an optional top mask into a boolean voxel grid (the strict hull), then into a closed triangle mesh, then into OBJ text. Everything the core needs (axes, sizes, projection) comes from one `convention` module. The first visible result is a quick-look page of the head fixture, built before the mesh extractor, so Ramsi can judge usefulness early. No part of the finished app uses AI, a network call or a development tool (R1).
+
+## 2. Stack check (versions seen on the npm registry today)
+
+| Piece | Choice | Version | Note |
+|---|---|---|---|
+| Build | Vite | 8.3.8 | `npm create` scaffold, then trimmed |
+| UI | React | 19.3.1 | Only for the preview shell |
+| Language | TypeScript | 7.0.2 | Strict mode |
+| 3D | three + @types/three | 0.187.0 | Orbit controls, instanced cubes for the quick-look |
+| Tests | Vitest 5.1.2, fast-check 4.11.0 | | Properties for the pure core |
+| E2E | @playwright/test | 1.65.1 | A few runs, plus the Playwright MCP for visual checks |
+
+TypeScript 7 and Vite 8 are new major versions. Task 1 installs them, runs a trivial test and a build, and falls back to the previous major if either fails. The stack stays provisional until that task passes. A Web Worker is Spec 3. The core is already worker-friendly: pure functions, typed arrays, no DOM.
+
+## 3. Module layout
+
+```
+src/reconstruction/
+  convention.ts      axes, view mapping, frames, sizing (single source of truth)
+  mask.ts            Mask type, validation, generators, mirror/flip
+  views.ts           view set validation, side canonicalization, opposite-side check
+  hull.ts            strict visual hull -> Occupancy
+  section.ts         experimental superellipse sections (separate code path)
+  limits.ts          caps and size estimates
+  mesh.ts            occupancy -> closed mesh
+  fixtures.ts        cube, stepped, head masks and expected-occupancy formulas
+src/export/obj.ts    mesh -> OBJ text, OBJ text -> parsed counts/bounds (test helper)
+src/preview/         Three.js viewer (voxel quick-look first, mesh viewer later)
+src/ui/              fixture picker, depth slider, view notes, export button
+tools/               guards, Blender check script
+```
+
+`reconstruction/` imports nothing from the other folders (steering `structure.md`).
+
+## 4. Physical size and depth (R4)
+
+Inputs: overall height `H` (default 1), front frame `F = (fw, fh)` pixels, side frame `S = (sw, sh)` pixels.
+
+- Width: `W = H * fw / fh`.
+- Default depth: `D0 = H * sw / sh`.
+- Depth in use: `D` (default `D0`, adjustable, positive and finite).
+- Height: front and side frames both map their vertical extent to `H`. This assumes the two drawings show the character at the same top-to-bottom extent. It is recorded as a limitation. Spec 2 adds per-view vertical alignment.
+- Voxel centers: `x_i = -W/2 + (i + 0.5) * W/nx`, `z_k = -D/2 + (k + 0.5) * D/nz`, `y_j = -H/2 + (j + 0.5) * H/ny`.
+
+**Depth changes.** The side profile is always sampled in normalized frame coordinates: `t = (k + 0.5) / nz` maps to side-frame column `floor(t * sw)` (after mirroring for the camera side). Because sampling uses `t`, not physical `z`, the occupancy does not depend on `D`. Changing `D` only changes the physical z coordinates, which scale by `D / D0` relative to the default. The side profile therefore keeps its proportions, and the depth slider is cheap: only the mesh vertex z values change, with no reconstruction. The same normalized sampling applies to front columns (via `i`), and to the top view, which is framed to `W × D` (R4.5) and warns if its frame aspect differs from `W : D` beyond 5%.
+
+## 5. Strict hull algorithm (R5)
+
+Precompute per axis lookup tables, then one pass:
+
+- `frontCol[i]`, `frontRow[j]` from normalized `i` and `j` (row measured from the top of the frame, so `v → -Y`).
+- `sideCol[k]`, `sideRow[j]` (column mirrored so `u → -Z` for the canonical left-side view).
+- `topCol[i]`, `topRow[k]` when a top view exists.
+
+```
+for j, k, i:
+  keep = front[frontRow[j], frontCol[i]] && side[sideRow[j], sideCol[k]]
+         && (no top || top[topRow[k], topCol[i]])
+  occ[(j*nz + k)*nx + i] = keep
+```
+
+Cost is `nx*ny*nz` byte writes. `occ` is a `Uint8Array`. With frames defaulting to the tight silhouette box, projected centers are always inside the frame. The "outside the mask image is outside" rule (R5.2) still applies to explicit frames smaller than the volume, used by Spec 2, and is covered by a test with a deliberately offset frame.
+
+Result: `{ occupancy, dims, viewsUsed, constraint: 'two-view' | 'three-view', notes[], warnings[], status }`. The ambiguity note for `two-view` reads: "Front and side only. Each horizontal slice is the front width times the side depth at that height, so round and square sections look the same. A top view would trim the corners." It is informational and does not change the status (R5.4). `status` is `ok` or `empty intersection`.
+
+**Opposite side (R3.3).** Mirror it into canonical orientation, resample both side masks to the common side frame size, and report `differingPixels / totalPixels` as a warning when above 2%. It never changes occupancy.
+
+**Brute-force reference** (tests only): for every voxel, compute projected pixel coordinates from first principles using `convention` formulas written a second time in the test, and check each mask. The property compares it with `hull.ts` on random small masks and resolutions.
+
+## 6. Fixtures with known answers (R6)
+
+All three are procedural. Fixtures at resolution 8×8×8 use mask frames of 8×8 pixels, so one pixel equals one voxel and the expected occupancy can be written down. Indices: `i` along X from the left, `j` from the bottom (row 0 is the lowest row), `k` index along Z from the back (`k=0` is -Z). In the canonical side image, column `u = 7 - k`.
+
+**Cube.** Front, side and top masks all full 8×8. Expected: all 512 voxels. Bounds equal `W × H × D` exactly. (A second run uses 6×6 true pixels centered inside a 8×8 image with the whole-image frame, to test the boundary and "outside" rules.)
+
+**Stepped.**
+- Front: pixel is true when `j <= i` (a staircase rising to the right).
+- Side (canonical, left-side view): true when `j < 4` for any `u`, and when `j >= 4` only for `u <= 3`.
+- Top (optional): true everywhere except `i >= 6 and k >= 6` (a notch at the +X, +Z corner).
+
+Expected occupancy, written as formulas, not derived from the code under test:
+
+- Two-view: `occ(i,j,k) = (j <= i) && (j < 4 || (7 - k) <= 3)`. Count 248.
+- Three-view: the two-view set minus `i >= 6 && k >= 6`. Count 218.
+
+(The counts are cross-checks; tests compare voxel by voxel against the formula, and recompute the counts independently.)
+
+Named transformation tests (R6.3) each assert the exact difference from the formula applied to the transformed input: swap front and side, mirror front horizontally, mirror side horizontally, flip top vertically. Each is known to change this fixture because none of the three masks is symmetric under those operations.
+
+**Head** (front and side only). The size and shape are chosen so that the result is judged by eye. Units are fractions of a 256×256 frame, `v` from the top.
+
+- Front: union of a head ellipse (center `(0.5, 0.40)`, half-axes `(0.30, 0.34)`), a jaw ellipse (center `(0.5, 0.62)`, half-axes `(0.20, 0.22)`), a neck rectangle (`x` 0.42 to 0.58, `v` 0.78 to 0.95), and two small ear ellipses (centers `(0.19, 0.42)` and `(0.81, 0.42)`, half-axes `(0.04, 0.08)`).
+- Side (canonical left-side view, face on the image left): union of a cranium ellipse (center `(0.52, 0.38)`, half-axes `(0.34, 0.34)`), a jaw ellipse (center `(0.42, 0.62)`, half-axes `(0.18, 0.18)`), a nose wedge (triangle `(0.12, 0.45)`, `(0.04, 0.55)`, `(0.16, 0.58)`), a chin bump (ellipse center `(0.24, 0.74)`, half-axes `(0.08, 0.06)`), and a neck rectangle (`u` 0.44 to 0.66, `v` 0.78 to 0.95).
+
+These numbers are a starting sketch. The head task may adjust them after looking at the result, and records the final masks in the DevLog. The head has no ground-truth occupancy. It is tested for closed mesh, finite coordinates, determinism, bounds and a nose that extends in +Z beyond the cranium.
+
+Nose, ear and chin detail come from only the side profile and the front width at the same heights, so they come out boxy in the strict hull. Eye sockets, nostrils and mouth are not recovered, and the page says so (R11.3).
+
+## 7. Experimental rounded sections (R10)
+
+Separate file `section.ts`. The strict hull stays the default and is never modified.
+
+For each height row `j` and its front intervals `Fi = [x0, x1]` and side intervals `Sk = [z0, z1]` (maximal runs of true pixels in that row), voxel `(x, z)` is retained when it is inside the strict hull and, for the interval pair `(Fi, Sk)` containing it:
+
+```
+|(x - cx) / a|^n + |(z - cz) / b|^n <= 1
+```
+
+with `cx, a` the center and half width of `Fi`, `cz, b` the center and half depth of `Sk`, and `n` the artist-chosen exponent (`n = 2` ellipse, `n = 4` squircle, large `n` approaches the rectangle). The result is a subset of the strict hull (R10.4). A top view, when present, is applied afterwards as another intersection.
+
+**Comparison page** (`/compare.html`): the head and stepped fixtures rendered twice, left "Strict hull", right "Assumed round section" with an exponent slider, same camera (orbit linked). The page shows the views used and the ambiguity note. Ramsi judges it, and the decision goes into the DevLog. Until then, nothing downstream depends on `section.ts`.
+
+**Known weakness to look for in the comparison:** with several intervals in a row (for example both ears and the head at ear height), each pair gets its own ellipse, so ears are tubes between head and ear extents. This is acceptable for a feasibility check and is noted on the page.
+
+## 8. Quick-look before the mesher (R11)
+
+Task order puts a minimal page before the surface extractor. It draws occupied voxels as a Three.js `InstancedMesh` of cubes (resolution up to 64 for the quick-look, with a stated cap) with orbit controls, a fixture picker, the three masks as small canvases, the views used and the ambiguity note. This is for judging shape, not for export. The real viewer arrives with the mesh (task order in §14).
+
+## 9. Limits and memory (R7)
+
+Initial values to measure and adjust in the limits task. They are not promises.
+
+| Item | Starting value | Reason |
+|---|---|---|
+| Voxel cap | 2^24 (256³) | occupancy `Uint8Array` is 16 MB |
+| Triangle cap | 1,500,000 | index buffer 18 MB, positions up to about 9 MB |
+| Peak budget | 512 MB for core buffers | leaves room on a 16 GB machine with the IDE open |
+| UI default resolution | 96³ | quick response, adjustable up to the caps |
+
+Before any allocation: validate numbers (R7.5), compare `nx*ny*nz` with the voxel cap (R7.3). After the hull and before the mesh: count exposed faces in one pass over `occ` with no allocation, convert to a triangle count (2 per face), compare with the triangle cap (R7.4). OBJ text is built in chunks (array of strings joined once, or a `Blob` of parts) so the full text is held once. The limits task measures peak heap with `process.memoryUsage()` at the caps on a checkerboard and on a full box, and records the numbers in the DevLog.
+
+## 10. Surface extraction spike (R8.7)
+
+Compare three options on the cube, stepped and head fixtures, and one random-noise occupancy:
+
+| Option | Strength | Risk |
+|---|---|---|
+| A. Culled voxel faces (quads split to triangles) | Exact, predictable, closed by construction if difficult cases are handled | Blocky |
+| B. Marching cubes on the occupancy field | Smoother | Ambiguous cases, needs care for closedness, vertices off the voxel grid |
+| C. Surface nets | Smoother, fewer triangles | More code, boundary handling |
+
+Criteria: closed on the three fixtures including volume-boundary contact, triangle count, runtime and memory at 96³ and 128³, determinism, appearance in the quick-look. Expectation before the spike: A is the Spec 1 baseline, and smoothing (Spec 4) looks at B or C. The spike decides and records why, with screenshots.
+
+**Difficult configurations under option A** (R8.4). Voxel connectivity is 6-neighbour (face adjacent). Voxels that share only an edge or a corner are separate solids that touch.
+
+- Each vertex position gets one vertex per group of incident faces that are connected around it through shared edges (a "fan"). Where two solids touch at an edge or a corner, that position has two fans, so there are two vertices at the same position. Every edge then belongs to exactly two triangles.
+- Edge-touch test: two voxels sharing one edge gives 16 vertices and 24 triangles, closed.
+- Corner-touch test: two voxels sharing one corner gives 16 vertices and 24 triangles, closed.
+- Thin features: a one-voxel-thick plate is kept; both sides are separate faces, closed. No automatic removal.
+- Face winding is counter-clockwise seen from outside.
+
+If the spike picks B or C, this section is rewritten for that method before the mesh task starts.
+
+## 11. OBJ export (R9)
+
+`obj.ts` writes the header comment (`# Solid Sketch`, axes `+X right, +Y up, +Z toward viewer`, units, scale = `H`), then `v` lines, then `f` lines with 1-based indices (no normals or UVs in Spec 1). The export button is disabled while the view is stale unless the user clicks "Export older result" (R9.3). A test helper parses the OBJ text for vertex count, face count and bounds.
+
+## 12. Blender check, a development acceptance check (R13)
+
+Not part of the app. The conversion is the Blender OBJ importer's axis settings, no export-time change:
+
+- Export convention: Y up, +Z toward the viewer, which is OBJ forward `-Z` and up `+Y` in the importer's terms.
+- Importer settings: `forward_axis = NEGATIVE_Z`, `up_axis = Y` (Blender's defaults). Resulting mapping: app `(x, y, z)` becomes Blender `(x, -z, y)`.
+- The check script reads the enum identifiers from the installed Blender instead of assuming them, and records the importer operator name and settings actually used (Blender 5.2.3 LTS).
+
+Expected, to be measured:
+
+- Axis directions: app +X maps to Blender +X; app +Y (up) maps to Blender +Z; app +Z (face, toward the viewer) maps to Blender -Y, which is Blender's own front direction.
+- Dimensions: `W × D × H` in Blender X, Y, Z.
+- Landmarks for the stepped fixture (two-view) at `H = 1, W = D = 1`, voxel size 1/8: the highest voxel `(i=7, j=7, k=4..7)` and the lowest corner voxels. At least three landmark vertex positions are computed from the formula in §6 by a small independent script and compared within one voxel.
+- Views where the step is visible: the stair profile in Blender's front view, the L-shaped step in the side views, and, for the three-view variant only, the notch in the top view. The two-view variant looks like a full square from the top, so no step is required there.
+
+The check saves screenshots, measured dimensions, landmark positions and settings to `docs/kiro-workflows/reconstruction-core/blender-check/`. The same check runs on the head OBJ.
+
+## 13. Test plan summary
+
+| Area | Tests |
+|---|---|
+| Convention | projection to expected 2D position; pixel footprint is one ray |
+| Mask and views | validation matrix; mirror twice is identity; left/right conversion; opposite-side warning |
+| Sizing | W/H equals front aspect; depth change scales z only, occupancy unchanged |
+| Hull | brute-force reference; adding top never adds voxels; order-independent; deterministic |
+| Fixtures | cube; stepped two-view and three-view by formula; four named transformations |
+| Sections | subset of strict hull; large exponent approaches it; ellipse inequality at n = 2 |
+| Limits | errors before allocation; checkerboard rejected by triangle cap; measured peak |
+| Mesh | finite; valid indices; closed on fixtures; edge and corner touch; empty mesh; byte-identical |
+| OBJ | serialize then parse |
+| Browser | Playwright: fixture, depth slider, view notes, wireframe, export download; visual check by screenshot |
+| Dev check | Blender import with measured axes and landmarks |
+
+Per `tech.md`: affected tests during iteration, full suite once before review.
+
+## 14. Task order outline (detailed in `tasks.md`)
+
+1. Scaffold, tooling check, versions fallback.
+2. `convention` + projection tests.
+3. `mask` + validation + generators; `views`.
+4. Sizing and depth.
+5. `hull` + brute-force reference; fixtures cube and stepped.
+6. **Head fixture and voxel quick-look page.** Checkpoint: Ramsi looks at the head.
+7. `section.ts` and the comparison page. Checkpoint: Ramsi judges strict versus assumed round section.
+8. Limits and memory measurement.
+9. Extraction spike, then `mesh`.
+10. OBJ export and round trip.
+11. Mesh viewer, depth slider, stale and empty states, export button.
+12. Blender check on stepped and head, records saved.
+13. Playwright run, DevLog, workflow records.
+
+## 15. Risks and open decisions
+
+- **Opposite side handling (decided here, change if wrong):** consistency warning only, never an occupancy constraint.
+- **Minimum input:** front and side are required. A single view is rejected with a clear message.
+- **Frames:** default is the tight silhouette box; whole-image frames arrive with alignment in Spec 2.
+- **Same total height in front and side drawings** is assumed (§4).
+- Cap values are starting values and may change after measurement.
+- TypeScript 7 and Vite 8 compatibility is checked in task 1.
+- Blender axis mapping is expected, not yet measured.
