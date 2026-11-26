@@ -2,6 +2,14 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Six Blender shapes: rounding helps round things and wrecks boxy ones
+
+- Ramsi asked whether rounding only helps heads. I extended the Blender script to six shapes built from primitives (head, a torso with arms, bottle, mug, crate, chair), each rendered from front, side and top, with its true shape as ground truth. Records and chart: `docs/kiro-workflows/reconstruction-core/checkpoint-c/` (`shapes-chart.svg`).
+- **The top view is the big win everywhere it matters**: extra volume of the strict hull drops from 36.5% to 15% (head), 53% to 17% (torso), 28% to 4% (bottle) and 50% to 1.6% (mug). The crate and the chair are exact with or without it.
+- **Rounding is an assumption about the kind of object.** With three views it takes the head from 15% to 3.7% extra and the torso from 17% to 5.7%, but it cuts away about a fifth of the crate (21%) and the chair (19%), which the strict hull gets exactly right. So it becomes a switch for rounded shapes, off by default, as Ramsi expected.
+- Things I got wrong or had to fix along the way: the ground truth had streak errors (a ray could hit the same surface twice), fixed by merging hits closer than 1e-5, which also moved the head's three-view number from 18.5% to 15%; the chair at the 128 grid is limited by the ground-truth resolution, and I flagged it instead of quoting it; and the chart screenshot came out at two thirds because the screenshot browser runs at 67% zoom.
+- First real use of the Blender MCP to make test data: six scenes, 1024 px silhouettes by ray casting, about 3 to 7 seconds per shape.
+
 ## 2026-11-27: Front, side and top on the Blender head: the numbers
 
 - Added a top view to the Blender head (camera above, rendered by ray from the same model) and re-ran every image size and grid with three views. Records: `docs/kiro-workflows/reconstruction-core/checkpoint-c/README.md`, `slice.png`.

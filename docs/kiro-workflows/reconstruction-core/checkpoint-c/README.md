@@ -51,3 +51,38 @@ What it shows:
 3. **The head is no longer a rectangle from above but an octagon**: the top view cuts the corners. This is the known limit of three-view silhouettes: three views of a sphere give the shape where three cylinders cross, about 12% bigger than the sphere. Our 18 to 19% extra is in that range for an egg-shaped head with ears.
 4. **Rounding would still help**: round section with three views reaches 0.93 IoU and 7% extra. So "we won't need the rounding" is not confirmed by these numbers. It is a question of whether 19% extra (an octagon-ish skull) is acceptable for a base form that the artist refines in Blender.
 5. Image size still barely matters.
+
+## Round 3: six shapes. Is rounding only good for heads?
+Ramsi asked whether rounding helps only heads. `tools/blender/make-shape-fixtures.py` (it replaces `make-head-fixture.py`; the head is built with the same parts and window, and its silhouettes came out pixel-identical) builds six shapes, each from overlapping primitives in its own Blender scene, and renders front, side and top views plus the true shape:
+
+| Shape | Kind | Why it is in the set |
+|---|---|---|
+| head | organic | the original case |
+| torso | organic, a character with arms beside the body | the "ear problem" at large scale |
+| bottle | round, upright | round slices with no gaps |
+| mug | round with a handle | a hole the side view shows |
+| crate | a box | hard surface, the hull should be exact |
+| chair | hard surface with legs | thin parts and empty space under the seat |
+
+Results (`shapes-results.json`, `npm run experiment:shapes`; chart `shapes-chart.svg` and `shapes-chart.png`). 1024 px images, 64 grid. "+" is extra volume not in the true shape, "-" is true volume that was cut away.
+
+| Shape | Strict hull, front + side | **Strict hull, 3 views** | Round section, 3 views, exponent 2 | Round section, 3 views, exponent 4 |
+|---|---|---|---|---|
+| head | +36.5% | **+15.0%** | +3.7% -0.7% | +12.6% |
+| torso | +53.0% | **+16.8%** | +5.7% -0.9% | +15.1% |
+| bottle | +27.8% | **+4.4% -0.4%** | +0.8% -0.6% | +3.5% -0.4% |
+| mug | +49.8% | **+1.6%** | +1.4% -1.9% | +1.6% |
+| crate | exact | **exact** | -21.2% | -7.1% |
+| chair | exact | **exact** | -19.3% | -6.1% |
+
+What it shows:
+1. **The top view is the big win for every shape that is not already exact**: head 36.5% to 15%, torso 53% to 17%, bottle 28% to 4%, mug 50% to 1.6%.
+2. **Rounding helps organic shapes made of rounded parts** (head 15% to 3.7%, torso 17% to 5.7%), helps the bottle a little, is neutral to slightly worse on the mug (it shaves the handle: -1.9%), and **damages hard-surface shapes badly**: it cuts away about a fifth of the crate and of the chair, which the strict hull reconstructs exactly.
+3. So rounding is an assumption about the kind of object. It belongs behind a switch for rounded shapes, off by default. This matches Ramsi's expectation.
+4. The chair's empty space under the seat is reconstructed correctly here because the legs are at the corners and the front and side views both see through between them. A chair with a central pedestal or a solid skirt would not be.
+
+Measurement notes, honestly:
+- **Error floor.** A strict hull can never be smaller than the real object, so any "missing" volume in a strict-hull column is measurement error. At the 64 grid it is 0 to 0.4% (fine). At the 128 grid the chair shows 7% "missing" for the strict hull: the ground-truth raster (256 columns over the whole window) is coarser than the voxels on the chair's thin legs and seat. The 128-grid chair numbers are not reliable; the 64-grid ones are used above.
+- **The head's numbers moved** from round 2 (three-view strict hull +18.5% to +15.0%) because this run fixed the streak errors in the ground truth (a ray could hit the same surface twice; such hits are now merged). The conclusion is unchanged.
+- One set of six shapes, made of primitives. Real artwork will differ.
+- The PNG chart is rendered at two thirds of its size inside the image because the browser used for screenshots runs at 67% zoom. The SVG is the clean source.
