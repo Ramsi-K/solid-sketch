@@ -2,6 +2,17 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 5 strict visual hull, cube and stepped fixtures
+
+- Task 5 (`src/reconstruction/hull.ts`, `fixtures.ts`, 24 new tests, 85 in total): a voxel is kept if and only if every supplied view marks its projected center inside. Front plus side reports `two-view` with an informational ambiguity note and no error; adding a top view makes it `three-view`.
+- The stepped fixture's expected shape is written as formulas in voxel indices, so it does not share code with the projection. The hull matches it voxel by voxel: 248 voxels from two views, 218 from three. The four named transformations (swap front and side, mirror front, mirror side, flip top) each match their own formula and differ from the original.
+- A brute-force reference that picks pixels by a different method agreed with the hull on 300 random cases, including frames that start outside the image.
+- The separate reviewer re-derived the stepped masks from the design text without reading my fixture code and got the same 248 and 218. It ran 10 mutations (wrong axis directions, OR instead of AND, top ignored, out-of-bounds returning true, depth leaking into occupancy and more). All were caught. It also proved the no-network test fails if `hull.ts` calls `fetch`.
+- Measured by the reviewer: 128^3 in 38 ms, 256^3 in 299 ms with a 16.8 MB occupancy array.
+- A test of mine was wrong, not the code: a half-square "opposite side" compared equal to a full square because the comparison crops to the tight box. That is intended (shape, not framing), so I changed the test to use a triangle.
+- Limitation: no voxel cap yet. That is Task 8.
+- Records: `docs/kiro-workflows/reconstruction-core/task-5/`.
+
 ## 2026-11-27: Task 4 sizing and depth
 
 - Task 4 (`src/reconstruction/sizing.ts`, 13 tests): width from the front frame aspect, default depth from the side frame aspect, adjustable depth. Voxel z coordinates scale by `D / D0` while x and y stay fixed. A top view whose aspect differs from `W : D` by more than 5% gets a warning with both ratios.

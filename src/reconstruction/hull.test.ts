@@ -364,7 +364,7 @@ describe('empty intersection (R6.5)', () => {
 describe('no network during reconstruction (R1.2)', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('property: reconstruction never touches fetch, XMLHttpRequest, WebSocket or sendBeacon', () => {
+  it('property: reconstruction never touches fetch, XMLHttpRequest, WebSocket or EventSource', () => {
     const calls: string[] = [];
     const spy = (name: string) => () => {
       calls.push(name);

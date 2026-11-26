@@ -26,3 +26,10 @@ A first version of the warnings test used an opposite-side mask that was the top
 ## Checks run
 - `npx vitest run src/reconstruction`: 5 files, 85 tests passed.
 - `npm run typecheck`: passes.
+
+## After the review
+- Verdict: approved by a separate reviewer agent, run after the commit. No blockers, 1 minor finding, 2 notes.
+- The reviewer re-derived the stepped masks from the design text (not from `fixtures.ts`) and got 248 and 218 by hand. All 10 mutations were caught (wrong axis directions, OR instead of AND, top view ignored, out-of-bounds returning true, whole-image frame, count not incremented, status never empty, depth leaking into occupancy). Adding a `fetch` call to `hull.ts` made the R1.2 test fail.
+- Measured by the reviewer: 128^3 ran in 38 ms; 256^3 in 299 ms with a 16.8 MB occupancy array (process RSS 76 MB).
+- Minor finding taken: the R1.2 test title mentioned `sendBeacon`, which was never stubbed. The title now lists what is actually stubbed.
+- Notes: the view-order property permutes three-view input only (two-view order is covered by the left/right mirror property). The voxel cap is still Task 8.
