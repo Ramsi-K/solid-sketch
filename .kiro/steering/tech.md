@@ -8,3 +8,4 @@
 - Machine has 16 GB. Budget voxel arrays and mesh buffers. No unlimited resolution, no duplicate allocations.
 - Windows Git Bash: `node` is aliased to `winpty`; piping input into it fails in that shell. Hooks are unaffected.
 - Git: stage specific paths, never `git add -A`. Commit and push regularly. `.kiro/` must never be ignored (`npm run check:kiro`).
+- Parallel workflows can share this working tree and its git index. To keep every commit atomic: commit with explicit paths (`git commit -m "..." -- <path> <path>`), which commits only those files even if another agent has staged others; if git reports `index.lock`, wait a few seconds and retry; before every push run `git pull --rebase origin main`, then push. Never commit or revert files another workflow owns. Workflows whose files overlap (for example two specs editing `src/`) each run in their own git worktree on their own branch, merged into main one at a time with the tests re-run after each merge.
