@@ -2,6 +2,15 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-26: User drawings now reach the preview and OBJ download
+
+- Connected the existing core to a working editor: PNG/JPEG input, mask controls, opt-in enclosed-outline fill, numeric alignment frames, background worker, cancel, depth, optional bounded smoothing and stale-safe OBJ download. No new dependencies or runtime AI.
+- The production Chrome run exercised actual three-file uploads, invalid file recovery, cancellation with a delayed worker, stale export, depth, smoothing and narrow-screen layout. No page exceptions or external requests were observed. Fixed horizontal camera clipping found during mobile screenshot inspection.
+- The actual browser-downloaded head OBJ imported into a separate background Blender 5.2.3 process: 16,636 vertices, 33,268 triangles, expected axis mapping within 4.47e-8. An initial exact rounded-decimal comparison failed; the check now measures geometric error against a documented 2e-6 tolerance. No export coordinates were changed for that fix.
+- Final checks: 195 tests passed, production build passed, dependency and .kiro checks passed. The existing large Three.js chunk warning remains. Details: docs/kiro-workflows/studio-integration/implementation.md. Evidence scripts: tools/studio-smoke.mjs and tools/studio-blender-check.py.
+- This implements the main artist path across the drafts, not every requirement in Specs 2–5. No independent reviewer agent was run. Real reference artwork still needs user evaluation; project persistence, texture transfer, GLB and publishing are not delivered by this change.
+
+
 ## 2026-11-27: Task 14, the app's OBJ lands in Blender the right way round
 
 - The last task of Spec 1. The app's own OBJ writer exported the stepped fixture (three views and two-view mode) and the Blender head. Kiro then imported them into Blender 5.2.3 LTS through the Blender MCP, in a separate scene, with `forward_axis = NEGATIVE_Z`, `up_axis = Y`. Both identifiers were read from the installed Blender, not assumed. Records: `docs/kiro-workflows/reconstruction-core/blender-check/` and `task-14/coder-notes.md`.

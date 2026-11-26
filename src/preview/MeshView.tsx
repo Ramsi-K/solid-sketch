@@ -95,7 +95,14 @@ export function MeshView({
     controls.addEventListener('change', onChange);
     const resize = () => {
       renderer.setSize(host.clientWidth, host.clientHeight, false);
+      const oldAspect = camera.aspect;
       camera.aspect = host.clientWidth / Math.max(host.clientHeight, 1);
+      const stage = stageRef.current;
+      if (stage && oldAspect !== camera.aspect) {
+        const offset = camera.position.clone().sub(controls.target);
+        offset.multiplyScalar(fitDistance(stage.radius, camera.aspect) / fitDistance(stage.radius, oldAspect));
+        camera.position.copy(controls.target).add(offset);
+      }
       camera.updateProjectionMatrix();
     };
     const ro = new ResizeObserver(resize);
@@ -190,10 +197,20 @@ export function MeshView({
 
 function applyPreset(s: Stage, preset: CameraPreset) {
   const d = new THREE.Vector3(...DIRECTIONS[preset]).normalize();
-  s.camera.position.copy(d.multiplyScalar(s.radius * 3.2));
+  const distance = fitDistance(s.radius, s.camera.aspect);
+  s.camera.position.copy(d.multiplyScalar(distance));
+  s.camera.near = Math.max(0.0001, distance / 10000);
+  s.camera.far = Math.max(100, distance + s.radius * 10);
+  s.camera.updateProjectionMatrix();
   s.controls.target.set(0, 0, 0);
   s.camera.lookAt(0, 0, 0);
   s.controls.update();
+}
+
+function fitDistance(radius: number, aspect: number) {
+  const halfVertical = THREE.MathUtils.degToRad(35 / 2);
+  const halfHorizontal = Math.atan(Math.tan(halfVertical) * Math.max(aspect, 0.01));
+  return radius * 1.1 / Math.sin(Math.min(halfVertical, halfHorizontal));
 }
 
 function clearGroup(group: THREE.Group) {

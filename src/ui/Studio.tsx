@@ -1,0 +1,181 @@
+import { useEffect, useRef, useState } from 'react';
+import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshView';
+import { EXAMPLES, loadExample, type ExampleId } from './examples';
+import { AxisLegend, CameraButtons, ShadeButtons, Switch } from './viewControls';
+import { decodeImage, defaultSettings, extractMask, type Pixels, type MaskSettings } from '../input/image';
+import { tightFrame, type Mask } from '../reconstruction/mask';
+import type { Frame, ViewName } from '../reconstruction/convention';
+import type { BuildInput, BuildOutput } from '../workers/build';
+import { objParts, OBJ_MIME } from '../export/obj';
+
+interface Slot { name: string; mask: Mask; frame: Frame; pixels?: Pixels; settings?: MaskSettings }
+const NAMES: ViewName[] = ['front', 'side', 'top'];
+const LABELS = { front: 'Front', side: 'Side', top: 'Top' };
+const DIRECTIONS = { front: 'Facing you.', side: 'Face points left. Mirror a right-facing profile.', top: 'Back at the top; front at the bottom.' };
+function download(blob: Blob, name: string) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = name; a.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+}
+function MaskCanvas({ slot }: { slot: Slot }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current!, ctx = canvas.getContext('2d')!;
+    const { mask, frame } = slot;
+    canvas.width = 280; canvas.height = 220;
+    ctx.fillStyle = '#e5e7eb'; ctx.fillRect(0,0,280,220);
+    const left = Math.min(0,frame.x), top = Math.min(0,frame.y);
+    const w = Math.max(mask.width,frame.x+frame.w)-left, h = Math.max(mask.height,frame.y+frame.h)-top;
+    const scale = Math.min(260/w,200/h), ox = 10-left*scale, oy = 10-top*scale;
+    const source = document.createElement('canvas'); source.width=mask.width;source.height=mask.height;
+    const sc = source.getContext('2d')!, image = sc.createImageData(mask.width,mask.height);
+    for(let i=0;i<mask.data.length;i++){ const v=mask.data[i]?30:255; image.data.set([v,v,v,255],i*4); }
+    sc.putImageData(image,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(source,ox,oy,mask.width*scale,mask.height*scale);
+    ctx.strokeStyle='#2563eb';ctx.lineWidth=2;ctx.strokeRect(ox+frame.x*scale,oy+frame.y*scale,frame.w*scale,frame.h*scale);
+    ctx.strokeStyle='#2563eb88';ctx.lineWidth=1;
+    for(let i=1;i<4;i++){const x=ox+(frame.x+frame.w*i/4)*scale,y=oy+(frame.y+frame.h*i/4)*scale;
+      ctx.beginPath();ctx.moveTo(x,oy+frame.y*scale);ctx.lineTo(x,oy+(frame.y+frame.h)*scale);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(ox+frame.x*scale,y);ctx.lineTo(ox+(frame.x+frame.w)*scale,y);ctx.stroke();}
+  },[slot]);
+  return <canvas ref={ref} className="mask-editor" aria-label={slot.name + ' mask and blue alignment frame'} />;
+}
+export function Studio() {
+  const [slots,setSlots]=useState<Partial<Record<ViewName,Slot>>>({});
+  const [errors,setErrors]=useState<Partial<Record<ViewName,string>>>({});
+  const [pending,setPending]=useState<Partial<Record<ViewName,boolean>>>({});
+  const [exampleBusy,setExampleBusy]=useState(false);
+  const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
+  const [smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState('');
+  const [revision,setRevision]=useState(0);
+  const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
+  const worker=useRef<Worker|null>(null);
+  const [busy,setBusy]=useState(false), [message,setMessage]=useState('Load an example or add your drawings.');
+  const [result,setResult]=useState<{output:BuildOutput;revision:number;description:string}|null>(null);
+  const [mode,setMode]=useState<ShadeMode>('solid');
+  const [camera,setCamera]=useState<CameraRequest>({preset:'reset',nonce:0});
+  const stale=!!result && result.revision!==revision;
+  function invalidate() {
+    rev.current++;setRevision(rev.current);
+    if(worker.current){worker.current.terminate();worker.current=null;setBusy(false);setMessage('Inputs changed. Build to update the model.');}
+  }
+  useEffect(()=>()=>worker.current?.terminate(),[]);
+  async function example(id:ExampleId) {
+    const ticket=++tickets.current.example;
+    for(const n of NAMES) tickets.current[n]++;
+    invalidate();setExampleBusy(true);setErrors({});setPending({});
+    try{
+      const masks=await loadExample(id);
+      if(ticket!==tickets.current.example)return;
+      const next:Partial<Record<ViewName,Slot>>={};
+      for(const n of NAMES)next[n]={name:id+' '+n,mask:masks[n],frame:tightFrame(masks[n])};
+      setSlots(next);setResolution(id==='cube'||id==='steps'?8:64);setMessage('Example ready. Build model to preview.');
+    }catch(e){if(ticket===tickets.current.example)setMessage(e instanceof Error?e.message:'Could not load example.');}
+    finally{if(ticket===tickets.current.example)setExampleBusy(false);}
+  }
+  async function upload(n:ViewName,file:File) {
+    tickets.current.example++;setExampleBusy(false);
+    const ticket=++tickets.current[n];invalidate();setResolution(64);
+    setPending(p=>({...p,[n]:true}));setErrors(p=>({...p,[n]:undefined}));
+    try{
+      const pixels=await decodeImage(file), settings=defaultSettings(pixels), mask=extractMask(pixels,settings);
+      const frame=tightFrame(mask);
+      if(ticket!==tickets.current[n])return;
+      setSlots(p=>({...p,[n]:{name:file.name,pixels,settings,mask,frame}}));
+      setMessage('Drawing loaded. Check its black silhouette and frame before building.');
+    }catch(e){if(ticket===tickets.current[n])setErrors(p=>({...p,[n]:e instanceof Error?e.message:'Could not read image.'}));}
+    finally{if(ticket===tickets.current[n])setPending(p=>({...p,[n]:false}));}
+  }
+  function settings(n:ViewName,patch:Partial<MaskSettings>) {
+    const slot=slots[n];if(!slot?.pixels||!slot.settings)return;
+    invalidate();
+    const updated={...slot.settings,...patch},mask=extractMask(slot.pixels,updated);
+    const alignedFrame = updated.mirror !== slot.settings.mirror ? {...slot.frame,x:mask.width-slot.frame.x-slot.frame.w} : slot.frame;
+    setSlots(p=>({...p,[n]:{...slot,settings:updated,mask,frame:alignedFrame}}));
+    try{tightFrame(mask);setErrors(p=>({...p,[n]:undefined}));}catch{setErrors(p=>({...p,[n]:'Mask is empty. Adjust threshold or invert.'}));}
+  }
+  function frame(n:ViewName,patch:Partial<Frame>) {
+    const slot=slots[n];if(!slot)return;
+    invalidate();setSlots(p=>({...p,[n]:{...slot,frame:{...slot.frame,...patch}}}));
+  }
+  const required=twoView?NAMES.slice(0,2):NAMES;
+  const loading=exampleBusy||required.some(n=>pending[n]);
+  const missing=required.filter(n=>!slots[n]);
+  const depthValid=depth==='' || (/^(\d+\.?\d*|\.\d+)$/.test(depth)&&Number(depth)>0&&Number(depth)<=100);
+  const ready=!loading&&!missing.length&&!required.some(n=>errors[n])&&depthValid;
+  function start() {
+    if(!ready)return;
+    worker.current?.terminate();
+    const version=rev.current;
+    setBusy(true);setMessage('Starting build…');
+    const input:BuildInput={masks:{},frames:{},resolution,twoView,rounded,smoothing,...(depth!==''?{depth:Number(depth)}:{})};
+    for(const n of required){input.masks[n]=slots[n]!.mask;input.frames[n]=slots[n]!.frame;}
+    const description=(rounded?'assumed round section':'strict hull')+', '+required.join(' + ')+', smoothing '+smoothing+' passes';
+    let w:Worker;
+    try{w=new Worker(new URL('../workers/reconstruct.worker.ts',import.meta.url),{type:'module'});}
+    catch{setBusy(false);setMessage('Cannot start the background worker. Reload and try again.');return;}
+    worker.current=w;
+    const fail=(text:string)=>{if(worker.current!==w)return;w.terminate();worker.current=null;setBusy(false);setMessage(text);};
+    w.onerror=()=>fail('Build failed. Try a lower resolution.');
+    w.onmessage=(event:MessageEvent<{stage?:string;error?:string;output?:BuildOutput}>)=>{
+      if(worker.current!==w||version!==rev.current)return;
+      if(event.data.error){fail(event.data.error);return;}
+      if(event.data.stage)setMessage(event.data.stage);
+      if(event.data.output){setResult({output:event.data.output,revision:version,description});setCamera(c=>({preset:'reset',nonce:c.nonce+1}));fail(event.data.output.count?'Model ready. Inspect it and export.':'The silhouettes have no shared volume. Adjust their frames.');}
+    };
+    w.postMessage(input);
+  }
+  function exportObj() {
+    if(!result||stale||busy||!result.output.mesh.triangleCount)return;
+    try{const parts=objParts(result.output.mesh,{height:result.output.size.H,source:result.description});download(new Blob(parts,{type:OBJ_MIME}),'solid-sketch.obj');setMessage('OBJ downloaded. In Blender import with Forward -Z, Up Y.');}
+    catch(e){setMessage(e instanceof Error?e.message:'Export failed.');}
+  }
+  return <main className="page studio">
+    <header><h1>Solid Sketch</h1><p className="lead">Your drawings, shaped into a 3D base you can finish in Blender.</p>
+      <p>Everything is processed in your browser. No account or AI conversion.</p></header>
+    <section className="side" aria-label="Examples"><label>Start with an example <select aria-label="Example" defaultValue="" disabled={exampleBusy} onChange={e=>{if(e.target.value)void example(e.target.value as ExampleId);e.target.value='';}}>
+      <option value="">Choose an example…</option>{EXAMPLES.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</select></label>
+      <a className="link-btn" href="compare.html">Open the reconstruction comparison</a></section>
+    <h2>1. Add and align your views</h2><p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
+    <div className="input-grid">{NAMES.map(n=><section className="side input-slot" key={n} aria-label={LABELS[n]+' drawing'}>
+      <h3>{LABELS[n]} {n==='top'&&twoView?'(not used)':''}</h3><p>{DIRECTIONS[n]}</p>
+      <label className="file-label">Choose PNG or JPEG<input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)void upload(n,f);e.target.value='';}}/></label>
+      {pending[n]&&<p role="status">Reading image…</p>}
+      {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
+      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><MaskCanvas slot={slots[n]!}/>
+        {slots[n]!.settings&&<div className="mask-controls">
+          <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha">Transparency</option><option value="background">Difference from corner background</option></select></label>
+          <label>Threshold {slots[n]!.settings!.threshold}<input aria-label={LABELS[n]+' threshold'} type="range" min="0" max="255" value={slots[n]!.settings!.threshold} onChange={e=>settings(n,{threshold:Number(e.target.value)})}/></label>
+          <label><input type="checkbox" checked={slots[n]!.settings!.invert} onChange={e=>settings(n,{invert:e.target.checked})}/> Invert</label>
+          <label><input type="checkbox" checked={slots[n]!.settings!.mirror} onChange={e=>settings(n,{mirror:e.target.checked})}/> Mirror horizontally</label>
+          <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
+          {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
+        </div>}
+        <fieldset><legend>Alignment frame (pixels)</legend><div className="frame-fields">{(['x','y','w','h'] as const).map(key=><label key={key}>{({x:'Left',y:'Top',w:'Width',h:'Height'})[key]}<input aria-label={LABELS[n]+' frame '+key} type="number" min={key==='w'||key==='h'?1:-8192} max="8192" value={slots[n]!.frame[key]} onChange={e=>{const value=Number(e.target.value);if(Number.isInteger(value)&&Math.abs(value)<=8192&&(!(key==='w'||key==='h')||value>=1))frame(n,{[key]:value});}}/></label>)}</div>
+        <button className="btn" onClick={()=>{try{frame(n,tightFrame(slots[n]!.mask));}catch{setMessage('Cannot fit an empty mask.');}}}>Fit silhouette</button>
+        <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
+      </>}
+    </section>)}</div>
+    <h2>2. Build your model</h2><section className="side"><div className="row">
+      <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
+      <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." on={rounded} onChange={v=>{invalidate();setRounded(v);}}/>
+      <label>Resolution <select aria-label="Resolution" value={resolution} onChange={e=>{invalidate();setResolution(Number(e.target.value));}}>{[8,64,96,128].map(n=><option key={n} value={n}>{n}³</option>)}</select></label>
+      <label>Smoothing <select aria-label="Smoothing" value={smoothing} onChange={e=>{invalidate();setSmoothing(Number(e.target.value));}}><option value="0">Off</option><option value="3">Light</option><option value="8">Medium</option></select></label>
+      <label>Depth (blank = from side)<input aria-label="Depth" type="text" inputMode="decimal" value={depth} onChange={e=>{invalidate();setDepth(e.target.value);}}/></label>
+    </div>{!depthValid&&<p className="warn">Depth must be a positive number up to 100.</p>}
+      {twoView&&<p className="warn">Without a top view, narrow features may extend through the object's depth.</p>}
+      {smoothing>0&&<p className="note">Smoothing moves the surface slightly; inspect thin features and silhouette edges.</p>}
+      <div className="row"><button className="btn primary" disabled={!ready||busy} onClick={start}>Build model</button>
+      {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}>Cancel build</button>}
+      <button className="btn" disabled={!result||stale||busy||!result.output.mesh.triangleCount} onClick={exportObj}>Download OBJ</button></div>
+      {!!missing.length&&<p>Add {missing.map(n=>LABELS[n]).join(' and ')} to build.</p>}
+      <p role="status" aria-live="polite">{message}</p>{stale&&<p className="warn">Inputs changed. The model below is the previous result. Build again before exporting.</p>}
+    </section>
+    <h2>3. Inspect and finish in Blender</h2>
+    {result?<><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/><AxisLegend/>
+      <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · Width {result.output.size.W.toFixed(3)}, height {result.output.size.H.toFixed(3)}, depth {result.output.size.D.toFixed(3)}</p>
+      {result.output.warnings.map(w=><p key={w} className="warn">{w}</p>)}
+    </>:<div className="voxel-host placeholder">Your model will appear here after building.</div>}
+    <p className="note">This creates an exterior base from silhouettes. Hidden cavities and internal details need additional modeling. Import the OBJ in Blender with Forward −Z and Up Y.</p>
+  </main>;
+}
+
