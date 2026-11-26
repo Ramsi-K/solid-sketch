@@ -3,6 +3,7 @@ import { ASSUMED_ROUND_LABEL } from '../reconstruction/section';
 import { MeshView, type CameraRequest, type Pose, type ShadeMode } from '../preview/MeshView';
 import { EXAMPLES, ROUNDED_DEFAULT_EXPONENT, TWO_VIEW_TIP, runExample, type ExampleId } from './examples';
 import { useExample } from './useExample';
+import { LoadStatus } from './LoadStatus';
 import { AxisLegend, CameraButtons, ExampleButtons, GridButtons, ShadeButtons, Switch } from './viewControls';
 
 const EXPONENTS: ReadonlyArray<{ n: number; label: string; tip: string }> = [
@@ -15,6 +16,9 @@ const fmt = (n: number) => n.toLocaleString('en-US');
 
 export function Compare() {
   const [id, setId] = useState<ExampleId>('head');
+  const [attempt, setAttempt] = useState(0);
+  // Picking the same example again retries it (useful after a failed load).
+  const pick = (next: ExampleId) => (next === id ? setAttempt((a) => a + 1) : setId(next));
   const info = EXAMPLES.find((e) => e.id === id)!;
   const [grid, setGrid] = useState(64);
   const [twoViewMode, setTwoViewMode] = useState(false);
@@ -22,7 +26,7 @@ export function Compare() {
   const [mode, setMode] = useState<ShadeMode>('solid');
   const [request, setRequest] = useState<CameraRequest>({ preset: 'reset', nonce: 0 });
   const [pose, setPose] = useState<Pose | null>(null);
-  const { masks, loadedId, error } = useExample(id);
+  const { masks, loadedId, loading, error } = useExample(id, attempt);
   const n = info.grids.includes(grid) ? grid : info.grids[0]!;
   const strict = useMemo(() => (masks ? runExample(masks, { grid: n, twoViewMode, rounded: false }) : null), [masks, n, twoViewMode]);
   const assumed = useMemo(() => (masks ? runExample(masks, { grid: n, twoViewMode, rounded: true, exponent }) : null), [masks, n, twoViewMode, exponent]);
@@ -41,7 +45,7 @@ export function Compare() {
         </a>
       </header>
 
-      <ExampleButtons value={id} onValue={setId} />
+      <ExampleButtons value={id} onValue={pick} />
 
       <section className="slider-row" aria-label="Section exponent">
         <label htmlFor="exp">Exponent: {exponent}</label>
@@ -59,7 +63,7 @@ export function Compare() {
           {w}
         </p>
       ))}
-      {error && <p className="warn">Could not load the example: {error}</p>}
+      <LoadStatus requested={info.label} shown={loadedId ? shown.label : null} loading={loading} error={error} />
 
       <section className="compare-grid">
         <div className="panel">

@@ -1,6 +1,6 @@
 # Task 12: Three views by default, Blender examples and the Rounded shapes switch
 
-Written by the orchestrator session. The independent review is `review.md` and `review.json` next to this file. This is the Checkpoint C revision that Ramsi approved (requirements R3, R5.4, R6.4, R10, R11, R12).
+Written by the orchestrator session. The independent review is `review-round-1.md` and `review-round-1.json` (first pass) and `review-round-2.md` and `review-round-2.json` (follow-up) next to this file. This is the Checkpoint C revision that Ramsi approved (requirements R3, R5.4, R6.4, R10, R11, R12).
 
 ## Done
 - `src/reconstruction/views.ts`: `validateViews(input, { twoViewMode })`. Front, side and top are required; the missing-top error names `top` and mentions two-view mode. Two-view mode makes the top view optional (a top view, if given, is still used).
@@ -26,3 +26,17 @@ Written by the orchestrator session. The independent review is `review.md` and `
 
 ## Not done here
 - Depth control, export button, stale state: task 13.
+
+## After review round 1 (commit `bb906db`)
+Verdict: **changes-requested**, by a separate reviewer agent, run after the commit. Two blockers, one minor finding, two notes. The reviewer killed mutations (a) to (f), reproduced the build, the tests and the six-shape experiment numbers.
+
+Follow-up:
+1. **Blocker: mutation (g) survived** (every Blender button could load the head and all tests passed). `examples.test.ts` now checks that each shape's loaded masks equal its own data file, that no two shapes share a front mask, and pins each shape's voxel count at the 64 grid with three views (head 112,022, torso 118,366, bottle 154,044, mug 133,032, crate 262,144, chair 36,416). I re-ran mutation (g) myself: two tests now fail.
+2. **Blocker: a failed load was silent on `/`.** The old shape stayed under the newly pressed button with no message, and the error was never cleared. New `LoadStatus` component on both pages: "Could not load chair. Still showing torso. Pick it again to retry." (`role="alert"`), and "Loading mug. Showing head until it is ready." (`role="status"`). `useExample` clears the error when another example is requested, and picking the same example again retries it (an `attempt` counter); before this fix, picking it again would have done nothing. The technical error goes to the console, not the page. Checked in the browser by blocking the chair's data file: the message appears, the torso stays labelled as the torso, and after unblocking, picking Chair again loads it (36,416 voxels). Screenshot: `load-failure-chair.png`.
+3. **Minor: no loading note on `/compare.html`.** Fixed by the same component; checked with a delayed mug file.
+4. **Note acted on: 96% of each shape's download was ground truth the app never reads.** `make-shape-fixtures.py` now writes the views (`blender-<name>.json`, 26 to 41 KB) and the true shape (`blender-<name>-truth.json`, used only by tests and experiments) separately. Regenerated in Blender through the MCP; every silhouette's pixel count is identical. Shape chunks in the build went from 420 to 895 KB to 27 to 41 KB (0.6 to 5.7 KB gzipped).
+5. Note left as is: while the next example loads, the previous masks are recomputed once with the new example's grid choice. It is brief and the result stays correct.
+
+**A false alarm of my own:** after the split I compared the six-shape results before and after by row position and found 16 of 24 rows "changed". The rows had only changed order, because `BLENDER_SHAPE_NAMES` now lists the shapes in the page's order. Compared by shape, image size and grid, all 24 rows are identical (largest change 0).
+
+Checks after the follow-up: `npm test` (186), `npm run typecheck`, `npm run build`, `npm run experiment:shapes` (numbers identical by key; the tracked file restored).

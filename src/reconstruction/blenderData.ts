@@ -14,6 +14,13 @@ export interface BlenderShapeData {
   readonly front: { readonly rows: Runs; readonly pixels: number };
   readonly side: { readonly rows: Runs; readonly pixels: number };
   readonly top: { readonly rows: Runs; readonly pixels: number };
+}
+
+/** The true shape, in a separate file (blender-<name>-truth.json) that only tests and experiments load. */
+export interface BlenderTruthData {
+  readonly version: number;
+  readonly shape: string;
+  readonly window: BlenderShapeData['window'];
   readonly groundTruth: { readonly columns: number; readonly rows: ReadonlyArray<ReadonlyArray<ReadonlyArray<readonly [number, number]>>> };
 }
 
@@ -65,7 +72,7 @@ export function masksFromData(d: BlenderShapeData, size?: number): { front: Mask
 }
 
 /** True occupancy of the model at Blender world coordinates, from the nearest ground-truth column. */
-export function insideFromData(d: BlenderShapeData, x: number, y: number, z: number): boolean {
+export function insideFromData(d: BlenderTruthData, x: number, y: number, z: number): boolean {
   const gt = d.groundTruth;
   const { cx, zCenter, half } = d.window;
   const px = (2 * half) / gt.columns;

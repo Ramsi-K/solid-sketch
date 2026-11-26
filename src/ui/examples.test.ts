@@ -4,6 +4,8 @@ import { reconstructHull } from '../reconstruction/hull';
 import { TWO_VIEW_WARNING } from '../reconstruction/hull';
 import { validateViews } from '../reconstruction/views';
 import { BLENDER_SHAPE_NAMES } from '../reconstruction/blenderData';
+import { blenderMasks } from '../reconstruction/blenderFixtures';
+import { masksEqual } from '../reconstruction/mask';
 
 describe('built-in examples (R11, R12.1)', () => {
   it('lists the six Blender shapes, the steps and the cube', () => {
@@ -21,6 +23,28 @@ describe('built-in examples (R11, R12.1)', () => {
       expect(run.result.constraint).toBe('three-view');
       expect(run.result.warnings).not.toContain(TWO_VIEW_WARNING);
       expect(run.mesh.triangleCount).toBeGreaterThan(0);
+    }
+  }, 60_000);
+
+  it('each Blender button loads its own shape: masks equal that shape\'s data file, and no two shapes share masks', async () => {
+    const loaded = [];
+    for (const name of BLENDER_SHAPE_NAMES) {
+      const m = await loadExample(name);
+      const expected = blenderMasks(name);
+      expect(masksEqual(m.front, expected.front)).toBe(true);
+      expect(masksEqual(m.side, expected.side)).toBe(true);
+      expect(masksEqual(m.top, expected.top)).toBe(true);
+      loaded.push(m);
+    }
+    for (let i = 0; i < loaded.length; i++)
+      for (let j = i + 1; j < loaded.length; j++) expect(masksEqual(loaded[i]!.front, loaded[j]!.front)).toBe(false);
+  }, 60_000);
+
+  it('known voxel counts at the 64 grid with three views, one per shape', async () => {
+    const expected = { head: 112022, torso: 118366, bottle: 154044, mug: 133032, crate: 262144, chair: 36416 };
+    for (const name of BLENDER_SHAPE_NAMES) {
+      const run = runExample(await loadExample(name), { grid: 64, twoViewMode: false, rounded: false });
+      expect([name, run.result.count]).toEqual([name, expected[name]]);
     }
   }, 60_000);
 

@@ -1,0 +1,7 @@
+{"task":12,"commit":"bb906db","verdict":"changes-requested","findings":[
+{"severity":"blocking","file":"src/ui/examples.test.ts","summary":"Mutation survives: loadExample returning the head data for every Blender name passes all tests. Add known counts (or distinct mask hashes) for all six Blender shapes at grid 64."},
+{"severity":"blocking","file":"src/ui/App.tsx","summary":"A failed example load is silent on /: error is shown only when run is null, so with the Chair chunk blocked the Chair button is pressed while Torso content stays, with no message. useExample also keeps error set so a retry shows no Loading note. Show the error whenever set and clear it on id change."},
+{"severity":"minor","file":"src/ui/Compare.tsx","summary":"No loading indicator on /compare.html while a Blender shape loads; the previous result simply stays."},
+{"severity":"note","file":"src/reconstruction/fixtures-data/","summary":"About 96% of each shape chunk is groundTruth the app never reads (torso 854 of 895 KB); costs download only when a shape is picked."},
+{"severity":"note","file":"src/ui/App.tsx","summary":"While the next example loads, the previous masks are briefly recomputed with the new example's grid list (transient)."}
+]}
