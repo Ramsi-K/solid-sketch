@@ -2,6 +2,15 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 11 surfaced viewer, and a correction about the ear fins
+
+- Task 11: a surfaced mesh viewer (`src/preview/MeshView.tsx`) replaced the voxel cubes. It has solid and wireframe modes, front, left side, top, isometric and reset cameras, linked cameras on `/compare.html`, and a 64, 96 or 128 grid for the head. The compare page now shows the strict hull and the assumed round section as real meshes. No console errors. Screenshots: `docs/kiro-workflows/reconstruction-core/task-11/screenshots/`.
+- **The first review said no, for a mistake I had made before.** The task asks for screenshots of the head and the steps, solid and wireframe, from front, side and top. I had 3 of the 12. The task 6 review had blocked on exactly this kind of gap. I added the other 9 with one scripted Playwright MCP run, and the second review checked every image.
+- **I described the ear fins wrongly, and the reviewer corrected me.** I said the round section turns each ear into a fin. The strict hull already has the same slab: the ear's narrow width from the front times the head's full depth from the side. Rounding carves away the head around it, so the slab stands out as a blade. It is a front-plus-side problem, the same one that makes the nose a full-width ledge, and rounding only makes it visible.
+- The reviewer also tested what I had skipped: dragging either compare panel moves the other.
+- On the head at 128^3: the strict hull has 894,054 voxels and 156,544 triangles; the assumed round section (exponent 2) has 702,678 voxels and 146,936 triangles.
+- Checkpoint C (the usefulness decision) comes next. Ramsi decides from the surfaced meshes; the decision and her reasons go here.
+
 ## 2026-11-27: Task 10 OBJ export
 
 - Task 10 (`src/export/obj.ts`, 12 tests): OBJ files with a header that states the axes (+X right, +Y up, +Z toward the viewer), the units, the overall height and the Blender import settings. The file is built as chunks of 20,000 lines for a direct `Blob` download, so the browser never holds one giant string. Numbers are fixed point with up to 6 decimals and no exponent.
