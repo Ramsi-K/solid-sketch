@@ -2,6 +2,17 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 7 rounded-section experiment, and a camera bug a review caught
+
+- Task 7: `src/reconstruction/section.ts` (14 tests, 120 in total) is an experiment kept apart from the strict hull. At each height it rounds every front run and side run into a superellipse with an exponent you choose (2 is an ellipse). The result is always a subset of the strict hull, a larger exponent never removes voxels, and exponent 1000 equals the strict hull. `/compare.html` shows the strict hull and the "assumed round section" side by side with linked cameras and an exponent slider. The right panel is labeled as an assumption everywhere it appears.
+- What it looks like on blocks (diagnostic only): on the head, exponent 2 gives 88,140 voxels against 111,904, a round skull from above and a narrower lens where the strict hull has a full-width nose ledge; on the staircase it chews the corners (196 against 248). The wide-nose limitation stays on the page.
+- **The first review said no.** Every slider step reset both cameras to the starting angle, because the rebuild effect also applied the camera preset. I had tested the camera buttons and never moved the slider after turning the model. The fix keys the reset on the example, and the second review confirmed it in real Chrome, including after dragging to an odd angle.
+- The review also found that no test sat exactly on the rounding boundary, so changing `<= 1` to `< 1` went unnoticed. I added a hand-computed test and re-ran the mutation myself. An earlier attempt to check the camera fix ran its browser steps out of order and proved nothing; I redid it one step at a time.
+- A dead tolerance (`1e-9`) was found by the reviewer's exact search: it is never reached. Kept on purpose, and the notes say so.
+- The reviewer also timed `reconstructSection` including the hull on the head: 22 ms at 64^3, 91 ms at 128^3, 366 ms at 256^3. No size cap yet (task 8).
+- Records: `docs/kiro-workflows/reconstruction-core/task-7/`. Used: Playwright MCP for the page, the separate reviewer agent twice, fast-check properties.
+- Checkpoint B is voxel-only and not a decision. The surfaced comparison at Checkpoint C decides.
+
 ## 2026-11-27: Task 6 head fixture, voxel page, and a review that said no
 
 - Task 6: a fixed, versioned head fixture (front and side only), a hash test, and a voxel diagnostic page (`src/ui/`) with four fixtures, four camera presets, mask thumbnails and axis arrows. Checked in a real browser with the Playwright MCP: the head and the stepped fixture match their masks from the front, left side and top, and the axes are correct. Screenshots: `docs/kiro-workflows/reconstruction-core/task-6/screenshots/`.

@@ -46,3 +46,10 @@ Also covered by this follow-up: the two small post-review edits from Task 6 (log
 
 ## Checks run
 - `npm test`: 9 files, 120 tests passed. `npm run typecheck` passes.
+
+## After review round 2 (commit `c9caa36`)
+Verdict: **approved**, by a separate reviewer agent, run after the commit. No blockers; round 1 is closed.
+- The reviewer tested the camera in real Chrome (Playwright library, not the MCP): the view stays put through the slider, the presets and an odd dragged angle, and resets on every example switch, including between the two stepped examples.
+- The `1e-9` tolerance: the reviewer searched exactly (BigInt) over integer exponents 1 to 12 and run lengths 1 to 40 and found 1,568 voxels exactly on the boundary, with the float sum exactly 1 in every case. The tolerance is dead but harmless. **Decision: kept.** The slider also allows half-step exponents, which that search did not cover, and removing it gains nothing.
+- Notes taken: effect order was verified by reading, React strict mode was not run in a browser; the follow-up "Checks run" above lists tests and typecheck, and the build and the dependency check also passed.
+- The coarse-grid run merge and the missing resolution cap remain documented limits. The cap is Task 8.
