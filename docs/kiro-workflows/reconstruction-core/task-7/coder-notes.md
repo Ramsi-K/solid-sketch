@@ -1,6 +1,6 @@
 # Task 7: Rounded-section experiment and voxel comparison
 
-Written by the orchestrator session. The independent review is `review.md` and `review.json` next to this file. **Checkpoint B** (diagnostic only) follows the review. Adoption is not decided here (R10.6); that is Checkpoint C, from surfaced meshes.
+Written by the orchestrator session. The independent review is `review-round-1.md` and `review-round-1.json` (first pass) and `review-round-2.md` and `review-round-2.json` (follow-up) next to this file. **Checkpoint B** (diagnostic only) follows the review. Adoption is not decided here (R10.6); that is Checkpoint C, from surfaced meshes.
 
 ## Done
 - `src/reconstruction/section.ts`: `reconstructSection(views, { dims, exponent, ... })`. It calls the strict hull first, then keeps a voxel only if it is inside the superellipse of its front run and side run at that height: `|(i - cx)/a|^n + |(k - cz)/b|^n <= 1`. Runs are the maximal stretches of filled cells in one height row, so a row with two ears and a head gets separate roundings. The result is labeled `assumed round section` and carries a note. `hull.ts` is untouched and never imports `section.ts`.
@@ -29,3 +29,20 @@ Screenshots in `screenshots/`.
 
 ## Checks run
 - `npm test`: 9 files, 119 tests passed. `npm run typecheck`, `npm run build`, `npm run check:deps` pass.
+
+## After review round 1 (commit `afffa99`)
+Verdict: **changes-requested**, by a separate reviewer agent, run after the commit. One blocker, two minor findings, one note.
+
+The reviewer also did things I had not: it dragged the mouse on each canvas and confirmed the other follows (no feedback loop), checked all counts on the page by arithmetic (Head 111,904 vs 88,140; Steps 2 views 248 vs 196; Steps 3 views 218 vs 179; squircle 104,124; near box 110,976), and timed `reconstructSection` including the hull on the head: 22 ms at 64^3, 91 ms at 128^3, 366 ms at 256^3.
+
+Follow-up (this commit):
+1. **Blocker fixed: moving the exponent reset both cameras to the starting angle.** The voxel-rebuild effect in `VoxelView.tsx` ended with `applyPreset('iso')`. The slider recomputes the assumed result on every step, so the camera snapped back every time. It is now a separate effect keyed on a `resetKey` prop (the example id), so the camera resets only when the example changes. I checked in the browser: Top view, then the Squircle preset, and the view stays on Top (`screenshots/compare-top-after-exponent.png`). An earlier attempt at this check ran its steps out of order and proved nothing, so I redid it one step at a time.
+2. **Minor fixed: no test sat exactly on the boundary.** Added a hand-computed test: exponent 1 on a 4 x 4 slice keeps 12 of 16, with the voxel `(i = 0, k = 1)` exactly on the boundary (0.75 + 0.25 = 1) kept. I re-ran the mutation myself: changing `<= 1` to `< 1` now fails it.
+3. **Minor fixed: the wide-nose note was below the canvases.** It now sits under the example buttons, above the slider.
+4. **Left as is, on purpose: the `1e-9` tolerance.** The reviewer's mutation that removes it survives. I searched run lengths 2 to 12 on both axes at exponent 1 for a case where the float sum would exceed 1 while the exact sum is 1, and found none, so no test can reach it. It is defensive code for floating point error. Kept, and noted here.
+5. **Note, not changed:** runs are computed in voxel cells, so a coarse grid can merge two runs separated by a gap narrower than one cell. Faithful to the design on the sampled grid. No size cap until Task 8.
+
+Also covered by this follow-up: the two small post-review edits from Task 6 (log wording, wide-nose note move) were confirmed by the reviewer in round 1.
+
+## Checks run
+- `npm test`: 9 files, 120 tests passed. `npm run typecheck` passes.

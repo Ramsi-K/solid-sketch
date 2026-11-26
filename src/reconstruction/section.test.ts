@@ -34,6 +34,17 @@ describe('hand-computed rounding', () => {
     for (const i of [0, 3, 5, 8]) for (const k of [0, 3]) expect(at(r.occupancy, dims, i, 0, k)).toBe(false);
   });
 
+  it('voxels exactly on the boundary are kept: exponent 1 on a 4 x 4 slice keeps 12 of 16', () => {
+    // u and w are each 0.25 or 0.75. Sums: 0.5, 1.0, 1.0, 1.5. The two sums of exactly 1 sit on the boundary.
+    const dims = { nx: 4, ny: 1, nz: 4 };
+    const r = reconstructSection(views(full(4, 1), full(4, 1)), { dims, exponent: 1 });
+    expect(r.count).toBe(12);
+    // The four voxels with u = w = 0.75 (sum 1.5) are the ones cut.
+    for (const [i, k] of [[0, 0], [0, 3], [3, 0], [3, 3]] as const) expect(at(r.occupancy, dims, i, 0, k)).toBe(false);
+    // (i = 0, k = 1) has u = 0.75 and w = 0.25: exactly on the boundary, so it stays.
+    expect(at(r.occupancy, dims, 0, 0, 1)).toBe(true);
+  });
+
   it('a one-cell run is always kept', () => {
     const dims = { nx: 1, ny: 1, nz: 1 };
     expect(reconstructSection(views(full(1, 1), full(1, 1)), { dims, exponent: 2 }).count).toBe(1);

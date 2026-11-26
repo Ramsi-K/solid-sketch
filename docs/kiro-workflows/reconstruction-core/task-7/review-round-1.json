@@ -1,0 +1,6 @@
+{"task":7,"commit":"afffa99","verdict":"changes-requested","findings":[
+{"severity":"blocking","file":"src/ui/VoxelView.tsx","summary":"The result-change effect calls applyPreset(iso) on every result change. Each exponent slider step resets both linked cameras to iso (reproduced: Top, then one slider step). Reset to iso only when the fixture changes."},
+{"severity":"minor","file":"src/reconstruction/section.test.ts","summary":"Mutations dropping the 1e-9 tolerance and changing <=1 to <1 survive. No test has a voxel exactly on the boundary (exponent 1, two 4-cell runs would)."},
+{"severity":"minor","file":"src/ui/Compare.tsx","summary":"The wide-nose limitation is below the canvases (y=1106 at 1100px viewport), not visible without scrolling."},
+{"severity":"note","file":"src/reconstruction/section.ts","summary":"Runs are computed in voxel cells, matching the design formula on the sampled grid. A coarse grid can merge runs separated by a gap narrower than a cell. No cap yet (Task 8). 22/91/366 ms at 64/128/256 cubed."}
+]}

@@ -57,6 +57,8 @@ export function Compare() {
         ))}
       </section>
 
+      {fixture.limitation && <p className="warn">{fixture.limitation}</p>}
+
       <section className="slider-row" aria-label="Section exponent">
         <label htmlFor="exp">Exponent: {exponent}</label>
         <input
@@ -80,13 +82,13 @@ export function Compare() {
         <div className="panel">
           <h2>Strict hull</h2>
           <p className="tag">What the drawings show.</p>
-          <VoxelView result={strict} request={request} pose={pose} onPose={setPose} />
+          <VoxelView result={strict} request={request} resetKey={id} pose={pose} onPose={setPose} />
           <p className="facts-inline">{strict.count} voxels filled.</p>
         </div>
         <div className="panel assumed">
           <h2>{ASSUMED_ROUND_LABEL[0]!.toUpperCase() + ASSUMED_ROUND_LABEL.slice(1)}</h2>
           <p className="tag">Your assumption, exponent {exponent}. Not recovered shape.</p>
-          <VoxelView result={assumed} request={request} pose={pose} onPose={setPose} />
+          <VoxelView result={assumed} request={request} resetKey={id} pose={pose} onPose={setPose} />
           <p className="facts-inline">
             {assumed.count} voxels filled, {removed} fewer than the strict hull.
           </p>
@@ -102,7 +104,6 @@ export function Compare() {
       </section>
       <p className="legend">Both views move together. Drag to orbit, scroll to zoom.</p>
 
-      {fixture.limitation && <p className="warn">{fixture.limitation}</p>}
       {strict.notes.map((n) => (
         <p key={n} className="note">
           {n}

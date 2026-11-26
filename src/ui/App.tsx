@@ -45,7 +45,7 @@ export function App() {
 
       <section className="grid">
         <div className="stage">
-          <VoxelView result={r} request={request} />
+          <VoxelView result={r} request={request} resetKey={id} />
           <div className="row presets" aria-label="Camera">
             {PRESETS.map((p) => (
               <button

@@ -29,11 +29,14 @@ export interface Pose {
 export function VoxelView({
   result,
   request,
+  resetKey,
   pose,
   onPose,
 }: {
   result: HullResult;
   request: CameraRequest;
+  /** Changes when a different example is shown; the camera returns to the starting angle. */
+  resetKey: string;
   /** When given, the camera follows this pose (used to link two views). */
   pose?: Pose | null;
   /** Called when the user moves this camera. */
@@ -160,8 +163,14 @@ export function VoxelView({
     group.add(edges);
 
     s.radius = Math.max(size.W, size.H, size.D) * 0.5 * Math.sqrt(3);
-    applyPreset(s, 'iso');
   }, [result]);
+
+  // Go back to the starting angle only when the example changes. Rebuilding the voxels for the
+  // same example (for example while moving the exponent slider) keeps the camera where it is.
+  useEffect(() => {
+    const s = stateRef.current;
+    if (s) applyPreset(s, 'iso');
+  }, [resetKey]);
 
   // Camera presets and reset.
   useEffect(() => {
