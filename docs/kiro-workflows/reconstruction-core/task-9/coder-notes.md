@@ -26,6 +26,8 @@ Written by the orchestrator session. The independent review is `review.md` and `
 - **The spike's B is marching tetrahedra, not marching cubes.** Stated in `spike.md`. On a binary field both give terraces.
 - The shell-leak guard fired again during this task (28 of 32 shells). I ran the cleanup myself as Ramsi asked: 31 shells (60 processes) closed, count back to 2. The dev server survived.
 
+- **My own commit was incomplete.** A patch script stopped on a stale anchor after it had already rewritten `spike.md`, and my chained command committed anyway, so commit `5ba4267` lacked the design section 9 and 10 updates. They are in the next commit. The review covers both commits. I now check the script's exit before committing.
+
 ## Memory with the real mesher
 Worst real case under the cap, a 58^3 checkerboard: 1,170,672 triangles, 0.667 vertices per triangle, 22.3 MB of mesh buffers, 66 ms. The head at 256^3: 628,560 triangles, 0.5 vertices per triangle, 10.8 MB, about 0.63 s. The 3-vertices-per-triangle bound used for the cap is very conservative for option A; the OBJ text will dominate (task 10).
 
