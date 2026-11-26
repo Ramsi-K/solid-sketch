@@ -1,0 +1,18 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Local scratch work and uploads (never commit)
+scratch/
+
+# Local workflow task records. Published copies live in docs/kiro-workflows/
+.agents/
+
+# Misc local files
+*.stackdump
+.playwright-mcp/
+.DS_Store
+Thumbs.db
+
+# NOTE: .kiro/ is intentionally NOT ignored.
+# Judges need to see specs, steering and hooks.
