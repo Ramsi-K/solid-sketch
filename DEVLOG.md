@@ -2,6 +2,12 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Decision at Checkpoint C: use front, side and top
+
+- **Ramsi's decision:** this is a demo project, so do not make things harder than needed. Use **front, side and top** views and work from there. She expects the rounded-section experiment will not be needed once the top view constrains the shape.
+- Why: the top view is the one view that knows how deep each part is at a given width. Without it, every narrow part of the front view (ear tips, the nose) inherits the depth of the whole head from the side view, which is what made the thin blades and the full-width nose ledge.
+- Next: add a top silhouette to the Blender head, re-run the comparison with all three views against the true model, and then propose the spec changes (top view required instead of optional; the rounded section parked or dropped) for Ramsi's approval before anything in the specs or the app changes.
+
 ## 2026-11-27: Checkpoint C experiment: a head made in Blender, and image size
 
 - Built a head in Blender through the Blender MCP, by script from overlapping primitives (`tools/blender/make-head-fixture.py`), rendered exact front and side silhouettes at 1024 px by casting one ray per pixel, and recorded the model's true inside intervals as ground truth. First use of the Blender MCP in this project. Results: `docs/kiro-workflows/reconstruction-core/checkpoint-c/`.
