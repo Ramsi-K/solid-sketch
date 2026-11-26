@@ -1,6 +1,6 @@
 # Task 6: Fixed head fixture and voxel diagnostic page
 
-Written by the orchestrator session. The independent review is `review.md` and `review.json` next to this file. **Checkpoint A** (Ramsi's look at the page) comes after the review.
+Written by the orchestrator session. The independent review is `review-round-1.md` and `review-round-1.json` (first pass) and `review-round-2.md` and `review-round-2.json` (follow-up) next to this file. **Checkpoint A** (Ramsi's look at the page) comes after the review.
 
 ## Done
 - Head fixture v1 in `src/reconstruction/fixtures.ts`: construction data, `HEAD_FIXTURE_VERSION = 1`, `hashMasks`, recorded hash `4bf5bfb0`. `docs/fixtures/head-fixture-log.md` records the parameters, the revision rule and the findings.
@@ -28,3 +28,22 @@ Screenshots are in `screenshots/`.
 
 ## Dev server
 Started with `npm run dev -- --port 5173 --strictPort`. It is left running for Checkpoint A.
+
+## After review round 1 (commit `db325d2`)
+Verdict: **changes-requested**, by a separate reviewer agent. One blocker, one minor, two notes. The reviewer reproduced the detached nose (side mask 28,836 + 475 pixels; voxels 108,678 + 2,056), confirmed the hash test has teeth, confirmed the 0.40 to 0.38 pre-v1 change is honestly described, and confirmed that the coder did not change the fixture and waited for Ramsi.
+
+Follow-up work (this commit):
+1. **Blocker fixed:** screenshots added for Cube and Steps with 3 views (`cube-iso.png`, `stepped3-iso.png`, `stepped3-top.png`). The three-view top view shows the notch at the +X, +Z corner, matching its top mask.
+2. **Minor fixed:** `VoxelView.tsx` now disposes everything on rebuild and on unmount through `clearGroup` (InstancedMesh, line and mesh geometry and materials, including the arrow helpers).
+3. **Note fixed:** the Steps tooltips now start with the same names as the button labels.
+4. **Head fixture v2, approved by Ramsi:** the nose wedge's back vertices moved into the face. v1 is kept in code and tests. Hashes: v1 `4bf5bfb0`, v2 `4faaf036` (recorded from the first generation). Tests assert the v1 side mask has two pieces and v2 has one, and that the reconstruction code is unchanged (v1 still gives two voxel pieces, v2 gives one). No gap-filling was added. New `connectivity.ts` with tests.
+5. **Wide-nose limit kept visible:** the head example shows a note, "the nose is as wide as the head at nose height", covered by a catalog test.
+
+## Mistakes I made in this follow-up
+- My proposed v2 coordinates from the last turn would not have connected the nose: the face edge at nose height is x 0.19 to 0.245, and my example back edge was at 0.17 to 0.20. I caught it by calculating before editing, then by a connectivity test. The log says so.
+- A regex edit of `head.test.ts` swallowed the Vitest import, and the suite failed to load. I restored the import. No effect on committed code.
+- v2's depth changed from 0.9013 to 0.8970 because the nose wedge's tip pixel changed by one pixel. Noted, not a problem.
+
+## Checks run
+- `npm test`: 8 files, 106 tests passed. `npm run typecheck`, `npm run build`, `npm run check:deps` pass.
+- Browser: v2 head from the left and iso views (screenshots `v2-head-left.png`, `v2-head-iso.png`).

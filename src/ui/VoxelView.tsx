@@ -73,6 +73,7 @@ export function VoxelView({ result, request }: { result: HullResult; request: Ca
       cancelAnimationFrame(raf);
       ro.disconnect();
       controls.dispose();
+      clearGroup(group);
       renderer.dispose();
       host.removeChild(renderer.domElement);
       stateRef.current = null;
@@ -84,17 +85,7 @@ export function VoxelView({ result, request }: { result: HullResult; request: Ca
     const s = stateRef.current;
     if (!s) return;
     const { group } = s;
-    while (group.children.length) {
-      const c = group.children.pop()!;
-      c.traverse((o) => {
-        if (o instanceof THREE.Mesh || o instanceof THREE.InstancedMesh || o instanceof THREE.LineSegments) {
-          o.geometry.dispose();
-          const m = o.material;
-          if (Array.isArray(m)) m.forEach((x) => x.dispose());
-          else m.dispose();
-        }
-      });
-    }
+    clearGroup(group);
     const { dims, size, occupancy, count } = result;
     const geom = new THREE.BoxGeometry(size.W / dims.nx, size.H / dims.ny, size.D / dims.nz);
     const mat = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0 });
@@ -161,4 +152,20 @@ function applyPreset(
   s.controls.target.set(0, 0, 0);
   s.camera.lookAt(0, 0, 0);
   s.controls.update();
+}
+
+/** Remove everything from the group and free its GPU resources. */
+function clearGroup(group: THREE.Group) {
+  while (group.children.length) {
+    const child = group.children.pop()!;
+    child.traverse((o) => {
+      if (o instanceof THREE.InstancedMesh) o.dispose();
+      if (o instanceof THREE.Mesh || o instanceof THREE.Line) {
+        o.geometry.dispose();
+        const m = o.material;
+        if (Array.isArray(m)) m.forEach((x) => x.dispose());
+        else m.dispose();
+      }
+    });
+  }
 }

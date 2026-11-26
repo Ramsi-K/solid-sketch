@@ -10,14 +10,16 @@ export interface LoadedFixture {
   readonly id: FixtureId;
   readonly label: string;
   readonly description: string;
+  /** A limitation of this example that the page keeps visible. */
+  readonly limitation?: string;
   readonly masks: { readonly front: Mask; readonly side: Mask; readonly top?: Mask };
   readonly result: HullResult;
 }
 
 export const FIXTURES: ReadonlyArray<{ id: FixtureId; label: string; tip: string }> = [
   { id: 'head', label: 'Head', tip: 'Head: load the head from front and side drawings.' },
-  { id: 'stepped-2', label: 'Steps, 2 views', tip: 'Steps with 2 views: front and side only.' },
-  { id: 'stepped-3', label: 'Steps, 3 views', tip: 'Steps with 3 views: front, side and top.' },
+  { id: 'stepped-2', label: 'Steps, 2 views', tip: 'Steps, 2 views: front and side only.' },
+  { id: 'stepped-3', label: 'Steps, 3 views', tip: 'Steps, 3 views: front, side and top.' },
   { id: 'cube', label: 'Cube', tip: 'Cube: a plain block from three full squares.' },
 ];
 
@@ -34,6 +36,9 @@ export function loadFixture(id: FixtureId): LoadedFixture {
         id,
         label: 'Head',
         description: 'A head from a front and a left-side silhouette. No top view.',
+        limitation:
+          'Known limit with front and side only: the nose is as wide as the head at nose height. ' +
+          'The side view gives its depth and the front view gives its width, so the two combine into a wide ledge across the face.',
         masks: m,
         result: reconstructHull(views, { dims: HEAD_DIMS }),
       };

@@ -1,0 +1,6 @@
+{"task":6,"commit":"db325d2","verdict":"changes-requested","findings":[
+{"severity":"blocking","file":"docs/kiro-workflows/reconstruction-core/task-6/screenshots/","summary":"Task 6 requires a Playwright screenshot of each fixture; Cube and 'Steps, 3 views' have none (coder-notes admits it). Add them. The pages render without errors in the reviewer's run."},
+{"severity":"minor","file":"src/ui/VoxelView.tsx","summary":"On rebuild InstancedMesh.dispose() is not called, ArrowHelper Line geometry/material is not disposed (instanceof LineSegments misses Line), and group contents are not disposed on unmount. Small leak on fixture switch."},
+{"severity":"note","file":"docs/fixtures/head-fixture-log.md","summary":"Detached nose confirmed (side 28,836 + 475 px; voxels 108,678 + 2,056). Fixture unchanged; v2 proposal correctly awaits Ramsi per R11.7. The 0.40 to 0.38 pre-v1 change is honestly described."},
+{"severity":"note","file":"src/ui/fixtureCatalog.ts","summary":"Stepped tooltip names ('Steps with 2 views') differ from button labels ('Steps, 2 views'). Cosmetic."}
+]}

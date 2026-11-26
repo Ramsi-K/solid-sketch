@@ -39,6 +39,25 @@ Effect on the v1 reconstruction (front and side only, 64 x 64 x 64): the voxel r
 
 Evidence kept for v1: screenshots in `docs/kiro-workflows/reconstruction-core/task-6/screenshots/`.
 
-Proposed v2, for Ramsi to approve before any change: move the nose triangle so its back edge overlaps the face edge, for example `(0.17, 0.45), (0.04, 0.55), (0.20, 0.58)`. Per the revision rule, the v1 results above stay in this log next to the v2 results, the version number and hash change together, and the change is made only to fix the defect.
+Proposed v2 (as first written, before checking it): `(0.17, 0.45), (0.04, 0.55), (0.20, 0.58)`. **That example was wrong.** The face edge at nose height is at about x 0.19 (v 0.45) to 0.245 (v 0.58), so those back vertices would still have left a gap of roughly 0.03 to 0.045. It was caught before anything was committed, when the v2 coordinates were checked against the face edge and then against a connectivity test.
 
-What this does not claim: that v2 will look better. With only front and side silhouettes, the nose will still be as wide as the head at that height (the two-view ambiguity). That is the problem the rounded-section comparison (Checkpoint B and C) is meant to examine.
+## v2 (2026-11-27), approved by Ramsi
+Ramsi approved the correction: connect the nose triangle to the face by overlapping them, keep v1 and its evidence, and add no automatic gap-filling. The correction fixes the sample drawing, not the reconstruction algorithm.
+
+What changed: only the two back vertices of the nose wedge in the side mask, moved into the face.
+
+| | v1 | v2 |
+|---|---|---|
+| Nose wedge | `(0.12, 0.45), (0.04, 0.55), (0.16, 0.58)` | `(0.22, 0.45), (0.04, 0.55), (0.27, 0.58)` |
+| Front mask | unchanged | unchanged |
+| Hash (front then side) | `4bf5bfb0` | `4faaf036` |
+| Side mask pixels | 29,311 | 29,491 |
+| Side mask pieces (4-connected) | 2: 28,836 and 475 | 1: 29,491 |
+| Voxels at 64 x 64 x 64, front and side only | 110,734 | 111,904 |
+| Voxel pieces (6-connected) | 2: 108,678 and 2,056 | 1: 111,904 |
+| Size (width, height, depth) | 0.77, 1.00, 0.90 | 0.77, 1.00, 0.90 |
+
+The v2 hash was recorded from the first generation of the v2 masks, with no tuning. The only reason for the change is that a nose floating in front of the face does not match the description. Screenshots: v1 in `docs/kiro-workflows/reconstruction-core/task-6/screenshots/head-*.png`, v2 in `v2-head-*.png`. Both versions are in code (`headMasks(1)`, `headMasks(2)`) and tested.
+
+### What v2 does not fix, on purpose
+With front and side only, the nose is still as wide as the head at nose height: the side view gives its depth, the front view gives its width, and the strict hull combines them into a wide ledge across the face (visible in `v2-head-iso.png`). That is the two-view ambiguity, not a fixture defect. The voxel page keeps this limitation visible for the head, and it stays on the table for Checkpoints B and C.

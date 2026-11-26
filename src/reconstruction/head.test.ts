@@ -1,19 +1,32 @@
 import { describe, expect, it } from 'vitest';
 import {
   HEAD_FIXTURE_MASK_HASH,
+  HEAD_FIXTURE_MASK_HASHES,
   HEAD_FIXTURE_VERSION,
   hashMasks,
   headMasks,
 } from './fixtures';
+import { componentSizes } from './connectivity';
 import { tightFrame, countPixels } from './mask';
 import { reconstructHull, voxelIndex } from './hull';
 import { validateViews } from './views';
 
-describe('head fixture v1 is fixed (R11.6)', () => {
-  it('the generated masks match the recorded hash for this version', () => {
+describe('head fixture versions are fixed (R11.6)', () => {
+  it('the current version is 2 and its masks match the recorded hash', () => {
     const { front, side } = headMasks();
-    expect(HEAD_FIXTURE_VERSION).toBe(1);
+    expect(HEAD_FIXTURE_VERSION).toBe(2);
     expect(hashMasks([front, side])).toBe(HEAD_FIXTURE_MASK_HASH);
+    expect(HEAD_FIXTURE_MASK_HASH).toBe(HEAD_FIXTURE_MASK_HASHES[2]);
+  });
+
+  it('v1 is kept and still reproduces its recorded hash, which is different from v2', () => {
+    const v1 = headMasks(1);
+    expect(hashMasks([v1.front, v1.side])).toBe('4bf5bfb0');
+    expect(HEAD_FIXTURE_MASK_HASHES[1]).not.toBe(HEAD_FIXTURE_MASK_HASHES[2]);
+  });
+
+  it('the front mask is the same in both versions', () => {
+    expect(Array.from(headMasks(1).front.data)).toEqual(Array.from(headMasks(2).front.data));
   });
 
   it('the hash changes if even one pixel changes', () => {
@@ -21,6 +34,32 @@ describe('head fixture v1 is fixed (R11.6)', () => {
     const changed = { ...front, data: Uint8Array.from(front.data) };
     changed.data[0] = changed.data[0] === 1 ? 0 : 1;
     expect(hashMasks([changed, side])).not.toBe(HEAD_FIXTURE_MASK_HASH);
+  });
+});
+
+describe('the v1 nose defect and the v2 correction (fixture only, not the algorithm)', () => {
+  it('v1 side mask has a detached nose: two pieces, the small one is the nose', () => {
+    const s = headMasks(1).side;
+    const sizes = componentSizes(s.data, s.width, s.height, 1);
+    expect(sizes).toHaveLength(2);
+    expect(Math.min(...sizes)).toBeLessThan(1000);
+  });
+
+  it('v2 side mask is a single connected piece, so the nose is attached to the face', () => {
+    const s = headMasks(2).side;
+    expect(componentSizes(s.data, s.width, s.height, 1)).toHaveLength(1);
+  });
+
+  it('the reconstruction is not changed to fix this: v1 still gives two pieces, v2 gives one', () => {
+    const dims = { nx: 48, ny: 48, nz: 48 };
+    const pieces = (version: 1 | 2) => {
+      const m = headMasks(version);
+      const views = validateViews({ front: m.front, side: { camera: 'left', mask: m.side } });
+      const r = reconstructHull(views, { dims });
+      return componentSizes(r.occupancy, dims.nx, dims.ny, dims.nz).length;
+    };
+    expect(pieces(1)).toBe(2);
+    expect(pieces(2)).toBe(1);
   });
 });
 

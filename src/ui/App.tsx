@@ -94,6 +94,7 @@ export function App() {
               {n}
             </p>
           ))}
+          {fixture.limitation && <p className="warn">{fixture.limitation}</p>}
           {r.warnings.map((w) => (
             <p key={w} className="warn">
               {w}

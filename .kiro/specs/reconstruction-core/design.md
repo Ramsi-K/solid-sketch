@@ -101,6 +101,8 @@ Named transformation tests (R6.3) each assert the exact difference from the form
 
 These numbers are the recorded v1 inputs of a fixed fixture, stored as data in `fixtures.ts` with `HEAD_FIXTURE_VERSION = 1`. A test renders the masks at 256×256 and compares a hash, so the masks cannot change silently. The head has no ground-truth occupancy. It is tested for closed mesh, finite coordinates, determinism, bounds and a nose that extends in +Z beyond the cranium.
 
+**Current version: v2.** v1's nose wedge floated in front of the face (a defect in the fixture, found by looking at the voxel page). v2 moves only the wedge's two back vertices into the face: nose `(0.22, 0.45), (0.04, 0.55), (0.27, 0.58)`. The front shapes are unchanged. v1 is kept in code and in the log. The change fixes the drawing, not the reconstruction: no automatic gap-filling is added. With front and side only, the nose is still as wide as the head at that height (the two-view ambiguity), and the page says so.
+
 **Revision rule (R11.7).** The fixture changes only to correct a defect in the fixture (for example, a mask that does not match this description). It is never changed to make an algorithm look better. Every revision gets an entry in `docs/fixtures/head-fixture-log.md` (date, what changed, why, previous-version results kept next to the new ones), and the version number and hash are bumped together.
 
 Nose, ear and chin detail come from only the side profile and the front width at the same heights, so they come out boxy in the strict hull. Eye sockets, nostrils and mouth are not recovered, and the page says so (R11.3).

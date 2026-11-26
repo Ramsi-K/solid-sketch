@@ -17,6 +17,11 @@ describe('fixture catalog for the voxel page', () => {
     expect(loadFixture('stepped-3').result.count).toBe(218);
   });
 
+  it('the head keeps its wide-nose limitation visible; the other examples do not need one', () => {
+    expect(loadFixture('head').limitation).toMatch(/nose is as wide as the head/);
+    expect(loadFixture('cube').limitation).toBeUndefined();
+  });
+
   it('the head uses front and side only, and is two-view with the ambiguity note', () => {
     const head = loadFixture('head');
     expect(head.result.viewsUsed).toEqual(['front', 'side']);

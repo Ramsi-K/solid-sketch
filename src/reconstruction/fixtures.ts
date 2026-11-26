@@ -57,11 +57,13 @@ export const STEPPED_COUNT_THREE_VIEW = 218;
 // Shapes are fractions of a 256 x 256 image; v is measured from the top. The expected inputs are
 // recorded here as data. Do not edit them to make an algorithm look better: see
 // docs/fixtures/head-fixture-log.md for the revision rule and history.
+// v1 is kept so before-and-after comparisons stay possible. v2 is the current version.
 // ---------------------------------------------------------------------------------------------
-export const HEAD_FIXTURE_VERSION = 1;
+export const HEAD_FIXTURE_VERSION = 2;
 export const HEAD_IMAGE_SIZE = 256;
 
-export const HEAD_FRONT_SHAPES_V1: readonly Shape[] = [
+/** Front shapes, the same in v1 and v2. */
+export const HEAD_FRONT_SHAPES: readonly Shape[] = [
   ellipse(0.5, 0.38, 0.3, 0.34), // head
   ellipse(0.5, 0.62, 0.2, 0.22), // jaw
   rect(0.42, 0.78, 0.58, 0.95), // neck
@@ -69,20 +71,33 @@ export const HEAD_FRONT_SHAPES_V1: readonly Shape[] = [
   ellipse(0.81, 0.42, 0.04, 0.08), // right ear (image right)
 ];
 
-/** Canonical left-side view, camera at +X: the face (+Z) is on the image left. */
-export const HEAD_SIDE_SHAPES_V1: readonly Shape[] = [
+const HEAD_SIDE_COMMON: readonly Shape[] = [
   ellipse(0.52, 0.38, 0.34, 0.34), // cranium
   ellipse(0.42, 0.62, 0.18, 0.18), // jaw
-  polygon([[0.12, 0.45], [0.04, 0.55], [0.16, 0.58]]), // nose wedge
   ellipse(0.24, 0.74, 0.08, 0.06), // chin bump
   rect(0.44, 0.78, 0.66, 0.95), // neck
 ];
 
-export function headMasks(): { front: Mask; side: Mask } {
+/** v1 side shapes (canonical left-side view, camera at +X: the face (+Z) is on the image left). */
+export const HEAD_SIDE_SHAPES_V1: readonly Shape[] = [
+  ...HEAD_SIDE_COMMON,
+  polygon([[0.12, 0.45], [0.04, 0.55], [0.16, 0.58]]), // nose wedge: floats in front of the face (defect)
+];
+
+/** v2 side shapes: the nose wedge's back edge now sits inside the face, so the nose is attached. */
+export const HEAD_SIDE_SHAPES_V2: readonly Shape[] = [
+  ...HEAD_SIDE_COMMON,
+  polygon([[0.22, 0.45], [0.04, 0.55], [0.27, 0.58]]), // nose wedge overlapping the face edge
+];
+
+export type HeadVersion = 1 | 2;
+
+export function headMasks(version: HeadVersion = HEAD_FIXTURE_VERSION as HeadVersion): { front: Mask; side: Mask } {
   const n = HEAD_IMAGE_SIZE;
+  const side = version === 1 ? HEAD_SIDE_SHAPES_V1 : HEAD_SIDE_SHAPES_V2;
   return {
-    front: renderShapes(n, n, scaleShapes(HEAD_FRONT_SHAPES_V1, n, n)),
-    side: renderShapes(n, n, scaleShapes(HEAD_SIDE_SHAPES_V1, n, n)),
+    front: renderShapes(n, n, scaleShapes(HEAD_FRONT_SHAPES, n, n)),
+    side: renderShapes(n, n, scaleShapes(side, n, n)),
   };
 }
 
@@ -98,5 +113,9 @@ export function hashMasks(masks: readonly Mask[]): string {
   return h.toString(16).padStart(8, '0');
 }
 
-/** Hash of the front mask followed by the side mask for the current HEAD_FIXTURE_VERSION. */
-export const HEAD_FIXTURE_MASK_HASH = '4bf5bfb0';
+/** Hash of the front mask followed by the side mask, per version. */
+export const HEAD_FIXTURE_MASK_HASHES: Record<HeadVersion, string> = {
+  1: '4bf5bfb0',
+  2: '4faaf036',
+};
+export const HEAD_FIXTURE_MASK_HASH = HEAD_FIXTURE_MASK_HASHES[HEAD_FIXTURE_VERSION as HeadVersion];
