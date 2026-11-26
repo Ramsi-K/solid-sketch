@@ -33,3 +33,21 @@ Worst real case under the cap, a 58^3 checkerboard: 1,170,672 triangles, 0.667 v
 
 ## Checks run
 - `npm test`: 11 files, 161 tests. `npm run typecheck`, `npm run build` (emits only `index.html` and `compare.html`), `npm run check:deps`, `npm run spike:extraction`, `npm run measure:limits`.
+
+## After the review (commits `5ba4267`, `16f3789`)
+Verdict: **approved**, by a separate reviewer agent, run after the commits. No blockers, 4 minor findings, 2 notes.
+
+What the reviewer reproduced and added:
+- An independent face-by-face checker in scratch: the mesh's triangles map to exactly the expected quads of lattice-corner positions, with correct orientation.
+- 4,000 random grids: 0 not watertight, 0 non-manifold without a pinched edge. **6,000 random hulls built from front and side (and top) silhouettes through `reconstructHull`: 0 non-manifold.** So the self-touch case does not appear to arise from real silhouette input, which fits the fixtures having no pinched edges at any resolution tried (8 to 256).
+- Mutations (a) to (h): all caught except (g) (`edgeReport` with `unbalanced` forced to 0).
+- Warm timings: 52 ms at 128^3; 256^3 median 1.3 s with a 386 to 1,703 ms spread from garbage collection. My 161 ms at 128^3 was from the cold spike run.
+
+Follow-up (small, made after the review; covered by the Task 10 review):
+1. Minor: the `mesh.ts` header and a design section 10 bullet still said every edge is in exactly two triangles "for any occupancy". Reworded: always watertight with the exact volume, manifold except in the self-touch case.
+2. Minor: `buildMesh` did not validate `size`. It now rejects a zero, negative or non-finite width, height or depth by name (new test).
+3. Minor: mutation (g) survived because no test fed `edgeReport` a broken mesh. Added three negative controls (one triangle removed, one triangle flipped, an edge in four triangles). I re-ran the mutation myself: it now fails two tests.
+4. Minor: `spike.md` now says the speed comparison favours A because A was optimised twice and B and C are naive prototypes, that there is no peak-memory column, and that screenshots are for the head at 64^3 only.
+5. Notes left as they are: "non-manifold edges never outnumber pinched edges" is close to a tautology (the useful test is "no pinched edge implies manifold", which stays); `peakRssMB` in the measurements file is process-wide, so only the directly computed buffer sizes support the memory claim.
+
+Checks after the follow-up: `npm test` (165), `npm run typecheck`.

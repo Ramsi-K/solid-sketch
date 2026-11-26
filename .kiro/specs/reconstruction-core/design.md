@@ -168,7 +168,7 @@ Criteria: closed on the three fixtures including volume-boundary contact, triang
 
 **Difficult configurations under option A** (R8.4). Voxel connectivity is 6-neighbour (face adjacent). Voxels that share only an edge or a corner are separate solids that touch.
 
-- Each vertex position gets one vertex per group of incident faces that are connected around it through shared edges (a "fan"). Where two solids touch at an edge or a corner, that position has two fans, so there are two vertices at the same position. Every edge then belongs to exactly two triangles.
+- Each vertex position gets one vertex per group of incident faces that are connected around it through shared edges (a "fan"). Where two solids touch at an edge or a corner, that position has two fans, so there are two vertices at the same position. This keeps every edge in exactly two triangles except in the self-touch case described below.
 - Edge-touch test: two voxels sharing one edge gives 16 vertices and 24 triangles, closed.
 - Corner-touch test: two voxels sharing one corner gives 16 vertices and 24 triangles, closed.
 - Thin features: a one-voxel-thick plate is kept; both sides are separate faces, closed. No automatic removal.

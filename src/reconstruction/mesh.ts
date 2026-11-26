@@ -5,14 +5,17 @@
  *   voxel or from the outside of the grid. Winding is counter-clockwise seen from outside.
  * - Voxels are 6-connected solids. Voxels that touch only along an edge or at a corner are separate
  *   solids that touch: where they meet, the shared position gets one vertex per group of incident
- *   faces that are connected around it through shared edges. Every edge then belongs to exactly two
- *   triangles, so the mesh is closed and consistently oriented for any occupancy.
+ *   faces that are connected around it through shared edges.
+ * - Always watertight and consistently oriented, with the exact voxel volume. Manifold (every edge in
+ *   exactly two triangles) unless the shape touches itself along an edge whose two diagonal cells are
+ *   joined elsewhere ("self-touch", design section 10); that edge then has four triangles.
  * - Deterministic: the same occupancy gives byte-identical arrays.
  * - The triangle cap is checked before any mesh buffer is allocated (R7.4).
  */
 import type { Dims, Size } from './convention';
 import { LIMITS, assertTriangleCount, countExposedFaces, type Limits } from './limits';
 import { validateDims } from './validate';
+import { assertPositiveFinite } from './errors';
 
 export interface Mesh {
   /** x, y, z per vertex. */
@@ -124,6 +127,9 @@ export function buildMesh(occupancy: Uint8Array, dimsIn: Dims, size: Size, optio
   if (occupancy.length !== nx * ny * nz) {
     throw new RangeError(`occupancy has ${occupancy.length} values but the grid has ${nx * ny * nz} cells.`);
   }
+  assertPositiveFinite(size.W, 'width');
+  assertPositiveFinite(size.H, 'height');
+  assertPositiveFinite(size.D, 'depth');
   const faces = countExposedFaces(occupancy, dims);
   if (faces === 0) return EMPTY_MESH;
   const triangleCount = assertTriangleCount(2 * faces, options.limits ?? LIMITS); // before any buffer

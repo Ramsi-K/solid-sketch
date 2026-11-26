@@ -101,6 +101,46 @@ describe('hand-built shapes (R8.1, R8.3, R8.4)', () => {
   });
 });
 
+describe('edgeReport catches broken meshes (negative controls)', () => {
+  it('a cube with one triangle removed is not watertight', () => {
+    const m = mesh(3, [[1, 1, 1]]);
+    const broken = { indices: m.indices.slice(0, m.indices.length - 3), vertexCount: m.vertexCount };
+    const r = edgeReport(broken);
+    expect(r.watertight).toBe(false);
+    expect(r.manifold).toBe(false);
+  });
+
+  it('a cube with one triangle flipped is not watertight', () => {
+    const m = mesh(3, [[1, 1, 1]]);
+    const flipped = Uint32Array.from(m.indices);
+    [flipped[1], flipped[2]] = [flipped[2]!, flipped[1]!];
+    const r = edgeReport({ indices: flipped, vertexCount: m.vertexCount });
+    expect(r.watertight).toBe(false);
+  });
+
+  it('a duplicated triangle pair (an edge in four triangles) is watertight but not manifold', () => {
+    const m = mesh(3, [[1, 1, 1]]);
+    const doubled = new Uint32Array(m.indices.length + 6);
+    doubled.set(m.indices);
+    doubled.set(m.indices.slice(0, 3), m.indices.length);
+    // The same triangle reversed balances the directed edges again.
+    doubled.set([m.indices[0]!, m.indices[2]!, m.indices[1]!], m.indices.length + 3);
+    const r = edgeReport({ indices: doubled, vertexCount: m.vertexCount });
+    expect(r.watertight).toBe(true);
+    expect(r.manifold).toBe(false);
+  });
+});
+
+describe('size validation', () => {
+  it('rejects a zero, negative or non-finite size by name', () => {
+    const occ = grid(2, [[0, 0, 0]]);
+    const dims = { nx: 2, ny: 2, nz: 2 };
+    expect(() => buildMesh(occ, dims, { W: 0, H: 1, D: 1 })).toThrow(/width/);
+    expect(() => buildMesh(occ, dims, { W: 1, H: -1, D: 1 })).toThrow(/height/);
+    expect(() => buildMesh(occ, dims, { W: 1, H: 1, D: NaN })).toThrow(/depth/);
+  });
+});
+
 describe('fan table (corner patterns)', () => {
   it('empty and full corners need no vertex; one cell needs one; face neighbours need one', () => {
     expect(fanCountForPattern(0b00000000)).toBe(0);

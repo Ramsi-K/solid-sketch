@@ -36,6 +36,7 @@ Every method was watertight (no holes) and deterministic in every case.
 ## Decision: option A
 1. **Exact.** Volume ratio 1 and exact bounds in every case. The mesh is the strict hull, nothing more or less, which keeps preview, export and the Blender check easy to verify.
 2. **Fastest.** Head at 128^3: 161 ms (B 8.0 s, C 1.4 s). At 256^3, about 0.55 to 0.63 s.
+   - Caveat (from the review): A was optimised twice during this task, and B and C are naive prototypes, so the speed gap overstates the difference between the methods. The decision does not rest on speed alone: exactness and the terracing result hold either way. The spike has no peak-memory column; the buffer sizes in design section 9 are computed directly. Screenshots are for the head at 64^3 only.
 3. **Fewest triangles** (tied with C), and the worst real case is 0.667 vertices per triangle.
 4. **Manifold on every fixture.** The one exception is documented below.
 

@@ -2,6 +2,16 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 9 mesh extraction spike and the mesher
+
+- **Spike** (`docs/kiro-workflows/reconstruction-core/task-9/spike.md`): three ways to surface the same voxels. A, culled voxel faces; B, marching tetrahedra (a stand-in for marching cubes); C, surface nets. On the head at 128^3, A was exact (volume ratio 1) with 156,544 triangles; B took 3.5 times the triangles; C pulled small parts in by half a voxel. **The main finding came from the screenshots: on yes/no voxel data all three are terraced.** B and C only cut or bevel the steps. Smoothness has to come from a smoothing pass or a distance field (Spec 4), not from picking an extractor. Option A was chosen.
+- **The mesher** (`src/reconstruction/mesh.ts`, 30 tests): one quad per exposed face, with a 256-entry table that decides how many vertices each lattice corner needs so voxels that only touch at an edge or corner stay separate solids. Always watertight with the exact volume. The triangle cap is now checked before any mesh buffer exists, and a spy test proves a rejected request allocates nothing.
+- **A claim I had to take back.** I wrote "closed for any occupancy", and a random search failed 60 of 300 grids. Shrinking a failing case found a ring that touches itself along one edge: still watertight, but that edge has four triangles. It is now a documented limit. The reviewer then built 6,000 random hulls from real silhouettes and found none, and no fixture has it at any resolution.
+- More mistakes: the first mesher took 2.8 s at 128^3 (rewritten to about 50 to 160 ms); during the rewrite I swapped the winding tables, which turned every face inside out, and the outward-winding property test caught it at once; a profiling run "measured" 5 s at 256^3, which was my test hitting Vitest's timeout; and a patch script failed halfway while my chained command still committed, so the design updates went into a second commit.
+- The review found four more small things: the stale "any occupancy" wording, no check on the mesh size input, a checker (`edgeReport`) that no test ever fed a broken mesh (a mutation that disabled it survived; three negative controls now catch it), and a speed comparison that flattered A because only A had been optimised. All fixed or noted.
+- Memory with the real mesher: the worst case under the cap is 0.667 vertices per triangle (22 MB at 1,170,672 triangles), far below the 3 per triangle I budgeted, so the OBJ text will dominate (task 10).
+- Records: `docs/kiro-workflows/reconstruction-core/task-9/`. Used: Playwright MCP (spike screenshots), fast-check, the separate reviewer agent. The shell-leak guard fired again (31 shells); I ran the cleanup myself as agreed.
+
 ## 2026-11-27: Task 8 size limits, and a measurement that broke my own budget
 
 - Task 8 (`src/reconstruction/limits.ts`, 15 tests, 135 in total): the resolution cap is 256^3 (16,777,216 voxels) and the hull checks it before allocating anything. A 256^3 checkerboard would need 100,663,296 triangles; an exposed-face counter finds that in about 60 to 100 ms without allocating, so it can be rejected before any mesh buffer exists. Errors state the limit and the request.
