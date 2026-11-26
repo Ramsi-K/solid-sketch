@@ -2,6 +2,14 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 2 convention module, and the shell-leak guard fired for real
+
+- Task 2 (`src/reconstruction/convention.ts`, 10 tests in `convention.test.ts`): axes, voxel centers and the front, canonical left-side and top view mappings. Pixel indices use integer arithmetic, `floor(((2a + 1) * extent) / (2n))`, so cell centers on a pixel boundary never depend on float rounding.
+- The separate reviewer agent approved it (`docs/kiro-workflows/reconstruction-core/task-2/review.md`). It re-derived pixels by hand, swept the formula for n and extent from 1 to 40 with no out-of-range pixel, and ran mutation checks that the tests caught.
+- Review finding that changed the spec: requirement R2 said a pixel's footprint is "exactly one ray". With a voxel grid finer than the frame it is a rectangle of voxels times the full depth ray. I corrected R2 and the design table. My first fix attempt used a `sed` pattern that silently did not match, so the wording stayed wrong for one more commit. I only noticed because I re-read the line afterwards.
+- The `shell-leak-guard` hook (`.kiro/hooks/shell-leak-warning.json`) blocked a command for real: 28 of 32 Git Bash shells were open after the reviewer runs. The documented cleanup (`scratch/guard-pause`, `npm run reap-shells`) closed 30 shells (58 processes) and brought the count to 2. Evidence: `scratch/reap-shells.log` (local only). Ramsi has asked me to run that cleanup myself in future.
+- Not fired yet: `devlog-after-task` (I write entries by hand because I run tasks directly), `test-on-save`.
+
 ## 2026-11-27: Task 1 scaffold, and a process correction
 
 - Spec 1 task 1 (`.kiro/specs/reconstruction-core/tasks.md`): Vite 8.3.8, React 19.3.1, TypeScript 7.0.2, three 0.187.0, Vitest 5.1.2 and fast-check 4.11.0 installed and working together on the first try. Typecheck, test, build and `npm run check:deps` pass.
