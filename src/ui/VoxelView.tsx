@@ -20,7 +20,28 @@ const DIRECTIONS: Record<CameraPreset, readonly [number, number, number]> = {
   iso: [0.65, 0.5, 0.85],
 };
 
-export function VoxelView({ result, request }: { result: HullResult; request: CameraRequest }) {
+/** A camera pose, shared between linked views. */
+export interface Pose {
+  readonly position: readonly [number, number, number];
+  readonly target: readonly [number, number, number];
+}
+
+export function VoxelView({
+  result,
+  request,
+  pose,
+  onPose,
+}: {
+  result: HullResult;
+  request: CameraRequest;
+  /** When given, the camera follows this pose (used to link two views). */
+  pose?: Pose | null;
+  /** Called when the user moves this camera. */
+  onPose?: (pose: Pose) => void;
+}) {
+  const onPoseRef = useRef(onPose);
+  onPoseRef.current = onPose;
+  const applyingRef = useRef(false);
   const hostRef = useRef<HTMLDivElement>(null);
   const stateRef = useRef<{
     renderer: THREE.WebGLRenderer;
@@ -48,6 +69,14 @@ export function VoxelView({ result, request }: { result: HullResult; request: Ca
     controls.enableDamping = false;
     const group = new THREE.Group();
     scene.add(group);
+    const onChange = () => {
+      if (applyingRef.current) return;
+      onPoseRef.current?.({
+        position: camera.position.toArray() as [number, number, number],
+        target: controls.target.toArray() as [number, number, number],
+      });
+    };
+    controls.addEventListener('change', onChange);
 
     const resize = () => {
       const w = host.clientWidth;
@@ -72,6 +101,7 @@ export function VoxelView({ result, request }: { result: HullResult; request: Ca
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
+      controls.removeEventListener('change', onChange);
       controls.dispose();
       clearGroup(group);
       renderer.dispose();
@@ -138,6 +168,22 @@ export function VoxelView({ result, request }: { result: HullResult; request: Ca
     const s = stateRef.current;
     if (s) applyPreset(s, request.preset);
   }, [request]);
+
+  // Follow a shared pose, without echoing it back.
+  useEffect(() => {
+    const s = stateRef.current;
+    if (!s || !pose) return;
+    const same =
+      s.camera.position.distanceToSquared(new THREE.Vector3(...pose.position)) < 1e-12 &&
+      s.controls.target.distanceToSquared(new THREE.Vector3(...pose.target)) < 1e-12;
+    if (same) return;
+    applyingRef.current = true;
+    s.camera.position.set(...pose.position);
+    s.controls.target.set(...pose.target);
+    s.camera.lookAt(...pose.target);
+    s.controls.update();
+    applyingRef.current = false;
+  }, [pose]);
 
   return <div className="voxel-host" ref={hostRef} data-testid="voxel-view" />;
 }

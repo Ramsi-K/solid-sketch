@@ -24,6 +24,9 @@ export function App() {
           A diagnostic view for checking axes, mirroring and basic shape. It draws blocks, so it is not
           the final look.
         </p>
+        <a className="btn link-btn" href="compare.html" title="Compare: see the strict hull next to an assumed round section.">
+          Compare strict hull and assumed round section
+        </a>
       </header>
 
       <section className="row" aria-label="Choose an example">

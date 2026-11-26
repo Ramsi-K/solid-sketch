@@ -45,3 +45,15 @@ h2 { font-size: 24px; margin: 0 0 6px; }
 .facts dt { font-weight: 700; } .facts dd { margin: 0; }
 .note { background: #eef2ff; border-left: 6px solid var(--accent); padding: 8px 12px; margin: 10px 0; }
 .warn { background: #fff4d6; border-left: 6px solid #b7791f; padding: 8px 12px; margin: 10px 0; }
+
+.link-btn { text-decoration: none; display: inline-flex; margin-top: 4px; }
+.compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 960px) { .compare-grid { grid-template-columns: 1fr; } }
+.panel h2 { margin-bottom: 2px; }
+.panel .tag { margin: 0 0 8px; font-size: 17px; }
+.panel.assumed .voxel-host { border-color: #b7791f; border-style: dashed; }
+.panel.assumed h2 { color: #8a5a10; }
+.slider-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 14px 0; }
+.slider-row input[type='range'] { width: 320px; height: 40px; accent-color: #b7791f; }
+.slider-row label { font-weight: 700; }
+.facts-inline { margin: 6px 0 0; font-size: 17px; }

@@ -1,6 +1,6 @@
 import { reconstructHull, type HullResult } from '../reconstruction/hull';
 import { cubeMasks, headMasks, steppedMasks } from '../reconstruction/fixtures';
-import { validateViews } from '../reconstruction/views';
+import { validateViews, type ValidatedViews } from '../reconstruction/views';
 import type { Dims } from '../reconstruction/convention';
 import type { Mask } from '../reconstruction/mask';
 
@@ -14,6 +14,8 @@ export interface LoadedFixture {
   readonly limitation?: string;
   readonly masks: { readonly front: Mask; readonly side: Mask; readonly top?: Mask };
   readonly result: HullResult;
+  readonly views: ValidatedViews;
+  readonly dims: Dims;
 }
 
 export const FIXTURES: ReadonlyArray<{ id: FixtureId; label: string; tip: string }> = [
@@ -41,6 +43,8 @@ export function loadFixture(id: FixtureId): LoadedFixture {
           'The side view gives its depth and the front view gives its width, so the two combine into a wide ledge across the face.',
         masks: m,
         result: reconstructHull(views, { dims: HEAD_DIMS }),
+        views,
+        dims: HEAD_DIMS,
       };
     }
     case 'stepped-2':
@@ -60,6 +64,8 @@ export function loadFixture(id: FixtureId): LoadedFixture {
           : 'A staircase with an L-shaped side step. Front and side only.',
         masks: three ? m : { front: m.front, side: m.side },
         result: reconstructHull(views, { dims: SMALL_DIMS }),
+        views,
+        dims: SMALL_DIMS,
       };
     }
     case 'cube': {
@@ -71,6 +77,8 @@ export function loadFixture(id: FixtureId): LoadedFixture {
         description: 'Three full squares make a solid block.',
         masks: m,
         result: reconstructHull(views, { dims: SMALL_DIMS }),
+        views,
+        dims: SMALL_DIMS,
       };
     }
   }
