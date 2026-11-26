@@ -47,3 +47,9 @@ Follow-up work (this commit):
 ## Checks run
 - `npm test`: 8 files, 106 tests passed. `npm run typecheck`, `npm run build`, `npm run check:deps` pass.
 - Browser: v2 head from the left and iso views (screenshots `v2-head-left.png`, `v2-head-iso.png`).
+
+## After review round 2 (commit `41c26c5`)
+Verdict: **approved**, by a separate reviewer agent, run after the commit. No blockers; nothing from round 1 remains open. The reviewer rendered my first, wrong v2 example itself and confirmed it still leaves two pieces (side 28,836 + 652; voxels 109,118 + 2,878), and found no tuning in the v2 change.
+- Note taken: the log said the wrong example was "caught before anything was committed", but it was committed in the log as a proposal (`db325d2`). The log now says so.
+- Note taken: the wide-nose note was below the fold at 1400x900. It now sits directly under the description.
+- Both are small edits made after the review; the Task 7 review covers them.

@@ -1,0 +1,4 @@
+{"task":6,"round":2,"commit":"41c26c5","verdict":"approved","findings":[
+{"severity":"note","file":"docs/fixtures/head-fixture-log.md","summary":"'Caught before anything was committed' is true for the fixture, but the wrong first v2 example was in the committed db325d2 log as a proposal. The log now marks it wrong, so this is fine."},
+{"severity":"note","file":"src/ui/App.tsx","summary":"The wide-nose limitation note renders in the side panel below the two-view note, so it needs a small scroll at 1400x900. Visible and tested; not a blocker."}
+]}

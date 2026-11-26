@@ -39,7 +39,7 @@ Effect on the v1 reconstruction (front and side only, 64 x 64 x 64): the voxel r
 
 Evidence kept for v1: screenshots in `docs/kiro-workflows/reconstruction-core/task-6/screenshots/`.
 
-Proposed v2 (as first written, before checking it): `(0.17, 0.45), (0.04, 0.55), (0.20, 0.58)`. **That example was wrong.** The face edge at nose height is at about x 0.19 (v 0.45) to 0.245 (v 0.58), so those back vertices would still have left a gap of roughly 0.03 to 0.045. It was caught before anything was committed, when the v2 coordinates were checked against the face edge and then against a connectivity test.
+Proposed v2 (as first written, before checking it): `(0.17, 0.45), (0.04, 0.55), (0.20, 0.58)`. **That example was wrong.** The face edge at nose height is at about x 0.19 (v 0.45) to 0.245 (v 0.58), so those back vertices would still have left a gap of roughly 0.03 to 0.045. That wrong example was committed in the log as a proposal (commit `db325d2`). It was caught before any fixture code was changed, when the v2 coordinates were checked against the face edge and then against a connectivity test. The reviewer rendered it independently and confirmed it still leaves two pieces.
 
 ## v2 (2026-11-27), approved by Ramsi
 Ramsi approved the correction: connect the nose triangle to the face by overlapping them, keep v1 and its evidence, and add no automatic gap-filling. The correction fixes the sample drawing, not the reconstruction algorithm.

@@ -68,6 +68,7 @@ export function App() {
         <aside className="side">
           <h2>{fixture.label}</h2>
           <p>{fixture.description}</p>
+          {fixture.limitation && <p className="warn">{fixture.limitation}</p>}
           <div className="thumbs">
             <MaskThumb mask={fixture.masks.front} label="Front" note="Seen from +Z." />
             <MaskThumb mask={fixture.masks.side} label="Left side" note="Seen from +X. The face is on the left." />
@@ -94,7 +95,6 @@ export function App() {
               {n}
             </p>
           ))}
-          {fixture.limitation && <p className="warn">{fixture.limitation}</p>}
           {r.warnings.map((w) => (
             <p key={w} className="warn">
               {w}

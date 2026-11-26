@@ -2,6 +2,17 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 6 head fixture, voxel page, and a review that said no
+
+- Task 6: a fixed, versioned head fixture (front and side only), a hash test, and a voxel diagnostic page (`src/ui/`) with four fixtures, four camera presets, mask thumbnails and axis arrows. Checked in a real browser with the Playwright MCP: the head and the stepped fixture match their masks from the front, left side and top, and the axes are correct. Screenshots: `docs/kiro-workflows/reconstruction-core/task-6/screenshots/`.
+- **Looking found a real defect.** The nose wedge in my own side mask floated in front of the face. In 3D it became a separate 2,056-voxel slab next to a 108,678-voxel head. I did not change the fixture on my own; I recorded the finding, proposed a fix, and waited for Ramsi. She approved it as a fix to the drawing only, with no gap-filling in the algorithm.
+- **My proposed fix was wrong.** The example coordinates I wrote down would not have connected the nose (face edge at x 0.19 to 0.245, my back edge at 0.17 to 0.20). I caught it by calculating before editing, and the log says so, including that the wrong example had already been committed.
+- v2 moves only the nose wedge's two back vertices into the face. v1 stays in code and tests. Hashes `4bf5bfb0` (v1) and `4faaf036` (v2); the side mask goes from 2 pieces to 1 and the voxel result from 2 pieces to 1. The reviewer rendered my wrong example independently, confirmed it still left two pieces, and found no sign of tuning. Log: `docs/fixtures/head-fixture-log.md`.
+- **The first review said no.** The separate reviewer returned changes-requested: I had skipped screenshots of the Cube and the three-view steps, and admitted it in my own notes. I added them, fixed a WebGL disposal leak it found and a tooltip mismatch, then a second review approved. Records: `review-round-1.md` and `review-round-2.md` in `docs/kiro-workflows/reconstruction-core/task-6/`.
+- Other mistakes: a regex edit swallowed a test import and the suite would not load (restored); the axis arrows were first hidden inside the mesh (fixed).
+- The wide nose is still there: with front and side only, the nose is as wide as the head at that height. The page says so for the head. That is the problem for Checkpoints B and C.
+- Used: Playwright MCP (screenshots and clicking through the page), the separate reviewer agent twice, steering, hooks (shell guard, `.kiro` check). Unused: powers, Blender MCP (comes in task 13), Context7.
+
 ## 2026-11-27: Task 5 strict visual hull, cube and stepped fixtures
 
 - Task 5 (`src/reconstruction/hull.ts`, `fixtures.ts`, 24 new tests, 85 in total): a voxel is kept if and only if every supplied view marks its projected center inside. Front plus side reports `two-view` with an informational ambiguity note and no error; adding a top view makes it `three-view`.
