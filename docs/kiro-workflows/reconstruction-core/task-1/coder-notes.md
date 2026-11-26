@@ -17,3 +17,8 @@ Run by the orchestrator session directly (no workflow launched), at Ramsi's requ
 
 ## Version fallback
 Not needed. TypeScript 7 and Vite 8 worked together on the first try.
+
+## After the review
+- Verdict: approved, no blocking findings (`review.md`, `review.json`). The commit was made before the review ran, which broke the agreed order. The review was run afterwards by a separate reviewer agent.
+- Minor note taken: `vite.config.ts` now uses `import.meta.dirname` instead of `__dirname`. The change is covered by the Task 2 review.
+- Note taken: the `test-on-save` hook script finds Vitest (`tools/run-tests-on-save.mjs` checks `node_modules/vitest`), which is true after install.

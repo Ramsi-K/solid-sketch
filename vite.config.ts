@@ -8,8 +8,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        compare: resolve(__dirname, 'compare.html'),
+        main: resolve(import.meta.dirname, 'index.html'),
+        compare: resolve(import.meta.dirname, 'compare.html'),
       },
     },
   },

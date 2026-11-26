@@ -2,6 +2,14 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 1 scaffold, and a process correction
+
+- Spec 1 task 1 (`.kiro/specs/reconstruction-core/tasks.md`): Vite 8.3.8, React 19.3.1, TypeScript 7.0.2, three 0.187.0, Vitest 5.1.2 and fast-check 4.11.0 installed and working together on the first try. Typecheck, test, build and `npm run check:deps` pass.
+- `tools/check-deps.mjs` keeps AI and network client libraries out of the app (R1). The reviewer proved it fails with `openai` and `axios` added to a copy of `package.json`.
+- Correction: I committed the task before a reviewer ran, which broke the agreed order of implement, notes, commit, separate review, verdict. The separate reviewer agent (`wf-code-reviewer`) reviewed commit `fa0442f` afterwards and approved it. Records: `docs/kiro-workflows/reconstruction-core/task-1/`.
+- From task 2 on, each task gets its own review before the next one starts.
+- Used so far: spec files, steering, hooks (not yet fired automatically), one reviewer workflow. Unused: powers, custom agents.
+
 ## 2026-11-27: Hooks and guard scripts
 
 - Four hooks now live in `.kiro/hooks/`, adapted from the first project's versions:
