@@ -11,6 +11,7 @@ import { LIMITS, PEAK_BUDGET_BYTES, assertTriangleBudget, countExposedFaces, Lim
 import { validateMask } from '../src/reconstruction/mask';
 import { validateViews } from '../src/reconstruction/views';
 import { headMasks } from '../src/reconstruction/fixtures';
+import { buildMesh } from '../src/reconstruction/mesh';
 
 const MB = 1024 * 1024;
 const mem = () => {
@@ -84,6 +85,33 @@ it('measure limits', () => {
       }
     });
     out.checkerboard256 = { buildMs: build.ms, rejectMs: check.ms, message, ...mem() };
+  }
+
+  // 3b. Real mesher (task 9). The worst real case for culled faces with fan vertices is a checkerboard:
+  //     every filled voxel is its own cube (8 vertices, 12 triangles). The largest one under the cap is
+  //     58^3 (6 * 58^3 = 1,170,672 triangles). Also the head at 256^3.
+  {
+    const rows: unknown[] = [];
+    const n = 58;
+    const occ = new Uint8Array(n ** 3);
+    for (let k = 0; k < n; k++) for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) occ[(j * n + k) * n + i] = (i + j + k) % 2 === 0 ? 1 : 0;
+    const before = mem();
+    const t = timed(() => buildMesh(occ, { nx: n, ny: n, nz: n }, { W: 1, H: 1, D: 1 }));
+    rows.push({
+      case: 'checkerboard 58^3 (worst real case under the cap)', ms: t.ms,
+      vertices: t.value.vertexCount, triangles: t.value.triangleCount,
+      verticesPerTriangle: +(t.value.vertexCount / t.value.triangleCount).toFixed(3),
+      meshMB: +((t.value.positions.byteLength + t.value.indices.byteLength) / MB).toFixed(1),
+      before, after: mem(),
+    });
+    const hv = reconstructHull(headViews, { dims: { nx: 256, ny: 256, nz: 256 } });
+    const th = timed(() => buildMesh(hv.occupancy, hv.dims, hv.size));
+    rows.push({
+      case: 'head v2 256^3', ms: th.ms, vertices: th.value.vertexCount, triangles: th.value.triangleCount,
+      verticesPerTriangle: +(th.value.vertexCount / th.value.triangleCount).toFixed(3),
+      meshMB: +((th.value.positions.byteLength + th.value.indices.byteLength) / MB).toFixed(1), after: mem(),
+    });
+    out.realMesher = rows;
   }
 
   // 4. Synthetic worst case at the triangle cap: unwelded upper bound of vertices (3 per triangle),

@@ -87,9 +87,8 @@ export function triangleCountFor(occupancy: Uint8Array, dims: Dims): number {
   return 2 * countExposedFaces(occupancy, dims);
 }
 
-/** Throws before any mesh buffer is allocated if the mesh would exceed the triangle cap. */
-export function assertTriangleBudget(occupancy: Uint8Array, dims: Dims, limits: Limits = LIMITS): number {
-  const requested = triangleCountFor(occupancy, dims);
+/** Throws if a triangle count is above the cap. Use when the count is already known. */
+export function assertTriangleCount(requested: number, limits: Limits = LIMITS): number {
   if (requested > limits.maxTriangles) {
     throw new LimitError(
       'triangle-cap',
@@ -100,4 +99,9 @@ export function assertTriangleBudget(occupancy: Uint8Array, dims: Dims, limits: 
     );
   }
   return requested;
+}
+
+/** Throws before any mesh buffer is allocated if the mesh would exceed the triangle cap. */
+export function assertTriangleBudget(occupancy: Uint8Array, dims: Dims, limits: Limits = LIMITS): number {
+  return assertTriangleCount(triangleCountFor(occupancy, dims), limits);
 }

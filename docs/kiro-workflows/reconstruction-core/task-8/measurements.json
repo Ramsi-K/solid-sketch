@@ -1,5 +1,5 @@
 {
-  "when": "2026-11-26T10:15:25.134Z",
+  "when": "2026-11-26T10:47:39.864Z",
   "machine": {
     "platform": "win32",
     "node": "v22.14.0",
@@ -12,136 +12,172 @@
     "peakBudgetMB": 512
   },
   "baseline": {
-    "rssMB": 56.2,
-    "arrayBuffersMB": 0.8,
-    "heapUsedMB": 11.6,
-    "peakRssMB": 56.2
+    "rssMB": 58,
+    "arrayBuffersMB": 0,
+    "heapUsedMB": 9.5,
+    "peakRssMB": 59.1
   },
   "fullBox": [
     {
       "n": 64,
       "voxels": 262144,
-      "hullMs": 14.5,
+      "hullMs": 9.5,
       "occupancyMB": 0.3,
       "faces": 24576,
       "triangles": 49152,
-      "countFacesMs": 9.1,
-      "rssMB": 56.7,
-      "arrayBuffersMB": 1,
-      "heapUsedMB": 11.7,
-      "peakRssMB": 57.3
+      "countFacesMs": 6.6,
+      "rssMB": 59.4,
+      "arrayBuffersMB": 0.3,
+      "heapUsedMB": 9.6,
+      "peakRssMB": 61.7
     },
     {
       "n": 128,
       "voxels": 2097152,
-      "hullMs": 40.3,
+      "hullMs": 26,
       "occupancyMB": 2,
       "faces": 98304,
       "triangles": 196608,
-      "countFacesMs": 19.6,
-      "rssMB": 58.8,
-      "arrayBuffersMB": 3,
-      "heapUsedMB": 11.7,
-      "peakRssMB": 59.8
+      "countFacesMs": 12.1,
+      "rssMB": 59.2,
+      "arrayBuffersMB": 2.3,
+      "heapUsedMB": 9.7,
+      "peakRssMB": 61.7
     },
     {
       "n": 192,
       "voxels": 7077888,
-      "hullMs": 135.8,
+      "hullMs": 85.8,
       "occupancyMB": 6.8,
       "faces": 221184,
       "triangles": 442368,
-      "countFacesMs": 55.6,
-      "rssMB": 65.5,
-      "arrayBuffersMB": 9.8,
-      "heapUsedMB": 11.8,
-      "peakRssMB": 66.2
+      "countFacesMs": 37.1,
+      "rssMB": 66,
+      "arrayBuffersMB": 9,
+      "heapUsedMB": 9.7,
+      "peakRssMB": 66.5
     },
     {
       "n": 256,
       "voxels": 16777216,
-      "hullMs": 296.1,
+      "hullMs": 187.3,
       "occupancyMB": 16,
       "faces": 393216,
       "triangles": 786432,
-      "countFacesMs": 123.4,
-      "rssMB": 81.5,
-      "arrayBuffersMB": 25.8,
-      "heapUsedMB": 11.8,
-      "peakRssMB": 81.5
+      "countFacesMs": 69.9,
+      "rssMB": 82,
+      "arrayBuffersMB": 25,
+      "heapUsedMB": 9.8,
+      "peakRssMB": 82
     }
   ],
   "head": [
     {
       "n": 64,
-      "hullMs": 13.7,
+      "hullMs": 7.6,
       "voxels": 111904,
       "strictTriangles": 38120,
       "strictUnderCap": true,
-      "sectionMs": 29.1,
+      "sectionMs": 15.6,
       "sectionVoxels": 88140,
       "sectionTriangles": 34496,
       "sectionUnderCap": true,
-      "rssMB": 86.2,
-      "arrayBuffersMB": 26.2,
-      "heapUsedMB": 12.6,
-      "peakRssMB": 89.3
+      "rssMB": 76.5,
+      "arrayBuffersMB": 17.1,
+      "heapUsedMB": 10.8,
+      "peakRssMB": 84.1
     },
     {
       "n": 128,
-      "hullMs": 30.2,
+      "hullMs": 17,
       "voxels": 894054,
       "strictTriangles": 156544,
       "strictUnderCap": true,
-      "sectionMs": 104.4,
+      "sectionMs": 51.6,
       "sectionVoxels": 702678,
       "sectionTriangles": 146936,
       "sectionUnderCap": true,
-      "rssMB": 92,
-      "arrayBuffersMB": 32.2,
-      "heapUsedMB": 10.2,
-      "peakRssMB": 93.3
+      "rssMB": 82.2,
+      "arrayBuffersMB": 23.1,
+      "heapUsedMB": 12.3,
+      "peakRssMB": 84.1
     },
     {
       "n": 192,
-      "hullMs": 78.2,
+      "hullMs": 41.5,
       "voxels": 3008520,
       "strictTriangles": 352460,
       "strictUnderCap": true,
-      "sectionMs": 187.9,
+      "sectionMs": 100.6,
       "sectionVoxels": 2364236,
       "sectionTriangles": 332780,
       "sectionUnderCap": true,
-      "rssMB": 110.2,
-      "arrayBuffersMB": 52.4,
-      "heapUsedMB": 11,
-      "peakRssMB": 110.2
+      "rssMB": 100.4,
+      "arrayBuffersMB": 43.4,
+      "heapUsedMB": 13.2,
+      "peakRssMB": 100.4
     },
     {
       "n": 256,
-      "hullMs": 180.3,
+      "hullMs": 102.1,
       "voxels": 7135058,
       "strictTriangles": 628560,
       "strictUnderCap": true,
-      "sectionMs": 430.5,
+      "sectionMs": 321.2,
       "sectionVoxels": 5605690,
       "sectionTriangles": 596248,
       "sectionUnderCap": true,
-      "rssMB": 110,
+      "rssMB": 109,
       "arrayBuffersMB": 55,
-      "heapUsedMB": 10.7,
-      "peakRssMB": 126.4
+      "heapUsedMB": 10.5,
+      "peakRssMB": 116.7
     }
   ],
   "checkerboard256": {
-    "buildMs": 49.8,
-    "rejectMs": 107.4,
+    "buildMs": 43,
+    "rejectMs": 88.3,
     "message": "This shape would need 100,663,296 triangles. The limit is 1,200,000. Lower the resolution or simplify the silhouettes.",
     "rssMB": 127.7,
     "arrayBuffersMB": 71,
-    "heapUsedMB": 10.7,
-    "peakRssMB": 128.6
+    "heapUsedMB": 10.5,
+    "peakRssMB": 128.3
   },
+  "realMesher": [
+    {
+      "case": "checkerboard 58^3 (worst real case under the cap)",
+      "ms": 65.8,
+      "vertices": 780448,
+      "triangles": 1170672,
+      "verticesPerTriangle": 0.667,
+      "meshMB": 22.3,
+      "before": {
+        "rssMB": 127.5,
+        "arrayBuffersMB": 71.2,
+        "heapUsedMB": 10.5,
+        "peakRssMB": 128.3
+      },
+      "after": {
+        "rssMB": 100.4,
+        "arrayBuffersMB": 38.8,
+        "heapUsedMB": 9.7,
+        "peakRssMB": 128.6
+      }
+    },
+    {
+      "case": "head v2 256^3",
+      "ms": 628.9,
+      "vertices": 314282,
+      "triangles": 628560,
+      "verticesPerTriangle": 0.5,
+      "meshMB": 10.8,
+      "after": {
+        "rssMB": 128.6,
+        "arrayBuffersMB": 66.7,
+        "heapUsedMB": 9.9,
+        "peakRssMB": 128.6
+      }
+    }
+  ],
   "syntheticAtTriangleCap": {
     "note": "Synthetic buffers of worst-case size. Real mesh and OBJ code is measured again in tasks 9 and 10.",
     "triangles": 1200000,
@@ -149,32 +185,32 @@
     "positionsMB": 41.2,
     "indicesMB": 13.7,
     "objTextMB": 133.4,
-    "totalMs": 3928,
+    "totalMs": 5711,
     "beforeBuffers": {
-      "rssMB": 127.7,
-      "arrayBuffersMB": 71,
-      "heapUsedMB": 10.7,
+      "rssMB": 128.6,
+      "arrayBuffersMB": 66.7,
+      "heapUsedMB": 9.9,
       "peakRssMB": 128.6
     },
     "afterBuffers": {
-      "rssMB": 133.3,
-      "arrayBuffersMB": 71.2,
-      "heapUsedMB": 12.6,
-      "peakRssMB": 133.3
+      "rssMB": 166.4,
+      "arrayBuffersMB": 104.3,
+      "heapUsedMB": 9.9,
+      "peakRssMB": 166.4
     },
     "afterObj": {
-      "rssMB": 486.1,
+      "rssMB": 489.9,
       "arrayBuffersMB": 55.1,
-      "heapUsedMB": 351,
-      "peakRssMB": 486.1
+      "heapUsedMB": 354.3,
+      "peakRssMB": 489.9
     },
-    "peakIncreaseOverBaselineMB": 429.9,
+    "peakIncreaseOverBaselineMB": 430.8,
     "withinBudget": true
   },
   "final": {
-    "rssMB": 486.1,
+    "rssMB": 489.9,
     "arrayBuffersMB": 55.1,
-    "heapUsedMB": 351,
-    "peakRssMB": 486.1
+    "heapUsedMB": 354.3,
+    "peakRssMB": 489.9
   }
 }

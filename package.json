@@ -14,7 +14,8 @@
     "check:kiro": "node tools/check-kiro-not-ignored.mjs",
     "check:deps": "node tools/check-deps.mjs",
     "reap-shells": "node tools/reap-shells.mjs --clean",
-    "measure:limits": "vitest run --config tools/vitest.measure.config.ts"
+    "measure:limits": "vitest run --config tools/vitest.measure.config.ts",
+    "spike:extraction": "vitest run --config tools/vitest.spike.config.ts tools/extraction-spike.test.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

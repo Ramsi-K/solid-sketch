@@ -1,0 +1,705 @@
+{
+  "when": "2026-11-26T10:49:10.947Z",
+  "node": "v22.14.0",
+  "triangleCap": 1200000,
+  "methods": [
+    {
+      "id": "A",
+      "name": "culled voxel faces + fan vertices"
+    },
+    {
+      "id": "B",
+      "name": "marching tetrahedra (stand-in for marching cubes)"
+    },
+    {
+      "id": "C",
+      "name": "naive surface nets"
+    }
+  ],
+  "results": [
+    {
+      "case": "cube 8^3",
+      "voxels": 512,
+      "pinchedEdges": 0,
+      "methods": {
+        "A": {
+          "vertices": 386,
+          "triangles": 768,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 1,
+          "boundsMin": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "medianMs": 0.5,
+          "meshMB": 0.01,
+          "arrayBufferDeltaMB": 0.1,
+          "deterministic": true
+        },
+        "B": {
+          "vertices": 1442,
+          "triangles": 2880,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9888,
+          "boundsMin": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "medianMs": 6,
+          "meshMB": 0.05,
+          "arrayBufferDeltaMB": -0.3,
+          "deterministic": true
+        },
+        "C": {
+          "vertices": 386,
+          "triangles": 768,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9568,
+          "boundsMin": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "medianMs": 2.2,
+          "meshMB": 0.01,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        }
+      }
+    },
+    {
+      "case": "stepped 8^3, three views",
+      "voxels": 218,
+      "pinchedEdges": 0,
+      "methods": {
+        "A": {
+          "vertices": 282,
+          "triangles": 560,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 1,
+          "boundsMin": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "medianMs": 0.1,
+          "meshMB": 0.01,
+          "arrayBufferDeltaMB": 0.1,
+          "deterministic": true
+        },
+        "B": {
+          "vertices": 880,
+          "triangles": 1756,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9767,
+          "boundsMin": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "medianMs": 4.6,
+          "meshMB": 0.03,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        },
+        "C": {
+          "vertices": 282,
+          "triangles": 560,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9151,
+          "boundsMin": [
+            -0.469,
+            -0.5,
+            -0.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.469,
+            0.5
+          ],
+          "medianMs": 1.8,
+          "meshMB": 0.01,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        }
+      }
+    },
+    {
+      "case": "head v2 64^3",
+      "voxels": 111904,
+      "pinchedEdges": 0,
+      "methods": {
+        "A": {
+          "vertices": 19062,
+          "triangles": 38120,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 1,
+          "boundsMin": [
+            -0.386,
+            -0.5,
+            -0.448
+          ],
+          "boundsMax": [
+            0.386,
+            0.5,
+            0.434
+          ],
+          "medianMs": 7.9,
+          "meshMB": 0.65,
+          "arrayBufferDeltaMB": 1.3,
+          "deterministic": true
+        },
+        "B": {
+          "vertices": 66624,
+          "triangles": 133244,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9996,
+          "boundsMin": [
+            -0.386,
+            -0.5,
+            -0.448
+          ],
+          "boundsMax": [
+            0.386,
+            0.5,
+            0.434
+          ],
+          "medianMs": 407.8,
+          "meshMB": 2.29,
+          "arrayBufferDeltaMB": 2.9,
+          "deterministic": true
+        },
+        "C": {
+          "vertices": 19062,
+          "triangles": 38120,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9985,
+          "boundsMin": [
+            -0.386,
+            -0.5,
+            -0.448
+          ],
+          "boundsMax": [
+            0.386,
+            0.5,
+            0.431
+          ],
+          "medianMs": 210.6,
+          "meshMB": 0.65,
+          "arrayBufferDeltaMB": 10.2,
+          "deterministic": true
+        }
+      }
+    },
+    {
+      "case": "head v2 96^3",
+      "voxels": 376752,
+      "pinchedEdges": 0,
+      "methods": {
+        "A": {
+          "vertices": 43302,
+          "triangles": 86600,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 1,
+          "boundsMin": [
+            -0.386,
+            -0.5,
+            -0.448
+          ],
+          "boundsMax": [
+            0.386,
+            0.5,
+            0.439
+          ],
+          "medianMs": 75.7,
+          "meshMB": 1.49,
+          "arrayBufferDeltaMB": 2.3,
+          "deterministic": true
+        },
+        "B": {
+          "vertices": 151570,
+          "triangles": 303136,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9998,
+          "boundsMin": [
+            -0.386,
+            -0.5,
+            -0.448
+          ],
+          "boundsMax": [
+            0.386,
+            0.5,
+            0.439
+          ],
+          "medianMs": 3669.7,
+          "meshMB": 5.2,
+          "arrayBufferDeltaMB": -6.7,
+          "deterministic": true
+        },
+        "C": {
+          "vertices": 43302,
+          "triangles": 86600,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9993,
+          "boundsMin": [
+            -0.386,
+            -0.5,
+            -0.448
+          ],
+          "boundsMax": [
+            0.386,
+            0.5,
+            0.437
+          ],
+          "medianMs": 842.9,
+          "meshMB": 1.49,
+          "arrayBufferDeltaMB": 19.9,
+          "deterministic": true
+        }
+      }
+    },
+    {
+      "case": "head v2 128^3",
+      "voxels": 894054,
+      "pinchedEdges": 0,
+      "methods": {
+        "A": {
+          "vertices": 78274,
+          "triangles": 156544,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 1,
+          "boundsMin": [
+            -0.386,
+            -0.5,
+            -0.448
+          ],
+          "boundsMax": [
+            0.386,
+            0.5,
+            0.448
+          ],
+          "medianMs": 161.3,
+          "meshMB": 2.69,
+          "arrayBufferDeltaMB": 3.9,
+          "deterministic": true
+        },
+        "B": {
+          "vertices": 274018,
+          "triangles": 548032,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9999,
+          "boundsMin": [
+            -0.386,
+            -0.5,
+            -0.448
+          ],
+          "boundsMax": [
+            0.386,
+            0.5,
+            0.448
+          ],
+          "medianMs": 7998.8,
+          "meshMB": 9.41,
+          "arrayBufferDeltaMB": -12.7,
+          "deterministic": true
+        },
+        "C": {
+          "vertices": 78274,
+          "triangles": 156544,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9996,
+          "boundsMin": [
+            -0.386,
+            -0.5,
+            -0.448
+          ],
+          "boundsMax": [
+            0.386,
+            0.5,
+            0.447
+          ],
+          "medianMs": 1414.2,
+          "meshMB": 2.69,
+          "arrayBufferDeltaMB": 1.5,
+          "deterministic": true
+        }
+      }
+    },
+    {
+      "case": "edge-touch pair 3^3",
+      "voxels": 2,
+      "pinchedEdges": 1,
+      "methods": {
+        "A": {
+          "vertices": 16,
+          "triangles": 24,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 1,
+          "boundsMin": [
+            -1.5,
+            -1.5,
+            -1.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.5,
+            -0.5
+          ],
+          "medianMs": 0.1,
+          "meshMB": 0,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        },
+        "B": {
+          "vertices": 26,
+          "triangles": 48,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.5833,
+          "boundsMin": [
+            -1.5,
+            -1.5,
+            -1.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.5,
+            -0.5
+          ],
+          "medianMs": 1.6,
+          "meshMB": 0,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        },
+        "C": {
+          "vertices": 14,
+          "triangles": 24,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": false,
+          "duplicateDirectedEdges": 2,
+          "volumeRatio": 0.0741,
+          "boundsMin": [
+            -1.167,
+            -1.167,
+            -1.167
+          ],
+          "boundsMax": [
+            0.167,
+            0.167,
+            -0.833
+          ],
+          "medianMs": 0.1,
+          "meshMB": 0,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        }
+      }
+    },
+    {
+      "case": "corner-touch pair 3^3",
+      "voxels": 2,
+      "pinchedEdges": 0,
+      "methods": {
+        "A": {
+          "vertices": 16,
+          "triangles": 24,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 1,
+          "boundsMin": [
+            -1.5,
+            -1.5,
+            -1.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "medianMs": 0.1,
+          "meshMB": 0,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        },
+        "B": {
+          "vertices": 26,
+          "triangles": 48,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.625,
+          "boundsMin": [
+            -1.5,
+            -1.5,
+            -1.5
+          ],
+          "boundsMax": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "medianMs": 0.5,
+          "meshMB": 0,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        },
+        "C": {
+          "vertices": 15,
+          "triangles": 24,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.0741,
+          "boundsMin": [
+            -1.167,
+            -1.167,
+            -1.167
+          ],
+          "boundsMax": [
+            0.167,
+            0.167,
+            0.167
+          ],
+          "medianMs": 0.1,
+          "meshMB": 0,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        }
+      }
+    },
+    {
+      "case": "self-touch ring 3^3",
+      "voxels": 8,
+      "pinchedEdges": 1,
+      "methods": {
+        "A": {
+          "vertices": 32,
+          "triangles": 64,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": false,
+          "duplicateDirectedEdges": 2,
+          "volumeRatio": 1,
+          "boundsMin": [
+            -1.5,
+            -0.5,
+            -0.5
+          ],
+          "boundsMax": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "medianMs": 0.1,
+          "meshMB": 0,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        },
+        "B": {
+          "vertices": 88,
+          "triangles": 176,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.7917,
+          "boundsMin": [
+            -1.5,
+            -0.5,
+            -0.5
+          ],
+          "boundsMax": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "medianMs": 1,
+          "meshMB": 0,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        },
+        "C": {
+          "vertices": 32,
+          "triangles": 64,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": false,
+          "duplicateDirectedEdges": 2,
+          "volumeRatio": 0.3729,
+          "boundsMin": [
+            -1.3,
+            -0.3,
+            -0.3
+          ],
+          "boundsMax": [
+            1.3,
+            1.3,
+            1.3
+          ],
+          "medianMs": 0.1,
+          "meshMB": 0,
+          "arrayBufferDeltaMB": 0,
+          "deterministic": true
+        }
+      }
+    },
+    {
+      "case": "noise 20^3 density 0.45",
+      "voxels": 3605,
+      "pinchedEdges": 2712,
+      "methods": {
+        "A": {
+          "vertices": 12244,
+          "triangles": 24736,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": false,
+          "duplicateDirectedEdges": 94,
+          "volumeRatio": 1,
+          "boundsMin": [
+            -10,
+            -10,
+            -10
+          ],
+          "boundsMax": [
+            10,
+            10,
+            10
+          ],
+          "medianMs": 3.5,
+          "meshMB": 0.42,
+          "arrayBufferDeltaMB": -20.9,
+          "deterministic": true
+        },
+        "B": {
+          "vertices": 29492,
+          "triangles": 62116,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": true,
+          "duplicateDirectedEdges": 0,
+          "volumeRatio": 0.9445,
+          "boundsMin": [
+            -10,
+            -10,
+            -10
+          ],
+          "boundsMax": [
+            10,
+            10,
+            10
+          ],
+          "medianMs": 131.8,
+          "meshMB": 1.05,
+          "arrayBufferDeltaMB": 2.5,
+          "deterministic": true
+        },
+        "C": {
+          "vertices": 8874,
+          "triangles": 24736,
+          "underTriangleCap": true,
+          "watertight": true,
+          "manifold": false,
+          "duplicateDirectedEdges": 5424,
+          "volumeRatio": 0.8478,
+          "boundsMin": [
+            -10,
+            -10,
+            -10
+          ],
+          "boundsMax": [
+            10,
+            10,
+            10
+          ],
+          "medianMs": 12,
+          "meshMB": 0.38,
+          "arrayBufferDeltaMB": 2.5,
+          "deterministic": true
+        }
+      }
+    }
+  ]
+}
