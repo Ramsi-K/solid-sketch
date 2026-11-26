@@ -25,13 +25,17 @@ export const FIXTURES: ReadonlyArray<{ id: FixtureId; label: string; tip: string
   { id: 'cube', label: 'Cube', tip: 'Cube: a plain block from three full squares.' },
 ];
 
-/** Resolution used by this diagnostic page. Cubes are drawn, so it is kept small. */
-const HEAD_DIMS: Dims = { nx: 64, ny: 64, nz: 64 };
+/** Grid sizes the pages offer for the head. The stepped fixture and the cube are fixed at 8. */
+export const HEAD_RESOLUTIONS = [64, 96, 128] as const;
+export type HeadResolution = (typeof HEAD_RESOLUTIONS)[number];
+
 const SMALL_DIMS: Dims = { nx: 8, ny: 8, nz: 8 };
 
-export function loadFixture(id: FixtureId): LoadedFixture {
+export function loadFixture(id: FixtureId, headResolution: HeadResolution = 64): LoadedFixture {
   switch (id) {
     case 'head': {
+      const n = headResolution;
+      const dims: Dims = { nx: n, ny: n, nz: n };
       const m = headMasks();
       const views = validateViews({ front: m.front, side: { camera: 'left', mask: m.side } });
       return {
@@ -42,9 +46,9 @@ export function loadFixture(id: FixtureId): LoadedFixture {
           'Known limit with front and side only: the nose is as wide as the head at nose height. ' +
           'The side view gives its depth and the front view gives its width, so the two combine into a wide ledge across the face.',
         masks: m,
-        result: reconstructHull(views, { dims: HEAD_DIMS }),
+        result: reconstructHull(views, { dims }),
         views,
-        dims: HEAD_DIMS,
+        dims,
       };
     }
     case 'stepped-2':
