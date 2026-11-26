@@ -1,0 +1,5 @@
+{"task":10,"commit":"3e52cd4","verdict":"approved","findings":[
+{"severity":"minor","file":"src/export/obj.ts","summary":"Source sanitiser /[\\r\\n]+/ does not strip U+2028, U+2029, U+0085, \\v or \\f; a Unicode-aware reader could see injected commands. Not reachable today (source is an app label); fix before Task 12 puts a filename in it."},
+{"severity":"minor","file":"src/export/obj.test.ts","summary":"Mutation LINES_PER_PART=10 survives: the parts test checks only an upper bound, so chunk size is not pinned."},
+{"severity":"note","file":"docs/kiro-workflows/reconstruction-core/task-10/measurements.json","summary":"Measured with Node strings, not Blob; Blob adds about one more 47 MB copy in a browser, within budget. Blender import sentence unverified until Task 13."}
+]}

@@ -16,7 +16,7 @@ export interface ObjMeta {
 }
 
 /** Lines per chunk. Large enough to keep the part count small, small enough to keep each part short. */
-const LINES_PER_PART = 20_000;
+export const LINES_PER_PART = 20_000;
 
 /**
  * Fixed-point number with at most 6 decimals, no exponent, no trailing zeros, and no "-0".
@@ -37,13 +37,21 @@ export function formatNumber(x: number): string {
   return s === '-0' ? '0' : s;
 }
 
+/**
+ * Make text safe for one OBJ comment line: every line or paragraph separator (CR, LF, NEL, VT, FF,
+ * U+2028, U+2029) and every other control character becomes a space.
+ */
+export function sanitizeComment(text: string): string {
+  return text.replace(/[\u0000-\u001f\u007f-\u009f\u2028\u2029]+/g, ' ').trim();
+}
+
 export function objHeader(mesh: Mesh, meta: ObjMeta): string {
   const lines = [
     '# Solid Sketch OBJ export',
     '# Axes: +X right, +Y up, +Z toward the viewer (the front of the model faces +Z). Y-up.',
     `# Units: model units with no physical unit. Overall height = ${formatNumber(meta.height)}.`,
     '# Blender: File > Import > Wavefront (.obj) with Forward -Z and Up Y (the defaults) gives Z-up with the front facing -Y.',
-    ...(meta.source ? [`# Source: ${meta.source.replace(/[\r\n]+/g, ' ')}`] : []),
+    ...(meta.source ? [`# Source: ${sanitizeComment(meta.source)}`] : []),
     `# Vertices: ${mesh.vertexCount}. Triangles: ${mesh.triangleCount}.`,
     'o solid_sketch',
     's off',

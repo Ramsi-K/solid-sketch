@@ -29,3 +29,15 @@ Written by the orchestrator session. The independent review is `review.md` and `
 
 ## Checks run
 - `npx vitest run src/export`: 11 passed. `npm run typecheck`. `npm run measure:obj`.
+
+## After the review (commit `3e52cd4`)
+Verdict: **approved**, by a separate reviewer agent, run after the commit. No blockers, 2 minor findings, 1 note.
+
+What the reviewer reproduced: an **independent re-import with Three.js's own `OBJLoader`** in Node. Stepped fixture with three views: 560 triangles, every corner exact, bounds identical. Head v2 at 64^3: 19,062 vertices and 38,120 triangles, matching. Its own `npm run measure:obj` run: peak increase 163.2 MB (mine 162.6). The Task 9 follow-up was confirmed (the `edgeReport` mutation now fails; the size check and the header wording are right).
+
+Follow-up (small, made after the review; covered by the Task 11 review):
+1. Minor: the source sanitiser only removed CR and LF, so U+2028, U+2029, NEL, VT and FF passed into the `# Source:` comment, and a Unicode-aware reader could see an injected command. Not reachable today (the source is an app label), but Task 12 may put a file name there. New `sanitizeComment` replaces every control character and both Unicode separators with a space. A new test tries ten separators and splits the file on all of them.
+2. Minor: the mutation `LINES_PER_PART = 10` survived because the test checked only an upper bound. `LINES_PER_PART` is now exported and the test pins the number of parts exactly. I re-ran both mutations myself: each now fails a test.
+3. Note, not changed: the memory was measured with Node strings; in a browser, `new Blob(parts)` adds about one more copy of the text (about 47 MB at the worst case), still well inside the budget. The Blender import sentence in the header is checked in Task 13.
+
+Checks after the follow-up: `npx vitest run src/export` (12), `npm run typecheck`.

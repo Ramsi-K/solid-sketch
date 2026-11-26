@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
-import { formatNumber, objHeader, objParts, objText } from './obj';
+import { LINES_PER_PART, formatNumber, objHeader, objParts, objText, sanitizeComment } from './obj';
 import { parseObj } from './objParse';
 import { buildMesh, EMPTY_MESH, type Mesh } from '../reconstruction/mesh';
 import { meshBounds } from '../reconstruction/meshCheck';
@@ -64,6 +64,19 @@ describe('header (R9.1)', () => {
     const parsed = parseObj(text);
     expect(parsed.positions.length / 3).toBe(8);
     expect(parsed.faces.length).toBe(12);
+  });
+
+  it('the source line strips every kind of line break and control character', () => {
+    for (const sep of ['\r', '\n', '\r\n', '\u2028', '\u2029', '\u0085', '\v', '\f', '\u0000', '\t']) {
+      const text = objText(unitCube(), { height: 1, source: `evil${sep}v 9 9 9${sep}f 1 2 3` });
+      const sourceLine = text.split('\n').find((l) => l.startsWith('# Source:'))!;
+      expect(sourceLine).toBe('# Source: evil v 9 9 9 f 1 2 3');
+      // Split on every separator a Unicode-aware reader might use: still no injected command.
+      for (const line of text.split(/\r\n|[\n\r\u2028\u2029\u0085\v\f]/)) {
+        if (line.startsWith('v ') || line.startsWith('f ')) expect(line).not.toBe('v 9 9 9');
+      }
+    }
+    expect(sanitizeComment('  plain text  ')).toBe('plain text');
   });
 
   it('every header line before the object line is a comment', () => {
@@ -138,7 +151,13 @@ describe('parts and determinism', () => {
     const mesh = buildMesh(r.occupancy, r.dims, r.size);
     const parts = objParts(mesh, { height: 1 });
     expect(parts.length).toBeGreaterThan(2);
-    for (const p of parts.slice(1)) expect(p.split('\n').length - 1).toBeLessThanOrEqual(20_000);
+    expect(LINES_PER_PART).toBe(20_000);
+    const lineCounts = parts.slice(1).map((p) => p.split('\n').length - 1);
+    for (const n of lineCounts) expect(n).toBeLessThanOrEqual(LINES_PER_PART);
+    // Every part except the last of the vertex run and the last of the face run is full.
+    const full = lineCounts.filter((n) => n === LINES_PER_PART).length;
+    expect(full).toBeGreaterThanOrEqual(lineCounts.length - 2);
+    expect(parts.length).toBe(1 + Math.ceil(mesh.vertexCount / LINES_PER_PART) + Math.ceil(mesh.triangleCount / LINES_PER_PART));
     expect(parts.join('')).toBe(objText(mesh, { height: 1 }));
     expect(objText(mesh, { height: 1 })).toBe(objText(buildMesh(r.occupancy, r.dims, r.size), { height: 1 }));
   });

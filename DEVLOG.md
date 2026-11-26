@@ -2,6 +2,15 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 10 OBJ export
+
+- Task 10 (`src/export/obj.ts`, 12 tests): OBJ files with a header that states the axes (+X right, +Y up, +Z toward the viewer), the units, the overall height and the Blender import settings. The file is built as chunks of 20,000 lines for a direct `Blob` download, so the browser never holds one giant string. Numbers are fixed point with up to 6 decimals and no exponent.
+- Round trip with an independent reader (`src/export/objParse.ts`): 150 random meshes plus every fixture keep their counts, indices and bounds exactly, and positions within 6e-7. **The reviewer re-imported the files with Three.js's own OBJ loader and got an exact match**, so this does not rely on my own parser.
+- A test caught a real bug: JavaScript writes `1e+21` for huge numbers, which some OBJ readers reject. The writer now refuses coordinates of 10^15 or more.
+- **The real numbers retired a worry from task 8.** The worst case under the triangle cap writes 47 MB in 0.56 s; the head at 256^3 writes 22 MB in 0.24 s; the peak was 163 MB above baseline, 32% of the 512 MB budget. My synthetic estimate had been 430 MB, because it assumed 3 vertices per triangle and a joined string. The cap of 1,200,000 triangles stays, now with room to spare.
+- The review found two small gaps: the comment sanitiser let Unicode line separators (U+2028 and U+2029) through, and a test did not pin the chunk size. Both fixed; I re-ran both mutations myself and each now fails a test.
+- Records: `docs/kiro-workflows/reconstruction-core/task-10/`. The export button, the download and the stale-result rule are task 12; the real Blender import is task 13.
+
 ## 2026-11-27: Task 9 mesh extraction spike and the mesher
 
 - **Spike** (`docs/kiro-workflows/reconstruction-core/task-9/spike.md`): three ways to surface the same voxels. A, culled voxel faces; B, marching tetrahedra (a stand-in for marching cubes); C, surface nets. On the head at 128^3, A was exact (volume ratio 1) with 156,544 triangles; B took 3.5 times the triangles; C pulled small parts in by half a voxel. **The main finding came from the screenshots: on yes/no voxel data all three are terraced.** B and C only cut or bevel the steps. Smoothness has to come from a smoothing pass or a distance field (Spec 4), not from picking an extractor. Option A was chosen.
