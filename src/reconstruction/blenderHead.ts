@@ -14,6 +14,7 @@ export interface BlenderHeadData {
   readonly window: { readonly half: number; readonly zCenter: number };
   readonly front: { readonly rows: Runs; readonly pixels: number };
   readonly side: { readonly rows: Runs; readonly pixels: number };
+  readonly top: { readonly rows: Runs; readonly pixels: number };
   readonly groundTruth: { readonly columns: number; readonly rows: ReadonlyArray<ReadonlyArray<ReadonlyArray<readonly [number, number]>>> };
 }
 
@@ -52,13 +53,15 @@ export function downsample(mask: Mask, factor: number): Mask {
   return validateMask({ width: w, height: h, data: out });
 }
 
-/** Front and canonical left-side masks at the given image size (1024 or a divisor of it). */
-export function blenderHeadMasks(size = BLENDER_HEAD.imageSize): { front: Mask; side: Mask } {
+/** Front, canonical left-side and top masks at the given image size (1024 or a divisor of it). */
+export function blenderHeadMasks(size = BLENDER_HEAD.imageSize): { front: Mask; side: Mask; top: Mask } {
   const n = BLENDER_HEAD.imageSize;
   const front = fromRuns(BLENDER_HEAD.front.rows, n);
   const side = fromRuns(BLENDER_HEAD.side.rows, n);
-  if (size === n) return { front, side };
-  return { front: downsample(front, n / size), side: downsample(side, n / size) };
+  const top = fromRuns(BLENDER_HEAD.top.rows, n);
+  if (size === n) return { front, side, top };
+  const f = n / size;
+  return { front: downsample(front, f), side: downsample(side, f), top: downsample(top, f) };
 }
 
 /**

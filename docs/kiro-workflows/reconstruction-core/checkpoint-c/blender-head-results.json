@@ -1,304 +1,469 @@
 {
-  "when": "2026-11-26T11:45:35.044Z",
+  "when": "2026-11-26T11:53:59.970Z",
   "rows": [
     {
       "imagePx": 1024,
       "grid": 64,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 0,
-      "mostPiecesInOneRow": 1,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7089,
         "extraVoxelsPct": 41,
-        "missingVoxelsPct": 0
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8894,
         "extraVoxelsPct": 11.7,
-        "missingVoxelsPct": 0.7
+        "missingVoxelsPct": 0.7,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8408,
+        "extraVoxelsPct": 18.9,
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9269,
+        "extraVoxelsPct": 7.1,
+        "missingVoxelsPct": 0.7,
+        "pieces": 1
       }
     },
     {
       "imagePx": 1024,
       "grid": 96,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 1,
-      "mostPiecesInOneRow": 3,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7112,
         "extraVoxelsPct": 40.6,
-        "missingVoxelsPct": 0
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8937,
         "extraVoxelsPct": 11.2,
-        "missingVoxelsPct": 0.6
+        "missingVoxelsPct": 0.6,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8437,
+        "extraVoxelsPct": 18.5,
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9309,
+        "extraVoxelsPct": 6.7,
+        "missingVoxelsPct": 0.7,
+        "pieces": 1
       }
     },
     {
       "imagePx": 1024,
       "grid": 128,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 1,
-      "mostPiecesInOneRow": 3,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7123,
         "extraVoxelsPct": 40.3,
-        "missingVoxelsPct": 0.1
+        "missingVoxelsPct": 0.1,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8938,
         "extraVoxelsPct": 11,
-        "missingVoxelsPct": 0.8
+        "missingVoxelsPct": 0.8,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8452,
+        "extraVoxelsPct": 18.2,
+        "missingVoxelsPct": 0.1,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.931,
+        "extraVoxelsPct": 6.6,
+        "missingVoxelsPct": 0.8,
+        "pieces": 1
       }
     },
     {
       "imagePx": 512,
       "grid": 64,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 0,
-      "mostPiecesInOneRow": 1,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7086,
         "extraVoxelsPct": 41.1,
-        "missingVoxelsPct": 0
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8896,
         "extraVoxelsPct": 11.7,
-        "missingVoxelsPct": 0.7
+        "missingVoxelsPct": 0.7,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8407,
+        "extraVoxelsPct": 18.9,
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9268,
+        "extraVoxelsPct": 7.2,
+        "missingVoxelsPct": 0.7,
+        "pieces": 1
       }
     },
     {
       "imagePx": 512,
       "grid": 96,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 1,
-      "mostPiecesInOneRow": 3,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7099,
         "extraVoxelsPct": 40.9,
-        "missingVoxelsPct": 0
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8928,
         "extraVoxelsPct": 11.3,
-        "missingVoxelsPct": 0.6
+        "missingVoxelsPct": 0.6,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8419,
+        "extraVoxelsPct": 18.8,
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9298,
+        "extraVoxelsPct": 6.9,
+        "missingVoxelsPct": 0.6,
+        "pieces": 1
       }
     },
     {
       "imagePx": 512,
       "grid": 128,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 1,
-      "mostPiecesInOneRow": 3,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7107,
         "extraVoxelsPct": 40.6,
-        "missingVoxelsPct": 0
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8924,
         "extraVoxelsPct": 11.2,
-        "missingVoxelsPct": 0.7
+        "missingVoxelsPct": 0.7,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8443,
+        "extraVoxelsPct": 18.4,
+        "missingVoxelsPct": 0.1,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9302,
+        "extraVoxelsPct": 6.7,
+        "missingVoxelsPct": 0.8,
+        "pieces": 1
       }
     },
     {
       "imagePx": 256,
       "grid": 64,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 0,
-      "mostPiecesInOneRow": 1,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7123,
         "extraVoxelsPct": 40.4,
-        "missingVoxelsPct": 0
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8929,
         "extraVoxelsPct": 11.2,
-        "missingVoxelsPct": 0.7
+        "missingVoxelsPct": 0.7,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8426,
+        "extraVoxelsPct": 18.6,
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.929,
+        "extraVoxelsPct": 6.8,
+        "missingVoxelsPct": 0.8,
+        "pieces": 1
       }
     },
     {
       "imagePx": 256,
       "grid": 96,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 1,
-      "mostPiecesInOneRow": 3,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7106,
         "extraVoxelsPct": 40.7,
-        "missingVoxelsPct": 0
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8947,
         "extraVoxelsPct": 11.2,
-        "missingVoxelsPct": 0.5
+        "missingVoxelsPct": 0.5,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8414,
+        "extraVoxelsPct": 18.8,
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9313,
+        "extraVoxelsPct": 6.8,
+        "missingVoxelsPct": 0.5,
+        "pieces": 1
       }
     },
     {
       "imagePx": 256,
       "grid": 128,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 1,
-      "mostPiecesInOneRow": 3,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7097,
         "extraVoxelsPct": 40.9,
-        "missingVoxelsPct": 0
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8932,
         "extraVoxelsPct": 11.3,
-        "missingVoxelsPct": 0.6
+        "missingVoxelsPct": 0.6,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8395,
+        "extraVoxelsPct": 19.1,
+        "missingVoxelsPct": 0,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9294,
+        "extraVoxelsPct": 7,
+        "missingVoxelsPct": 0.6,
+        "pieces": 1
       }
     },
     {
       "imagePx": 128,
       "grid": 64,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 1,
-      "mostPiecesInOneRow": 3,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7132,
         "extraVoxelsPct": 40,
-        "missingVoxelsPct": 0.1
+        "missingVoxelsPct": 0.1,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8928,
         "extraVoxelsPct": 11,
-        "missingVoxelsPct": 0.9
+        "missingVoxelsPct": 0.9,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8433,
+        "extraVoxelsPct": 18.4,
+        "missingVoxelsPct": 0.2,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9279,
+        "extraVoxelsPct": 6.7,
+        "missingVoxelsPct": 1,
+        "pieces": 1
       }
     },
     {
       "imagePx": 128,
       "grid": 96,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 1,
-      "mostPiecesInOneRow": 3,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7157,
         "extraVoxelsPct": 39.6,
-        "missingVoxelsPct": 0.1
+        "missingVoxelsPct": 0.1,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8961,
         "extraVoxelsPct": 10.6,
-        "missingVoxelsPct": 0.9
+        "missingVoxelsPct": 0.9,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8504,
+        "extraVoxelsPct": 17.4,
+        "missingVoxelsPct": 0.2,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9341,
+        "extraVoxelsPct": 6,
+        "missingVoxelsPct": 1,
+        "pieces": 1
       }
     },
     {
       "imagePx": 128,
       "grid": 128,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 1,
-      "mostPiecesInOneRow": 3,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.709,
         "extraVoxelsPct": 40.9,
-        "missingVoxelsPct": 0.1
+        "missingVoxelsPct": 0.1,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8905,
         "extraVoxelsPct": 11.5,
-        "missingVoxelsPct": 0.8
+        "missingVoxelsPct": 0.8,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8394,
+        "extraVoxelsPct": 19,
+        "missingVoxelsPct": 0.1,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9265,
+        "extraVoxelsPct": 7.1,
+        "missingVoxelsPct": 0.8,
+        "pieces": 1
       }
     },
     {
       "imagePx": 64,
       "grid": 64,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 0,
-      "mostPiecesInOneRow": 1,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7069,
         "extraVoxelsPct": 41.1,
-        "missingVoxelsPct": 0.3
+        "missingVoxelsPct": 0.3,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8804,
         "extraVoxelsPct": 12.1,
-        "missingVoxelsPct": 1.3
+        "missingVoxelsPct": 1.3,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8276,
+        "extraVoxelsPct": 20.4,
+        "missingVoxelsPct": 0.4,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9078,
+        "extraVoxelsPct": 8.6,
+        "missingVoxelsPct": 1.4,
+        "pieces": 1
       }
     },
     {
       "imagePx": 64,
       "grid": 96,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 0,
-      "mostPiecesInOneRow": 1,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7117,
         "extraVoxelsPct": 39.9,
-        "missingVoxelsPct": 0.4
+        "missingVoxelsPct": 0.4,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8836,
         "extraVoxelsPct": 11.3,
-        "missingVoxelsPct": 1.6
+        "missingVoxelsPct": 1.6,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8366,
+        "extraVoxelsPct": 18.9,
+        "missingVoxelsPct": 0.6,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9139,
+        "extraVoxelsPct": 7.5,
+        "missingVoxelsPct": 1.8,
+        "pieces": 1
       }
     },
     {
       "imagePx": 64,
       "grid": 128,
-      "frontPieces": 1,
-      "sidePieces": 1,
       "frontRowsWithSeveralPieces": 0,
-      "mostPiecesInOneRow": 1,
-      "hullPieces": 1,
-      "sectionPieces": 1,
-      "hull": {
+      "twoHull": {
         "iou": 0.7082,
         "extraVoxelsPct": 40.8,
-        "missingVoxelsPct": 0.3
+        "missingVoxelsPct": 0.3,
+        "pieces": 1,
+        "warnings": 0
       },
-      "section": {
+      "twoSection": {
         "iou": 0.8827,
         "extraVoxelsPct": 11.7,
-        "missingVoxelsPct": 1.4
+        "missingVoxelsPct": 1.4,
+        "pieces": 1
+      },
+      "threeHull": {
+        "iou": 0.8303,
+        "extraVoxelsPct": 19.9,
+        "missingVoxelsPct": 0.5,
+        "pieces": 1,
+        "warnings": 0
+      },
+      "threeSection": {
+        "iou": 0.9109,
+        "extraVoxelsPct": 8.1,
+        "missingVoxelsPct": 1.5,
+        "pieces": 1
       }
     }
   ]

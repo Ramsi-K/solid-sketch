@@ -11,11 +11,13 @@ import { pixelAt, tightFrame } from '../src/reconstruction/mask';
 
 it('slice drawing', () => {
   const n = 128;
-  const { front, side } = blenderHeadMasks(1024);
+  const { front, side, top } = blenderHeadMasks(1024);
   const views = validateViews({ front, side: { camera: 'left', mask: side } });
+  const views3 = validateViews({ front, side: { camera: 'left', mask: side }, top });
   const dims = { nx: n, ny: n, nz: n };
   const hull = reconstructHull(views, { dims });
   const sec = reconstructSection(views, { dims, exponent: 2 });
+  const hull3 = reconstructHull(views3, { dims });
   const ff = tightFrame(front);
   const sf = tightFrame(side);
   // Find the height row j where the front view has the most pieces.
@@ -47,10 +49,11 @@ it('slice drawing', () => {
   const gap = 40;
   const panels: Array<[string, (i: number, k: number) => boolean, string]> = [
     ['True head (Blender model)', truth, '#4a7f5a'],
-    ['Strict hull', (i, k) => hull.occupancy[voxelIndex(i, j, k, dims)] === 1, '#3f7f96'],
-    ['Assumed round section, exponent 2', (i, k) => sec.occupancy[voxelIndex(i, j, k, dims)] === 1, '#b7791f'],
+    ['Strict hull, front + side', (i, k) => hull.occupancy[voxelIndex(i, j, k, dims)] === 1, '#3f7f96'],
+    ['Round section, front + side', (i, k) => sec.occupancy[voxelIndex(i, j, k, dims)] === 1, '#b7791f'],
+    ['Strict hull, front + side + top', (i, k) => hull3.occupancy[voxelIndex(i, j, k, dims)] === 1, '#6a4c93'],
   ];
-  const W = 3 * panel + 4 * gap;
+  const W = 4 * panel + 5 * gap;
   const H = panel + 170;
   let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Segoe UI, Arial" font-size="18">`;
   svg += `<rect width="${W}" height="${H}" fill="#f4f1ea"/>`;
@@ -86,7 +89,7 @@ it('slice drawing', () => {
   const ty = 70 + panel + 30;
   svg += `<text x="${gap}" y="${ty}">Red bars on top: the front view at this height (${bestRuns} pieces: ear, head, ear). Blue bar on the left: the side view at this height (one piece, the full depth of the head).</text>`;
   svg += `<text x="${gap}" y="${ty + 28}">Back of the head at the top of each square, face at the bottom. Width runs left to right.</text>`;
-  svg += `<text x="${gap}" y="${ty + 56}">The strict hull fills every cell under a red bar AND beside the blue bar. The round section draws one oval per red piece, each as deep as the blue bar.</text>`;
+  svg += `<text x="${gap}" y="${ty + 56}">Front + side fills every cell under a red bar AND beside the blue bar. Adding the top view also requires the cell to be inside the top silhouette.</text>`;
   svg += `</svg>`;
   writeFileSync('docs/kiro-workflows/reconstruction-core/checkpoint-c/slice.svg', svg);
   writeFileSync('docs/kiro-workflows/reconstruction-core/checkpoint-c/slice.json', JSON.stringify({ grid: n, row: j, frontPieces: bestRuns }) + '\n');

@@ -32,3 +32,22 @@ Findings:
 - One head, one set of shapes. Numbers for other drawings will differ.
 - The ground truth has a few thin streak errors where the ray-interval method misses at overlapping surfaces (visible as white lines inside the true slice in `slice.png`). They are a few columns out of 65,536 and shift the IoU only slightly, but they are not exact.
 - Nothing in the app was changed. The Blender head is not in the UI yet.
+
+## Round 2: front, side AND top (Ramsi's decision)
+The Blender script now also renders the top view (camera above, back of the head at the image top). Same model, same scale. The experiment runs every image size and grid with two views and with three.
+
+| Image px | Grid | Strict hull, 2 views: IoU / extra | Round section, 2 views | **Strict hull, 3 views** | Round section, 3 views |
+|---|---|---|---|---|---|
+| 1024 | 64 | 0.709 / 41% | 0.889 / 11.7% | **0.841 / 18.9%** | 0.927 / 7.1% |
+| 1024 | 128 | 0.712 / 40% | 0.894 / 11.0% | **0.845 / 18.2%** | 0.931 / 6.6% |
+| 256 | 128 | 0.710 / 41% | 0.893 / 11.3% | **0.840 / 19.1%** | 0.929 / 7.0% |
+| 64 | 128 | 0.708 / 41% | 0.883 / 11.7% | **0.830 / 19.9%** | 0.911 / 8.1% |
+
+(Full table: `blender-head-results.json`. Missing volume is under 1% everywhere except the 64 px images, 0.4 to 1.8%.)
+
+What it shows:
+1. **The top view more than halves the extra volume of the strict hull: 41% down to about 19%.** IoU goes from 0.71 to 0.84, at every image size and grid.
+2. **The ear blades shrink a lot but do not vanish** (`slice.png`, purple panel). The top view knows the ear's front-to-back extent, so the strip is now as deep as the ear, not as deep as the head. It cannot know that the ear is smaller at its lowest tip, so a short strip remains.
+3. **The head is no longer a rectangle from above but an octagon**: the top view cuts the corners. This is the known limit of three-view silhouettes: three views of a sphere give the shape where three cylinders cross, about 12% bigger than the sphere. Our 18 to 19% extra is in that range for an egg-shaped head with ears.
+4. **Rounding would still help**: round section with three views reaches 0.93 IoU and 7% extra. So "we won't need the rounding" is not confirmed by these numbers. It is a question of whether 19% extra (an octagon-ish skull) is acceptable for a base form that the artist refines in Blender.
+5. Image size still barely matters.

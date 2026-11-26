@@ -67,26 +67,24 @@ function againstTruth(occ: Uint8Array, dims: Dims, front: Mask, side: Mask) {
   };
 }
 
-it('Blender head: image size x grid size', () => {
+it('Blender head: image size x grid size, two views and three views', () => {
   const rows: Record<string, unknown>[] = [];
   for (const size of IMAGE_SIZES) {
-    const { front, side } = blenderHeadMasks(size);
-    const views = validateViews({ front, side: { camera: 'left', mask: side } });
-    const frontPieces = componentSizes(front.data, front.width, front.height, 1).length;
-    const sidePieces = componentSizes(side.data, side.width, side.height, 1).length;
+    const { front, side, top } = blenderHeadMasks(size);
+    const two = validateViews({ front, side: { camera: 'left', mask: side } });
+    const three = validateViews({ front, side: { camera: 'left', mask: side }, top });
     for (const n of GRIDS) {
       const dims = { nx: n, ny: n, nz: n };
-      const hull = reconstructHull(views, { dims });
-      const sec = reconstructSection(views, { dims, exponent: 2 });
       const gaps = rowsWithGaps(front, n);
-      rows.push({
-        imagePx: size, grid: n, frontPieces, sidePieces,
-        frontRowsWithSeveralPieces: gaps.rows, mostPiecesInOneRow: gaps.maxRuns,
-        hullPieces: componentSizes(hull.occupancy, n, n, n).length,
-        sectionPieces: componentSizes(sec.occupancy, n, n, n).length,
-        hull: againstTruth(hull.occupancy, dims, front, side),
-        section: againstTruth(sec.occupancy, dims, front, side),
-      });
+      const run = (views: typeof two, label: string) => {
+        const hull = reconstructHull(views, { dims });
+        const sec = reconstructSection(views, { dims, exponent: 2 });
+        return {
+          [label + 'Hull']: { ...againstTruth(hull.occupancy, dims, front, side), pieces: componentSizes(hull.occupancy, n, n, n).length, warnings: hull.warnings.length },
+          [label + 'Section']: { ...againstTruth(sec.occupancy, dims, front, side), pieces: componentSizes(sec.occupancy, n, n, n).length },
+        };
+      };
+      rows.push({ imagePx: size, grid: n, frontRowsWithSeveralPieces: gaps.rows, ...run(two, 'two'), ...run(three, 'three') });
     }
   }
   const dir = 'docs/kiro-workflows/reconstruction-core/checkpoint-c';

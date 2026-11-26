@@ -2,6 +2,13 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Front, side and top on the Blender head: the numbers
+
+- Added a top view to the Blender head (camera above, rendered by ray from the same model) and re-ran every image size and grid with three views. Records: `docs/kiro-workflows/reconstruction-core/checkpoint-c/README.md`, `slice.png`.
+- **The top view more than halves the extra volume of the strict hull: from about 41% to about 19%** (overlap with the true head 0.71 to 0.84), at every image size and grid. The ear blades shrink to strips as deep as the ear instead of the whole head; the skull from above becomes an octagon instead of a rectangle.
+- Ramsi expected the rounding would no longer be needed. The data says it would still help: round section with three views reaches 0.93 and 7% extra. Whether 19% extra is good enough for a base form is her call; reported plainly rather than rounded off to agree.
+- Hiccup: Blender's OBJ export said "No information to write" on the second run because the rebuilt scene's selection was empty. Replaced the export operator with a few lines that write the OBJ straight from the mesh data (7 objects, 40,714 vertices).
+
 ## 2026-11-27: Decision at Checkpoint C: use front, side and top
 
 - **Ramsi's decision:** this is a demo project, so do not make things harder than needed. Use **front, side and top** views and work from there. She expects the rounded-section experiment will not be needed once the top view constrains the shape.

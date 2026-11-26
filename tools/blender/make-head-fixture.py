@@ -8,9 +8,10 @@ What it does
 - Builds a simple head from overlapping primitives in a separate scene called "SolidSketchHead"
   (skull, jaw, chin, two ears sunk into the skull, neck, and a nose cone whose base sits inside the
   face). Only primitives and arithmetic: no AI generation, no downloaded assets.
-- Casts one orthographic ray per pixel to make two 1024 x 1024 silhouettes from the same model:
-  the front view (camera on the face side) and the canonical left-side view (camera at +X, face on
-  the image left). Both images cover the same square of the world, so they share one scale.
+- Casts one orthographic ray per pixel to make three 1024 x 1024 silhouettes from the same model:
+  the front view (camera on the face side), the canonical left-side view (camera at +X, face on the
+  image left) and the top view (camera above, back of the head at the image top). All three cover a
+  square of the same size, so they share one scale.
 - Casts rays through the model on a 256 x 256 raster of columns to record, for every column, the
   intervals that are inside the solid. That is the ground truth the reconstruction is measured against.
 - Writes src/reconstruction/fixtures-data/blender-head.json and exports the model as an OBJ.
@@ -94,21 +95,26 @@ EACH = [bvh_of([p]) for p in PARTS]
 
 # ---------------------------------------------------------------------------- silhouettes
 def silhouette(view):
-    """Rows top to bottom (z high to low). Front: columns -x to +x, ray along +Y from the face side.
-    Canonical left side (camera at +X): columns -y (face) to +y (back), ray along -X."""
+    """Front: rows z high to low, columns x from -half to +half, ray along +Y from the face side.
+    Canonical left side (camera at +X): rows z high to low, columns y from -half (face) to +half (back), ray along -X.
+    Top (camera above): rows y from +half (back of the head, app -Z) to -half (face, app +Z),
+    columns x from -half to +half, ray along -Z. This is the app's top view: image top is the back."""
     n = IMAGE_SIZE
     px = 2 * HALF / n
     runs = []
     count = 0
     for r in range(n):
         z = Z_CENTER + HALF - (r + 0.5) * px
+        ty = HALF - (r + 0.5) * px
         row, start = [], -1
         for c in range(n):
             h = -HALF + (c + 0.5) * px
             if view == 'front':
                 hit = ALL.ray_cast(Vector((h, -1.0, z)), Vector((0, 1, 0)), 2.0)[0] is not None
-            else:
+            elif view == 'side':
                 hit = ALL.ray_cast(Vector((1.0, h, z)), Vector((-1, 0, 0)), 2.0)[0] is not None
+            else:
+                hit = ALL.ray_cast(Vector((h, ty, 2.0)), Vector((0, 0, -1)), 4.0)[0] is not None
             if hit and start < 0:
                 start = c
             if not hit and start >= 0:
@@ -163,6 +169,7 @@ t0 = time.time()
 front, front_px = silhouette('front')
 t1 = time.time()
 side, side_px = silhouette('side')
+top, top_px = silhouette('top')
 t2 = time.time()
 gt = ground_truth()
 t3 = time.time()
@@ -176,6 +183,7 @@ data = {
     'axes': 'Blender Z-up, face toward -Y. app (x, y, z) = Blender (x, z, -y).',
     'front': {'rows': front, 'pixels': front_px, 'meaning': 'rows top to bottom = Blender z high to low; columns = Blender x from -half to +half'},
     'side': {'rows': side, 'pixels': side_px, 'meaning': 'canonical left-side view: camera at +X; columns = Blender y from -half (face) to +half (back)'},
+    'top': {'rows': top, 'pixels': top_px, 'meaning': 'top view: camera above; rows = Blender y from +half (back) to -half (face); columns = Blender x from -half to +half'},
     'groundTruth': {'columns': GT_COLUMNS, 'rows': gt, 'meaning': 'per (row = z high to low, column = x from -half), inside intervals in Blender y'},
     'parts': [p.name for p in PARTS],
 }
@@ -183,16 +191,21 @@ os.makedirs(os.path.dirname(OUT_JSON), exist_ok=True)
 with open(OUT_JSON, 'w') as f:
     json.dump(data, f, separators=(',', ':'))
 
-# Export the model itself, for the record and for the Blender check later.
-# The exporter reads the active view layer, so point it at this scene explicitly.
-vl = scene.view_layers[0]
-for ob in vl.objects:
-    ob.select_set(ob in PARTS)
+# Export the model itself, for the record. Written directly from the mesh data (Blender Z-up
+# coordinates, one object per part), so it does not depend on selection or the active view layer.
 os.makedirs(os.path.dirname(OUT_OBJ), exist_ok=True)
-with bpy.context.temp_override(window=bpy.context.window, scene=scene, view_layer=vl):
-    bpy.ops.wm.obj_export(filepath=OUT_OBJ, export_selected_objects=True, export_materials=False,
-                          export_uv=False, export_normals=False)
+with open(OUT_OBJ, 'w', newline='\n') as f:
+    f.write('# Solid Sketch Blender head fixture model, Blender Z-up, face toward -Y\n')
+    base = 1
+    for ob in PARTS:
+        f.write('o %s\n' % ob.name)
+        for v in ob.data.vertices:
+            w = ob.matrix_world @ v.co
+            f.write('v %.6f %.6f %.6f\n' % (w.x, w.y, w.z))
+        for p in ob.data.polygons:
+            f.write('f ' + ' '.join(str(i + base) for i in p.vertices) + '\n')
+        base += len(ob.data.vertices)
 
-print('front px', front_px, 'side px', side_px)
+print('front px', front_px, 'side px', side_px, 'top px', top_px)
 print('times: front %.1fs side %.1fs gt %.1fs' % (t1 - t0, t2 - t1, t3 - t2))
 print('json bytes', os.path.getsize(OUT_JSON), 'obj bytes', os.path.getsize(OUT_OBJ))
