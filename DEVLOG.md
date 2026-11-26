@@ -2,6 +2,16 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Checkpoint C experiment: a head made in Blender, and image size
+
+- Built a head in Blender through the Blender MCP, by script from overlapping primitives (`tools/blender/make-head-fixture.py`), rendered exact front and side silhouettes at 1024 px by casting one ray per pixel, and recorded the model's true inside intervals as ground truth. First use of the Blender MCP in this project. Results: `docs/kiro-workflows/reconstruction-core/checkpoint-c/`.
+- **Image size barely matters.** From 1024 px down to 64 px, the overlap with the true head moved by about 0.01 (strict hull about 0.71, round section about 0.89). A minimum image size would not fix the lines Ramsi saw.
+- **Even the clean Blender head splits** into ear, head, ear in one height row at the 96 and 128 grids, because the ear's lowest tip hangs outside the skull's outline there. So the lines are not only my drawing defect; real ear lobes do this too.
+- A slice drawn from above (`slice.png`) shows the mechanism: the front view knows the ear tip's width, but the side view only knows the depth of the whole head at that height, so the ear tip is stretched into a thin full-depth strip (strict hull) or oval (round section).
+- The round section is much closer to the real head overall: 11% extra volume against 40% for the strict hull.
+- One problem in my own measurement: the ground truth has a few thin streak errors at overlapping surfaces, visible in the slice picture. Small effect, but stated.
+- Hiccup: the Blender OBJ export first wrote nothing because the exporter reads the active view layer; fixed with an explicit context override in the script.
+
 ## 2026-11-27: Checkpoint C finding: my head drawing has gaps again
 
 - At Checkpoint C, Ramsi spotted two thin lines beside the head in the assumed round section at the 96 and 128 grids, but not at 64. **The cause is my fixture drawing, for the second time.** I drew the ears as separate ovals that only just touch the head, so near the bottom of the ears there is a one- or two-pixel gap. Measured: front rows where an ear is separate from the head: 0 at the 64 grid, 1 at 96, 3 at 128.
