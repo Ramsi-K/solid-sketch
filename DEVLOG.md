@@ -2,6 +2,14 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 3 masks, generators and view validation
+
+- Task 3: `mask.ts` (validation, mirror and flip, tight frame, rectangle, ellipse, polygon and union generators), `views.ts` (front plus one side required, right-side view mirrored to the canonical orientation, opposite-side mismatch warning above 2%, `parseViewList` rejecting unknown names and duplicates) and `validate.ts` (resolution values). 37 new tests, 48 in total.
+- Single-view input is rejected and names the missing view, as agreed. Opposite side only ever produces a warning and never changes the shape.
+- The separate reviewer agent approved it after running 8 mutation checks on a copy (no-op mirror, flipped camera, accepting an empty mask, accepting a fractional width, skipping the opposite mirror, accepting duplicates, off-by-one frame, wrong ellipse radius). All 8 were caught. It also reproduced `npm test` itself. Records: `docs/kiro-workflows/reconstruction-core/task-3/`.
+- Honest note: the source was drafted before the review process was corrected, and the tests passed on their first run. The mutation checks are what show the tests have teeth.
+- Failure found by the review: `validateMask` accepted a string as data, so `'0000'` became an all-true mask. It is fixed and tested.
+
 ## 2026-11-27: Task 2 convention module, and the shell-leak guard fired for real
 
 - Task 2 (`src/reconstruction/convention.ts`, 10 tests in `convention.test.ts`): axes, voxel centers and the front, canonical left-side and top view mappings. Pixel indices use integer arithmetic, `floor(((2a + 1) * extent) / (2n))`, so cell centers on a pixel boundary never depend on float rounding.

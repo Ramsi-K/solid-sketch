@@ -1,0 +1,6 @@
+{"task":3,"commit":"c6ed3fe","verdict":"approved","findings":[
+{"severity":"minor","file":"src/reconstruction/mask.ts","summary":"validateMask accepts strings, string arrays and array-likes with a numeric length as data (e.g. '0000' becomes all-true). Not reachable from current callers; restrict to arrays or typed arrays when untrusted import is added."},
+{"severity":"minor","file":"src/reconstruction/views.ts","summary":"Camera is validated before masks, so a bad camera masks a bad-mask error. Harmless."},
+{"severity":"note","file":"src/reconstruction/validate.ts","summary":"Volume-dimension half of R7.5 (positive finite) exists only as assertPositiveFinite in errors.ts; wiring belongs to Task 4."},
+{"severity":"note","file":"src/reconstruction/mask.test.ts","summary":"Mutation a (mirror is a no-op) is caught by a single test; adequate but thin."}
+]}

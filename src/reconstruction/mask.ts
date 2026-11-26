@@ -23,9 +23,9 @@ export function validateMask(raw: { width: unknown; height: unknown; data: unkno
   }
   const width = raw.width as number;
   const height = raw.height as number;
-  const data = raw.data as ArrayLike<unknown> | null | undefined;
-  if (data == null || typeof data.length !== 'number') {
-    throw new ReconstructionError('invalid-mask-data', `${name}.data must be an array.`, `${name}.data`);
+  const data = raw.data as ArrayLike<unknown>;
+  if (!Array.isArray(data) && !ArrayBuffer.isView(data)) {
+    throw new ReconstructionError('invalid-mask-data', `${name}.data must be an array or a typed array.`, `${name}.data`);
   }
   if (data.length !== width * height) {
     throw new ReconstructionError(

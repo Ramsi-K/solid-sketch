@@ -54,6 +54,13 @@ describe('validateMask', () => {
     expect(err.message).toContain('= 6');
   });
 
+  it('rejects data that is not an array or typed array (a string, an object with a length)', () => {
+    for (const bad of ['0000', { length: 4 }, 4]) {
+      expect(thrown(() => validateMask({ width: 2, height: 2, data: bad })).code).toBe('invalid-mask-data');
+    }
+    expect(validateMask({ width: 2, height: 2, data: new Uint8Array([1, 0, 0, 0]) }).data.length).toBe(4);
+  });
+
   it('rejects missing data', () => {
     expect(thrown(() => validateMask({ width: 2, height: 2, data: undefined })).code).toBe('invalid-mask-data');
   });

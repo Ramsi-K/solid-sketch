@@ -23,3 +23,9 @@ The source files (`mask.ts`, `views.ts`) were drafted before the review process 
 
 ## Not done here
 - Sizing and depth are Task 4; the hull is Task 5.
+
+## After the review
+- Verdict: approved by a separate reviewer agent, run after the commit. No blockers, 2 minor findings, 2 notes. All 8 mutation checks were caught and the reviewer reproduced the test results itself.
+- Minor finding taken: `validateMask` accepted a string (`'0000'` became all-true) or an object with a numeric `length`. It now accepts only an array or a typed array. One new test (48 tests in total). This small change is covered by the Task 4 review.
+- Minor finding not changed: the camera is validated before the masks, so a bad camera hides a bad-mask error. Harmless.
+- Notes: the positive-finite half of R7.5 for volume sizes is wired in Task 4. The mirror no-op mutation is caught by only one test, which the reviewer called thin but adequate.
