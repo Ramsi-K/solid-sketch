@@ -46,10 +46,10 @@ Inputs: overall height `H` (default 1), front frame `F = (fw, fh)` pixels, side 
 - Width: `W = H * fw / fh`.
 - Default depth: `D0 = H * sw / sh`.
 - Depth in use: `D` (default `D0`, adjustable, positive and finite).
-- Height: front and side frames both map their vertical extent to `H`. This assumes the two drawings show the character at the same top-to-bottom extent. It is recorded as a limitation. Spec 2 adds per-view vertical alignment.
+- Height: the front and side views represent the same physical height `H`. Their pixel heights and framing may differ. By default each silhouette's tight bounding box is mapped to `H`. This is a starting point only. Spec 2 adds alignment controls (per-view vertical offset and scale) so users can reconcile drawings whose framing differs.
 - Voxel centers: `x_i = -W/2 + (i + 0.5) * W/nx`, `z_k = -D/2 + (k + 0.5) * D/nz`, `y_j = -H/2 + (j + 0.5) * H/ny`.
 
-**Depth changes.** The side profile is always sampled in normalized frame coordinates: `t = (k + 0.5) / nz` maps to side-frame column `floor(t * sw)` (after mirroring for the camera side). Because sampling uses `t`, not physical `z`, the occupancy does not depend on `D`. Changing `D` only changes the physical z coordinates, which scale by `D / D0` relative to the default. The side profile therefore keeps its proportions, and the depth slider is cheap: only the mesh vertex z values change, with no reconstruction. The same normalized sampling applies to front columns (via `i`), and to the top view, which is framed to `W × D` (R4.5) and warns if its frame aspect differs from `W : D` beyond 5%.
+**Depth changes.** The side profile is sampled in normalized frame coordinates: `t = (k + 0.5) / nz` maps to side-frame column `floor(t * sw)` (after mirroring for the camera side). Because sampling uses `t`, not physical `z`, the occupancy does not depend on `D`. Changing `D` changes only the physical z coordinates, which scale by `D / D0`. In effect the side profile is stretched or compressed horizontally. The silhouette pattern is preserved, but not the profile's original proportions (a deeper `D` gives a longer nose, for example). The depth slider is cheap: only the mesh vertex z values change, with no reconstruction. The same normalized sampling applies to front columns (via `i`), and to the top view, which is framed to `W × D` (R4.5) and warns if its frame aspect differs from `W : D` beyond 5%.
 
 ## 5. Strict hull algorithm (R5)
 
@@ -99,7 +99,9 @@ Named transformation tests (R6.3) each assert the exact difference from the form
 - Front: union of a head ellipse (center `(0.5, 0.40)`, half-axes `(0.30, 0.34)`), a jaw ellipse (center `(0.5, 0.62)`, half-axes `(0.20, 0.22)`), a neck rectangle (`x` 0.42 to 0.58, `v` 0.78 to 0.95), and two small ear ellipses (centers `(0.19, 0.42)` and `(0.81, 0.42)`, half-axes `(0.04, 0.08)`).
 - Side (canonical left-side view, face on the image left): union of a cranium ellipse (center `(0.52, 0.38)`, half-axes `(0.34, 0.34)`), a jaw ellipse (center `(0.42, 0.62)`, half-axes `(0.18, 0.18)`), a nose wedge (triangle `(0.12, 0.45)`, `(0.04, 0.55)`, `(0.16, 0.58)`), a chin bump (ellipse center `(0.24, 0.74)`, half-axes `(0.08, 0.06)`), and a neck rectangle (`u` 0.44 to 0.66, `v` 0.78 to 0.95).
 
-These numbers are a starting sketch. The head task may adjust them after looking at the result, and records the final masks in the DevLog. The head has no ground-truth occupancy. It is tested for closed mesh, finite coordinates, determinism, bounds and a nose that extends in +Z beyond the cranium.
+These numbers are the recorded v1 inputs of a fixed fixture, stored as data in `fixtures.ts` with `HEAD_FIXTURE_VERSION = 1`. A test renders the masks at 256×256 and compares a hash, so the masks cannot change silently. The head has no ground-truth occupancy. It is tested for closed mesh, finite coordinates, determinism, bounds and a nose that extends in +Z beyond the cranium.
+
+**Revision rule (R11.7).** The fixture changes only to correct a defect in the fixture (for example, a mask that does not match this description). It is never changed to make an algorithm look better. Every revision gets an entry in `docs/fixtures/head-fixture-log.md` (date, what changed, why, previous-version results kept next to the new ones), and the version number and hash are bumped together.
 
 Nose, ear and chin detail come from only the side profile and the front width at the same heights, so they come out boxy in the strict hull. Eye sockets, nostrils and mouth are not recovered, and the page says so (R11.3).
 
@@ -115,13 +117,13 @@ For each height row `j` and its front intervals `Fi = [x0, x1]` and side interva
 
 with `cx, a` the center and half width of `Fi`, `cz, b` the center and half depth of `Sk`, and `n` the artist-chosen exponent (`n = 2` ellipse, `n = 4` squircle, large `n` approaches the rectangle). The result is a subset of the strict hull (R10.4). A top view, when present, is applied afterwards as another intersection.
 
-**Comparison page** (`/compare.html`): the head and stepped fixtures rendered twice, left "Strict hull", right "Assumed round section" with an exponent slider, same camera (orbit linked). The page shows the views used and the ambiguity note. Ramsi judges it, and the decision goes into the DevLog. Until then, nothing downstream depends on `section.ts`.
+**Comparison** (`/compare.html`), in two stages. Stage 1 (voxel diagnostic, task 7) renders the head and stepped fixtures as cubes, left "Strict hull", right "Assumed round section" with an exponent slider, same camera (orbit linked). It shows problems early but is not used to decide adoption. Stage 2 (mesh checkpoint, task 11) renders the same comparison on surfaced meshes, solid and wireframe. Ramsi judges Stage 2 and the decision with reasons goes into the DevLog. Until then, nothing downstream depends on `section.ts`.
 
 **Known weakness to look for in the comparison:** with several intervals in a row (for example both ears and the head at ear height), each pair gets its own ellipse, so ears are tubes between head and ear extents. This is acceptable for a feasibility check and is noted on the page.
 
-## 8. Quick-look before the mesher (R11)
+## 8. Voxel diagnostic before the mesher (R11)
 
-Task order puts a minimal page before the surface extractor. It draws occupied voxels as a Three.js `InstancedMesh` of cubes (resolution up to 64 for the quick-look, with a stated cap) with orbit controls, a fixture picker, the three masks as small canvases, the views used and the ambiguity note. This is for judging shape, not for export. The real viewer arrives with the mesh (task order in §14).
+Task order puts a minimal page before the surface extractor. It draws occupied voxels as a Three.js `InstancedMesh` of cubes (resolution up to 64 for this page, with a stated cap) with orbit controls, a fixture picker, the three masks as small canvases, the views used and the ambiguity note. It is a diagnostic for spotting wrong axes, mirroring and gross shape problems. Cubes alone are too blocky to judge usefulness, so a surfaced head preview is required at the mesh checkpoint (task 11) before any usefulness decision.
 
 ## 9. Limits and memory (R7)
 
@@ -203,22 +205,23 @@ Per `tech.md`: affected tests during iteration, full suite once before review.
 2. `convention` + projection tests.
 3. `mask` + validation + generators; `views`.
 4. Sizing and depth.
-5. `hull` + brute-force reference; fixtures cube and stepped.
-6. **Head fixture and voxel quick-look page.** Checkpoint: Ramsi looks at the head.
-7. `section.ts` and the comparison page. Checkpoint: Ramsi judges strict versus assumed round section.
+5. `hull` + brute-force reference; cube and stepped fixtures.
+6. Fixed head fixture (versioned) and voxel diagnostic page. **Review checkpoint A:** Ramsi looks at the head as cubes (diagnostic only).
+7. `section.ts` and the voxel comparison. **Review checkpoint B:** Ramsi looks at strict versus assumed round section as cubes (diagnostic only).
 8. Limits and memory measurement.
 9. Extraction spike, then `mesh`.
 10. OBJ export and round trip.
-11. Mesh viewer, depth slider, stale and empty states, export button.
-12. Blender check on stepped and head, records saved.
-13. Playwright run, DevLog, workflow records.
+11. Mesh viewer, surfaced head preview and surfaced strict-versus-round comparison. **Review checkpoint C:** usefulness decision from surfaced meshes, recorded in the DevLog. Spec 2 does not start before this.
+12. Depth slider, stale and empty states, export button.
+13. Blender check on stepped and head, records saved.
+14. Playwright run, DevLog, workflow records.
 
 ## 15. Risks and open decisions
 
 - **Opposite side handling (decided here, change if wrong):** consistency warning only, never an occupancy constraint.
 - **Minimum input:** front and side are required. A single view is rejected with a clear message.
 - **Frames:** default is the tight silhouette box; whole-image frames arrive with alignment in Spec 2.
-- **Same total height in front and side drawings** is assumed (§4).
+- **Front and side represent the same physical height.** Pixel heights and framing may differ; tight silhouette bounds are only the starting default, and Spec 2 alignment controls reconcile differences (§4).
 - Cap values are starting values and may change after measurement.
 - TypeScript 7 and Vite 8 compatibility is checked in task 1.
 - Blender axis mapping is expected, not yet measured.

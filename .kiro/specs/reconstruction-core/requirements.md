@@ -61,8 +61,8 @@ Inputs in this spec are procedural masks generated in code. Image import, the al
 
 1. THE SYSTEM SHALL take an overall height H (default 1 model unit, adjustable, positive and finite).
 2. THE SYSTEM SHALL derive the width W from H and the aspect ratio of the front frame, and the default depth D from H and the aspect ratio of the side frame.
-3. THE SYSTEM SHALL map the vertical extent of the front frame and of the side frame to the same height H.
-4. THE SYSTEM SHALL accept an adjustable overall depth D (positive and finite). WHEN D changes, THE SYSTEM SHALL scale the side profile along the depth axis only, keeping the profile's proportions and keeping the voxel occupancy unchanged.
+3. THE SYSTEM SHALL treat the front and side views as showing the same physical height H. THE SYSTEM SHALL NOT require their pixel heights or framing to match. The tight silhouette bounds are the starting default frames; alignment controls in a later spec let users reconcile differing framing.
+4. THE SYSTEM SHALL accept an adjustable overall depth D (positive and finite). WHEN D changes, THE SYSTEM SHALL scale the side profile along the depth axis only. This stretches or compresses the profile horizontally and preserves the silhouette pattern, but not its original proportions. The voxel occupancy SHALL stay unchanged.
 5. WHERE a top view is supplied, THE SYSTEM SHALL frame it to W × D and SHALL warn when the aspect ratio of its frame differs from W : D by more than a stated tolerance.
 
 *Property-test ideas:* for any positive D the occupancy is identical to the occupancy at the default depth, every mesh z coordinate is scaled by D divided by the default depth, and x and y coordinates are unchanged; W / H always equals the front frame's aspect ratio.
@@ -132,18 +132,21 @@ Inputs in this spec are procedural masks generated in code. Image import, the al
 2. THE SYSTEM SHALL provide an experimental section assumption in which, at each height, the cross-section inside each front and side extent is a superellipse with an artist-chosen exponent (2 = ellipse, large = approaching the strict hull's rectangle).
 3. THE SYSTEM SHALL label results that use a section assumption as "assumed round section" wherever they appear, and SHALL NOT present them as recovered shape.
 4. THE SYSTEM SHALL ensure the assumed-section occupancy is a subset of the strict hull occupancy for the same inputs.
-5. THE SYSTEM SHALL provide a localhost comparison page showing the strict hull and the assumed round section side by side on the head fixture and the stepped fixture, with the same camera.
-6. THE method SHALL NOT be adopted into the product until Ramsi has judged the comparison. The decision SHALL be recorded in the DevLog.
+5. THE SYSTEM SHALL provide a localhost comparison showing the strict hull and the assumed round section side by side on the head fixture and the stepped fixture, with the same camera. The comparison SHALL first appear as a voxel diagnostic and SHALL appear again on surfaced meshes at the mesh checkpoint.
+6. THE method SHALL NOT be adopted into the product until Ramsi has judged the surfaced comparison. The voxel comparison is a diagnostic only and SHALL NOT decide adoption. The decision and its reasons SHALL be recorded in the DevLog.
 
 *Property-test ideas:* assumed-section occupancy is a subset of the strict hull; at a very large exponent it equals the strict hull on fixtures within one voxel layer; for exponent 2 on a single-interval row, every retained voxel satisfies the ellipse inequality.
 
 ### R11. Head feasibility example, early
-**User story:** As Ramsi, I want to see a head built from front and side silhouettes early, so that I can judge usefulness before the interface is built.
+**User story:** As Ramsi, I want to see a head built from front and side silhouettes early, so that I can spot problems before the interface is built, and judge usefulness on a surfaced mesh before the app expands.
 
 1. THE SYSTEM SHALL include a procedural head fixture made only from front and side masks (no top view), built from ellipses, polygons and their unions.
-2. THE SYSTEM SHALL show the head result, the views used and the ambiguity note, in both the strict hull and the assumed round section, in a quick-look page, before the full preview page (R12) is built.
+2. THE SYSTEM SHALL show the head result, the views used and the ambiguity note, in both the strict hull and the assumed round section, first as a voxel diagnostic page before the surface extractor exists. The voxel page is a diagnostic. THE SYSTEM SHALL NOT use cubes alone to decide usefulness.
 3. THE SYSTEM SHALL state on that page that silhouettes do not recover eye sockets, nostrils, mouth detail or other internal features.
 4. THE SYSTEM SHALL export the head to OBJ and SHALL pass the Blender check (R13) on it.
+5. WHEN the mesh checkpoint is reached, THE SYSTEM SHALL provide a simple surfaced head preview (solid and wireframe, orbitable) of the strict hull and the assumed round section, and the usefulness decision SHALL be made from that preview.
+6. THE head fixture SHALL be fixed and versioned. Its construction parameters SHALL be recorded as data with a version number, and a test SHALL fail if the generated masks change without a version bump.
+7. WHEN the head fixture is revised, THE revision SHALL be recorded in `docs/fixtures/head-fixture-log.md` with the date, what changed and why. A revision SHALL be made only to fix a defect in the fixture itself (for example, a mask that does not match its written description), SHALL NOT be made to make an algorithm look more successful, and SHALL keep the results from the previous version alongside the new ones.
 
 ### R12. Feasibility preview on localhost
 **User story:** As Ramsi, I want to see the result running, so that I can judge it without reading code.

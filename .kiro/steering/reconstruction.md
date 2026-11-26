@@ -4,7 +4,7 @@ Write the convention once. Preview and export share it.
 
 - **Axes:** right-handed, +X right, +Y up, +Z toward the viewer (out of the front face). The character faces +Z. Matches Three.js and glTF.
 - **Volume:** an axis-aligned box centered on the origin, size W (X) by H (Y) by D (Z), divided into nx × ny × nz voxels.
-- **Physical size:** overall height H is set (default 1 unit). W = H × (front frame width / height). Default D = H × (side frame width / height). D is adjustable; changing D scales the side profile along Z only and leaves occupancy unchanged. Front and side frames both map their vertical extent to H.
+- **Physical size:** overall height H is set (default 1 unit). W = H × (front frame width / height). Default D = H × (side frame width / height). Front and side represent the same physical height; their pixel heights and framing may differ, and tight silhouette bounds are only the starting default (alignment controls come later). D is adjustable: changing D scales Z only, which stretches or compresses the side profile horizontally. It preserves the silhouette pattern, not the original proportions, and leaves occupancy unchanged.
 - **Frame:** the pixel rectangle of a mask mapped to the view's physical extents. Default: the tight bounding box of the silhouette.
 - **View mapping** (u right and v down in image pixels):
   - Front (camera at +Z looking toward -Z): u → +X, v → -Y.
