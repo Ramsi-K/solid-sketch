@@ -87,7 +87,7 @@ Three **review checkpoints** (A, B, C) stop the work for Ramsi's judgment. Spec 
   - **Review checkpoint C (usefulness decision):** show Ramsi the surfaced head and the surfaced comparison. Stop. Record in the DevLog whether the strict hull alone is useful, whether the assumed round section is adopted (and with which default exponent), and why. Spec 2 does not start before this decision.
   - _Requirements: R10.5, R10.6, R11.5, R12.2_
 
-- [ ] 12. Three views by default, Blender examples and the Rounded shapes switch (Checkpoint C revision)
+- [x] 12. Three views by default, Blender examples and the Rounded shapes switch (Checkpoint C revision)
   - `views.ts`: require front, side and top; accept front and side alone only with an explicit two-view mode, and say so in the missing-top error (R3.1, R3.2, R3.5).
   - `hull.ts`: the two-view note becomes a warning with the wording of R5.4.
   - Examples: the Blender test shapes (head, torso, bottle, mug, crate, chair) join the cube and the stepped fixture on `/` and `/compare.html`; their data is loaded only when picked (R11.6). The hand-placed head v1 and v2 stay in tests and the fixture log as history.

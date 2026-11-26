@@ -41,3 +41,6 @@ Follow-up:
 
 Checks after the follow-up: `npm test` (186), `npm run typecheck`, `npm run build`, `npm run experiment:shapes` (numbers identical by key; the tracked file restored).
 - The regenerated model files `docs/fixtures/blender-head-model.obj` and `blender-torso-model.obj` differ only in the order of their face lines (Blender's cylinder primitive does not number faces in a fixed order between runs); the vertices and the set of faces are the same.
+
+## After review round 2 (commits `b140a55`, `8cc3886`)
+Verdict: **approved**, by a separate reviewer agent, run after the commits. No blockers; round 1 is closed. The only note is the brief recompute while the next example loads, left as is.

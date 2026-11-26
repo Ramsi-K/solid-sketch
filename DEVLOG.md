@@ -2,6 +2,16 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 12 three views in the app, and a review that caught two real holes
+
+- Task 12: the app now needs front, side and top. Front plus side is a "Two-view mode" switch that shows the warning ("too big, and narrow parts become strips"). Rounding is a "Rounded shapes" switch, off by default, labelled as an assumption. The six Blender shapes are the built-in examples, next to Steps and Cube, and each shape's data loads only when picked. Records and screenshots: `docs/kiro-workflows/reconstruction-core/task-12/`.
+- The picture for the README: the torso from above. In two-view mode it is a full rectangle (155,062 voxels at the 64 grid), because the arms became slabs as deep as the body; with three views it is the real outline (118,366).
+- **The first review said no, twice over.** My tests would still pass if every Blender button loaded the head, because they only checked that something loaded. And a failed load was silent: the new button looked pressed while the old shape stayed on screen. Now each shape is checked against its own data and its voxel count is pinned (I re-ran the reviewer's mutation myself, and it fails two tests), and a failed load says "Could not load chair. Still showing torso. Pick it again to retry", which really retries. Tested by blocking the chair's file in the browser.
+- The reviewer also noticed that 96% of each shape's download was ground truth the app never reads. Split it out: each shape now downloads 27 to 41 KB instead of up to 895 KB.
+- My mistakes: 38 test call sites changed by a script (reviewed line by line, no hidden passes); two parallel tool calls again; and a false alarm where I compared experiment results by row position after changing the shape order, so 16 of 24 rows looked different. Matched by shape, all 24 were identical.
+- Found along the way: the screenshot browser runs at 67% zoom, so many earlier screenshots in this session came out small. A 1000 x 734 window gives the real 1500 x 1101 layout.
+- Used: Blender MCP (regenerated the six shapes), Playwright MCP (blocked and delayed files to test failure and loading), the separate reviewer agent twice. The shell-leak guard fired again (30 shells), cleaned up as agreed.
+
 ## 2026-11-27: Spec 1 revised after Checkpoint C
 
 - Ramsi approved the revision: **front, side and top are required** on the normal path; front plus side is an explicit two-view mode with a warning; rounding is an off-by-default **Rounded shapes** switch (exponent 2); the Blender test shapes become the built-in examples, loaded only when picked; the README gets a section on what happens without a top view (new requirement R14).
