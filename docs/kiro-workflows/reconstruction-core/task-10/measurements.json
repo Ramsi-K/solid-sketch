@@ -1,0 +1,40 @@
+{
+  "when": "2026-11-26T11:08:08.940Z",
+  "machine": {
+    "platform": "win32",
+    "node": "v22.14.0",
+    "totalMemGB": 15.7
+  },
+  "triangleCap": 1200000,
+  "budgetMB": 512,
+  "baselinePeakMB": 60.9,
+  "rows": [
+    {
+      "case": "checkerboard 58^3 (worst real case under the cap)",
+      "vertices": 780448,
+      "triangles": 1170672,
+      "parts": 100,
+      "textMB": 47.3,
+      "writeMs": 558,
+      "meshMB": 22.3,
+      "peakBeforeMB": 80.1,
+      "peakAfterMB": 188.8,
+      "rssAfterMB": 188.8
+    },
+    {
+      "case": "head v2 256^3",
+      "vertices": 314282,
+      "triangles": 628560,
+      "parts": 49,
+      "textMB": 22.1,
+      "writeMs": 238,
+      "meshMB": 10.8,
+      "peakBeforeMB": 220.3,
+      "peakAfterMB": 223.5,
+      "rssAfterMB": 220.7
+    }
+  ],
+  "finalPeakMB": 223.5,
+  "peakIncreaseMB": 162.6,
+  "withinBudget": true
+}
