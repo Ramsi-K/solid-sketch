@@ -39,7 +39,7 @@ Inputs in this spec are procedural masks generated in code. Image import, the al
 1. THE SYSTEM SHALL implement the axes, view mapping, sampling rule and volume definition from `.kiro/steering/reconstruction.md` in one module used by reconstruction, preview and export.
 2. WHEN the spike shows the convention is wrong, THE SYSTEM SHALL update the steering file and the module together before any other task continues.
 
-*Property-test ideas:* (a) for any voxel center, projection to each view gives the independently expected 2D position; (b) the set of voxels that project to one pixel is exactly one ray of voxels (the pixel footprint).
+*Property-test ideas:* (a) for any voxel center, projection to each view gives the independently expected 2D position; (b) the voxels that project to one pixel form a rectangle in the two in-view axes times the full ray along the depth axis (the pixel footprint).
 
 ### R3. Views and input validation
 **User story:** As an artist, I want to supply a front and one side view without needing a top drawing, so that ordinary reference sheets work.

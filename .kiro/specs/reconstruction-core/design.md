@@ -185,7 +185,7 @@ The check saves screenshots, measured dimensions, landmark positions and setting
 
 | Area | Tests |
 |---|---|
-| Convention | projection to expected 2D position; pixel footprint is one ray |
+| Convention | projection to expected 2D position; pixel footprint is a rectangle times the full depth ray |
 | Mask and views | validation matrix; mirror twice is identity; left/right conversion; opposite-side warning |
 | Sizing | W/H equals front aspect; depth change scales z only, occupancy unchanged |
 | Hull | brute-force reference; adding top never adds voxels; order-independent; deterministic |
