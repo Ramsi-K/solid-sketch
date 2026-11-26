@@ -2,6 +2,15 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Task 14, the app's OBJ lands in Blender the right way round
+
+- The last task of Spec 1. The app's own OBJ writer exported the stepped fixture (three views and two-view mode) and the Blender head. Kiro then imported them into Blender 5.2.3 LTS through the Blender MCP, in a separate scene, with `forward_axis = NEGATIVE_Z`, `up_axis = Y`. Both identifiers were read from the installed Blender, not assumed. Records: `docs/kiro-workflows/reconstruction-core/blender-check/` and `task-14/coder-notes.md`.
+- **Everything matched.** Dimensions 1 x 1 x 1. The axis map was measured on every vertex: out of all 48 possible flips and swaps, only app `(x, y, z)` to Blender `(x, -z, y)` fits. The imported vertices equal the set computed from the fixture formula (282 of 282, and 298 of 298). 0 of 512 voxel centers are wrong. The landmarks match to below 1e-7. The head is within 0.06 voxel of its model's proportions, with the nose toward Blender's front.
+- **Screenshots show the step only where it should be:** the stair from the front, the L-step from the side, the notch from the top with three views, and a plain square from the top in two-view mode.
+- Found along the way: Blender's OBJ importer keeps the file's coordinates in the mesh and puts the turn in the object's rotation. My first occupancy test read the local coordinates and reported 240 wrong voxels until I built it from world positions.
+- My mistakes: a stray bare `python` in a shell command hung for two minutes, against our own `tech.md` rule. I left the Blender window on the check scene after the first run and switched it back to Ramsi's `SolidSketch_head` scene by hand. And I changed the head's back-of-skull comparison after seeing that the first version missed by 1.5 voxels (it compared bands of different widths). That change is recorded in the notes.
+- Used: Blender MCP (import, measurements, Workbench renders). The shell-leak guard blocked at 28 shells; I paused it with `scratch/guard-pause`, ran the cleanup (31 shells closed) and removed the pause.
+
 ## 2026-11-27: Task 12 three views in the app, and a review that caught two real holes
 
 - Task 12: the app now needs front, side and top. Front plus side is a "Two-view mode" switch that shows the warning ("too big, and narrow parts become strips"). Rounding is a "Rounded shapes" switch, off by default, labelled as an assumption. The six Blender shapes are the built-in examples, next to Steps and Cube, and each shape's data loads only when picked. Records and screenshots: `docs/kiro-workflows/reconstruction-core/task-12/`.
