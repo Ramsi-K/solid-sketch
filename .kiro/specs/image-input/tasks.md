@@ -48,8 +48,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npx vitest run src/input`.
   - Records: `docs/kiro-workflows/image-input/task-2/`.
   - _Requirements: R4, R5.1 to R5.3, R5.6, R13.1_
-- [ ] 3. Mask pipeline, invert and reset
-  - **Status 2026-11-27:** Partly done: `defaultSettings`, `extractMask` with threshold and invert. Not done: Reset mask.
+- [x] 3. Mask pipeline, invert and reset
+  - **Status 2026-11-27:** Done: `defaultSettings`, `extractMask` with threshold and invert (`7c6c363`); `src/input/pipeline.ts` `buildMask` (null mask when empty, `inside`, `share`, `tight`, `small`), Reset mask button, empty and small-drawing messages in `Studio.tsx`, source-text purity test over `src/input` (`src/input/pipeline.test.ts`). No `cleanup.ts`: invert and fill stay in `extractMask`.
   - `cleanup.ts` (`invert` only here), `pipeline.ts` (`buildMask` returning `mask | null`, `inside`, `share`, `tight`, `small`, status `ok` or `empty`; the order extract, invert, then the later fill and specks steps are no-ops until task 13). The source-text purity test over `src/input` (no React, DOM, worker or `ui/`/`alignment/` imports, except `decode.ts`).
   - Tests: invert twice is identity and counts add to the total; a zero-inside mask gives `null`; the result passes the core's `validateMask`; reset equals a fresh import's mask; `small` is true iff `max(tight.w, tight.h) < 64`; the purity test fails on a deliberately bad import (checked once, then removed).
   - Validate: `npx vitest run src/input`.

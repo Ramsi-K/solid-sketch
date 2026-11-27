@@ -3,6 +3,8 @@ import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshVie
 import { EXAMPLES, loadExample, type ExampleId } from './examples';
 import { AxisLegend, CameraButtons, ShadeButtons, Switch } from './viewControls';
 import { decodeImage, defaultSettings, extractMask, type Pixels, type MaskSettings } from '../input/image';
+import { SMALL_DRAWING_PX } from '../input/limits';
+import { buildMask } from '../input/pipeline';
 import { tightFrame, type Mask } from '../reconstruction/mask';
 import type { Frame, ViewName } from '../reconstruction/convention';
 import type { BuildInput, BuildOutput } from '../workers/build';
@@ -17,6 +19,7 @@ function download(blob: Blob, name: string) {
   const a = document.createElement('a'); a.href = url; a.download = name; a.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
+function tightSmall(mask:Mask){let n=0;for(const v of mask.data)n+=v;if(!n)return 0;const t=tightFrame(mask),m=Math.max(t.w,t.h);return m<SMALL_DRAWING_PX?m:0;}
 function MaskCanvas({ slot }: { slot: Slot }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -91,7 +94,7 @@ export function Studio() {
     const updated={...slot.settings,...patch},mask=extractMask(slot.pixels,updated);
     const alignedFrame = updated.mirror !== slot.settings.mirror ? {...slot.frame,x:mask.width-slot.frame.x-slot.frame.w} : slot.frame;
     setSlots(p=>({...p,[n]:{...slot,settings:updated,mask,frame:alignedFrame}}));
-    try{tightFrame(mask);setErrors(p=>({...p,[n]:undefined}));}catch{setErrors(p=>({...p,[n]:'Mask is empty. Adjust threshold or invert.'}));}
+    setErrors(p=>({...p,[n]:buildMask(slot.pixels!,updated).status==='empty'?'Empty silhouette in the '+LABELS[n].toLowerCase()+' view. Change the threshold or press Invert.':undefined}));
   }
   function frame(n:ViewName,patch:Partial<Frame>) {
     const slot=slots[n];if(!slot)return;
@@ -148,6 +151,8 @@ export function Studio() {
           <label><input type="checkbox" checked={slots[n]!.settings!.invert} onChange={e=>settings(n,{invert:e.target.checked})}/> Invert</label>
           <label><input type="checkbox" checked={slots[n]!.settings!.mirror} onChange={e=>settings(n,{mirror:e.target.checked})}/> Mirror horizontally</label>
           <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
+          <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>settings(n,defaultSettings(slots[n]!.pixels!))}>Reset mask</button>
+          {tightSmall(slots[n]!.mask)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask)} pixels at its longest, so the result will be coarse.</p>}
           {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
         </div>}
         <fieldset><legend>Alignment frame (pixels)</legend><div className="frame-fields">{(['x','y','w','h'] as const).map(key=><label key={key}>{({x:'Left',y:'Top',w:'Width',h:'Height'})[key]}<input aria-label={LABELS[n]+' frame '+key} type="number" min={key==='w'||key==='h'?1:-8192} max="8192" value={slots[n]!.frame[key]} onChange={e=>{const value=Number(e.target.value);if(Number.isInteger(value)&&Math.abs(value)<=8192&&(!(key==='w'||key==='h')||value>=1))frame(n,{[key]:value});}}/></label>)}</div>

@@ -1,6 +1,10 @@
 # DevLog
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
+## 2026-11-27: Spec 2 Task 3, mask pipeline and Reset mask
+- Kiro's coder subagent added `src/input/pipeline.ts` (`buildMask`: `mask` is `null` when no pixel is inside, plus `inside`, `share`, `tight`, `small`) and, in `src/ui/Studio.tsx`, a Reset mask button, an empty-silhouette message that names the view, and a small-drawing warning (tight side under 64 px). Invert, threshold and the editor from `7c6c363` were kept.
+- `src/input/pipeline.test.ts`: 9 tests, 4 of them property tests (invert twice, counts add to the total, reset equals a fresh import, `small` iff under 64), plus a source-text purity test over `src/input`. It failed on a deliberate bad import in `rgba.ts` (removed afterwards).
+- Not done: no `cleanup.ts` (invert stays inside `extractMask`), no browser run. Checks run: `npx vitest run src/input` (25 passed), `npm run typecheck`. Credit use is not known.
 ## 2026-11-27: Spec 2 Task 1, typed input errors and header limits
 - Kiro's coder subagent added `src/input/errors.ts` (`InputError`), `imageHeader.ts` (`sniffFormat`, `readImageSize`), `limits.ts` and `rgba.ts`, and made `decodeImage` in `src/input/image.ts` throw `InputError`. The parts Ramsi built in `7c6c363` (signature and header checks, 20 MiB and 8192 px limits, 2048 px working image) were kept, not rebuilt.
 - `src/input/inputErrors.test.ts`: 9 tests, including property tests over generated PNG and JPEG headers, random and truncated bytes, and `downscaleSize`. A dependency test compares `package.json` with `docs/kiro-workflows/image-input/task-1/package-baseline.json`.
