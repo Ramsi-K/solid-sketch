@@ -7,6 +7,10 @@ import { SMALL_DRAWING_PX } from '../input/limits';
 import { buildMask } from '../input/pipeline';
 import { tightFrame, type Mask } from '../reconstruction/mask';
 import type { Frame, ViewName } from '../reconstruction/convention';
+import { clampFrame, croppedShare } from '../alignment/frames';
+import { mirrorFrame } from '../alignment/mirror';
+import { gridLines, pairedFraction, type Dimension } from '../alignment/grid';
+import { linkedDimensions } from '../alignment/dimensions';
 import type { BuildInput, BuildOutput } from '../workers/build';
 import { objParts, OBJ_MIME } from '../export/obj';
 
@@ -20,7 +24,11 @@ function download(blob: Blob, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 function tightSmall(mask:Mask){let n=0;for(const v of mask.data)n+=v;if(!n)return 0;const t=tightFrame(mask),m=Math.max(t.w,t.h);return m<SMALL_DRAWING_PX?m:0;}
-function MaskCanvas({ slot }: { slot: Slot }) {
+// Paired guide colours: the same colour marks the same physical position in both views that share a dimension.
+const GUIDE: Record<Dimension, string[]> = { height: ['#dc2626','#ea580c','#ca8a04'], width: ['#16a34a','#0d9488','#0891b2'], depth: ['#7c3aed','#c026d3','#db2777'] };
+const GRID_DIVISIONS = 4;
+const guide = (dimension: Dimension, view: ViewName, index: number) => GUIDE[dimension][(dimension === 'depth' && view === 'top' ? Math.round(pairedFraction(dimension, view, index, GRID_DIVISIONS) * GRID_DIVISIONS) : index) - 1]!;
+function MaskCanvas({ slot, view, grid }: { slot: Slot; view: ViewName; grid: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current!, ctx = canvas.getContext('2d')!;
@@ -35,11 +43,15 @@ function MaskCanvas({ slot }: { slot: Slot }) {
     for(let i=0;i<mask.data.length;i++){ const v=mask.data[i]?30:255; image.data.set([v,v,v,255],i*4); }
     sc.putImageData(image,0,0);ctx.imageSmoothingEnabled=false;ctx.drawImage(source,ox,oy,mask.width*scale,mask.height*scale);
     ctx.strokeStyle='#2563eb';ctx.lineWidth=2;ctx.strokeRect(ox+frame.x*scale,oy+frame.y*scale,frame.w*scale,frame.h*scale);
-    ctx.strokeStyle='#2563eb88';ctx.lineWidth=1;
-    for(let i=1;i<4;i++){const x=ox+(frame.x+frame.w*i/4)*scale,y=oy+(frame.y+frame.h*i/4)*scale;
-      ctx.beginPath();ctx.moveTo(x,oy+frame.y*scale);ctx.lineTo(x,oy+(frame.y+frame.h)*scale);ctx.stroke();
-      ctx.beginPath();ctx.moveTo(ox+frame.x*scale,y);ctx.lineTo(ox+(frame.x+frame.w)*scale,y);ctx.stroke();}
-  },[slot]);
+    if(grid){
+      const g=gridLines(frame,GRID_DIVISIONS),colDim:Dimension=view==='side'?'depth':'width',rowDim:Dimension=view==='top'?'depth':'height';
+      ctx.lineWidth=2;
+      for(const c of g.cols){const x=ox+c.at*scale;ctx.strokeStyle=guide(colDim,view,c.index);
+        ctx.beginPath();ctx.moveTo(x,oy+frame.y*scale);ctx.lineTo(x,oy+(frame.y+frame.h)*scale);ctx.stroke();}
+      for(const r of g.rows){const y=oy+r.at*scale;ctx.strokeStyle=guide(rowDim,view,r.index);
+        ctx.beginPath();ctx.moveTo(ox+frame.x*scale,y);ctx.lineTo(ox+(frame.x+frame.w)*scale,y);ctx.stroke();}
+    }
+  },[slot,view,grid]);
   return <canvas ref={ref} className="mask-editor" aria-label={slot.name + ' mask and blue alignment frame'} />;
 }
 export function Studio() {
@@ -48,7 +60,7 @@ export function Studio() {
   const [pending,setPending]=useState<Partial<Record<ViewName,boolean>>>({});
   const [exampleBusy,setExampleBusy]=useState(false);
   const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
-  const [smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState('');
+  const [smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
   const [revision,setRevision]=useState(0);
   const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
   const worker=useRef<Worker|null>(null);
@@ -92,14 +104,15 @@ export function Studio() {
     const slot=slots[n];if(!slot?.pixels||!slot.settings)return;
     invalidate();
     const updated={...slot.settings,...patch},mask=extractMask(slot.pixels,updated);
-    const alignedFrame = updated.mirror !== slot.settings.mirror ? {...slot.frame,x:mask.width-slot.frame.x-slot.frame.w} : slot.frame;
+    const alignedFrame = clampFrame(updated.mirror !== slot.settings.mirror ? mirrorFrame(slot.frame,mask.width) : slot.frame,mask);
     setSlots(p=>({...p,[n]:{...slot,settings:updated,mask,frame:alignedFrame}}));
     setErrors(p=>({...p,[n]:buildMask(slot.pixels!,updated).status==='empty'?'Empty silhouette in the '+LABELS[n].toLowerCase()+' view. Change the threshold or press Invert.':undefined}));
   }
   function frame(n:ViewName,patch:Partial<Frame>) {
     const slot=slots[n];if(!slot)return;
-    invalidate();setSlots(p=>({...p,[n]:{...slot,frame:{...slot.frame,...patch}}}));
+    invalidate();setSlots(p=>({...p,[n]:{...slot,frame:clampFrame({...slot.frame,...patch},slot.mask)}}));
   }
+  const dims=slots.front&&slots.side?linkedDimensions({front:slots.front.frame,side:slots.side.frame,...(slots.top&&!twoView?{top:slots.top.frame}:{})},1,depth!==''&&Number(depth)>0?Number(depth):undefined):null;
   const required=twoView?NAMES.slice(0,2):NAMES;
   const loading=exampleBusy||required.some(n=>pending[n]);
   const missing=required.filter(n=>!slots[n]);
@@ -139,12 +152,13 @@ export function Studio() {
       <option value="">Choose an example…</option>{EXAMPLES.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</select></label>
       <a className="link-btn" href="compare.html">Open the reconstruction comparison</a></section>
     <h2>1. Add and align your views</h2><p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
+    <div className="row"><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/></div>
     <div className="input-grid">{NAMES.map(n=><section className="side input-slot" key={n} aria-label={LABELS[n]+' drawing'}>
       <h3>{LABELS[n]} {n==='top'&&twoView?'(not used)':''}</h3><p>{DIRECTIONS[n]}</p>
       <label className="file-label">Choose PNG or JPEG<input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)void upload(n,f);e.target.value='';}}/></label>
       {pending[n]&&<p role="status">Reading image…</p>}
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
-      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><MaskCanvas slot={slots[n]!}/>
+      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid}/>
         {slots[n]!.settings&&<div className="mask-controls">
           <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha">Transparency</option><option value="background">Difference from corner background</option></select></label>
           <label>Threshold {slots[n]!.settings!.threshold}<input aria-label={LABELS[n]+' threshold'} type="range" min="0" max="255" value={slots[n]!.settings!.threshold} onChange={e=>settings(n,{threshold:Number(e.target.value)})}/></label>
@@ -155,11 +169,18 @@ export function Studio() {
           {tightSmall(slots[n]!.mask)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask)} pixels at its longest, so the result will be coarse.</p>}
           {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
         </div>}
+        {(()=>{const share=croppedShare(slots[n]!.mask,slots[n]!.frame);return share>=1?<p className="warn" role="status">Frame contains nothing: this view adds no volume and the build will be empty.</p>:share>0?<p className="warn" role="status">Part of the silhouette is outside the frame ({Math.round(share*100)}%).</p>:null;})()}
         <fieldset><legend>Alignment frame (pixels)</legend><div className="frame-fields">{(['x','y','w','h'] as const).map(key=><label key={key}>{({x:'Left',y:'Top',w:'Width',h:'Height'})[key]}<input aria-label={LABELS[n]+' frame '+key} type="number" min={key==='w'||key==='h'?1:-8192} max="8192" value={slots[n]!.frame[key]} onChange={e=>{const value=Number(e.target.value);if(Number.isInteger(value)&&Math.abs(value)<=8192&&(!(key==='w'||key==='h')||value>=1))frame(n,{[key]:value});}}/></label>)}</div>
         <button className="btn" onClick={()=>{try{frame(n,tightFrame(slots[n]!.mask));}catch{setMessage('Cannot fit an empty mask.');}}}>Fit silhouette</button>
         <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
       </>}
     </section>)}</div>
+    {dims&&<section className="side" aria-label="Linked dimensions"><h3>Linked dimensions</h3>
+      <p>Front and side frames share one physical height H. Resizing a frame changes the model's proportions, not only the alignment: a wider front frame changes W, a wider side frame changes D.</p>
+      <p>Size in model units: W {dims.size.W.toFixed(3)} : H {dims.size.H.toFixed(3)} : D {dims.size.D.toFixed(3)}</p>
+      <p>Height: front {slots.front!.frame.h} px, side {slots.side!.frame.h} px (shared). Width: front {slots.front!.frame.w} px{slots.top&&!twoView?', top '+slots.top.frame.w+' px':''}. Depth: side {slots.side!.frame.w} px{slots.top&&!twoView?', top '+slots.top.frame.h+' px':''}.</p>
+      {slots.top&&!twoView&&<p>Top frame width to height {dims.topAspect.toFixed(2)}, wanted W : D {dims.wantedAspect.toFixed(2)}.</p>}
+      {dims.warning&&<p className="warn" role="status">{dims.warning} ({Math.round(dims.relativeDifference*100)}% off)</p>}</section>}
     <h2>2. Build your model</h2><section className="side"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
       <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." on={rounded} onChange={v=>{invalidate();setRounded(v);}}/>
@@ -178,7 +199,7 @@ export function Studio() {
     <h2>3. Inspect and finish in Blender</h2>
     {result?<><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/><AxisLegend/>
       <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · Width {result.output.size.W.toFixed(3)}, height {result.output.size.H.toFixed(3)}, depth {result.output.size.D.toFixed(3)}</p>
-      {result.output.warnings.map(w=><p key={w} className="warn">{w}</p>)}
+      {result.output.warnings.filter(w=>!(dims&&w===dims.warning)).map(w=><p key={w} className="warn">{w}</p>)}
     </>:<div className="voxel-host placeholder">Your model will appear here after building.</div>}
     <p className="note">This creates an exterior base from silhouettes. Hidden cavities and internal details need additional modeling. Import the OBJ in Blender with Forward −Z and Up Y.</p>
   </main>;
