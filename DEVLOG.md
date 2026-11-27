@@ -1,6 +1,12 @@
 # DevLog
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
+## 2026-11-27: Spec 2 Task 5, compatibility check for the three views
+- Kiro's coder subagent added `src/alignment/consistency.ts` (`lineProfiles`, `compareViews`, `PROFILE_LINES` = 64, `MAX_DISAGREEING_LINES` = 3) in `fc522e7`. It compares height (front and side), width (front and top) and depth (side and top) over 64 lines each. Two-view mode checks height only.
+- `src/alignment/consistency.test.ts`: 19 tests, 8 of them property tests. A random voxel solid rendered by an independent copy of the convention gives 0 disagreeing lines in every pair. All eight examples with tight frames have at most 3 in every pair, the head and the chair included.
+- Checks run: `npx vitest run src/alignment` (19 passed), `npm run typecheck`, `npm run build`, `npm run check:deps` (13 packages). No failures. The coder removed two assertions that could not fail.
+- One review run, verdict approved (`docs/kiro-workflows/image-input/task-5/review.json`). One note: with fewer than two views `compareViews` reports "The views agree.", so the Task 11 panel has to hide it when a required view is missing.
+- Not done in this task: no UI, no `Studio.tsx` change. Credit use for this task is not known.
 
 ## 2026-11-27: Credits ran out; Ramsi finished the build herself
 

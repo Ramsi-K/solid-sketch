@@ -62,8 +62,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npx vitest run src/alignment`, `npm run typecheck`.
   - Records: `docs/kiro-workflows/image-input/task-4/`.
   - _Requirements: R3.9, R8.1 to R8.3, R8.6 to R8.9, R9.2 to R9.4_
-- [ ] 5. Compatibility check
-  - **Status 2026-11-27:** Not done.
+- [x] 5. Compatibility check
+  - **Status 2026-11-27:** Done in `fc522e7`; review approved. `src/alignment/consistency.ts` has `lineProfiles`, `compareViews`, `PROFILE_LINES` = 64 and `MAX_DISAGREEING_LINES` = 3. `consistency.test.ts`: 19 tests (8 property tests), all eight examples with tight frames have `count <= 3` in every pair. Review note for Task 11: with fewer than two views `compareViews` reports ok, so the panel must hide it when a required view is missing.
   - `src/alignment/consistency.ts`: `lineProfiles`, `compareViews` (height, width and depth pairs, `count` of 64, disagreeing lines, `ok` iff every `count <= MAX_DISAGREEING_LINES` = 3), two-view mode checks height only. The side input is canonical.
   - Tests: a generated voxel solid rendered by an independent copy of the convention formulas gives zero mismatch in all pairs; erasing one line in one view gives a positive count and lists exactly that line; the count is symmetric; zero for identical profiles; pixels outside the image count as outside; **all eight examples with tight frames have `count <= 3` in every pair, with the head and the chair as named cases** (if one fails, revisit the constant here).
   - Validate: `npx vitest run src/alignment`.

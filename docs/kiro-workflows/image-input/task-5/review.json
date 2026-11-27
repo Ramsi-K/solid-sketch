@@ -1,0 +1,1 @@
+{"task": "image-input/task-5", "commit": "fc522e7b91e6bd6dc684729aff5e5f805755a8fd", "verdict": "approved", "findings": [{"severity": "note", "file": "src/alignment/consistency.ts", "summary": "With fewer than two views compareViews reports ok and 'The views agree.'; the Task 11 panel should hide it when a required view is missing."}]}

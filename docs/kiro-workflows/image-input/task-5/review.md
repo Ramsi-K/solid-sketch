@@ -1,0 +1,4 @@
+# Review: image-input Task 5 (commit fc522e7)
+Scope matches: only `src/alignment/consistency.ts`, its test and coder notes changed. No UI, dependency, network or Studio.tsx edit. The module imports only types from the core.
+Against design section 9 and R10.1, R10.2, R10.5, R10.7, R10.8: 64-line profiles, height/width/depth pairs with the depth side reversed, count/share/lines, threshold 3, height only without top, and plain-language messages are all present. Tests cover identical views, a solid rendered by an independent convention copy and by `projectVoxel`, shift by s giving 2s lines, scale, single erased line, order independence and symmetry, and all eight examples (head and chair named). The coder's record shows tests, typecheck, build and deps check passing.
+No blockers. Note: with fewer than two views, `compareViews` returns ok with "The views agree." The Task 6 assembler disables Build for missing views, so the panel should not show it then.
