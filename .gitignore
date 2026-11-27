@@ -17,3 +17,5 @@ Thumbs.db
 
 # NOTE: .kiro/ is intentionally NOT ignored.
 # Judges need to see specs, steering and hooks.
+test-results/
+playwright-report/

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { InputError } from './errors';
-import { readImageSize, sniffFormat } from './imageHeader';
+import { readImageSize, readJpegOrientation, sniffFormat } from './imageHeader';
 import { checkFile, checkSize, MAX_FILE_BYTES } from './limits';
 import { downscaleSize } from './rgba';
 
@@ -86,5 +86,28 @@ describe('dependencies', () => {
     const base = JSON.parse(readFileSync('docs/kiro-workflows/image-input/task-1/package-baseline.json', 'utf8'));
     expect(pkg.dependencies).toEqual(base.dependencies);
     expect(pkg.devDependencies).toEqual(base.devDependencies);
+  });
+});
+
+describe('readJpegOrientation', () => {
+  const jpegWith = (order: 'MM' | 'II', value: number, lead: number[] = []) => {
+    const tiff = new Uint8Array(26);
+    const dv = new DataView(tiff.buffer);
+    const le = order === 'II';
+    tiff[0] = tiff[1] = order.charCodeAt(0);
+    dv.setUint16(2, 42, le); dv.setUint32(4, 8, le); dv.setUint16(8, 1, le);
+    dv.setUint16(10, 0x0112, le); dv.setUint16(12, 3, le); dv.setUint32(14, 1, le); dv.setUint16(18, value, le);
+    const exif = [...'Exif'].map((c) => c.charCodeAt(0)).concat([0, 0], [...tiff]);
+    const len = exif.length + 2;
+    return new Uint8Array([0xff, 0xd8, ...lead, 0xff, 0xe1, len >> 8, len & 255, ...exif, 0xff, 0xd9]);
+  };
+  it('reads every orientation in both byte orders, after any leading segment', () => {
+    fc.assert(fc.property(fc.constantFrom('MM' as const, 'II' as const), fc.integer({ min: 1, max: 8 }), fc.boolean(), (order, v, lead) =>
+      readJpegOrientation(jpegWith(order, v, lead ? [0xff, 0xe0, 0, 4, 0, 0] : [])) === v), { numRuns: 100 });
+  });
+  it('returns 1 for no tag, out-of-range values and arbitrary bytes, and never throws', () => {
+    expect(readJpegOrientation(new Uint8Array([0xff, 0xd8, 0xff, 0xd9]))).toBe(1);
+    expect(readJpegOrientation(jpegWith('MM', 9))).toBe(1);
+    fc.assert(fc.property(fc.uint8Array({ maxLength: 80 }), (b) => { const v = readJpegOrientation(b); return v >= 1 && v <= 8; }), { numRuns: 200 });
   });
 });

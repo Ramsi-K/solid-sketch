@@ -104,8 +104,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npx vitest run src/ui/state`, `npm run typecheck`, `npm run build`; a manual run for each state with screenshots.
   - Records: `docs/kiro-workflows/image-input/task-7c/`.
   - _Requirements: R2.3, R2.7 to R2.9, R12.3_
-- [ ] 7d. Playwright setup and first runs
-  - **Status 2026-11-27:** Partly done: `tools/studio-smoke.mjs` drives the production build in installed Chrome. It is not `npm run e2e` under `e2e/`. Run by Ramsi per her notes; not re-run here.
+- [x] 7d. Playwright setup and first runs
+  - **Status 2026-11-27:** Done: `playwright.config.ts` (installed Chrome, `vite preview` on port 4189, bounded), `e2e/studio.spec.ts` (5 tests: head example, transparent PNGs in three slots, text file named .png refused, orientation-6 JPEG upright, size sweep, zero external requests) and `npm run e2e`. The orientation test found a squashed decode of rotated JPEGs, fixed with `readJpegOrientation`. `tools/studio-smoke.mjs` stays. Chrome, not a Chromium download.
   - `playwright.config.ts` (Chromium, `webServer` on `vite preview`, bounded timeouts), `e2e/` folder, `npm run e2e` script, a smoke test; `npx playwright install chromium`. Runs: load the head example in one click and see the mesh; upload a generated PNG with transparency (tiny encoder using `node:zlib`) into each slot, Build, see the mesh; a text file renamed `.png` is refused with the message and old content kept; a JPEG with orientation tag 6 appears upright; the request log shows zero network requests; the computed-style sweep (R12.1).
   - Validate: `npm run e2e` (bounded), `npm run build`, `npm run check:deps`.
   - Records: `docs/kiro-workflows/image-input/task-7d/`.

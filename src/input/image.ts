@@ -1,6 +1,6 @@
 import type { Mask } from '../reconstruction/mask';
 import { InputError } from './errors';
-import { readImageSize } from './imageHeader';
+import { readImageSize, readJpegOrientation, sniffFormat } from './imageHeader';
 import { checkFile, checkSize } from './limits';
 import { downscaleSize } from './rgba';
 export interface Pixels { width: number; height: number; data: Uint8ClampedArray }
@@ -47,9 +47,12 @@ function fillEnclosed(data: Uint8Array, width: number, height: number) {
 export function imageSize(bytes: Uint8Array): [number, number] { return readImageSize(bytes); }
 export async function decodeImage(file: File): Promise<Pixels> {
   checkFile(file.size);
-  const [w, h] = readImageSize(new Uint8Array(await file.arrayBuffer()));
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  const [w, h] = readImageSize(bytes);
   checkSize(w, h);
-  const [width, height] = downscaleSize(w, h);
+  // Orientations 5 to 8 turn the image a quarter turn, so the upright size swaps the sides.
+  const turned = sniffFormat(bytes) === 'jpeg' && readJpegOrientation(bytes) >= 5;
+  const [width, height] = downscaleSize(turned ? h : w, turned ? w : h);
   try {
     const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image', resizeWidth: width, resizeHeight: height, resizeQuality: 'high' });
     try {

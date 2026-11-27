@@ -34,3 +34,30 @@ export function readImageSize(bytes: Uint8Array): [number, number] {
   }
   throw corrupt();
 }
+
+/** EXIF orientation (1 to 8) of a JPEG, or 1 when absent or unreadable. Never throws. */
+export function readJpegOrientation(bytes: Uint8Array): number {
+  if (bytes.length < 4 || bytes[0] !== 0xff || bytes[1] !== 0xd8) return 1;
+  let i = 2;
+  while (i + 4 <= bytes.length && bytes[i] === 0xff) {
+    const marker = bytes[i + 1]!;
+    if (marker === 0xda || marker === 0xd9) break;
+    const len = (bytes[i + 2]! << 8) | bytes[i + 3]!;
+    if (len < 2) break;
+    if (marker === 0xe1 && len >= 16 && i + 4 + 14 <= bytes.length && String.fromCharCode(...bytes.subarray(i + 4, i + 8)) === 'Exif') {
+      const t = i + 10;
+      const little = bytes[t] === 0x49;
+      const u16 = (p: number) => (p + 2 <= bytes.length ? (little ? bytes[p]! | (bytes[p + 1]! << 8) : (bytes[p]! << 8) | bytes[p + 1]!) : -1);
+      const u32 = (p: number) => (p + 4 <= bytes.length ? (u16(little ? p + 2 : p) * 65536 + u16(little ? p : p + 2)) : -1);
+      const ifd = t + u32(t + 4);
+      const count = u16(ifd);
+      for (let k = 0; k < count; k++) {
+        const e = ifd + 2 + k * 12;
+        if (u16(e) === 0x0112) { const v = u16(e + 8); return v >= 1 && v <= 8 ? v : 1; }
+      }
+      return 1;
+    }
+    i += 2 + len;
+  }
+  return 1;
+}

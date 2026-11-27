@@ -19,7 +19,8 @@
     "measure:obj": "vitest run --config tools/vitest.measure-obj.config.ts",
     "experiment:blender-head": "vitest run --config tools/vitest.experiment.config.ts tools/blender-head-experiment.test.ts tools/blender-head-slice.test.ts",
     "check:blender-export": "vitest run --config tools/vitest.blender-check.config.ts",
-    "experiment:shapes": "vitest run --config tools/vitest.experiment.config.ts tools/blender-shapes-experiment.test.ts"
+    "experiment:shapes": "vitest run --config tools/vitest.experiment.config.ts tools/blender-shapes-experiment.test.ts",
+    "e2e": "npm run build && playwright test"
   },
   "dependencies": {
     "react": "^19.3.1",

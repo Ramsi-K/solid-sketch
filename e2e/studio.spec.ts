@@ -1,0 +1,111 @@
+import { expect, test, type Page } from '@playwright/test';
+import { transparentRectPng, withOrientation } from './png';
+
+const build = (page: Page) => page.getByRole('button', { name: 'Build model', exact: true });
+const ready = (page: Page) => page.getByText('Model ready. Inspect it and export.');
+
+test.beforeEach(async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+  (page as Page & { requests: string[] }).requests = requests;
+  await page.goto('/');
+});
+
+test.afterEach(async ({ page, baseURL }) => {
+  const requests = (page as Page & { requests: string[] }).requests;
+  const external = requests.filter((u) => !u.startsWith(baseURL!) && !u.startsWith('blob:') && !u.startsWith('data:'));
+  expect(external, 'requests that left the page origin').toEqual([]);
+});
+
+test('head example loads in one step and builds a mesh', async ({ page }) => {
+  await expect(build(page)).toBeDisabled();
+  await page.getByLabel('Example', { exact: true }).selectOption('head');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  await build(page).click();
+  await expect(ready(page)).toBeVisible();
+  await expect(page.getByLabel('Reconstructed model')).toBeVisible();
+  await expect(page.getByText(/triangles/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download OBJ' })).toBeEnabled();
+});
+
+test('transparent PNGs in every slot build a mesh', async ({ page }) => {
+  const png = transparentRectPng(64, 64, { x: 12, y: 8, w: 40, h: 48 });
+  for (const n of ['Front', 'Side', 'Top']) {
+    await page.getByLabel(`${n} image`, { exact: true }).setInputFiles({ name: `${n}.png`, mimeType: 'image/png', buffer: png });
+    await expect(page.getByText(`${n}.png`, { exact: true })).toBeVisible();
+  }
+  await build(page).click();
+  await expect(ready(page)).toBeVisible();
+  await expect(page.getByLabel('Reconstructed model')).toBeVisible();
+  await expect(page.getByText(/triangles/)).toBeVisible();
+});
+
+test('a text file named .png is refused and the old content stays', async ({ page }) => {
+  const png = transparentRectPng(64, 64, { x: 12, y: 8, w: 40, h: 48 });
+  await page.getByLabel('Front image', { exact: true }).setInputFiles({ name: 'Front.png', mimeType: 'image/png', buffer: png });
+  await expect(page.getByText('Front.png', { exact: true })).toBeVisible();
+  await page.getByLabel('Front image', { exact: true }).setInputFiles({ name: 'fake.png', mimeType: 'image/png', buffer: Buffer.from('this is plain text, not an image') });
+  await expect(page.getByRole('alert')).toContainText('Use a PNG or JPEG file');
+  await expect(page.getByRole('alert')).toContainText('Front');
+  await expect(page.getByText('Front.png', { exact: true })).toBeVisible();
+  await expect(page.getByText('fake.png')).toHaveCount(0);
+});
+
+test('a JPEG with orientation tag 6 appears upright', async ({ page }) => {
+  // A wide shape (48 x 16) stored in a 64 x 32 JPEG. Tag 6 turns it a quarter turn, so it must read taller than wide.
+  const base64 = await page.evaluate(async () => {
+    const c = document.createElement('canvas');
+    c.width = 64;
+    c.height = 32;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = 'white';
+    ctx.fillRect(0, 0, 64, 32);
+    ctx.fillStyle = 'black';
+    ctx.fillRect(8, 8, 48, 16);
+    const blob = await new Promise<Blob>((res) => c.toBlob((b) => res(b!), 'image/jpeg', 1));
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let s = '';
+    for (const b of bytes) s += String.fromCharCode(b);
+    return btoa(s);
+  });
+  const jpeg = Buffer.from(base64, 'base64');
+  const upload = async (buffer: Buffer, name: string) => {
+    await page.getByLabel('Front image', { exact: true }).setInputFiles({ name, mimeType: 'image/jpeg', buffer });
+    await expect(page.getByText(name, { exact: true })).toBeVisible();
+    const w = Number(await page.getByLabel('Front frame w').inputValue());
+    const h = Number(await page.getByLabel('Front frame h').inputValue());
+    return { w, h };
+  };
+  const plain = await upload(jpeg, 'plain.jpg');
+  expect(plain.w).toBeGreaterThan(plain.h);
+  const turned = await upload(withOrientation(jpeg, 6), 'turned.jpg');
+  expect(turned.h).toBeGreaterThan(turned.w);
+});
+
+test('text and controls meet the size rules', async ({ page }) => {
+  await page.getByLabel('Example', { exact: true }).selectOption('head');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  await build(page).click();
+  await expect(ready(page)).toBeVisible();
+  const report = await page.evaluate(() => {
+    const visible = (el: Element) => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+    };
+    const small: string[] = [];
+    document.querySelectorAll('button, input, label, select').forEach((el) => {
+      if (!visible(el)) return;
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      if (size < 17) small.push(`${el.tagName.toLowerCase()} "${(el.getAttribute('aria-label') || el.textContent || '').trim().slice(0, 30)}" ${size}px`);
+    });
+    const smallSvg: string[] = [];
+    document.querySelectorAll('button svg, label svg, [role="button"] svg').forEach((el) => {
+      if (!visible(el)) return;
+      const r = el.getBoundingClientRect();
+      if (r.width < 34 || r.height < 34) smallSvg.push(`${Math.round(r.width)}x${Math.round(r.height)}`);
+    });
+    return { small, smallSvg };
+  });
+  expect(report.small).toEqual([]);
+  expect(report.smallSvg).toEqual([]);
+});

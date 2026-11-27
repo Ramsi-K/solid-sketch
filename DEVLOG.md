@@ -1,5 +1,9 @@
 # DevLog
 
+## 2026-11-27: Spec 2 Task 7d, Playwright setup and first runs
+- Kiro's coder subagent added `playwright.config.ts`, `e2e/studio.spec.ts` (5 tests), `e2e/png.ts` (PNG encoder with `node:zlib`, EXIF splicer) and `npm run e2e`. Tests: head example builds, transparent PNGs in three slots build, a text file named `.png` is refused and the old file stays, a tag-6 JPEG is upright, the 17 px / 34 px sweep, no external request.
+- The orientation test failed first: `decodeImage` squashed JPEGs with orientation 5 to 8 (48 x 16 shape came out 32 x 24). Fixed with `readJpegOrientation` in `src/input/imageHeader.ts`, 2 new tests. Also fixed: port 4175 was in use, moved to 4189.
+- Checks run: `npm run e2e` (5 passed), `npx vitest run` (259 passed), `npm run typecheck`, `npm run check:deps`. Uses installed Chrome, not a Chromium download. Credit use is not known.
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 ## 2026-11-27: Spec 2 Task 7c, drag and drop and import queue
 - Kiro's coder subagent added `src/ui/state/importQueue.ts` (pure serial queue; the latest request per slot wins; a superseded queued import is never decoded) and wired it into `src/ui/Studio.tsx`: drop zones on the three slots with the text "Drop to use as the front view", "Used the first file only." when several files are dropped, "Waiting for an earlier image…" and "Reading the image…" states, and invalid-file messages that start with the slot name.
