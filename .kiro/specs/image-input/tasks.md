@@ -34,8 +34,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
 
 ## Must tasks
 
-- [ ] 1. Input errors, file sniffing, header sizes and limits
-  - **Status 2026-11-27:** Partly done in `7c6c363`: PNG/JPEG signature and header-size checks, 20 MiB and 8192 px limits and a 2048 px working image (`src/input/image.ts`: `imageSize`, `decodeImage`), tests in `image.test.ts`. Not done: typed input errors (the page throws plain `Error`s).
+- [x] 1. Input errors, file sniffing, header sizes and limits
+  - **Status 2026-11-27:** Partly done in `7c6c363`: PNG/JPEG signature and header-size checks, 20 MiB and 8192 px limits and a 2048 px working image (`src/input/image.ts`: `imageSize`, `decodeImage`), tests in `image.test.ts`. Done in the task 1 commit: `errors.ts`, `imageHeader.ts`, `limits.ts`, `rgba.ts` and `inputErrors.test.ts` (9 tests), `decodeImage` throws `InputError`, baseline in `docs/kiro-workflows/image-input/task-1/package-baseline.json`. Short side under 16 px is now refused.
   - `src/input/errors.ts` (`InputError`), `imageHeader.ts` (`sniffFormat`, `readImageSize` for PNG IHDR and JPEG start-of-frame), `limits.ts` (constants from design §4, `SMALL_DRAWING_PX`, `checkFile`, `checkSize`), `rgba.ts` (`RgbaImage`, `downscaleSize`). Record the `package.json` dependency lists in the task folder as the baseline for R1.4.
   - Tests: fast-check over generated valid PNG and JPEG headers with random sizes and random leading segments (reader returns the generated size); GIF, WebP and BMP signatures refused; truncated, zero-length and random bytes (only `InputError`, never another exception, no out-of-range read); a `.png` name on text bytes is refused; limits at the boundary values (16, 8192, 20 MiB); `downscaleSize` keeps aspect within one pixel and never exceeds 2048; a test that `package.json` dependencies equal the baseline.
   - Validate: `npx vitest run src/input`, `npm run typecheck`, `npm run build`.

@@ -1,6 +1,11 @@
 # DevLog
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
+## 2026-11-27: Spec 2 Task 1, typed input errors and header limits
+- Kiro's coder subagent added `src/input/errors.ts` (`InputError`), `imageHeader.ts` (`sniffFormat`, `readImageSize`), `limits.ts` and `rgba.ts`, and made `decodeImage` in `src/input/image.ts` throw `InputError`. The parts Ramsi built in `7c6c363` (signature and header checks, 20 MiB and 8192 px limits, 2048 px working image) were kept, not rebuilt.
+- `src/input/inputErrors.test.ts`: 9 tests, including property tests over generated PNG and JPEG headers, random and truncated bytes, and `downscaleSize`. A dependency test compares `package.json` with `docs/kiro-workflows/image-input/task-1/package-baseline.json`.
+- Behaviour change: images with a short side under 16 px are now refused.
+- Checks run: `npx vitest run src/input` (16 passed), full `npx vitest run`, `npm run typecheck`, `npm run build`. Two of the new tests failed on the first run because of test bugs, fixed. Two stray bare `python3` commands did nothing. Credit use is not known.
 ## 2026-11-27: Spec 2 Task 5, compatibility check for the three views
 - Kiro's coder subagent added `src/alignment/consistency.ts` (`lineProfiles`, `compareViews`, `PROFILE_LINES` = 64, `MAX_DISAGREEING_LINES` = 3) in `fc522e7`. It compares height (front and side), width (front and top) and depth (side and top) over 64 lines each. Two-view mode checks height only.
 - `src/alignment/consistency.test.ts`: 19 tests, 8 of them property tests. A random voxel solid rendered by an independent copy of the convention gives 0 disagreeing lines in every pair. All eight examples with tight frames have at most 3 in every pair, the head and the chair included.

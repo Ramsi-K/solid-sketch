@@ -1,4 +1,8 @@
 import type { Mask } from '../reconstruction/mask';
+import { InputError } from './errors';
+import { readImageSize } from './imageHeader';
+import { checkFile, checkSize } from './limits';
+import { downscaleSize } from './rgba';
 export interface Pixels { width: number; height: number; data: Uint8ClampedArray }
 export interface MaskSettings { mode: 'alpha' | 'background'; threshold: number; invert: boolean; mirror: boolean; fill?: boolean }
 export function defaultSettings(p: Pixels): MaskSettings {
@@ -40,43 +44,23 @@ function fillEnclosed(data: Uint8Array, width: number, height: number) {
 }
 
 /** Check dimensions before asking a browser decoder to allocate the full image. */
-export function imageSize(bytes: Uint8Array): [number, number] {
-  const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  if (bytes.length >= 24 && [137,80,78,71,13,10,26,10].every((b,i) => bytes[i] === b) &&
-      String.fromCharCode(...bytes.slice(12,16)) === 'IHDR') return [v.getUint32(16), v.getUint32(20)];
-  if (bytes[0] === 255 && bytes[1] === 216) {
-    let i = 2;
-    while (i < bytes.length) {
-      if (bytes[i++] !== 255) throw new Error('Invalid JPEG header.');
-      while (bytes[i] === 255) i++;
-      const marker = bytes[i++];
-      if (marker === 217 || marker === 218 || marker === undefined) break;
-      if (marker === 1 || (marker >= 208 && marker <= 215)) continue;
-      if (i + 2 > bytes.length) break;
-      const length = v.getUint16(i);
-      if (length < 2 || i + length > bytes.length) break;
-      if ([192,193,194,195,197,198,199,201,202,203,205,206,207].includes(marker)) {
-        if (length < 8) break;
-        return [v.getUint16(i + 5), v.getUint16(i + 3)];
-      }
-      i += length;
-    }
-  }
-  throw new Error('Choose a valid PNG or JPEG image.');
-}
+export function imageSize(bytes: Uint8Array): [number, number] { return readImageSize(bytes); }
 export async function decodeImage(file: File): Promise<Pixels> {
-  if (file.size > 20 * 1024 ** 2) throw new Error('Image exceeds 20 MiB.');
-  const [w, h] = imageSize(new Uint8Array(await file.arrayBuffer()));
-  if (w < 1 || h < 1 || w > 8192 || h > 8192) throw new Error('Image dimensions must be between 1 and 8192 pixels.');
-  const ratio = Math.min(1, 2048 / Math.max(w, h));
-  const width = Math.max(1, Math.round(w * ratio)), height = Math.max(1, Math.round(h * ratio));
-  const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image', resizeWidth: width, resizeHeight: height, resizeQuality: 'high' });
+  checkFile(file.size);
+  const [w, h] = readImageSize(new Uint8Array(await file.arrayBuffer()));
+  checkSize(w, h);
+  const [width, height] = downscaleSize(w, h);
   try {
-    const canvas = document.createElement('canvas'); canvas.width = bitmap.width; canvas.height = bitmap.height;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) throw new Error('Cannot read this image in your browser.');
-    ctx.drawImage(bitmap, 0, 0);
-    return { width: canvas.width, height: canvas.height, data: ctx.getImageData(0, 0, canvas.width, canvas.height).data };
-  } finally { bitmap.close(); }
+    const bitmap = await createImageBitmap(file, { imageOrientation: 'from-image', resizeWidth: width, resizeHeight: height, resizeQuality: 'high' });
+    try {
+      const canvas = document.createElement('canvas'); canvas.width = bitmap.width; canvas.height = bitmap.height;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      if (!ctx) throw new Error('No 2D canvas.');
+      ctx.drawImage(bitmap, 0, 0);
+      return { width: canvas.width, height: canvas.height, data: ctx.getImageData(0, 0, canvas.width, canvas.height).data };
+    } finally { bitmap.close(); }
+  } catch (cause) {
+    console.error(cause);
+    throw new InputError('decode-failed', 'Could not read this image. Try saving it again as PNG.');
+  }
 }
-
