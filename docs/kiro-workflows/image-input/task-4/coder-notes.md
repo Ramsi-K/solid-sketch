@@ -10,3 +10,7 @@ Written by the coder subagent. No review yet.
 ## Not done here
 - No browser run. No drag handles or keyboard resize in the UI, no aspect-lock checkbox, no Match side height (Stretch). `resizeFrame` is tested but not yet used by the page.
 - The depth pairing property test compares fractions with a tolerance of one pixel on each frame, as the spec states.
+
+## Fix iteration (review blocking finding)
+- `src/ui/Studio.tsx`: `depthValid` is now defined before `dims`, and `dims` passes the depth override only when `depthValid` is true. `Infinity` or `1e999` in Depth no longer reaches `sizeFromFrames`; the page shows the existing "Depth must be a positive number" message.
+- Checks: `npx vitest run src/alignment src/ui src/input` and `npm run typecheck` pass. No browser run.

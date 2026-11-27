@@ -3,6 +3,7 @@
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 ## 2026-11-27: Spec 2 Task 4, frames, mirror, overlay grid and linked dimensions
 - Kiro's coder subagent added pure modules in `src/alignment/`: `frames.ts` (`clampFrame`, `moveFrame`, `resizeFrame` with eight handles and optional aspect lock, `croppedShare`), `mirror.ts` (`mirrorFrame`), `grid.ts` (`gridLines`, `pairedFraction`) and `dimensions.ts` (`linkedDimensions`, which calls the core's `sizeFromFrames` and `topAspectWarning`). The tight frames, number fields and mirror from `7c6c363` were kept.
+- Fix iteration: the Depth field now ignores invalid values (`Infinity`, `1e999`) when computing linked dimensions, so the page no longer blanks.
 - `src/ui/Studio.tsx` now clamps every frame edit, shows "Part of the silhouette is outside the frame" with a percentage, shows a warning when the frame holds no inside pixel, draws the overlay grid with paired guide colours (depth pairs side column f with top row 1 - f), has an Overlay grid switch, and shows a Linked dimensions panel (W : H : D, pixel sizes, top aspect warning once).
 - Tests: `src/alignment/frames.test.ts` and `views.test.ts` (20 tests, most of them property tests), including a source-text purity test over `src/alignment`. Checks run: `npx vitest run src/alignment src/ui src/input` (72 passed), `npm run typecheck`, `npm run build`, `npm run check:kiro`, `npm run check:deps`. No browser run. Credit use is not known.
 ## 2026-11-27: Spec 2 Task 3, mask pipeline and Reset mask

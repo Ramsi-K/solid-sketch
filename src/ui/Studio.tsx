@@ -112,11 +112,11 @@ export function Studio() {
     const slot=slots[n];if(!slot)return;
     invalidate();setSlots(p=>({...p,[n]:{...slot,frame:clampFrame({...slot.frame,...patch},slot.mask)}}));
   }
-  const dims=slots.front&&slots.side?linkedDimensions({front:slots.front.frame,side:slots.side.frame,...(slots.top&&!twoView?{top:slots.top.frame}:{})},1,depth!==''&&Number(depth)>0?Number(depth):undefined):null;
+  const depthValid=depth==='' || (/^(\d+\.?\d*|\.\d+)$/.test(depth)&&Number(depth)>0&&Number(depth)<=100);
+  const dims=slots.front&&slots.side?linkedDimensions({front:slots.front.frame,side:slots.side.frame,...(slots.top&&!twoView?{top:slots.top.frame}:{})},1,depth!==''&&depthValid?Number(depth):undefined):null;
   const required=twoView?NAMES.slice(0,2):NAMES;
   const loading=exampleBusy||required.some(n=>pending[n]);
   const missing=required.filter(n=>!slots[n]);
-  const depthValid=depth==='' || (/^(\d+\.?\d*|\.\d+)$/.test(depth)&&Number(depth)>0&&Number(depth)<=100);
   const ready=!loading&&!missing.length&&!required.some(n=>errors[n])&&depthValid;
   function start() {
     if(!ready)return;
