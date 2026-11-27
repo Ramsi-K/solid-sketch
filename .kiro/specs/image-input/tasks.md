@@ -97,8 +97,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npm run typecheck`, `npm run build`; reducer tests from 6b pass; manual run with the head example and with a generated three-image set.
   - Records: `docs/kiro-workflows/image-input/task-7b/`.
   - _Requirements: R3.1, R3.4, R11.1 to R11.3, R12.6_
-- [ ] 7c. Drag and drop, queue, loading and invalid states
-  - **Status 2026-11-27:** Partly done: reading and per-slot error states; stale decodes dropped by ticket. Not done: drag and drop, queue.
+- [x] 7c. Drag and drop, queue, loading and invalid states
+  - **Status 2026-11-27:** Done in code. `src/ui/state/importQueue.ts` (serial queue, latest request per slot wins, superseded queued imports never decoded) and `importQueue.test.ts` (4 tests); `Studio.tsx` has drop zones with the drop text, the first-file-only note, Waiting and Reading states, slot-named error messages, and the file input cleared after each pick. Not done: the manual run with screenshots for each state.
   - The serial import queue with dropping of superseded queued imports, "Waiting" and "Reading the image" states, invalid-file messages naming the slot, drop zones with the drop text, first-file-only note, file input cleared after each pick.
   - Tests: a queue test with a fake decoder that counts calls (a superseded queued import is never decoded).
   - Validate: `npx vitest run src/ui/state`, `npm run typecheck`, `npm run build`; a manual run for each state with screenshots.

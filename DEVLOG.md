@@ -1,6 +1,10 @@
 # DevLog
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
+## 2026-11-27: Spec 2 Task 7c, drag and drop and import queue
+- Kiro's coder subagent added `src/ui/state/importQueue.ts` (pure serial queue; the latest request per slot wins; a superseded queued import is never decoded) and wired it into `src/ui/Studio.tsx`: drop zones on the three slots with the text "Drop to use as the front view", "Used the first file only." when several files are dropped, "Waiting for an earlier image…" and "Reading the image…" states, and invalid-file messages that start with the slot name.
+- `src/ui/state/importQueue.test.ts`: 4 tests, one property test (100 runs). Checks run: `npx vitest run src/ui src/input` (37 passed), `npm run typecheck`, `npm run build`, `npm run check:deps`. First test run failed on a mistake in my own cancel test (cancel called before enqueue); fixed.
+- Not done: the manual run with screenshots for each state. Credit use is not known.
 ## 2026-11-27: Spec 2 Task 4, frames, mirror, overlay grid and linked dimensions
 - Kiro's coder subagent added pure modules in `src/alignment/`: `frames.ts` (`clampFrame`, `moveFrame`, `resizeFrame` with eight handles and optional aspect lock, `croppedShare`), `mirror.ts` (`mirrorFrame`), `grid.ts` (`gridLines`, `pairedFraction`) and `dimensions.ts` (`linkedDimensions`, which calls the core's `sizeFromFrames` and `topAspectWarning`). The tight frames, number fields and mirror from `7c6c363` were kept.
 - Fix iteration: the Depth field now ignores invalid values (`Infinity`, `1e999`) when computing linked dimensions, so the page no longer blanks.

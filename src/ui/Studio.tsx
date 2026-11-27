@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshView';
 import { EXAMPLES, loadExample, type ExampleId } from './examples';
 import { AxisLegend, CameraButtons, ShadeButtons, Switch } from './viewControls';
+import { createImportQueue } from './state/importQueue';
 import { decodeImage, defaultSettings, extractMask, type Pixels, type MaskSettings } from '../input/image';
 import { SMALL_DRAWING_PX } from '../input/limits';
 import { buildMask } from '../input/pipeline';
@@ -57,7 +58,9 @@ function MaskCanvas({ slot, view, grid }: { slot: Slot; view: ViewName; grid: bo
 export function Studio() {
   const [slots,setSlots]=useState<Partial<Record<ViewName,Slot>>>({});
   const [errors,setErrors]=useState<Partial<Record<ViewName,string>>>({});
-  const [pending,setPending]=useState<Partial<Record<ViewName,boolean>>>({});
+  const [pending,setPending]=useState<Partial<Record<ViewName,'waiting'|'loading'>>>({});
+  const [dragOver,setDragOver]=useState<ViewName|null>(null), [notes,setNotes]=useState<Partial<Record<ViewName,string>>>({});
+  const queue=useRef(createImportQueue<ViewName,File,Pixels>(decodeImage));
   const [exampleBusy,setExampleBusy]=useState(false);
   const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
   const [smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
@@ -76,7 +79,7 @@ export function Studio() {
   useEffect(()=>()=>worker.current?.terminate(),[]);
   async function example(id:ExampleId) {
     const ticket=++tickets.current.example;
-    for(const n of NAMES) tickets.current[n]++;
+    for(const n of NAMES){tickets.current[n]++;queue.current.cancel(n);}
     invalidate();setExampleBusy(true);setErrors({});setPending({});
     try{
       const masks=await loadExample(id);
@@ -87,18 +90,25 @@ export function Studio() {
     }catch(e){if(ticket===tickets.current.example)setMessage(e instanceof Error?e.message:'Could not load example.');}
     finally{if(ticket===tickets.current.example)setExampleBusy(false);}
   }
-  async function upload(n:ViewName,file:File) {
+  function upload(n:ViewName,file:File,note?:string) {
     tickets.current.example++;setExampleBusy(false);
-    const ticket=++tickets.current[n];invalidate();setResolution(64);
-    setPending(p=>({...p,[n]:true}));setErrors(p=>({...p,[n]:undefined}));
-    try{
-      const pixels=await decodeImage(file), settings=defaultSettings(pixels), mask=extractMask(pixels,settings);
-      const frame=tightFrame(mask);
-      if(ticket!==tickets.current[n])return;
-      setSlots(p=>({...p,[n]:{name:file.name,pixels,settings,mask,frame}}));
-      setMessage('Drawing loaded. Check its black silhouette and frame before building.');
-    }catch(e){if(ticket===tickets.current[n])setErrors(p=>({...p,[n]:e instanceof Error?e.message:'Could not read image.'}));}
-    finally{if(ticket===tickets.current[n])setPending(p=>({...p,[n]:false}));}
+    const ticket=++tickets.current[n], same=()=>ticket===tickets.current[n];invalidate();setResolution(64);
+    setPending(p=>({...p,[n]:'waiting'}));setErrors(p=>({...p,[n]:undefined}));setNotes(p=>({...p,[n]:note}));
+    queue.current.enqueue(n,file,{
+      onStart:()=>{if(same())setPending(p=>({...p,[n]:'loading'}));},
+      onDone:(_,pixels)=>{
+        if(!same())return;
+        const settings=defaultSettings(pixels), mask=extractMask(pixels,settings), frame=tightFrame(mask);
+        setSlots(p=>({...p,[n]:{name:file.name,pixels,settings,mask,frame}}));setPending(p=>({...p,[n]:undefined}));
+        setMessage('Drawing loaded. Check its black silhouette and frame before building.');
+      },
+      onFail:(_,e)=>{if(!same())return;setPending(p=>({...p,[n]:undefined}));setErrors(p=>({...p,[n]:LABELS[n]+' view: '+(e instanceof Error?e.message:'Could not read image.')}));},
+    });
+  }
+  function drop(n:ViewName,e:React.DragEvent){
+    e.preventDefault();setDragOver(null);
+    const files=e.dataTransfer.files;if(!files.length)return;
+    upload(n,files[0]!,files.length>1?'Used the first file only.':undefined);
   }
   function settings(n:ViewName,patch:Partial<MaskSettings>) {
     const slot=slots[n];if(!slot?.pixels||!slot.settings)return;
@@ -153,10 +163,12 @@ export function Studio() {
       <a className="link-btn" href="compare.html">Open the reconstruction comparison</a></section>
     <h2>1. Add and align your views</h2><p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
     <div className="row"><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/></div>
-    <div className="input-grid">{NAMES.map(n=><section className="side input-slot" key={n} aria-label={LABELS[n]+' drawing'}>
+    <div className="input-grid">{NAMES.map(n=><section className="side input-slot" key={n} aria-label={LABELS[n]+' drawing'} onDragOver={e=>{e.preventDefault();setDragOver(n);}} onDragLeave={()=>setDragOver(d=>d===n?null:d)} onDrop={e=>drop(n,e)} style={dragOver===n?{outline:'4px dashed #1f5fbf'}:undefined}>
       <h3>{LABELS[n]} {n==='top'&&twoView?'(not used)':''}</h3><p>{DIRECTIONS[n]}</p>
-      <label className="file-label">Choose PNG or JPEG<input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)void upload(n,f);e.target.value='';}}/></label>
-      {pending[n]&&<p role="status">Reading image…</p>}
+      <label className="file-label">Choose PNG or JPEG<input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)upload(n,f);e.target.value='';}}/></label>
+      <p className="drop-hint">{dragOver===n?'Drop to use as the '+LABELS[n].toLowerCase()+' view':'Or drop a PNG or JPEG here.'}</p>
+      {notes[n]&&<p role="status">{notes[n]}</p>}
+      {pending[n]&&<p role="status">{pending[n]==='waiting'?'Waiting for an earlier image…':'Reading the image…'}</p>}
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
       {slots[n]&&<><p className="filename">{slots[n]!.name}</p><MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid}/>
         {slots[n]!.settings&&<div className="mask-controls">
