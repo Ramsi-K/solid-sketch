@@ -1,5 +1,7 @@
 # Tasks: Shape options and smoothing (Spec 4)
 
+> **Status audit 2026-11-27.** Ramsi built an editor in commit `7c6c363` (`src/ui/Studio.tsx`, `src/workers/`, `src/reconstruction/smooth.ts`, `tools/studio-smoke.mjs`) outside this task list. Each task below carries a status line from reading that code against the task. `[x]` = done, `[-]` = not planned, `[ ]` = not done or partly done (the status line says which parts). Kiro did not re-run anything for this audit; Ramsi's checks are in `docs/kiro-workflows/studio-integration/implementation.md`.
+
 Requirements: `requirements.md` (tiers in its Priority table). Design: `design.md`.
 
 Rules for every task (from `.kiro/steering/specs.md` and `tech.md`):
@@ -48,6 +50,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
 ## Must tasks
 
 - [ ] 1. Smoothing filter (pure), measurements and level gate
+  - **Status 2026-11-27:** Partly done: `src/reconstruction/smooth.ts` (bounded Taubin smoothing, levels 0, 3 and 8) with one test in `smooth.test.ts`. Not done: the measurements and the level gate as specified.
   - **First step:** check whether `src/workers/protocol.ts` exists. If yes, add `invalid-smoothing` and `invalid-mesh` to `ERROR_CODES` in this task. If not, throw the codes anyway and record in the notes that task 3 adds them (design section 9). Also check, on generated occupancy, that `buildMesh` makes only unit quads (design section 4, step 3).
   - **Second step (a gate, before the rest):** a throwaway measurement script run once (its output is the evidence, saved in the notes): |ΔV|/V at every level on the eight examples and on generated blobs of at least 6 × 6 × 6 voxels; the fraction of vertices at the clamp and the step height before and after at each level on the head and the crate; screenshots of the head and the crate at each level. Apply R4.6 (3% / 5%), R4.10 (fallback shift limit 0.3) and R4.13 (level set rule) exactly as written, and fix `SHIFT_LIMIT_VOXELS`, `MAX_MOVE_VOXELS` and `SMOOTH_LEVELS` before anything else is written. The coder does not change the percentages or the 10-point rule.
   - `src/reconstruction/occupancyArb.ts`: fast-check generators for occupancy (blobs, boxes, thin sheets, checkerboards under the cap), used by this and later tasks.
@@ -60,6 +63,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - _Requirements: R1.1, R1.2, R3.2, R3.3, R4, R10.1_
 
 - [ ] 2. Normals, smooth shading and the OBJ header
+  - **Status 2026-11-27:** Not done: the viewer still uses flat shading and the OBJ has no normals.
   - `src/reconstruction/normals.ts`: `computeVertexNormals` per design section 5 (area-weighted, zero vector for zero area, validation of array lengths).
   - `src/preview/MeshView.tsx`: add `shading?: 'flat' | 'smooth'`, default `'flat'` with the current code path unchanged; smooth sets the normal attribute and turns off flat shading. Add `shading` to the geometry effect's dependency array (currently `[mesh, size, mode]`) so a shading change rebuilds the geometry, and expose `data-shading` on the viewer root. Add an analytic helper `scaleNormalsZ(normals, ratio)` (design section 5) for depth changes. No caller changes yet.
   - `src/export/obj.ts`: `ObjMeta.smooth?: boolean`; `s 1` only when true.
@@ -69,7 +73,8 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - Records: `docs/kiro-workflows/shape-options/task-2/`.
   - _Requirements: R1, R5, R8.2, R8.3_
 
-- [ ] 3. Smoothing in the build request, the job and the summary
+- [x] 3. Smoothing in the build request, the job and the summary
+  - **Status 2026-11-27:** Done in `7c6c363`: `smoothing` in `BuildInput`, applied in `build.ts`, and named in the OBJ source line.
   - After Spec 3 tasks 1 and 2 are merged. `protocol.ts`: `BuildRequest.smoothing?`, parse rule (`smoothing` integer 0 to `SMOOTH_LEVELS.length - 1` else `invalid-request` naming it), `BuildSummary.smoothing`, the two new codes in `ERROR_CODES` (unless task 1 already added them). `pipeline.ts` `surfaceOf`: call `smoothMesh` after `buildMesh` when the level is above 0. `job.ts`: map `invalid-smoothing` and `invalid-mesh` to `internal` per design section 9, and a `RangeError` to Spec 3's out-of-memory error.
   - Tests: for generated requests over many random masks, frames, grids, rounded on and off, and levels 0 to 3, `runBuildJob` equals `smoothMesh(buildMesh(...))` (level 0: equals `buildMesh`) byte for byte; counts equal the unsmoothed counts; occupancy hash unchanged by the level (rounded and strict); level 0 equals hashes computed in the test from `buildMesh` directly (also compared with `docs/kiro-workflows/image-input/task-6a/example-hashes.json` when that file exists; until then recorded as "blocked"); invalid levels end in `invalid-request` naming `smoothing`; the Spec 3 test that every core code is in `ERROR_CODES` passes; a simulated `RangeError` inside smoothing ends in the out-of-memory error and keeps the previous result.
   - Validate: `npx vitest run src/workers src/reconstruction/smooth.test.ts`, `npm run typecheck`, `npm run build`, `npm run check:worker` (Spec 3).
@@ -77,6 +82,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - _Requirements: R2.5, R3.2, R6.1, R6.2, R6.5 to R6.7_
 
 - [ ] 4a. Smoothing state, surface line and strings
+  - **Status 2026-11-27:** Partly done: smoothing state and a note in `Studio.tsx`. Not done: the surface line and strings as specified.
   - After Spec 3 task 7 is merged and the C1 / C2 / neither question is answered. `slots.ts`: `smoothing` field and `setSmoothing` (bumps `revision` only on a change; values outside the level set are ignored). `facts.ts`: `surfaceLine(summary)` ("Surface: voxel faces (not smoothed)" or "Surface: smoothed, <level>, largest move <x> voxel" from `summary.smoothing.maxMoveVoxels`) and the second label; the Spec 3 `build(state)` passes `smoothing` into the request from the same `SlotsState` snapshot. `strings.ts`: group tooltip "Smoothing: soften stair steps.", button tooltips "<Level>: smooth with <n> passes.", help lines (design section 8), all constants.
   - Tests: reducer property (`setSmoothing` changes `revision` iff the value changes; invalid values ignored); `surfaceLine` property (level name appears iff level above 0; the number shown equals `maxMoveVoxels`; no hostile text); the "Out of date" rule on a level change; every tooltip matches the "Name: short plain action." form (one sentence, name before a colon).
   - Validate: `npx vitest run src/ui src/workers`, `npm run typecheck`, `npm run build`.
@@ -84,6 +90,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - _Requirements: R3.1, R3.4, R6.3, R7.1, R7.2, R7.3_
 
 - [ ] 4b. Smoothing control, App wiring and Playwright smoke
+  - **Status 2026-11-27:** Partly done: the Smoothing select (Off, Light, Strong) in `Studio.tsx`; the smoke script covers it per Ramsi's notes. Not done: wiring into `App.tsx`.
   - `src/ui/ShapeOptions.tsx`: the radio group (one button per level in `SMOOTH_LEVELS`) beside the Rounded shapes switch, text and tooltips from `strings.ts` (constants only). `App.tsx`: mount it; pass `shading` to `MeshView` from the displayed summary; scale normals with `scaleNormalsZ` on a depth change; pass `smooth: true` and the source note suffix to the OBJ writer from the displayed summary. Add the page's `data-smoothing` attribute (the displayed result's level).
   - Follow `.kiro/steering/design.md`: each button at least 44 px high, text at least 17 px, visible focus ring, arrow-key operation, every state visible (Off, chosen but not built shown as "Out of date", building, built, error, empty).
   - Tests: a source-text test that the new component interpolates no user text; component test for arrow-key selection.
@@ -93,6 +100,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - _Requirements: R7.1 to R7.4, R7.6, R11.1, R11.2, R11.4_
 
 - [ ] 5. End-to-end run, rounded-shapes tests and wrap-up
+  - **Status 2026-11-27:** Not done.
   - Playwright run on the production build over three levels (Off, Medium, Strong, or the set fixed by R4.13) × two examples (head, crate), plus the head with Rounded shapes on at Medium: the downloaded OBJ parses with `parseObj`, is closed (or has no more non-manifold edges than the unsmoothed mesh), counts equal `data-triangles` and `data-vertices`, the surface line matches; level Off gives bytes equal to `objParts` of a mesh built directly.
   - Rounded shapes switch tests (R2): switch off equals strict hull over generated views; assumed section subset of the hull; both labels shown when rounded and smoothed; build order (occupancy first, smoothing last) via the occupancy hash. No change to `section.ts`.
   - (Should, first cut) Measure smoothing time for the head at the largest offered grid and for a worst-case checkerboard at the triangle cap at Strong; the limit is 3 seconds (R10.2); if over, lower Strong's passes and record. Record the numbers.
@@ -108,6 +116,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
 ## Stretch tasks (only after Ramsi says to continue and Spec 5 is not at risk)
 
 - [ ] 6. Compare page: smoothed beside voxel faces (R7.5)
+  - **Status 2026-11-27:** Not done.
   - `src/ui/Compare.tsx`: a mode "Voxel faces | Smoothed" with the same camera, two labels, level chosen by the same control; `smoothMesh` called directly on the main thread as the page already builds there, so it is limited to built-in examples at the 64 grid (other grids show the unsmoothed mesh and a note). The main app page never smooths on the main thread (R6.1).
   - Tests: the two meshes share indices (same object); labels derived from the data; the 64-grid limit shows the note on another grid; a Playwright screenshot of each state as evidence.
   - Validate: `npx vitest run src/ui`, `npm run typecheck`, `npm run build`, one Playwright run.
@@ -115,6 +124,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - _Requirements: R7.5, R11.3_
 
 - [ ] 7. GLB writer (pure)
+  - **Status 2026-11-27:** Not done.
   - `src/export/glb.ts` per design section 7: `glbParts(mesh, meta)`, `GlbError` codes `empty-mesh`, `big-endian`, `non-finite`. A test-only independent parser `src/export/glbParse.test-util.ts` written without importing the writer.
   - Tests: property over random meshes, with and without normals: counts, bounds, index values and unit normals read back; accessor `min` and `max` equal the bounds; chunk lengths are multiples of 4 and add up to the total length; identical bytes twice; hostile `source` text sanitised; source-text test (no DOM, no network, imports `reconstruction/` only).
   - Validate: `npx vitest run src/export/glb.test.ts`, `npm run typecheck`, `npm run build`.
@@ -122,6 +132,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - _Requirements: R1, R9.1 to R9.4, R9.6_
 
 - [ ] 8. GLB export button and run
+  - **Status 2026-11-27:** Not done.
   - `src/export/file.ts`: `buildGlbBlob`. `ExportBar.tsx`: "Export GLB" driven by `planExport` exactly as OBJ (disabled when empty; "Export older result" applies to both). File name per Spec 3's rule with `.glb`.
   - Playwright: download the GLB for an example at Off and Medium, parse with the independent parser, compare counts and bounds with `data-triangles`, `data-vertices`, `data-bounds`; stale state blocks it.
   - Blender development check: import the GLB, record measured dimensions and a screenshot (not part of the app).
