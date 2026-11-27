@@ -1,0 +1,4 @@
+{"task": "1", "commit": "61cd09e", "verdict": "approved", "findings": [
+{"severity": "minor", "file": "src/input/inputErrors.test.ts", "summary": "Mutations removing the C4 frame-marker exclusion and the third JPEG signature byte (FF) survive; add a DHT-before-SOF case and an FF D8 00 case."},
+{"severity": "minor", "file": "src/input/inputErrors.test.ts", "summary": "downscaleSize test tolerance of one pixel does not distinguish rounding from floor."}
+]}
