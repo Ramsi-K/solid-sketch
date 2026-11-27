@@ -2,6 +2,15 @@
 
 Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
 
+## 2026-11-27: Credits ran out; Ramsi finished the build herself
+
+- **Spec drafting.** Ramsi had asked for separate specs, each run as a workflow with Kiro orchestrating. Before the split, Spec 1 (`reconstruction-core`) had grown to 14 tasks: the core, the Checkpoint C experiments, six Blender test shapes, the Rounded shapes switch, two-view mode, the on-demand examples and the Blender import check. After the split, Kiro launched a workflow without asking Ramsi first: `specs-2-to-5-drafts`, 13 steps (4 drafts, 4 spec reviews, 4 fix passes, 1 commit step). It ran about 5 hours. Ramsi reports about 120 credits spent (her earlier estimate was 150); Kiro has no exact figure. It wrote 12 files (requirements, design and tasks for each of Specs 2 to 5) and 4 spec-review files.
+- **Kiro stopped that workflow before its commit step.** The drafts stayed uncommitted until Kiro committed them by hand (`1a1d93b`).
+- **Credits ran out.** Ramsi had 6 credits left and finished the build herself: image import, mask and alignment controls, worker build with cancel, depth, optional rounding and smoothing, and the OBJ download (`7c6c363`, 16 files, +592 -109, with its own DevLog entry and `docs/kiro-workflows/studio-integration/implementation.md`). Specs 2 to 5 were not implemented as written; their task lists are still unticked.
+- **Kiro then checked `7c6c363`:** no `.research`, `scratch` or `.agents` paths, no secrets, no other tools or products named, no network calls in app code, `check:deps` ok, typecheck ok, 195 tests passed, production build passed. Kiro did not run the browser or Blender checks listed in that commit's notes. The commit had not been pushed; Kiro pushed it.
+- **Blog draft.** At Ramsi's request Kiro wrote `docs/blog/drafts/what-went-wrong.md` (rewritten twice at her direction).
+- **Still to do:** host the build on itch.io and test it there, the README section on two-view mode with the checkpoint-c pictures, the demo video, the Devpost form.
+
 ## 2026-11-26: User drawings now reach the preview and OBJ download
 
 - Connected the existing core to a working editor: PNG/JPEG input, mask controls, opt-in enclosed-outline fill, numeric alignment frames, background worker, cancel, depth, optional bounded smoothing and stale-safe OBJ download. No new dependencies or runtime AI.
