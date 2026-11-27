@@ -1,11 +1,26 @@
-# Task 4 review (commit ee12190)
+# Task 4 review (commits ee12190, b4039c6)
 
-Verdict: changes requested (one blocking finding).
+Verdict: approved. No blockers.
 
 ## Evidence
-- `npx vitest run src/alignment`: 39 passed. Mutations checked and caught, files restored: grid depth pairing `(n-i)/n` to `i/n` (2 failures), `clampFrame` lower bound `-(w-1)` to `-w` (2 failures).
-- Requirements R8.1 to R8.3, R8.5 to R8.9, R9.1 to R9.5 are implemented as specified. Depth guide colours match the 1-f pairing.
-- Browser check not run in this review. The coder also ran none (stated in the commit message), so the UI is verified only by reading the code.
+- Read: `src/alignment/{frames,grid,mirror,dimensions}.ts`, both test files, the `Studio.tsx` diff, R3.9, R8, R9 and the Task 4 text.
+- Targeted run: `npx vitest run src/alignment/frames.test.ts src/alignment/views.test.ts` gave 20 of 20 passing. The coder recorded 72 passing across `src/alignment src/ui src/input`, plus typecheck, build, check:kiro and check:deps.
+- Mutations (each restored with `git checkout -- <file>`, tree clean):
+  - clamp lower bound `-(w-1)` to `-w`: caught.
+  - croppedShare `c >= frame.x` to `c >`: caught by 2 tests.
+  - mirrorFrame drops `frame.w`: caught.
+  - depth pairing `(n-i)/n` to `i/n`: caught by 2 tests.
+  - relative difference loses `/ wanted`: caught.
+  - `resizeFrame` no-flip guard on `e` removed: NOT caught (see minor note).
+- Browser (production build, installed Chrome, 1440 px wide), head example:
+  - Linked dimensions panel shows W/H/D, frame pixel sizes and the shared-height and proportions text (R9.1, R9.3).
+  - Top width set to 1200 gives one top-aspect warning with the core text and "84% off". After a build the result list does not repeat it (R9.4).
+  - Narrowing the front frame shows "Part of the silhouette is outside the frame (99%)". A 1x1 frame at the corner shows "Frame contains nothing..." and Build stays enabled. The build then reports "no shared volume" (R8.6, R8.8).
+  - Typing 99999 into a frame field is ignored, and the value stays in range.
+  - Overlay grid switch exists with the tooltip "Overlay grid: show matching guide lines on each frame."
+  - No text under 17 px in the input grid or the dimensions panel. No page errors in the first run.
 
-## Blocking
-- `src/ui/Studio.tsx:115`: `dims` is computed during render with `depth!==''&&Number(depth)>0 ? Number(depth)`. Typing `Infinity` or `1e999` into the Depth field gives `Number(...) = Infinity`, which passes `>0`. `linkedDimensions` then calls `sizeFromFrames`, whose `assertPositiveFinite` throws (`src/reconstruction/errors.ts:23`). The code has no error boundary, so the page goes blank and every imported image and mask is lost. Before this commit, the same input only produced the "Depth must be a positive number" message through `depthValid`. Fix: derive the depth override from `depthValid` (the regex and `<= 100` check at line 119, defined before use), or use `Number.isFinite`, so an invalid depth gives `undefined`.
+## Findings
+- Minor: `src/alignment/frames.test.ts` does not pin the `resizeFrame` no-flip guard for the east/south handles, so removing it passes. `resizeFrame` is not used by the UI yet (the task says so).
+- Note: the aspect warning shows the percentage twice ("by 84% ... (84% off)"), because the core text already includes it.
+- Note: handle dragging, keyboard resize and the aspect lock control are not in the UI. The task Status line states this, and they are Stretch or later tasks.

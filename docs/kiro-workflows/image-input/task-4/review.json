@@ -1,1 +1,4 @@
-{"task":"4","commit":"ee12190","verdict":"changes-requested","findings":[{"severity":"blocking","file":"src/ui/Studio.tsx","summary":"Line 115 passes Number(depth) to linkedDimensions during render without the depthValid check. Typing Infinity or 1e999 in Depth makes sizeFromFrames throw and blanks the page (no error boundary). Use the depthValid result or Number.isFinite."}]}
+{"task":"4","commit":"b4039c6","verdict":"approved","findings":[
+{"severity":"minor","file":"src/alignment/frames.test.ts","summary":"Removing the no-flip guard for the east handle in resizeFrame is not caught by any test; resizeFrame is not used by the UI yet."},
+{"severity":"note","file":"src/ui/Studio.tsx","summary":"The top-aspect warning shows the percentage twice because the core text already includes it."},
+{"severity":"note","file":"src/ui/Studio.tsx","summary":"Handle drag, keyboard resize and aspect lock control are not in the UI; the Status line states this."}]}
