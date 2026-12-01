@@ -1,10 +1,21 @@
 # Design: App shell, worker build and export (Spec 3)
 
-Requirements: `requirements.md` (R1 to R15). Conventions: `.kiro/steering/reconstruction.md`. Core: `src/reconstruction/`. Slots and alignment: Spec 2 (`.kiro/specs/image-input/`).
+Requirements: `requirements.md` (R1 to R18). Conventions: `.kiro/steering/reconstruction.md`. Core: `src/reconstruction/`. Slots and alignment: Spec 2 (`.kiro/specs/image-input/`).
 
 ## 1. Approach in one paragraph
 
 The build moves off the main thread. A small pure module (`src/workers/job.ts`) takes a build request, runs the Spec 1 core in four stages, posts a progress message before each stage, and returns the mesh buffers. A thin worker entry file calls it. A client on the page (`src/workers/client.ts`) owns at most one worker, tags every request with an increasing job number, and ends a running job by terminating its worker, which is the only way to stop synchronous code. A pure reducer (`src/ui/state/result.ts`) holds the displayed result, the current job and the depth ratio, and accepts a message only if it belongs to the current job. Depth is a z-only scaling of the displayed mesh (`scaleDepth`), so it needs no build. One function, `planExport`, decides what the export buttons may do from the current input revision and the result state, and the same mesh object goes to the viewer and to the file writer, so a download is always the mesh on screen. The core is not changed. No part of the finished app uses AI, a network call or a development tool (R1).
+
+## 1a. Built structure (2026-12-01)
+
+The app was built in a smaller shape than sections 3 to 7 describe. This section is the design of record; sections 3 to 7 are kept as history and marked not planned.
+
+- `src/workers/build.ts`: a pure `build(input: BuildInput): BuildOutput`. It checks the resolution and smoothing, picks the path (blocks, smooth, rounded field), builds the mesh and returns `{ mesh, size, views, warnings, count, path, notes }`. It has no DOM, React or Three.js import.
+- `src/workers/reconstruct.worker.ts`: a 9-line entry. `onmessage` posts one `stage` message, calls `build`, posts `{ output }` with both buffers transferred, and posts `{ error }` from the catch.
+- `src/ui/Studio.tsx`: the state. `slots`, `resolution`, `twoView`, `rounded`, `surface`, `smoothing`, `depth` (text), `localDepth`, a `revision` counter, the worker ref and `result` (`output`, `revision`, `description`). `stale = result.revision !== revision`. `start()` builds the `BuildInput`, creates a new worker and posts it. `invalidate()` bumps the revision and terminates a running worker, so any input or setting change cancels the build and marks the result out of date. `exportObj()` writes the displayed mesh with `objParts` and downloads it.
+- Later tasks of this spec add small pure helpers beside it (`src/ui/resultLabel.ts`, `src/ui/exportName.ts`, `src/ui/presets.ts`) with unit tests, and the browser tests in `e2e/`.
+
+**Not planned (Ramsi, 2026-12-01).** `protocol.ts`, `pipeline.ts`, `job.ts`, `client.ts`, `src/ui/state/result.ts`, `depth.ts`, `exportPlan.ts`, `status.ts`, `facts.ts`, `useBuild.ts`, `BuildBar.tsx`, `ResultStage.tsx`, `DepthControl.tsx`, `ExportBar.tsx`, `saveFile.ts`, `strings.ts`, job numbers and the `?stageDelayMs` parameter. The requirements they served (R2 to R6, R9, R10, R12, R13) are met by the existing code plus the tests added in the later tasks of `tasks.md`.
 
 ## 2. Stack (locked on approval)
 
@@ -19,6 +30,7 @@ Alternatives rejected:
 - **Scaling the viewer object on the GPU** for the depth (cheap to draw) while the file is written from different numbers: this breaks "the download is the mesh on screen". Rejected as the committed path; kept as a fallback for dragging only if measurement says so (section 8).
 
 ## 3. Module layout
+**Not planned (Ramsi, 2026-12-01).** Replaced by the built structure in section 1a. The layout below is history.
 
 ```
 src/workers/                    (pure TypeScript except the entry and the factory)
@@ -54,6 +66,7 @@ vite.config.ts       modified: worker: { format: 'es' }
 **Why `scaleDepth` sits in `src/reconstruction/`.** It is pure mesh arithmetic and shares the `Mesh` type; the preview and the worker both could use it. Spec 1's existing files are not edited; this is a new file.
 
 ## 4. Worker protocol (R2, R6)
+**Not planned (Ramsi, 2026-12-01).** The built worker posts `{ stage }`, `{ output }` or `{ error }`; there is no job number and no `parseBuildRequest`. Request validation and the named error "The build request was not valid." are added to `build.ts` and the worker entry by task 2 of the finish plan. The text below is history.
 
 Request (page to worker), one message per job:
 
@@ -85,6 +98,7 @@ Responses (worker to page):
 **Request parsing (`parseBuildRequest(data: unknown)`).** Structural checks only, throwing `RequestError` with the field name: `data` is a non-null object; `type === 'build'`; `jobId` is a safe integer at least 1; `views` is an object with `front` and `side` (and `top` when present) objects; `twoViewMode` and `rounded` are booleans; `grid` is a positive integer; `exponent`, when given, is a finite number; `frames`, when given, is an object whose values are objects with numeric `x, y, w, h`; `stageDelayMs`, when given, is an integer from 0 to 5000. Unknown extra fields are ignored and never copied forward (so a `limits` field is inert). All domain checks (mask shape and length, empty masks, frame validity, view set, grid and triangle caps, exponent at least 1) are the core's job and are not duplicated. A request that fails parsing gets an `invalid-request` error: with its `jobId` when that is a readable positive safe integer, otherwise with `jobId: 0`. The client treats a message with `jobId` 0 and code `invalid-request` as addressed to the active job, so the page never waits forever in Building. A watchdog timer for a worker that dies silently is out of scope; Cancel is the exit.
 
 ## 5. The four stages and the job runner (R2, R3, R13)
+**Not planned (Ramsi, 2026-12-01).** The built worker runs `build()` as one call with one stage message ("Building volume and surface"). There are no four stages and no step count. The text below is history.
 
 `pipeline.ts` splits what Spec 2's `runViews` does into functions the worker can call one at a time. The sync composition `runPipeline` is what `runViews` calls, so the main-thread path (the Compare page and Spec 2's tests) and the worker path run the same code.
 
@@ -99,6 +113,7 @@ Responses (worker to page):
 Job state is local to one call; no module-level state survives between jobs (R13.1). The result bytes depend only on the request.
 
 ## 6. The client: supersede, cancel, ignore (R4, R5)
+**Not planned (Ramsi, 2026-12-01).** In the built page, `start()` terminates a running worker before it creates a new one (supersede), Cancel build terminates it and keeps the previous result, and a message is ignored when `worker.current !== w` or the revision moved. R5.4 as built: an input change during a build cancels it (requirements R5.4). The text below is history.
 
 ```
 class BuildClient {
@@ -121,6 +136,7 @@ At most one worker exists at any time, and none exists before the first `start` 
 `vite.config.ts` gets `worker: { format: 'es' }` so the production build emits a module worker (the Vite default for builds is `iife`). Task 2 checks that `npm run build` emits the worker chunk next to the page assets with a relative path (`base: './'` is already set) and that `vite preview` runs it.
 
 ## 7. Result state (R3 to R7, R9, R10)
+**Not planned (Ramsi, 2026-12-01).** The built state is the `result` object and the `revision` counter in `Studio.tsx` (section 1a). There is no reducer, no `shown` mesh and no depth ratio. The text below is history.
 
 ```
 interface Displayed {
@@ -165,18 +181,17 @@ Actions and rules (the reducer is pure and has no clock; `startedAt` comes in th
 
 ## 8. Depth (R7)
 
-`scaleDepth(mesh: Mesh, ratio: number): Mesh` in `src/reconstruction/depth.ts`:
+Depth is the existing text field "Depth (blank = from side)" in `Studio.tsx`. It is a build input, not a property of the displayed result.
 
-- `ratio` must be a positive finite number, else `RangeError` naming the value. Ratio exactly 1 returns the same mesh object.
-- Otherwise: `positions' = new Float32Array(positions.length)`; for each vertex `x' = x`, `y' = y`, `z' = z * ratio` (double multiply, rounded to float32 on store). `indices` is the same `Uint32Array` object, `vertexCount` and `triangleCount` are unchanged. An empty mesh returns the same empty mesh.
-- A mesh built at `D0` and scaled by `r` equals `buildMesh(occ, dims, { W, H, D: D0 * r })` within one float32 rounding per coordinate. The test uses a relative tolerance of 1e-5 plus the coordinate's float32 spacing. Occupancy is untouched because the mesh depends on occupancy only through `buildMesh` (Spec 1 R4.4). This holds for the strict hull and for the assumed round section alike.
-
-**Range and control (`ui/state/depth.ts`).** `DEPTH_RATIO_MIN = 0.25`, `DEPTH_RATIO_MAX = 4` (proposed, open question 1). The number field shows `D = D0 * ratio` in model units with two decimals, where `D0 = displayed.summary.size.D`. `parseDepthField(text, last, D0)` first tests the text against the grammar `/^\s*(\d+\.?\d*|\.\d+)\s*$/` (plain decimals only; `Number()` is not trusted because it accepts `0x10`, `1e-1` and `Infinity` and reads `""` as 0), rejects text that does not match, then parses the trimmed text with `Number`, rejects zero, converts to a ratio `D / D0`, and accepts it only inside the range; otherwise it returns `{ ratio: last, invalid: true }` and the field shows the allowed range ("Depth 0.15 to 2.4"). The field keeps its own text while the stored value stays valid (as Spec 2's number fields do). The slider is a native `<input type="range">` over `p ∈ [-2, 2]` with `ratio = 2^p` and step 0.05 (log scale, R7.6), min and max matching the range, so arrow keys move by a constant factor and Page Up and Down by a larger step. If the log slider proves fiddly, the fallback is a linear slider over the ratio; the number field is the primary route in tests.
-**Cost.** One position copy per change (22 MB at the worst real mesh of Spec 1 task 9; typically under 5 MB). The slider commits through a `requestAnimationFrame` throttle, one `setDepthRatio` per frame at most. Task 6 measures the time of one dispatch, one `MeshView` rebuild in solid and in wireframe, on the head at 128. If a drag frame exceeds 50 ms, the slider commits on release (the `change` event) and keeps the `input` event only for the number readout. That fallback is recorded in the task notes. The viewer's own geometry rebuild already happens whenever the mesh prop changes (`MeshView`, `useEffect` on `mesh`).
-**Where it shows.** The size facts list shows `depth` from `D0 * ratio`. The depth ratio also goes in `data-depth-ratio` on the result region for tests. Spec 2's linked-dimensions panel keeps showing the default depth derived from the frames; the depth control's note says "Depth now: 0.80 (default 0.62)".
-**What it is not.** The depth control does not change `revision` and does not start a build. It does not touch inputs. It resets to ratio 1 only on `exampleLoaded` or Reset depth, so rebuilding the same inputs keeps the user's depth (R7.5).
+- **Grammar.** `/^(\d+\.?\d*|\.\d+)$/` and a value above 0 and at most 100, or blank. Anything else shows "Depth must be a positive number up to 100." and leaves `ready` false, so Build is disabled. `Number()` alone is not trusted: it accepts `0x10`, `1e-1` and `Infinity`.
+- **Meaning.** Blank: D0 comes from the side frame's aspect ratio (Spec 1, R4). A typed value is the depth in model units (H = 1). It is passed as `BuildInput.depth` and the build uses it, so the displayed mesh is already at that depth.
+- **Change.** The field's `onChange` calls `invalidate()` and then sets the text. The revision goes up, a running worker is terminated, and the displayed result is stale ("Inputs changed. Build to update the model."). No build starts.
+- **Memory.** The text is not reset by a finished build or by loading an example.
+- **Compatibility panel.** `CompatPanel` receives `depthTyped={depth!==''&&depthValid}`. This is unchanged.
+- **Not planned (Ramsi, 2026-12-01).** `scaleDepth` in `src/reconstruction/depth.ts`, `parseDepthField`, `ratioFromSlider`, `sliderFromRatio`, the post-build z-rescale slider, Reset depth, the ratio range 0.25 to 4, `data-depth-ratio` and the "Depth now" line. The rescale-versus-rebuild comparison that justified `scaleDepth` no longer applies.
 
 ## 9. Export and the stale rule (R8, R9)
+**Not planned (Ramsi, 2026-12-01).** for Export older result: the second plan, the `-older` file name, the older header note and the `older` field. Export OBJ is allowed only for a fresh, non-empty result when no build runs. The built `exportObj()` decides this in the page; the file name comes from `src/ui/exportName.ts` (`solid-sketch-<example id or drawing>-<resolution>.obj`) and the click shows "Preparing the file…" first. The planned `planExport` selector below is history.
 
 **One selector.** `planExport(revision, result)` returns:
 
@@ -226,8 +241,8 @@ Status line: icon + text            Building: ▮▮▯▯  Step 2 of 4: Interse
 ┌ viewer / empty-result state / placeholder ──────────────┐   facts (views used, shape, grid, mesh, size, status)
 └──────────────────────────────────────────────────────────┘   warnings (Spec 1)
 Camera presets   Solid | Wireframe
-Depth  [slider]  [ 0.62 ]  [Reset depth]   "Stretches the model front to back. The side silhouette is stretched, not redrawn."
-[ Export OBJ ]  [ Export older result ]    reason line
+Depth (blank = from side)  [ text field ]        (a build input; a change marks the result out of date)
+[ Export OBJ ]    reason line
 ```
 
 Controls (each at least 52 px high, text at least 17 px, SVG icons at least 34 px built from squares, lines and circles, tooltip in the form "Name: short plain action."):
@@ -236,11 +251,8 @@ Controls (each at least 52 px high, text at least 17 px, SVG icons at least 34 p
 | ------------------- | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | Build               | "Build: make the 3D shape from your drawings."                        | Enabled when Spec 2's assembler says OK. Pressing it during a build supersedes that build. |
 | Cancel              | "Cancel: stop the build and keep the last result."                    | Shown only while building.                                                                 |
-| Depth slider        | "Depth: stretch the model front to back."                             | Native range input, labelled.                                                              |
 | Depth field         | "Depth value: type a depth in model units."                           | Invalid text marks the field and shows the range.                                          |
-| Reset depth         | "Reset depth: return to the default depth."                           | Disabled at ratio 1.                                                                       |
 | Export OBJ          | "Export OBJ: save the mesh you see as a file."                        | Disabled with the reason in text beside it.                                                |
-| Export older result | "Export older result: save the mesh on screen, which is out of date." | Shown only when stale and not empty and not building.                                      |
 
 Strings live in `strings.ts`, and a test checks each tooltip against `^[A-Z][^:]*: .+\.$` and 80 characters.
 **Progress.** Four squares (each at least 34 px wide and 14 px high, outlined, filled up to the current stage) and the text "Step 2 of 4: Intersecting the views". `role="progressbar"`, `aria-valuemin=0`, `aria-valuemax=4`, `aria-valuenow=<stage>`, `aria-valuetext` with the same text. Elapsed time is a `setInterval` of 250 ms in the component, from `phase.startedAt` (Should). Stage 0 (just submitted) reads "Starting the build".
@@ -303,6 +315,7 @@ Cancel and supersede cannot be tested reliably on the fast builds the examples g
 | Export click                    | n/a      | allowed only when the plan is not blocked                                         | guard returns without action                           |
 
 ## 15. Open questions for the user
+**Answers recorded 2026-12-01 (Ramsi).** Question 3: no Export older result button. Question 5: progress stays as built (one stage message), no percentage. Question 7: no second OBJ reader. Question 10: the file name pattern stands, without `-older`. Question 13: depth is a build input kept as typed. Question 1 no longer applies (there is no depth ratio range; the field accepts a value above 0 up to 100). The rest are unchanged.
 
 These are not decided here. The proposed value is what the draft uses; each lives in one named constant or one string, so an answer changes one line.
 
@@ -385,7 +398,7 @@ Per `tech.md`: affected files only during a task, the full suite once before the
 | R4          | 6, 7, 11        |
 | R5          | 6, 7, 11        |
 | R6          | 4, 7, 13        |
-| R7          | 8               |
+| R7          | 8 (depth text field, build input) |
 | R8          | 9               |
 | R9          | 9, 11           |
 | R10         | 10              |
@@ -394,3 +407,6 @@ Per `tech.md`: affected files only during a task, the full suite once before the
 | R13         | 5, 8, 17        |
 | R14         | 12, 18          |
 | R15         | 11              |
+| R16         | 1a              |
+| R17         | 1a              |
+| R18         | 1a, 9           |

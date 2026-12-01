@@ -1,4 +1,11 @@
 # DevLog
+## 2026-12-02: Spec 3 task 1, spec text
+- Kiro's coder subagent rewrote the text of `.kiro/specs/app/requirements.md`, `.kiro/specs/app/design.md` and `.kiro/specs/app/tasks.md` to match Ramsi's decisions of 2026-12-01. Docs only; no source file changed. Records: `docs/kiro-workflows/app/task-1/implementation.md`, `review.md`, `review.json`.
+- Changes: Depth is the existing text field and a build input (no post-build slider, Reset depth or `scaleDepth`). Not planned: R9.2 (Export older result), R3.2, R3.4, R3.5, R6.6, R7.6, R11.3 to R11.5, R14.7. R5.4 and R2.1 now state the built behaviour (a changed input cancels the build; examples load only, only the Blocky and Rounded presets build straight away). New R16 (presets), R17 (result label) and R18 (file name, "Preparing the file…"), each with a property-test idea. The no-AI requirement is untouched. `design.md` gained section 1a (pure `build.ts`, 9-line worker, `Studio.tsx` state).
+- `tasks.md`: tasks 2, 3, 6, 7, 9, 10, 11 are `[-]`; tasks 1, 4, 5, 8a, 8b, 8c stay `[ ]` with rewritten steps; task 12 (controls guide) added. Review checkpoint E is still `[ ]`. Diff: 3 files, 201 insertions, 174 deletions.
+- Ran: `npm run check:kiro` passed (36 paths). No tests were run.
+- Limits: the coder had the finish-plan steps, not the numbered decision list, and mapped decisions 3, 7, 8, 9, 10, 13 from the step text. Hosting and `?stageDelayMs` (decisions 8 and 9) remain open; `?stageDelayMs` is not built, so the Cancel browser test needs real timing or a decision. R7.5 (depth kept on example load) comes from reading the code only.
+- Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Review: APPROVED. Credit use is not known.
 ## 2026-12-01: Spec 6 Task Q7, final check
 - Kiro's coder subagent ran the final check of `.kiro/specs/reconstruction-quality/tasks.md` in commit `fed0d42`. No source file changed; the commit adds docs, `q7-verify.mjs`, `q7-blender.py` and three screenshots under `docs/kiro-workflows/reconstruction-quality/task-Q7/`.
 - Ran: `npm test` 33 files, 351 tests passed; `npm run typecheck` clean; `npm run check:deps` OK (13 packages); `npm run check:kiro` OK (36 paths); `npm run e2e` (build + Playwright) 24 passed.
