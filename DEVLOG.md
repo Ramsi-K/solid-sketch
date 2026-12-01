@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-01: Spec 2 Task 17, empty image no longer crashes the editor
+- Reported by Ramsi from manual testing: with other views loaded, importing an all-white PNG into Front blanked the page (`tightFrame` on an empty mask gave a negative frame, then the compatibility check threw "Invalid typed array length: -96"). Kiro's coder subagent reproduced it first, then fixed it in commit `dbbbcd4` (`src/ui/Studio.tsx`): the import checks for an empty mask before `tightFrame`, uses the whole image as the frame, shows the existing empty silhouette message, and keeps the slot so threshold and Invert stay reachable. `bandsByView` and `CompatPanel` skip the compatibility check while any loaded view is empty.
+- Regression test: e2e "an all-white image in Front keeps the editor visible and shows the empty silhouette message" in `e2e/studio.spec.ts` (helper `whitePng` in `e2e/png.ts`). Against the unfixed build: 1 failed. After the fix: 1 passed.
+- Ran: typecheck clean, build ok, `npx vitest run src/input src/alignment src/ui` 14 files, 99 tests passed. Not run: full e2e, `check:deps`, the property test idea.
+- Review (`docs/kiro-workflows/image-input/task-17/review.md`, `review.json`): APPROVED, no findings. The reviewer did not re-run the suites. Task 17 is ticked in `.kiro/specs/image-input/tasks.md`. Credit use is not known.
 ## 2026-12-01: Spec 2 Task 12, review verdict
 - Kiro's code reviewer subagent reviewed commit `10d1789` against Task 12 and checkpoint D: APPROVED, no findings (`docs/kiro-workflows/image-input/task-12/review.md`, `review.json`). It did not re-run the suites; the results it cites are the ones in the coder notes (`npm test` 288 passed, `npm run e2e` 16 passed). Task 12 is ticked in `.kiro/specs/image-input/tasks.md`. This step ran no tests. Credit use is not known.
 
