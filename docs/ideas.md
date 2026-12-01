@@ -13,6 +13,7 @@ Further options raised by Ramsi (lathe tools seen online):
 - Lathe tools that ask for an isometric view and drawn lines are probably placing the axis or the inner profile. A thickness number covers most cases with far less input.
 
 - **Isometric view as a fourth input** (Ramsi, checkpoint D, instead of an opposite-side slot): feasibility check only. Question: can an isometric silhouette be used as an extra visual-hull constraint (oblique projection of voxel centres), and does it cut volume the front, side and top miss? Nothing built.
+  - Result (2026-12-01 feasibility check): it works as a hull constraint. On the six Blender fixtures, one isometric view on top of front, side and top cut at most 2 points of extra volume (head 14.4% to 12.4%); two isometric views cut 3.7 points; crate and chair were already exact. The hard part is alignment: an isometric drawing has no tight-box frame, so it needs scale and offset calibration. Estimated at about 5 tasks. Not built for the MVP.
 
 ## Blog posts to write
 
