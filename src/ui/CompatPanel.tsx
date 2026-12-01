@@ -25,6 +25,7 @@ export function CompatPanel({ slots, twoView, dims, emptyResult }: {
   }, [front, side, useTop]);
   if (!front || !side || !dims || !report) return null;
   const bad = report.pairs.filter((p) => !p.ok);
+  const topMissing = !twoView && !top;
   return <section className="side" aria-label="Compatibility">
     <h3>Linked dimensions</h3>
     <p>Front and side frames share one physical height H. Resizing a frame changes the model's proportions, not only the alignment: a wider front frame changes W, a wider side frame changes D.</p>
@@ -35,8 +36,9 @@ export function CompatPanel({ slots, twoView, dims, emptyResult }: {
     <h3>Do the views agree?</h3>
     {report.pairs.map((p) => <p key={p.dimension} className={p.ok ? undefined : 'warn'} data-testid={'compat-' + p.dimension}>
       {p.ok ? 'OK' : 'Warning'}: {PAIR_NAME(p)}, {p.count} of {PROFILE_LINES} lines differ ({Math.round(p.share * 100)}%).</p>)}
+    {topMissing && <p className="warn" role="status">The Top view is missing, so agreement is not checked for all required views. Load a Top view or switch to two-view mode.</p>}
     {report.ok
-      ? <p role="status">Views agree.</p>
+      ? (!topMissing && <p role="status">Views agree.</p>)
       : bad.map((p) => <div key={p.dimension} role="status">
         <p className="warn">{p.message}</p>
         <p>Lines that differ ({LINE_WORD[p.dimension]}, counted from {p.dimension === 'width' ? 'the left' : p.dimension === 'height' ? 'the top' : 'the back'}, first is 1): {p.lines.map((i) => i + 1).join(', ')}.</p>
