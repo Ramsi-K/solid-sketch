@@ -308,15 +308,17 @@ export function Studio() {
     catch(e){console.error(e);setMessage('Export failed. '+(e instanceof Error?e.message:String(e)));}
     finally{setExporting(false);}
   }
-  return <main className="page studio">
-    <header><h1>Solid Sketch</h1><p className="lead">Your drawings, shaped into a 3D base you can finish in Blender.</p>
-      <p>Everything is processed in your browser. No account or AI conversion.</p></header>
-    <section className="side" aria-label="Examples"><label>Start with an example <select aria-label="Example" defaultValue="" disabled={exampleBusy} onChange={e=>{if(e.target.value)void example(e.target.value as ExampleId);e.target.value='';}}>
+  return <main className="studio">
+    <header className="topbar"><h1>Solid Sketch</h1>
+    <section className="topbar-tools" aria-label="Examples"><label>Start with an example <select aria-label="Example" defaultValue="" disabled={exampleBusy} onChange={e=>{if(e.target.value)void example(e.target.value as ExampleId);e.target.value='';}}>
       <option value="">Choose an example…</option>{EXAMPLES.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</select></label>
       <span className="row"><button type="button" className="btn" title="Blocky: set Blocks, strict hull, no smoothing, 64³ and build." onClick={()=>applyPreset('blocky')}>Blocky</button> <button type="button" className="btn" title="Rounded: set Smooth with Rounded shapes, no local depth, 128³ and build." onClick={()=>applyPreset('rounded')}>Rounded</button></span>
-      <a className="link-btn" href="compare.html">Open the reconstruction comparison</a></section>
+      <a className="link-btn" href="compare.html">Open the reconstruction comparison</a></section></header>
+    <div className="toolrow" role="group" aria-label="Drawing tools"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/></div>
+    <div className="workspace">
+    <section className="drawings" aria-label="Drawings">
+    <p className="lead">Your drawings, shaped into a 3D base you can finish in Blender. Everything is processed in your browser. No account or AI conversion.</p>
     <h2>1. Add and align your views</h2><p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
-    <div className="row"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/></div>
     <div className="input-grid">{NAMES.map(n=><section className="side input-slot" key={n} aria-label={LABELS[n]+' drawing'} onDragOver={e=>{e.preventDefault();setDragOver(n);}} onDragLeave={()=>setDragOver(d=>d===n?null:d)} onDrop={e=>drop(n,e)} style={dragOver===n?{outline:'4px dashed #1f5fbf'}:undefined}>
       <h3>{LABELS[n]} {n==='top'&&twoView?'(not used)':''}</h3><p>{DIRECTIONS[n]}</p>
       {n==='top'&&twoView&&<p className="note">Not used in two-view mode. Kept if you add one.</p>}
@@ -357,6 +359,13 @@ export function Studio() {
         <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
       </>}
     </section>)}</div>
+    </section>
+    <section className="viewport" aria-label="Viewport">
+    <h2>3. Inspect and finish in Blender</h2>
+    {result?<><div className="viewport-tools"><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/></div><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><AxisLegend/></>
+    :<div className="voxel-host placeholder">Your model will appear here after building.</div>}
+    </section>
+    <aside className="properties" aria-label="Properties">
     <CompatPanel slots={NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))?{}:slots} twoView={twoView} dims={dims} depthTyped={depth!==''&&depthValid} emptyResult={!!result&&!stale&&result.output.count===0}/>
     <h2>2. Build your model</h2><section className="side"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
@@ -377,18 +386,20 @@ export function Studio() {
       {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}>Cancel build</button>}
       <button className="btn" disabled={!result||stale||busy||exporting||!result.output.mesh.triangleCount} onClick={exportObj}>Download OBJ</button></div>
       {!!missing.length&&<p>Add {missing.map(n=>LABELS[n]).join(' and ')} to build.</p>}
-      <p role="status" aria-live="polite">{message}</p>{stale&&<p className="warn">Inputs changed. The model below is the previous result. Build again before exporting.</p>}
+      {stale&&<p className="warn">Inputs changed. The model below is the previous result. Build again before exporting.</p>}
     </section>
-    <h2>3. Inspect and finish in Blender</h2>
-    {result?<><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/><AxisLegend/>
+    {result&&<>
       <p data-testid="result-label">{resultLabel(result.output)}</p>
       <p data-testid="result-views">{resultViews(result.output)}</p>
       {result.output.path==='rounded-field'&&result.output.notes.map(t=><p key={t} className="note">{t}</p>)}
       <p>Occupied voxels: {result.output.count.toLocaleString()}</p>
       <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · {(()=>{const b=meshExtents(result.output.mesh)??result.output.size;return <>Width {b.W.toFixed(3)}, height {b.H.toFixed(3)}, depth {b.D.toFixed(3)}</>;})()}</p>
       {result.output.warnings.filter(w=>!(dims&&w===dims.warning)).map(w=><p key={w} className="warn">{w}</p>)}
-    </>:<div className="voxel-host placeholder">Your model will appear here after building.</div>}
+    </>}
     <p className="note">This creates an exterior base from silhouettes. Hidden cavities and internal details need additional modeling. Import the OBJ in Blender with Forward −Z and Up Y.</p>
+    </aside>
+    </div>
+    <footer className="statusbar"><p role="status" aria-live="polite">{message}</p></footer>
   </main>;
 }
 

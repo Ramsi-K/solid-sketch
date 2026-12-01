@@ -82,3 +82,40 @@ h2 { font-size: 24px; margin: 0 0 6px; }
 
 .mask-editor.picking { cursor: crosshair; outline: 4px solid var(--accent); }
 .studio input[aria-invalid='true'] { border: 3px solid #b91c1c; }
+
+/* Workspace shell (Spec 7). Tokens apply to the main page only; compare.html keeps its look. */
+.studio {
+  --ws-bg: #e9ecf0; --ws-panel: #ffffff; --ws-line: #c4cad3; --ws-text: #1f2430; --ws-accent: #1d4ed8; --ws-accent-soft: #e7eeff;
+  --text-size: 17px; --icon-size: 34px;
+  display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: 100vh; min-height: 0; overflow: hidden;
+  background: var(--ws-bg); color: var(--ws-text); font-size: var(--text-size);
+}
+.studio .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 8px 16px; background: var(--ws-panel); border-bottom: 1px solid var(--ws-line); }
+.studio .topbar h1 { margin: 0; font-size: 26px; }
+.studio .topbar-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.studio .topbar-tools label { margin: 0; display: flex; align-items: center; gap: 8px; }
+.studio .topbar-tools .row { margin: 0; }
+.studio .topbar-tools .link-btn { margin: 0; }
+.studio .toolrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 6px 16px; background: var(--ws-bg); border-bottom: 1px solid var(--ws-line); }
+.studio .toolrow label { margin: 0; }
+.studio .workspace { display: grid; grid-template-columns: minmax(400px, 31%) minmax(0, 1fr) minmax(340px, 25%); gap: 12px; padding: 12px; min-height: 0; }
+.studio .drawings, .studio .viewport, .studio .properties { background: var(--ws-panel); border: 1px solid var(--ws-line); border-radius: 6px; padding: 12px; min-height: 0; min-width: 0; overflow: auto; }
+.studio .viewport { display: flex; flex-direction: column; }
+.studio .viewport .voxel-host { flex: 1 1 auto; height: auto; min-height: 320px; }
+.studio .viewport-tools { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.studio .viewport-tools .row { margin: 4px 0; }
+.studio .statusbar { padding: 6px 16px; background: var(--ws-panel); border-top: 1px solid var(--ws-line); min-height: 40px; }
+.studio .statusbar p { margin: 0; }
+.studio h2 { margin-top: 12px; font-size: 21px; }
+.studio .drawings .input-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.studio .drawings .input-slot:nth-child(3) { grid-column: 1 / -1; }
+.studio .side { border-color: var(--ws-line); }
+.studio .btn:focus-visible, .studio input:focus-visible, .studio select:focus-visible { outline: 4px solid var(--ws-accent); outline-offset: 2px; }
+.studio .btn.primary { background: var(--ws-accent); border-color: var(--ws-accent); }
+@media (max-width: 1279px) {
+  .studio { display: block; height: auto; overflow: visible; }
+  .studio .workspace { display: flex; flex-direction: column; }
+  .studio .drawings, .studio .viewport, .studio .properties { overflow: visible; }
+  .studio .viewport .voxel-host { height: 420px; }
+}
