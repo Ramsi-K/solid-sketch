@@ -1,4 +1,4 @@
-# Tasks: Reconstruction quality (Spec 6; Stage 1 approved by Ramsi 2026-12-01, Stage 2 not yet approved)
+# Tasks: Reconstruction quality (Spec 6; Stage 1 done; Stage 2 approved by Ramsi 2026-12-01)
 
 Each task is one implement step plus one separate review. Records go in `docs/kiro-workflows/reconstruction-quality/task-<id>/`. No app code changes before checkpoint Q. Experiment code lives in `tools/quality/`; pure helpers it needs go in new files in `src/reconstruction/`, not wired into the app. Validate each task with its own affected tests, `npm run typecheck` and `npm run check:deps`.
 
@@ -36,15 +36,28 @@ The submission is due 2026-12-04 14:00 PST, and Spec 3 and Spec 5 remain. If che
   - Renders of S2, S3 (and S1 if built) beside the baselines and the reference.
   - Tests: the R4 property ideas for S3, including the axis-aligned ellipsoid case.
   - _Requirements: R4.1 (S3)_
-- [ ] **Checkpoint Q (stop/go).** Show Ramsi the results tables and renders at 64 and 128. Apply R7.1. She decides: which candidate goes on, the outline tolerance, whether local depth is tested, and the control changes in the app. Record in the DevLog.
+- [x] **Checkpoint Q (stop/go).** Show Ramsi the results tables and renders at 64 and 128. Apply R7.1. She decides: which candidate goes on, the outline tolerance, whether local depth is tested, and the control changes in the app. Record in the DevLog.
+  - **Decision (Ramsi, 2026-12-01): go, with a combined pipeline.** S3 continuous rounded field + optional local depth + physical Gaussian field smoothing radius 0.016 + marching cubes, default resolution 128 on the rounded path.
+  - **Evidence:** the Stage 1 package (`docs/kiro-workflows/reconstruction-quality/checkpoint-q/`) and Ramsi's offline combination experiment (`docs/kiro-workflows/reconstruction-quality/offline-combined/`, inspected, not re-run: 56 cases screened at 64, 32 confirmed at 128 with 20,000 samples per direction). Torso at 128 against S3 + 0.016 + surface nets: normal p95 33.7° → 26.1°, excess 6.61% → 4.47%, missing 0.58% → 1.41%; arm depth 0.156 → 0.124 (width 0.139). Most of the gain comes from local depth; bottle unchanged, head and mug within about 1°.
+  - **Extractor: marching cubes,** chosen for robustness: it made the six non-manifold surface-nets cases from Stage 1 manifold. It is not claimed to look better: on the same field the normal p95 differs by at most 1.2° in either direction, at 1.8 to 1.9 times the triangles.
+  - **Local depth: separated parts only,** preserving the main body's depth (R5.2). Off by default, labelled as an assumption. The offline code caps every run in a split row, including the body; that differs from R5.2 and is corrected in Q5.
+  - **Resolution:** 128 is the default for the rounded path; lower resolutions stay available for faster previews. Other paths keep their defaults.
+  - **Outline tolerance:** stays 0.008 at p95 (the recommended setting measured 0.0043 to 0.0073 at 128 on the four organic shapes in the offline run).
+  - **Limitations recorded:** the offline results cover synthetic organic fixtures only; no real drawings; no worker or app run; single-run timings with other work running; memory not measured for the combined path; at 64 no S3 setting passed every Stage 1 gate (head and mug outline); a small notch at the top of the arm is visible in the side view of the offline torso render; mechanical objects stay on the unchanged strict path.
 
-## Stage 2 (only after go)
+## Stage 2 (approved 2026-12-01; real organic drawings are an extra check when Ramsi supplies them, not a blocker)
 
-- [ ] Q5. Local depth experiment (R5), on the chosen candidate, all six shapes, reported per shape.
-- [ ] Q6. Real-drawing evaluation (R7.2) on Ramsi's drawings; decide on input processing (R6.1).
-- [ ] Q7. Wire the chosen pipeline into the worker and the Surface control (R8); e2e run; existing hashes unchanged.
-- [ ] Q8. Final measurement at 64, 96 and 128 (R7.4), full suite, final review, DevLog.
-- [ ] **Final acceptance (R7.3).** Ramsi accepts from the renders and her own drawings in the app.
+- [ ] Q5. Combined pipeline in the repo, with local depth corrected
+  - Extend `src/reconstruction/roundField.ts` (pure): marching cubes extractor, physical smoothing 0.016, optional local depth that caps only the separated runs of a split row and leaves the main body run unchanged (R5.2). Use `offline-combined/roundField-combined.experimental.ts` as the starting evidence, not as code to copy unchanged.
+  - Verify the correction on the torso and on a generated body that is deeper than it is wide with separate arms (body depth unchanged, arms rounded). Investigate the shoulder notch and record its cause and fix or limitation.
+  - Re-measure only what the change affects: the combined pipeline on the four organic shapes at 64, 96 and 128 with the Stage 1 harness, cost (time, peak typed-array bytes, triangles), and the Blocks hashes unchanged.
+  - _Requirements: R4, R5, R7.4_
+- [ ] Q6. App integration
+  - Run the combined pipeline in the existing worker for the rounded path, behind the existing Surface and Rounded shapes controls; add a Local depth switch (off by default, labelled as an assumption); rounded path defaults to 128 with lower resolutions selectable; other paths keep their defaults; existing OBJ writer; the page labels the path and its assumptions (R8). Strict Blocks and Smooth (distance) unchanged.
+  - Verify in the browser: preview of the built-in torso and Ramsi's `scratch/topfrontsideviewexampels/` drawings, OBJ export bounds match the mesh, e2e passes.
+  - _Requirements: R2, R8_
+- [ ] Q7. Final check: full suite, typecheck, build, check:deps, check:kiro, e2e; Blender import of one exported OBJ for export verification; DevLog.
+- [ ] **Final acceptance (R7.3).** Ramsi accepts in the app. Her organic drawings are an extra check when she supplies them.
 
 ## Estimate
 

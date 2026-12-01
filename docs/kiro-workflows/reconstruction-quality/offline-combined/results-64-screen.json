@@ -1,0 +1,3899 @@
+{
+  "resolution": 64,
+  "samplesPerDirection": 4000,
+  "full": false,
+  "rows": [
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local0-r0.012-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 593.9422999999999,
+      "vertices": 23632,
+      "triangles": 47260,
+      "volume": {
+        "iou": 0.9378066002675784,
+        "excessPct": 6.089459262325783,
+        "missingPct": 0.5086048849724999
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 23632,
+            "triangles": 47260,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004561677532039803,
+            "p95": 0.022272555426829658,
+            "max": 0.03347656788246734
+          },
+          "normalAngleDeg": {
+            "mean": 11.229963309209202,
+            "p95": 38.053658821998766,
+            "max": 116.23276875564845
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0040435227462541825,
+            "p95": 0.018381865985577436,
+            "max": 0.04267248802102594
+          },
+          "normalAngleDeg": {
+            "mean": 11.61094711428186,
+            "p95": 41.231704739051295,
+            "max": 109.55181331045824
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3670837023258209,
+          "cz": 0.00785602337597905,
+          "extentX": 0.1384242959022522,
+          "extentZ": 0.1607557392025173
+        },
+        {
+          "cx": 0.3670837023258209,
+          "cz": 0.00785602337597905,
+          "extentX": 0.1384242959022522,
+          "extentZ": 0.1607557392025173
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local0-r0.012-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 591.6247000000003,
+      "vertices": 43410,
+      "triangles": 86816,
+      "volume": {
+        "iou": 0.9378066002675784,
+        "excessPct": 6.089459262325783,
+        "missingPct": 0.5086048849724999
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 43410,
+            "triangles": 86816,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004724305368117423,
+            "p95": 0.02335316871065692,
+            "max": 0.034817400512343326
+          },
+          "normalAngleDeg": {
+            "mean": 10.950563803026805,
+            "p95": 39.200095536973166,
+            "max": 139.9636901876758
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004022713997271929,
+            "p95": 0.01831461734939219,
+            "max": 0.04291194647287813
+          },
+          "normalAngleDeg": {
+            "mean": 11.51333876511019,
+            "p95": 42.35458017262045,
+            "max": 117.68725398491101
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3671011942028999,
+          "cz": 0.00810012984275818,
+          "extentX": 0.1384611302614212,
+          "extentZ": 0.16486731058359147
+        },
+        {
+          "cx": 0.3671011942028999,
+          "cz": 0.00810012984275818,
+          "extentX": 0.1384611302614212,
+          "extentZ": 0.16486731058359147
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local0-r0.016-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 550.8236000000002,
+      "vertices": 23186,
+      "triangles": 46368,
+      "volume": {
+        "iou": 0.9320731662161662,
+        "excessPct": 6.479783941490725,
+        "missingPct": 0.7530506436414532
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 23186,
+            "triangles": 46368,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0046761881249535436,
+            "p95": 0.020223338197114898,
+            "max": 0.035164611700031975
+          },
+          "normalAngleDeg": {
+            "mean": 10.778478795021487,
+            "p95": 33.37431001753741,
+            "max": 100.6416375479336
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004605783580894559,
+            "p95": 0.019383797753283322,
+            "max": 0.04264653267891063
+          },
+          "normalAngleDeg": {
+            "mean": 11.707408594829193,
+            "p95": 38.56475335816391,
+            "max": 112.65428654845186
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.367566535949707,
+          "cz": 0.008275036245584483,
+          "extentX": 0.1394025640487671,
+          "extentZ": 0.15593786031007767
+        },
+        {
+          "cx": 0.367566535949707,
+          "cz": 0.008275036245584483,
+          "extentX": 0.1394025640487671,
+          "extentZ": 0.15593786031007767
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local0-r0.016-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 498.4244999999996,
+      "vertices": 42608,
+      "triangles": 85212,
+      "volume": {
+        "iou": 0.9320731662161662,
+        "excessPct": 6.479783941490725,
+        "missingPct": 0.7530506436414532
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 42608,
+            "triangles": 85212,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004841626673744442,
+            "p95": 0.02110182601956724,
+            "max": 0.034527669069149385
+          },
+          "normalAngleDeg": {
+            "mean": 10.81859946776496,
+            "p95": 35.128220762570194,
+            "max": 88.2022132398715
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004586204042096716,
+            "p95": 0.01918330126044449,
+            "max": 0.04275879729527555
+          },
+          "normalAngleDeg": {
+            "mean": 11.610676959332253,
+            "p95": 40.121577661450985,
+            "max": 112.1257562818185
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3675816313624382,
+          "cz": 0.008234705626964572,
+          "extentX": 0.13944848835468293,
+          "extentZ": 0.15664108180999756
+        },
+        {
+          "cx": 0.3675816313624382,
+          "cz": 0.008234705626964572,
+          "extentX": 0.13944848835468293,
+          "extentZ": 0.15664108180999756
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local0-r0.02-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.02,
+      "extractor": "nets",
+      "buildMs": 1273.9604,
+      "vertices": 22714,
+      "triangles": 45424,
+      "volume": {
+        "iou": 0.927610825170181,
+        "excessPct": 6.86025193683837,
+        "missingPct": 0.87527352297593
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 22714,
+            "triangles": 45424,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0050067246020551485,
+            "p95": 0.019643996605899366,
+            "max": 0.033838004907791874
+          },
+          "normalAngleDeg": {
+            "mean": 10.981938422332808,
+            "p95": 31.890354225883815,
+            "max": 150.3003769873797
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.00526516366858405,
+            "p95": 0.019968568659299538,
+            "max": 0.04488191056558271
+          },
+          "normalAngleDeg": {
+            "mean": 11.924614003019771,
+            "p95": 37.1908369869564,
+            "max": 110.94495192052196
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3678717585802078,
+          "cz": 0.007453618645668028,
+          "extentX": 0.14023905968666073,
+          "extentZ": 0.14814879977703094
+        },
+        {
+          "cx": 0.3678717585802078,
+          "cz": 0.007453618645668028,
+          "extentX": 0.14023905968666073,
+          "extentZ": 0.14814879977703094
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local0-r0.02-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.02,
+      "extractor": "mc",
+      "buildMs": 1211.0136000000002,
+      "vertices": 41666,
+      "triangles": 83328,
+      "volume": {
+        "iou": 0.927610825170181,
+        "excessPct": 6.86025193683837,
+        "missingPct": 0.87527352297593
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 41666,
+            "triangles": 83328,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.005036835021978699,
+            "p95": 0.018401909051668223,
+            "max": 0.03340915263805658
+          },
+          "normalAngleDeg": {
+            "mean": 10.76206815956038,
+            "p95": 31.17899694812913,
+            "max": 153.36441107916974
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.005256595221980225,
+            "p95": 0.020103037896478566,
+            "max": 0.04455401672469067
+          },
+          "normalAngleDeg": {
+            "mean": 11.964117917366835,
+            "p95": 38.53965030162157,
+            "max": 157.05062842434808
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.36789180475473404,
+          "cz": 0.0074912563115358405,
+          "extentX": 0.140277547955513,
+          "extentZ": 0.1492071273624897
+        },
+        {
+          "cx": 0.36789180475473404,
+          "cz": 0.0074912563115358405,
+          "extentX": 0.140277547955513,
+          "extentZ": 0.1492071273624897
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local1-r0.012-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 1228.3886999999995,
+      "vertices": 22740,
+      "triangles": 45476,
+      "volume": {
+        "iou": 0.9510174611920731,
+        "excessPct": 3.7534251976265107,
+        "missingPct": 1.3286809785715694
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 22740,
+            "triangles": 45476,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.003320392783144936,
+            "p95": 0.012605667442636118,
+            "max": 0.033970723136274014
+          },
+          "normalAngleDeg": {
+            "mean": 8.522585074581263,
+            "p95": 27.756238785314935,
+            "max": 80.81338165851878
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0035579729070444174,
+            "p95": 0.01334439245165584,
+            "max": 0.042621530966423245
+          },
+          "normalAngleDeg": {
+            "mean": 9.005375727449962,
+            "p95": 31.148606918641438,
+            "max": 136.44201674408976
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3669071021080017,
+          "cz": 0.012175169080495832,
+          "extentX": 0.13729112100601193,
+          "extentZ": 0.12383961862325668
+        },
+        {
+          "cx": 0.3669071021080017,
+          "cz": 0.012175169080495832,
+          "extentX": 0.13729112100601193,
+          "extentZ": 0.12383961862325668
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local1-r0.012-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1018.2426000000005,
+      "vertices": 41292,
+      "triangles": 82580,
+      "volume": {
+        "iou": 0.9510174611920731,
+        "excessPct": 3.7534251976265107,
+        "missingPct": 1.3286809785715694
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 41292,
+            "triangles": 82580,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0032474952353380953,
+            "p95": 0.012407899604382717,
+            "max": 0.03294085630453926
+          },
+          "normalAngleDeg": {
+            "mean": 8.276709774155027,
+            "p95": 26.46240267146928,
+            "max": 84.73416603434113
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0035292028824954365,
+            "p95": 0.01311170925054176,
+            "max": 0.04290788061637739
+          },
+          "normalAngleDeg": {
+            "mean": 8.905056548885193,
+            "p95": 31.61126546895997,
+            "max": 117.79435377718477
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.36695461267232893,
+          "cz": 0.012278750881552697,
+          "extentX": 0.13745317208766938,
+          "extentZ": 0.12411891987919807
+        },
+        {
+          "cx": 0.36695461267232893,
+          "cz": 0.012278750881552697,
+          "extentX": 0.13745317208766938,
+          "extentZ": 0.12411891987919807
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local1-r0.016-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 1099.1333000000013,
+      "vertices": 22482,
+      "triangles": 44960,
+      "volume": {
+        "iou": 0.943077300798882,
+        "excessPct": 4.3803102884065686,
+        "missingPct": 1.561298716659767
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 22482,
+            "triangles": 44960,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.003725698505872216,
+            "p95": 0.01283461219258335,
+            "max": 0.034313818922016646
+          },
+          "normalAngleDeg": {
+            "mean": 8.479535064542103,
+            "p95": 27.099080255672266,
+            "max": 93.50653887706265
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0041099191679821075,
+            "p95": 0.014882458101133986,
+            "max": 0.04260029843465467
+          },
+          "normalAngleDeg": {
+            "mean": 9.452020433924798,
+            "p95": 31.949056321348685,
+            "max": 112.75234854268558
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3674654004573822,
+          "cz": 0.012093454077839856,
+          "extentX": 0.13770279073715208,
+          "extentZ": 0.12369087585806847
+        },
+        {
+          "cx": 0.3674654004573822,
+          "cz": 0.012093454077839856,
+          "extentX": 0.13770279073715208,
+          "extentZ": 0.12369087585806847
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local1-r0.016-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 958.4666000000016,
+      "vertices": 40832,
+      "triangles": 81660,
+      "volume": {
+        "iou": 0.943077300798882,
+        "excessPct": 4.3803102884065686,
+        "missingPct": 1.561298716659767
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 40832,
+            "triangles": 81660,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0036329950890650604,
+            "p95": 0.012894082079462752,
+            "max": 0.034658189936820766
+          },
+          "normalAngleDeg": {
+            "mean": 8.460167806498522,
+            "p95": 25.985280065313102,
+            "max": 113.95447388523075
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004079099230740875,
+            "p95": 0.01467335693560172,
+            "max": 0.04273486896957653
+          },
+          "normalAngleDeg": {
+            "mean": 9.257740520212577,
+            "p95": 31.332336415692048,
+            "max": 112.36603662468663
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.36752715837955474,
+          "cz": 0.012173238426446912,
+          "extentX": 0.1378749487400055,
+          "extentZ": 0.12390704756975174
+        },
+        {
+          "cx": 0.36752715837955474,
+          "cz": 0.012173238426446912,
+          "extentX": 0.1378749487400055,
+          "extentZ": 0.12390704756975174
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local1-r0.02-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.02,
+      "extractor": "nets",
+      "buildMs": 1244.033300000001,
+      "vertices": 22246,
+      "triangles": 44488,
+      "volume": {
+        "iou": 0.9358333959287914,
+        "excessPct": 4.977625327734737,
+        "missingPct": 1.758432393005697
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 22246,
+            "triangles": 44488,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004166916630134174,
+            "p95": 0.013277403598842634,
+            "max": 0.033823348575351034
+          },
+          "normalAngleDeg": {
+            "mean": 9.21070078214735,
+            "p95": 27.991779463874153,
+            "max": 111.93465444974018
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0047648626935942705,
+            "p95": 0.015794109772013742,
+            "max": 0.04198864503938943
+          },
+          "normalAngleDeg": {
+            "mean": 10.14738154555022,
+            "p95": 33.01399658413803,
+            "max": 110.9783402018548
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.36792770206928255,
+          "cz": 0.011911914810538295,
+          "extentX": 0.13778882670402526,
+          "extentZ": 0.12288766148686409
+        },
+        {
+          "cx": 0.36792770206928255,
+          "cz": 0.011911914810538295,
+          "extentX": 0.13778882670402526,
+          "extentZ": 0.12288766148686409
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s3-local1-r0.02-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.02,
+      "extractor": "mc",
+      "buildMs": 1113.790500000001,
+      "vertices": 40406,
+      "triangles": 80808,
+      "volume": {
+        "iou": 0.9358333959287914,
+        "excessPct": 4.977625327734737,
+        "missingPct": 1.758432393005697
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 40406,
+            "triangles": 80808,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004227509637715371,
+            "p95": 0.013646077100210886,
+            "max": 0.033691404104835884
+          },
+          "normalAngleDeg": {
+            "mean": 9.2830823820163,
+            "p95": 27.424321158405977,
+            "max": 148.20882934993512
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004741187728202045,
+            "p95": 0.01582448107469014,
+            "max": 0.042097293967213074
+          },
+          "normalAngleDeg": {
+            "mean": 10.106140414934545,
+            "p95": 32.45139536001916,
+            "max": 135.4195357461809
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3680091441273689,
+          "cz": 0.011927097015082839,
+          "extentX": 0.13795606315135955,
+          "extentZ": 0.12298988576233388
+        },
+        {
+          "cx": 0.3680091441273689,
+          "cz": 0.011927097015082839,
+          "extentX": 0.13795606315135955,
+          "extentZ": 0.12298988576233388
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s2-local1-r0.016-nets",
+      "family": "s2",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 579.8671999999988,
+      "vertices": 22662,
+      "triangles": 45320,
+      "volume": {
+        "iou": 0.9447564645670801,
+        "excessPct": 2.842667612908313,
+        "missingPct": 2.8387249393813945
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 22662,
+            "triangles": 45320,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.003640240711649635,
+            "p95": 0.013630537359971532,
+            "max": 0.02968101019409265
+          },
+          "normalAngleDeg": {
+            "mean": 8.89142058977669,
+            "p95": 28.124370302859838,
+            "max": 109.44526684929282
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004018956372494053,
+            "p95": 0.014560606181350704,
+            "max": 0.03911076030847257
+          },
+          "normalAngleDeg": {
+            "mean": 9.241405639177664,
+            "p95": 31.92436224812618,
+            "max": 110.87697236258455
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3677237937450409,
+          "cz": 0.012156056970357897,
+          "extentX": 0.13508383035659788,
+          "extentZ": 0.12028539615869523
+        },
+        {
+          "cx": 0.3677237937450409,
+          "cz": 0.012156056970357897,
+          "extentX": 0.13508383035659788,
+          "extentZ": 0.12028539615869523
+        }
+      ]
+    },
+    {
+      "name": "torso",
+      "N": 64,
+      "id": "s2-local1-r0.016-mc",
+      "family": "s2",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 350.1504999999979,
+      "vertices": 40596,
+      "triangles": 81188,
+      "volume": {
+        "iou": 0.9447564645670801,
+        "excessPct": 2.842667612908313,
+        "missingPct": 2.8387249393813945
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 40596,
+            "triangles": 81188,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.003496457104837454,
+            "p95": 0.01322421917845179,
+            "max": 0.03158875543796705
+          },
+          "normalAngleDeg": {
+            "mean": 8.486985650426544,
+            "p95": 27.42854271358518,
+            "max": 101.89974090005468
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0039516798296106,
+            "p95": 0.014431604154833457,
+            "max": 0.03927259128708123
+          },
+          "normalAngleDeg": {
+            "mean": 9.099338235703666,
+            "p95": 32.08987050578175,
+            "max": 118.24053265164072
+          },
+          "samples": 4000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3677864723205566,
+          "cz": 0.012202214144170286,
+          "extentX": 0.1352998366355896,
+          "extentZ": 0.1203574335128069
+        },
+        {
+          "cx": 0.3677864723205566,
+          "cz": 0.012202214144170286,
+          "extentX": 0.1352998366355896,
+          "extentZ": 0.1203574335128069
+        }
+      ]
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local0-r0.012-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 1494.9923000000017,
+      "vertices": 16416,
+      "triangles": 32828,
+      "volume": {
+        "iou": 0.9646367372872943,
+        "excessPct": 3.2028688524590163,
+        "missingPct": 0.44672131147540983
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 16416,
+            "triangles": 32828,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0043237538906652695,
+            "p95": 0.016849753234554517,
+            "max": 0.029838796330648388
+          },
+          "normalAngleDeg": {
+            "mean": 8.739684127367108,
+            "p95": 30.18283384297253,
+            "max": 116.71795808956983
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004096518509691261,
+            "p95": 0.01627129003388268,
+            "max": 0.03769884871997734
+          },
+          "normalAngleDeg": {
+            "mean": 8.989339106490931,
+            "p95": 31.94310339235349,
+            "max": 108.15506582885729
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local0-r0.012-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1329.3823999999968,
+      "vertices": 29030,
+      "triangles": 58056,
+      "volume": {
+        "iou": 0.9646367372872943,
+        "excessPct": 3.2028688524590163,
+        "missingPct": 0.44672131147540983
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 29030,
+            "triangles": 58056,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004143648060375802,
+            "p95": 0.016595628226918995,
+            "max": 0.03178213072964038
+          },
+          "normalAngleDeg": {
+            "mean": 8.388753169069055,
+            "p95": 28.74474063360517,
+            "max": 120.24651131104855
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0041137801150725834,
+            "p95": 0.016306632977065038,
+            "max": 0.038328289293039185
+          },
+          "normalAngleDeg": {
+            "mean": 9.136799645945937,
+            "p95": 32.74786499143684,
+            "max": 122.36120311339293
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local0-r0.016-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 1172.2632000000012,
+      "vertices": 16366,
+      "triangles": 32728,
+      "volume": {
+        "iou": 0.9630826575728136,
+        "excessPct": 3.3545081967213113,
+        "missingPct": 0.4610655737704918
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 16366,
+            "triangles": 32728,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004439981180365218,
+            "p95": 0.01732364205771779,
+            "max": 0.030177751073217754
+          },
+          "normalAngleDeg": {
+            "mean": 8.363587639303327,
+            "p95": 27.736725442014524,
+            "max": 99.3555786511606
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004452832184133919,
+            "p95": 0.01691438643290876,
+            "max": 0.04995977136913084
+          },
+          "normalAngleDeg": {
+            "mean": 9.109406824947508,
+            "p95": 31.682183772630694,
+            "max": 111.38624161156115
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local0-r0.016-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1043.2102000000014,
+      "vertices": 28884,
+      "triangles": 57764,
+      "volume": {
+        "iou": 0.9630826575728136,
+        "excessPct": 3.3545081967213113,
+        "missingPct": 0.4610655737704918
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 28884,
+            "triangles": 57764,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0042583453098415155,
+            "p95": 0.016013378066238648,
+            "max": 0.031117875635449502
+          },
+          "normalAngleDeg": {
+            "mean": 8.326776084213433,
+            "p95": 28.262033347812945,
+            "max": 123.83657976904303
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004471911309635693,
+            "p95": 0.016910869303942932,
+            "max": 0.04671251595382883
+          },
+          "normalAngleDeg": {
+            "mean": 9.164326760652028,
+            "p95": 31.815865125688404,
+            "max": 121.72138503310272
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local0-r0.02-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.02,
+      "extractor": "nets",
+      "buildMs": 1354.840400000001,
+      "vertices": 16340,
+      "triangles": 32676,
+      "volume": {
+        "iou": 0.9611047362798243,
+        "excessPct": 3.5778688524590163,
+        "missingPct": 0.45081967213114754
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 16340,
+            "triangles": 32676,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0045427230228119305,
+            "p95": 0.01645102647313759,
+            "max": 0.025023595448829518
+          },
+          "normalAngleDeg": {
+            "mean": 8.37777906139236,
+            "p95": 26.681740640138113,
+            "max": 117.83019347693255
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004810389212399626,
+            "p95": 0.017528061177819222,
+            "max": 0.06331994931012783
+          },
+          "normalAngleDeg": {
+            "mean": 9.341007761762961,
+            "p95": 31.762311743739392,
+            "max": 111.63077891316556
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local0-r0.02-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.02,
+      "extractor": "mc",
+      "buildMs": 1221.4511999999959,
+      "vertices": 28822,
+      "triangles": 57640,
+      "volume": {
+        "iou": 0.9611047362798243,
+        "excessPct": 3.5778688524590163,
+        "missingPct": 0.45081967213114754
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 28822,
+            "triangles": 57640,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004487355437663888,
+            "p95": 0.015838809456387656,
+            "max": 0.029339887765935095
+          },
+          "normalAngleDeg": {
+            "mean": 8.34442904867579,
+            "p95": 27.553035766479937,
+            "max": 121.55565538273538
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0048390315488685744,
+            "p95": 0.0175573878990318,
+            "max": 0.06119313526825984
+          },
+          "normalAngleDeg": {
+            "mean": 9.329102984964992,
+            "p95": 32.03621148891888,
+            "max": 105.23935684629919
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local1-r0.012-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 1557.4434,
+      "vertices": 16416,
+      "triangles": 32828,
+      "volume": {
+        "iou": 0.9646367372872943,
+        "excessPct": 3.2028688524590163,
+        "missingPct": 0.44672131147540983
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 16416,
+            "triangles": 32828,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0043237538906652695,
+            "p95": 0.016849753234554517,
+            "max": 0.029838796330648388
+          },
+          "normalAngleDeg": {
+            "mean": 8.739684127367108,
+            "p95": 30.18283384297253,
+            "max": 116.71795808956983
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004096518509691261,
+            "p95": 0.01627129003388268,
+            "max": 0.03769884871997734
+          },
+          "normalAngleDeg": {
+            "mean": 8.989339106490931,
+            "p95": 31.94310339235349,
+            "max": 108.15506582885729
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local1-r0.012-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1319.9027999999998,
+      "vertices": 29030,
+      "triangles": 58056,
+      "volume": {
+        "iou": 0.9646367372872943,
+        "excessPct": 3.2028688524590163,
+        "missingPct": 0.44672131147540983
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 29030,
+            "triangles": 58056,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004143648060375802,
+            "p95": 0.016595628226918995,
+            "max": 0.03178213072964038
+          },
+          "normalAngleDeg": {
+            "mean": 8.388753169069055,
+            "p95": 28.74474063360517,
+            "max": 120.24651131104855
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0041137801150725834,
+            "p95": 0.016306632977065038,
+            "max": 0.038328289293039185
+          },
+          "normalAngleDeg": {
+            "mean": 9.136799645945937,
+            "p95": 32.74786499143684,
+            "max": 122.36120311339293
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local1-r0.016-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 1588.6337999999996,
+      "vertices": 16366,
+      "triangles": 32728,
+      "volume": {
+        "iou": 0.9630826575728136,
+        "excessPct": 3.3545081967213113,
+        "missingPct": 0.4610655737704918
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 16366,
+            "triangles": 32728,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004439981180365218,
+            "p95": 0.01732364205771779,
+            "max": 0.030177751073217754
+          },
+          "normalAngleDeg": {
+            "mean": 8.363587639303327,
+            "p95": 27.736725442014524,
+            "max": 99.3555786511606
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004452832184133919,
+            "p95": 0.01691438643290876,
+            "max": 0.04995977136913084
+          },
+          "normalAngleDeg": {
+            "mean": 9.109406824947508,
+            "p95": 31.682183772630694,
+            "max": 111.38624161156115
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local1-r0.016-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1376.7990999999965,
+      "vertices": 28884,
+      "triangles": 57764,
+      "volume": {
+        "iou": 0.9630826575728136,
+        "excessPct": 3.3545081967213113,
+        "missingPct": 0.4610655737704918
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 28884,
+            "triangles": 57764,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0042583453098415155,
+            "p95": 0.016013378066238648,
+            "max": 0.031117875635449502
+          },
+          "normalAngleDeg": {
+            "mean": 8.326776084213433,
+            "p95": 28.262033347812945,
+            "max": 123.83657976904303
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004471911309635693,
+            "p95": 0.016910869303942932,
+            "max": 0.04671251595382883
+          },
+          "normalAngleDeg": {
+            "mean": 9.164326760652028,
+            "p95": 31.815865125688404,
+            "max": 121.72138503310272
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local1-r0.02-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.02,
+      "extractor": "nets",
+      "buildMs": 1530.714600000003,
+      "vertices": 16340,
+      "triangles": 32676,
+      "volume": {
+        "iou": 0.9611047362798243,
+        "excessPct": 3.5778688524590163,
+        "missingPct": 0.45081967213114754
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 16340,
+            "triangles": 32676,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0045427230228119305,
+            "p95": 0.01645102647313759,
+            "max": 0.025023595448829518
+          },
+          "normalAngleDeg": {
+            "mean": 8.37777906139236,
+            "p95": 26.681740640138113,
+            "max": 117.83019347693255
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004810389212399626,
+            "p95": 0.017528061177819222,
+            "max": 0.06331994931012783
+          },
+          "normalAngleDeg": {
+            "mean": 9.341007761762961,
+            "p95": 31.762311743739392,
+            "max": 111.63077891316556
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s3-local1-r0.02-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.02,
+      "extractor": "mc",
+      "buildMs": 1371.3935999999994,
+      "vertices": 28822,
+      "triangles": 57640,
+      "volume": {
+        "iou": 0.9611047362798243,
+        "excessPct": 3.5778688524590163,
+        "missingPct": 0.45081967213114754
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 28822,
+            "triangles": 57640,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004487355437663888,
+            "p95": 0.015838809456387656,
+            "max": 0.029339887765935095
+          },
+          "normalAngleDeg": {
+            "mean": 8.34442904867579,
+            "p95": 27.553035766479937,
+            "max": 121.55565538273538
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0048390315488685744,
+            "p95": 0.0175573878990318,
+            "max": 0.06119313526825984
+          },
+          "normalAngleDeg": {
+            "mean": 9.329102984964992,
+            "p95": 32.03621148891888,
+            "max": 105.23935684629919
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s2-local1-r0.016-nets",
+      "family": "s2",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 604.1789000000026,
+      "vertices": 16468,
+      "triangles": 32932,
+      "volume": {
+        "iou": 0.962740695109592,
+        "excessPct": 3.1209016393442623,
+        "missingPct": 0.7213114754098361
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 16468,
+            "triangles": 32932,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004516474614022071,
+            "p95": 0.01646029686875288,
+            "max": 0.02954989983050253
+          },
+          "normalAngleDeg": {
+            "mean": 9.236794594413784,
+            "p95": 30.043754366745656,
+            "max": 98.59028695965839
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004398741242170673,
+            "p95": 0.016642249630541124,
+            "max": 0.04424059148924817
+          },
+          "normalAngleDeg": {
+            "mean": 9.726276359751484,
+            "p95": 32.200559436758304,
+            "max": 97.79489823823081
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 64,
+      "id": "s2-local1-r0.016-mc",
+      "family": "s2",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 432.19130000000223,
+      "vertices": 29004,
+      "triangles": 58004,
+      "volume": {
+        "iou": 0.962740695109592,
+        "excessPct": 3.1209016393442623,
+        "missingPct": 0.7213114754098361
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 29004,
+            "triangles": 58004,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0041626634929963985,
+            "p95": 0.015571455592473096,
+            "max": 0.030550163202840874
+          },
+          "normalAngleDeg": {
+            "mean": 9.006445200368345,
+            "p95": 29.723442378179467,
+            "max": 73.31786108433126
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004406695428897057,
+            "p95": 0.016686465087924714,
+            "max": 0.04257295747981029
+          },
+          "normalAngleDeg": {
+            "mean": 9.877247620120931,
+            "p95": 33.07148741961099,
+            "max": 100.04091468837824
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local0-r0.012-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 632.4789000000019,
+      "vertices": 19994,
+      "triangles": 39984,
+      "volume": {
+        "iou": 0.987403985604555,
+        "excessPct": 1.0393205069061897,
+        "missingPct": 0.23337222870478413
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 19994,
+            "triangles": 39984,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0015009863076485416,
+            "p95": 0.0039403461272476525,
+            "max": 0.007454703773031479
+          },
+          "normalAngleDeg": {
+            "mean": 4.579602872729099,
+            "p95": 17.464582329062328,
+            "max": 76.64967241569009
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0016445464839519837,
+            "p95": 0.003983664976003842,
+            "max": 0.009648901925172476
+          },
+          "normalAngleDeg": {
+            "mean": 5.034113142148119,
+            "p95": 20.715868284724344,
+            "max": 74.0025567702101
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local0-r0.012-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 526.7608999999975,
+      "vertices": 38010,
+      "triangles": 76016,
+      "volume": {
+        "iou": 0.987403985604555,
+        "excessPct": 1.0393205069061897,
+        "missingPct": 0.23337222870478413
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 38010,
+            "triangles": 76016,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.001536472703117392,
+            "p95": 0.003981301225011836,
+            "max": 0.007087865102237404
+          },
+          "normalAngleDeg": {
+            "mean": 4.558643713964191,
+            "p95": 17.77209756774869,
+            "max": 67.59649232045251
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0016400934729398247,
+            "p95": 0.0041220064515622755,
+            "max": 0.009620513115175032
+          },
+          "normalAngleDeg": {
+            "mean": 5.102110607969802,
+            "p95": 20.329922355219598,
+            "max": 67.28351975085319
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local0-r0.016-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 612.9160999999986,
+      "vertices": 19874,
+      "triangles": 39744,
+      "volume": {
+        "iou": 0.9801038988860326,
+        "excessPct": 1.3378198692030068,
+        "missingPct": 0.6784076415836748
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 19874,
+            "triangles": 39744,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.002169429120389424,
+            "p95": 0.004912743209087193,
+            "max": 0.009265894696573202
+          },
+          "normalAngleDeg": {
+            "mean": 5.43341759916106,
+            "p95": 20.005481945699536,
+            "max": 81.66750642515014
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.00235445415194214,
+            "p95": 0.005111481061176479,
+            "max": 0.0129012796400805
+          },
+          "normalAngleDeg": {
+            "mean": 6.130659063912924,
+            "p95": 23.917392337815127,
+            "max": 79.61139215587873
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local0-r0.016-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 532.4647000000004,
+      "vertices": 37782,
+      "triangles": 75560,
+      "volume": {
+        "iou": 0.9801038988860326,
+        "excessPct": 1.3378198692030068,
+        "missingPct": 0.6784076415836748
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 37782,
+            "triangles": 75560,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.002236392447470358,
+            "p95": 0.005110061854177319,
+            "max": 0.00952098815998116
+          },
+          "normalAngleDeg": {
+            "mean": 5.425675432333223,
+            "p95": 20.715415682764377,
+            "max": 83.13618261085131
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.002351539106015148,
+            "p95": 0.005234341457721699,
+            "max": 0.012581026678160493
+          },
+          "normalAngleDeg": {
+            "mean": 6.231876327601348,
+            "p95": 23.528264112144768,
+            "max": 74.23024843942672
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local0-r0.02-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.02,
+      "extractor": "nets",
+      "buildMs": 544.6959999999999,
+      "vertices": 19834,
+      "triangles": 39664,
+      "volume": {
+        "iou": 0.9721120838766332,
+        "excessPct": 1.975523052291661,
+        "missingPct": 0.8683617812271037
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 19834,
+            "triangles": 39664,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0028095827954042387,
+            "p95": 0.006932273360126473,
+            "max": 0.01244296866584229
+          },
+          "normalAngleDeg": {
+            "mean": 6.280064826406834,
+            "p95": 21.43927234295904,
+            "max": 84.89400178518018
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003036958634949768,
+            "p95": 0.006937503814697266,
+            "max": 0.015970145023933416
+          },
+          "normalAngleDeg": {
+            "mean": 7.242707257288195,
+            "p95": 28.606123218170946,
+            "max": 85.14195381903824
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local0-r0.02-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.02,
+      "extractor": "mc",
+      "buildMs": 462.0894999999982,
+      "vertices": 37534,
+      "triangles": 75064,
+      "volume": {
+        "iou": 0.9721120838766332,
+        "excessPct": 1.975523052291661,
+        "missingPct": 0.8683617812271037
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 37534,
+            "triangles": 75064,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0028294013999504925,
+            "p95": 0.006911676379240506,
+            "max": 0.012080159178350357
+          },
+          "normalAngleDeg": {
+            "mean": 6.511430705639872,
+            "p95": 21.340910703825504,
+            "max": 88.60247678411793
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003037101419400569,
+            "p95": 0.006937503814697266,
+            "max": 0.015939044108153447
+          },
+          "normalAngleDeg": {
+            "mean": 7.3075866717233495,
+            "p95": 27.5280539187041,
+            "max": 79.27548877922018
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local1-r0.012-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 559.1522000000041,
+      "vertices": 19994,
+      "triangles": 39984,
+      "volume": {
+        "iou": 0.987403985604555,
+        "excessPct": 1.0393205069061897,
+        "missingPct": 0.23337222870478413
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 19994,
+            "triangles": 39984,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0015009863076485416,
+            "p95": 0.0039403461272476525,
+            "max": 0.007454703773031479
+          },
+          "normalAngleDeg": {
+            "mean": 4.579602872729099,
+            "p95": 17.464582329062328,
+            "max": 76.64967241569009
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0016445464839519837,
+            "p95": 0.003983664976003842,
+            "max": 0.009648901925172476
+          },
+          "normalAngleDeg": {
+            "mean": 5.034113142148119,
+            "p95": 20.715868284724344,
+            "max": 74.0025567702101
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local1-r0.012-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 475.8778999999995,
+      "vertices": 38010,
+      "triangles": 76016,
+      "volume": {
+        "iou": 0.987403985604555,
+        "excessPct": 1.0393205069061897,
+        "missingPct": 0.23337222870478413
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 38010,
+            "triangles": 76016,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.001536472703117392,
+            "p95": 0.003981301225011836,
+            "max": 0.007087865102237404
+          },
+          "normalAngleDeg": {
+            "mean": 4.558643713964191,
+            "p95": 17.77209756774869,
+            "max": 67.59649232045251
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0016400934729398247,
+            "p95": 0.0041220064515622755,
+            "max": 0.009620513115175032
+          },
+          "normalAngleDeg": {
+            "mean": 5.102110607969802,
+            "p95": 20.329922355219598,
+            "max": 67.28351975085319
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local1-r0.016-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 551.4377000000022,
+      "vertices": 19874,
+      "triangles": 39744,
+      "volume": {
+        "iou": 0.9801038988860326,
+        "excessPct": 1.3378198692030068,
+        "missingPct": 0.6784076415836748
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 19874,
+            "triangles": 39744,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.002169429120389424,
+            "p95": 0.004912743209087193,
+            "max": 0.009265894696573202
+          },
+          "normalAngleDeg": {
+            "mean": 5.43341759916106,
+            "p95": 20.005481945699536,
+            "max": 81.66750642515014
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.00235445415194214,
+            "p95": 0.005111481061176479,
+            "max": 0.0129012796400805
+          },
+          "normalAngleDeg": {
+            "mean": 6.130659063912924,
+            "p95": 23.917392337815127,
+            "max": 79.61139215587873
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local1-r0.016-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 474.8440000000046,
+      "vertices": 37782,
+      "triangles": 75560,
+      "volume": {
+        "iou": 0.9801038988860326,
+        "excessPct": 1.3378198692030068,
+        "missingPct": 0.6784076415836748
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 37782,
+            "triangles": 75560,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.002236392447470358,
+            "p95": 0.005110061854177319,
+            "max": 0.00952098815998116
+          },
+          "normalAngleDeg": {
+            "mean": 5.425675432333223,
+            "p95": 20.715415682764377,
+            "max": 83.13618261085131
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.002351539106015148,
+            "p95": 0.005234341457721699,
+            "max": 0.012581026678160493
+          },
+          "normalAngleDeg": {
+            "mean": 6.231876327601348,
+            "p95": 23.528264112144768,
+            "max": 74.23024843942672
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local1-r0.02-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.02,
+      "extractor": "nets",
+      "buildMs": 539.3877999999968,
+      "vertices": 19834,
+      "triangles": 39664,
+      "volume": {
+        "iou": 0.9721120838766332,
+        "excessPct": 1.975523052291661,
+        "missingPct": 0.8683617812271037
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 19834,
+            "triangles": 39664,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0028095827954042387,
+            "p95": 0.006932273360126473,
+            "max": 0.01244296866584229
+          },
+          "normalAngleDeg": {
+            "mean": 6.280064826406834,
+            "p95": 21.43927234295904,
+            "max": 84.89400178518018
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003036958634949768,
+            "p95": 0.006937503814697266,
+            "max": 0.015970145023933416
+          },
+          "normalAngleDeg": {
+            "mean": 7.242707257288195,
+            "p95": 28.606123218170946,
+            "max": 85.14195381903824
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s3-local1-r0.02-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.02,
+      "extractor": "mc",
+      "buildMs": 456.2924000000057,
+      "vertices": 37534,
+      "triangles": 75064,
+      "volume": {
+        "iou": 0.9721120838766332,
+        "excessPct": 1.975523052291661,
+        "missingPct": 0.8683617812271037
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 37534,
+            "triangles": 75064,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0028294013999504925,
+            "p95": 0.006911676379240506,
+            "max": 0.012080159178350357
+          },
+          "normalAngleDeg": {
+            "mean": 6.511430705639872,
+            "p95": 21.340910703825504,
+            "max": 88.60247678411793
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003037101419400569,
+            "p95": 0.006937503814697266,
+            "max": 0.015939044108153447
+          },
+          "normalAngleDeg": {
+            "mean": 7.3075866717233495,
+            "p95": 27.5280539187041,
+            "max": 79.27548877922018
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s2-local1-r0.016-nets",
+      "family": "s2",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 192.6826000000001,
+      "vertices": 19850,
+      "triangles": 39696,
+      "volume": {
+        "iou": 0.9813551125678363,
+        "excessPct": 1.0067569401101735,
+        "missingPct": 0.8765026729261078
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 19850,
+            "triangles": 39696,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0018697486278061262,
+            "p95": 0.004714092429200299,
+            "max": 0.010637657833362573
+          },
+          "normalAngleDeg": {
+            "mean": 5.2773845846114575,
+            "p95": 20.85414784339578,
+            "max": 84.79148847209595
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0021194113581989383,
+            "p95": 0.0058818884477068924,
+            "max": 0.015079020375776506
+          },
+          "normalAngleDeg": {
+            "mean": 5.9460286998123735,
+            "p95": 26.633006266893897,
+            "max": 81.23076219952307
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 64,
+      "id": "s2-local1-r0.016-mc",
+      "family": "s2",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 139.6542000000045,
+      "vertices": 37622,
+      "triangles": 75240,
+      "volume": {
+        "iou": 0.9813551125678363,
+        "excessPct": 1.0067569401101735,
+        "missingPct": 0.8765026729261078
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 37622,
+            "triangles": 75240,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0018875497104209947,
+            "p95": 0.004868597543605894,
+            "max": 0.01071414236174284
+          },
+          "normalAngleDeg": {
+            "mean": 5.2968807560513955,
+            "p95": 21.380036834853502,
+            "max": 85.13486435620948
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.002103642820938965,
+            "p95": 0.005556784250035519,
+            "max": 0.014859266114007029
+          },
+          "normalAngleDeg": {
+            "mean": 6.042492315280879,
+            "p95": 26.82966202887987,
+            "max": 74.39633375905544
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local0-r0.012-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 507.1299999999974,
+      "vertices": 20516,
+      "triangles": 41032,
+      "volume": {
+        "iou": 0.9761251620293613,
+        "excessPct": 1.010931457629183,
+        "missingPct": 1.4006881641850126
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 20516,
+            "triangles": 41032,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004407393707385752,
+            "p95": 0.019371782759845784,
+            "max": 0.04530819786655008
+          },
+          "normalAngleDeg": {
+            "mean": 7.026300783676044,
+            "p95": 29.414717104586895,
+            "max": 66.66472923017679
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0037763922777251406,
+            "p95": 0.016874871854364964,
+            "max": 0.045126914101636044
+          },
+          "normalAngleDeg": {
+            "mean": 7.457034615319021,
+            "p95": 33.81471688699366,
+            "max": 88.342092338852
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local0-r0.012-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 448.32369999999355,
+      "vertices": 39560,
+      "triangles": 79120,
+      "volume": {
+        "iou": 0.9761251620293613,
+        "excessPct": 1.010931457629183,
+        "missingPct": 1.4006881641850126
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 39560,
+            "triangles": 79120,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004370255526503068,
+            "p95": 0.019278454861667963,
+            "max": 0.04582506540472629
+          },
+          "normalAngleDeg": {
+            "mean": 7.10490894005607,
+            "p95": 30.930253147170237,
+            "max": 88.67615181019984
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003734440884335337,
+            "p95": 0.017138919691352155,
+            "max": 0.045306046940061455
+          },
+          "normalAngleDeg": {
+            "mean": 7.3101061479983676,
+            "p95": 34.465323409081165,
+            "max": 109.6798714967553
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local0-r0.016-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 507.7638999999981,
+      "vertices": 20480,
+      "triangles": 40960,
+      "volume": {
+        "iou": 0.9755332307599481,
+        "excessPct": 0.9317621266100301,
+        "missingPct": 1.5377120063335465
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 20480,
+            "triangles": 40960,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004618032185716765,
+            "p95": 0.01611852873204594,
+            "max": 0.04441929862940034
+          },
+          "normalAngleDeg": {
+            "mean": 7.00687676616907,
+            "p95": 29.08486133594941,
+            "max": 66.48775675709241
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004444726214975793,
+            "p95": 0.015398404632808069,
+            "max": 0.04443910051058693
+          },
+          "normalAngleDeg": {
+            "mean": 7.56530712871059,
+            "p95": 31.774832094369962,
+            "max": 73.63227738978797
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local0-r0.016-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 431.97520000000077,
+      "vertices": 39328,
+      "triangles": 78656,
+      "volume": {
+        "iou": 0.9755332307599481,
+        "excessPct": 0.9317621266100301,
+        "missingPct": 1.5377120063335465
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 39328,
+            "triangles": 78656,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004554017714750876,
+            "p95": 0.016693536735246296,
+            "max": 0.044854103374932924
+          },
+          "normalAngleDeg": {
+            "mean": 7.092826891204084,
+            "p95": 31.40356032296933,
+            "max": 74.94040372283253
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0044251544760946955,
+            "p95": 0.01584211412830645,
+            "max": 0.04476867113152366
+          },
+          "normalAngleDeg": {
+            "mean": 7.503421857616398,
+            "p95": 32.74653222411867,
+            "max": 71.87462315849676
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local0-r0.02-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.02,
+      "extractor": "nets",
+      "buildMs": 822.0338000000047,
+      "vertices": 20480,
+      "triangles": 40960,
+      "volume": {
+        "iou": 0.9752806954002173,
+        "excessPct": 0.8860875125605189,
+        "missingPct": 1.607746414542797
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 20480,
+            "triangles": 40960,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.005220330078125556,
+            "p95": 0.015119554551100247,
+            "max": 0.04352957186259911
+          },
+          "normalAngleDeg": {
+            "mean": 6.885815174551448,
+            "p95": 27.319401399221274,
+            "max": 79.06130735809937
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.005154940457821392,
+            "p95": 0.014316292993227496,
+            "max": 0.04336011742130991
+          },
+          "normalAngleDeg": {
+            "mean": 7.772753870696012,
+            "p95": 31.153158205088303,
+            "max": 80.82903249974902
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local0-r0.02-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.02,
+      "extractor": "mc",
+      "buildMs": 593.6254000000044,
+      "vertices": 39132,
+      "triangles": 78264,
+      "volume": {
+        "iou": 0.9752806954002173,
+        "excessPct": 0.8860875125605189,
+        "missingPct": 1.607746414542797
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 39132,
+            "triangles": 78264,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.00517588973834016,
+            "p95": 0.01473873839541761,
+            "max": 0.043728268457489484
+          },
+          "normalAngleDeg": {
+            "mean": 6.976489256767719,
+            "p95": 27.914544509770835,
+            "max": 64.63094451494474
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.005157901994347978,
+            "p95": 0.014202906233798687,
+            "max": 0.04356037700741407
+          },
+          "normalAngleDeg": {
+            "mean": 7.775795792280882,
+            "p95": 31.342186101788037,
+            "max": 66.15234404373084
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local1-r0.012-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 1363.2381000000023,
+      "vertices": 20512,
+      "triangles": 41024,
+      "volume": {
+        "iou": 0.9780704404035522,
+        "excessPct": 0.806918181541366,
+        "missingPct": 1.40373313845498
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 20512,
+            "triangles": 41024,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.00403531933429727,
+            "p95": 0.018267500538767075,
+            "max": 0.04545518752660204
+          },
+          "normalAngleDeg": {
+            "mean": 6.621592950492567,
+            "p95": 29.556856650147836,
+            "max": 88.07233000679953
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003622954405895723,
+            "p95": 0.015611029763328423,
+            "max": 0.045126914101636044
+          },
+          "normalAngleDeg": {
+            "mean": 6.909506129832211,
+            "p95": 31.48851391946461,
+            "max": 88.01736669815934
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local1-r0.012-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1071.1826,
+      "vertices": 39488,
+      "triangles": 78976,
+      "volume": {
+        "iou": 0.9780704404035522,
+        "excessPct": 0.806918181541366,
+        "missingPct": 1.40373313845498
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 39488,
+            "triangles": 78976,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.003729552196023383,
+            "p95": 0.01718086518955505,
+            "max": 0.04566578876546593
+          },
+          "normalAngleDeg": {
+            "mean": 6.234336319675356,
+            "p95": 28.729347567213058,
+            "max": 90.92290540924486
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0035813240618964887,
+            "p95": 0.016016471517774175,
+            "max": 0.045306046940061455
+          },
+          "normalAngleDeg": {
+            "mean": 6.804550334029752,
+            "p95": 31.512406475203974,
+            "max": 109.70610039989721
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local1-r0.016-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 1751.6598999999987,
+      "vertices": 20492,
+      "triangles": 40984,
+      "volume": {
+        "iou": 0.9768580060422961,
+        "excessPct": 0.7886483359215615,
+        "missingPct": 1.5438019548734814
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 20492,
+            "triangles": 40984,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004470943196622787,
+            "p95": 0.01600735332455444,
+            "max": 0.044418982374419366
+          },
+          "normalAngleDeg": {
+            "mean": 6.924011708010209,
+            "p95": 28.941727908029392,
+            "max": 67.68650074150415
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004302911041904245,
+            "p95": 0.014749537517683799,
+            "max": 0.04443910051058693
+          },
+          "normalAngleDeg": {
+            "mean": 7.184062793853068,
+            "p95": 30.944417178669987,
+            "max": 75.42070529894085
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local1-r0.016-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1491.868300000002,
+      "vertices": 39284,
+      "triangles": 78568,
+      "volume": {
+        "iou": 0.9768580060422961,
+        "excessPct": 0.7886483359215615,
+        "missingPct": 1.5438019548734814
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 39284,
+            "triangles": 78568,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0044305930397913725,
+            "p95": 0.015581580931374536,
+            "max": 0.04501603382876955
+          },
+          "normalAngleDeg": {
+            "mean": 6.759100013284273,
+            "p95": 29.821165542068485,
+            "max": 74.63264745505286
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0042828713155222764,
+            "p95": 0.015107930181879569,
+            "max": 0.04476867113152366
+          },
+          "normalAngleDeg": {
+            "mean": 7.094633081226586,
+            "p95": 31.91909707363317,
+            "max": 65.55800073656616
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local1-r0.02-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.02,
+      "extractor": "nets",
+      "buildMs": 1447.8425999999963,
+      "vertices": 20480,
+      "triangles": 40960,
+      "volume": {
+        "iou": 0.9764855225775252,
+        "excessPct": 0.7460186961420175,
+        "missingPct": 1.6229712858926342
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 20480,
+            "triangles": 40960,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.005177485929332398,
+            "p95": 0.015040435161069,
+            "max": 0.04351024615988935
+          },
+          "normalAngleDeg": {
+            "mean": 6.8432508974528465,
+            "p95": 28.53639253157158,
+            "max": 67.09330730914192
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.005036447396837246,
+            "p95": 0.014302504479642708,
+            "max": 0.04336011742130991
+          },
+          "normalAngleDeg": {
+            "mean": 7.5238418768458954,
+            "p95": 30.973309720701376,
+            "max": 80.70024577214848
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s3-local1-r0.02-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.02,
+      "extractor": "mc",
+      "buildMs": 1226.1031000000003,
+      "vertices": 39080,
+      "triangles": 78160,
+      "volume": {
+        "iou": 0.9764855225775252,
+        "excessPct": 0.7460186961420175,
+        "missingPct": 1.6229712858926342
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 39080,
+            "triangles": 78160,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.005157855809425565,
+            "p95": 0.014647633507084897,
+            "max": 0.043541407482285376
+          },
+          "normalAngleDeg": {
+            "mean": 7.1489820639998625,
+            "p95": 29.16596198669124,
+            "max": 68.52424630586285
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0050348551707510535,
+            "p95": 0.014059049291174124,
+            "max": 0.04356037700741407
+          },
+          "normalAngleDeg": {
+            "mean": 7.5180563218394765,
+            "p95": 31.264681325178984,
+            "max": 68.35963732050391
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s2-local1-r0.016-nets",
+      "family": "s2",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 366.77240000000165,
+      "vertices": 20576,
+      "triangles": 41152,
+      "volume": {
+        "iou": 0.9692047581667773,
+        "excessPct": 0.8556377698608447,
+        "missingPct": 2.2502359855059226
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 20576,
+            "triangles": 41152,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.005900544669020535,
+            "p95": 0.02243260877486171,
+            "max": 0.04620307919689238
+          },
+          "normalAngleDeg": {
+            "mean": 8.17863425323867,
+            "p95": 27.91539870545102,
+            "max": 71.75367792270299
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.005363601000366133,
+            "p95": 0.017397915126080854,
+            "max": 0.046105119299395245
+          },
+          "normalAngleDeg": {
+            "mean": 8.764698706327922,
+            "p95": 31.354311701699668,
+            "max": 79.51667472405045
+          },
+          "samples": 4000
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 64,
+      "id": "s2-local1-r0.016-mc",
+      "family": "s2",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 207.28980000000593,
+      "vertices": 39196,
+      "triangles": 78392,
+      "volume": {
+        "iou": 0.9692047581667773,
+        "excessPct": 0.8556377698608447,
+        "missingPct": 2.2502359855059226
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 39196,
+            "triangles": 78392,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.005690066596394742,
+            "p95": 0.02123037166501541,
+            "max": 0.046630084488013195
+          },
+          "normalAngleDeg": {
+            "mean": 8.422521913102399,
+            "p95": 28.742175576586586,
+            "max": 80.2597939877764
+          },
+          "samples": 4000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.005367699901924944,
+            "p95": 0.01768155847683164,
+            "max": 0.04654039500566059
+          },
+          "normalAngleDeg": {
+            "mean": 8.956667292722829,
+            "p95": 31.92557149327627,
+            "max": 78.1317919907614
+          },
+          "samples": 4000
+        }
+      }
+    }
+  ]
+}

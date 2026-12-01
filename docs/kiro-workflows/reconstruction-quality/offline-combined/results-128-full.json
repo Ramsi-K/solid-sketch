@@ -1,0 +1,3831 @@
+{
+  "resolution": 128,
+  "samplesPerDirection": 20000,
+  "full": true,
+  "rows": [
+    {
+      "name": "torso",
+      "N": 128,
+      "id": "s3-local0-r0.012-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 1108.2041,
+      "vertices": 94632,
+      "triangles": 189260,
+      "volume": {
+        "iou": 0.9369965871892983,
+        "excessPct": 6.2267093774524565,
+        "missingPct": 0.4659358449776163
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 94632,
+            "triangles": 189260,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.00461160686473921,
+            "p95": 0.0227661422431616,
+            "max": 0.03549000928326222
+          },
+          "normalAngleDeg": {
+            "mean": 10.706433877416842,
+            "p95": 37.49034615732281,
+            "max": 99.05241508172679
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0038879355769085855,
+            "p95": 0.018109329003075013,
+            "max": 0.04308949206676207
+          },
+          "normalAngleDeg": {
+            "mean": 11.020408583388086,
+            "p95": 41.50266530130555,
+            "max": 112.5557077041383
+          },
+          "samples": 20000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3678424228429794,
+          "cz": 0.008429484665393831,
+          "extentX": 0.1399168632030487,
+          "extentZ": 0.16439896273612975
+        },
+        {
+          "cx": 0.3678424228429794,
+          "cz": 0.008429484665393831,
+          "extentX": 0.1399168632030487,
+          "extentZ": 0.16439896273612975
+        }
+      ],
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 13.422204971313477,
+            "samples": 9724
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.014432478463777931
+          },
+          "displacementVoxels": {
+            "p95": 0.5906399332201996,
+            "max": 1.9819225619811056
+          },
+          "areaChangePct": 0.8335437290153859
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 15,
+            "samples": 4300
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.016129032258064516
+          },
+          "displacementVoxels": {
+            "p95": 0.9242118162327592,
+            "max": 3.465794310872847
+          },
+          "areaChangePct": 0.6953493085803871
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 5.324555397033691,
+            "samples": 3442
+          },
+          "displacementModel": {
+            "p95": 0.0032258064516129032,
+            "max": 0.005725328383907195
+          },
+          "displacementVoxels": {
+            "p95": 0.7436499859007281,
+            "max": 1.3198685153105834
+          },
+          "areaChangePct": 0.4337953705900295
+        }
+      }
+    },
+    {
+      "name": "torso",
+      "N": 128,
+      "id": "s3-local0-r0.012-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1095.8725000000004,
+      "vertices": 173850,
+      "triangles": 347696,
+      "volume": {
+        "iou": 0.9369965871892983,
+        "excessPct": 6.2267093774524565,
+        "missingPct": 0.4659358449776163
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 173850,
+            "triangles": 347696,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004618819857132275,
+            "p95": 0.022813366722500717,
+            "max": 0.036585324819525936
+          },
+          "normalAngleDeg": {
+            "mean": 10.756888926955966,
+            "p95": 38.25565787900299,
+            "max": 115.34720565251348
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0038815105113249302,
+            "p95": 0.01810806680096584,
+            "max": 0.043130930074424874
+          },
+          "normalAngleDeg": {
+            "mean": 10.965119394451229,
+            "p95": 40.86919128825033,
+            "max": 115.04197551094198
+          },
+          "samples": 20000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.36783917504549024,
+          "cz": 0.00854287038743496,
+          "extentX": 0.13991292798519134,
+          "extentZ": 0.16524483677744867
+        },
+        {
+          "cx": 0.36783917504549024,
+          "cz": 0.00854287038743496,
+          "extentX": 0.13991292798519134,
+          "extentZ": 0.16524483677744867
+        }
+      ],
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 12.601470947265625,
+            "samples": 9728
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.013549968760500672
+          },
+          "displacementVoxels": {
+            "p95": 0.5906399332201996,
+            "max": 1.8607329896923135
+          },
+          "areaChangePct": 0.8418339469350687
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 15,
+            "samples": 4300
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.016129032258064516
+          },
+          "displacementVoxels": {
+            "p95": 0.9242118162327592,
+            "max": 3.465794310872847
+          },
+          "areaChangePct": 0.6986585259918345
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 5.324555397033691,
+            "samples": 3442
+          },
+          "displacementModel": {
+            "p95": 0.0032258064516129032,
+            "max": 0.005725328383907195
+          },
+          "displacementVoxels": {
+            "p95": 0.7436499859007281,
+            "max": 1.3198685153105834
+          },
+          "areaChangePct": 0.4473514759209679
+        }
+      }
+    },
+    {
+      "name": "torso",
+      "N": 128,
+      "id": "s3-local0-r0.016-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 2942.6749999999993,
+      "vertices": 92968,
+      "triangles": 185932,
+      "volume": {
+        "iou": 0.9325182842070053,
+        "excessPct": 6.612068922967577,
+        "missingPct": 0.5822964121952785
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 92968,
+            "triangles": 185932,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004708757159594082,
+            "p95": 0.02049147437644333,
+            "max": 0.03540196458224657
+          },
+          "normalAngleDeg": {
+            "mean": 10.51211064391647,
+            "p95": 33.721682417795044,
+            "max": 104.01387192595375
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004450187478934767,
+            "p95": 0.018946009069859382,
+            "max": 0.04293602461560302
+          },
+          "normalAngleDeg": {
+            "mean": 11.230714943134936,
+            "p95": 38.99894725934109,
+            "max": 112.9408841934714
+          },
+          "samples": 20000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.36785105454921724,
+          "cz": 0.008066491276025767,
+          "extentX": 0.13989995741844174,
+          "extentZ": 0.15641787630319595
+        },
+        {
+          "cx": 0.36785105454921724,
+          "cz": 0.008066491276025767,
+          "extentX": 0.13989995741844174,
+          "extentZ": 0.15641787630319595
+        }
+      ],
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 5,
+            "max": 21.825424194335938,
+            "samples": 9668
+          },
+          "displacementModel": {
+            "p95": 0.005376344086021506,
+            "max": 0.02346819805842574
+          },
+          "displacementVoxels": {
+            "p95": 0.7382999165252495,
+            "max": 3.2227417721612763
+          },
+          "areaChangePct": 1.0686844554645725
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4.385164737701416,
+            "max": 16,
+            "samples": 4295
+          },
+          "displacementModel": {
+            "p95": 0.004715230900754211,
+            "max": 0.017204301075268817
+          },
+          "displacementVoxels": {
+            "p95": 1.0132052666777192,
+            "max": 3.6968472649310367
+          },
+          "areaChangePct": 0.914998614265209
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 6.280109882354736,
+            "samples": 3440
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.00675280632511262
+          },
+          "displacementVoxels": {
+            "p95": 0.991533314534304,
+            "max": 1.5567345418227074
+          },
+          "areaChangePct": 0.5761344765648829
+        }
+      }
+    },
+    {
+      "name": "torso",
+      "N": 128,
+      "id": "s3-local0-r0.016-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 2393.2907000000014,
+      "vertices": 170588,
+      "triangles": 341172,
+      "volume": {
+        "iou": 0.9325182842070053,
+        "excessPct": 6.612068922967577,
+        "missingPct": 0.5822964121952785
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 170588,
+            "triangles": 341172,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004766059559426012,
+            "p95": 0.021021128101132235,
+            "max": 0.03585122319626642
+          },
+          "normalAngleDeg": {
+            "mean": 10.553264025195226,
+            "p95": 34.88878696416597,
+            "max": 100.96344092261972
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004447188616751494,
+            "p95": 0.018959721534703215,
+            "max": 0.04299094207844458
+          },
+          "normalAngleDeg": {
+            "mean": 11.22221539632708,
+            "p95": 39.166893488767926,
+            "max": 109.76376205096788
+          },
+          "samples": 20000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3678481703400612,
+          "cz": 0.007981662780046465,
+          "extentX": 0.13989493739604952,
+          "extentZ": 0.15693540436029435
+        },
+        {
+          "cx": 0.3678481703400612,
+          "cz": 0.007981662780046465,
+          "extentX": 0.13989493739604952,
+          "extentZ": 0.15693540436029435
+        }
+      ],
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 5,
+            "max": 21.825424194335938,
+            "samples": 9668
+          },
+          "displacementModel": {
+            "p95": 0.005376344086021506,
+            "max": 0.02346819805842574
+          },
+          "displacementVoxels": {
+            "p95": 0.7382999165252495,
+            "max": 3.2227417721612763
+          },
+          "areaChangePct": 1.0781051576460303
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4.4721360206604,
+            "max": 16,
+            "samples": 4295
+          },
+          "displacementModel": {
+            "p95": 0.004808748409312258,
+            "max": 0.017204301075268817
+          },
+          "displacementVoxels": {
+            "p95": 1.0333002385236232,
+            "max": 3.6968472649310367
+          },
+          "areaChangePct": 0.9174805273237945
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4.099019527435303,
+            "max": 6.280109882354736,
+            "samples": 3440
+          },
+          "displacementModel": {
+            "p95": 0.004407547878962691,
+            "max": 0.00675280632511262
+          },
+          "displacementVoxels": {
+            "p95": 1.0160786045946906,
+            "max": 1.5567345418227074
+          },
+          "areaChangePct": 0.5964686345612905
+        }
+      }
+    },
+    {
+      "name": "torso",
+      "N": 128,
+      "id": "s3-local1-r0.012-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 2977.997800000001,
+      "vertices": 90976,
+      "triangles": 181948,
+      "volume": {
+        "iou": 0.9499465494714336,
+        "excessPct": 3.8854311140506312,
+        "missingPct": 1.3143931728552884
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 90976,
+            "triangles": 181948,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.00332317012848757,
+            "p95": 0.012873216182560666,
+            "max": 0.034630270300452536
+          },
+          "normalAngleDeg": {
+            "mean": 7.995586191504891,
+            "p95": 27.23857683115566,
+            "max": 99.27330927790668
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003460018579504964,
+            "p95": 0.013136665874367395,
+            "max": 0.04283862131437821
+          },
+          "normalAngleDeg": {
+            "mean": 8.53498355288325,
+            "p95": 30.920587572268214,
+            "max": 112.84997799459036
+          },
+          "samples": 20000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3679328554868698,
+          "cz": 0.01236063253879547,
+          "extentX": 0.13935485434532163,
+          "extentZ": 0.12442952704429626
+        },
+        {
+          "cx": 0.3679328554868698,
+          "cz": 0.01236063253879547,
+          "extentX": 0.13935485434532163,
+          "extentZ": 0.12442952704429626
+        }
+      ],
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 12.892443656921387,
+            "samples": 9724
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.013862842641850953
+          },
+          "displacementVoxels": {
+            "p95": 0.5906399332201996,
+            "max": 1.9036980151423082
+          },
+          "areaChangePct": 0.7619463924363067
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 15,
+            "samples": 4300
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.016129032258064516
+          },
+          "displacementVoxels": {
+            "p95": 0.9242118162327592,
+            "max": 3.465794310872847
+          },
+          "areaChangePct": 0.6936946998746634
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 5.324555397033691,
+            "samples": 3442
+          },
+          "displacementModel": {
+            "p95": 0.0032258064516129032,
+            "max": 0.005725328383907195
+          },
+          "displacementVoxels": {
+            "p95": 0.7436499859007281,
+            "max": 1.3198685153105834
+          },
+          "areaChangePct": 0.43153601970153976
+        }
+      }
+    },
+    {
+      "name": "torso",
+      "N": 128,
+      "id": "s3-local1-r0.012-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 2566.0645999999906,
+      "vertices": 165156,
+      "triangles": 330308,
+      "volume": {
+        "iou": 0.9499465494714336,
+        "excessPct": 3.8854311140506312,
+        "missingPct": 1.3143931728552884
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 165156,
+            "triangles": 330308,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0032825242221838145,
+            "p95": 0.012582535038805088,
+            "max": 0.03447164313118762
+          },
+          "normalAngleDeg": {
+            "mean": 8.010394980529762,
+            "p95": 26.57831411349418,
+            "max": 115.45824811734754
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0034525050640972616,
+            "p95": 0.013082254663681682,
+            "max": 0.04282719020803301
+          },
+          "normalAngleDeg": {
+            "mean": 8.502246496869635,
+            "p95": 30.692425705699705,
+            "max": 115.18410549675437
+          },
+          "samples": 20000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.36794230097532277,
+          "cz": 0.012418420776724812,
+          "extentX": 0.13939600598812102,
+          "extentZ": 0.12457303741574288
+        },
+        {
+          "cx": 0.36794230097532277,
+          "cz": 0.012418420776724812,
+          "extentX": 0.13939600598812102,
+          "extentZ": 0.12457303741574288
+        }
+      ],
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 12.601470947265625,
+            "samples": 9726
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.013549968760500672
+          },
+          "displacementVoxels": {
+            "p95": 0.5906399332201996,
+            "max": 1.8607329896923135
+          },
+          "areaChangePct": 0.7709902665305061
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 15,
+            "samples": 4300
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.016129032258064516
+          },
+          "displacementVoxels": {
+            "p95": 0.9242118162327592,
+            "max": 3.465794310872847
+          },
+          "areaChangePct": 0.6970039172861108
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 5.324555397033691,
+            "samples": 3442
+          },
+          "displacementModel": {
+            "p95": 0.0032258064516129032,
+            "max": 0.005725328383907195
+          },
+          "displacementVoxels": {
+            "p95": 0.7436499859007281,
+            "max": 1.3198685153105834
+          },
+          "areaChangePct": 0.4450921250324782
+        }
+      }
+    },
+    {
+      "name": "torso",
+      "N": 128,
+      "id": "s3-local1-r0.016-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 2734.7756999999983,
+      "vertices": 90252,
+      "triangles": 180500,
+      "volume": {
+        "iou": 0.9436908180150642,
+        "excessPct": 4.471182558994684,
+        "missingPct": 1.4115042719012059
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 90252,
+            "triangles": 180500,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0037486065309725414,
+            "p95": 0.01302486329301093,
+            "max": 0.034600931059126816
+          },
+          "normalAngleDeg": {
+            "mean": 8.300078414272006,
+            "p95": 26.294329007250198,
+            "max": 114.63940664856827
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003999261443420063,
+            "p95": 0.01468279517959512,
+            "max": 0.0428790458177992
+          },
+          "normalAngleDeg": {
+            "mean": 8.985182026168404,
+            "p95": 30.410818150782053,
+            "max": 113.28441944817568
+          },
+          "samples": 20000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3682174341678619,
+          "cz": 0.012154947131872179,
+          "extentX": 0.1391667051315308,
+          "extentZ": 0.12399368613958359
+        },
+        {
+          "cx": 0.3682174341678619,
+          "cz": 0.012154947131872179,
+          "extentX": 0.1391667051315308,
+          "extentZ": 0.12399368613958359
+        }
+      ],
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 5,
+            "max": 20.931713104248047,
+            "samples": 9667
+          },
+          "displacementModel": {
+            "p95": 0.005376344086021506,
+            "max": 0.022507218391664568
+          },
+          "displacementVoxels": {
+            "p95": 0.7382999165252495,
+            "max": 3.090776407519361
+          },
+          "areaChangePct": 0.8437180873713603
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4.385164737701416,
+            "max": 16,
+            "samples": 4295
+          },
+          "displacementModel": {
+            "p95": 0.004715230900754211,
+            "max": 0.017204301075268817
+          },
+          "displacementVoxels": {
+            "p95": 1.0132052666777192,
+            "max": 3.6968472649310367
+          },
+          "areaChangePct": 0.9137576577359162
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 6.280109882354736,
+            "samples": 3440
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.00675280632511262
+          },
+          "displacementVoxels": {
+            "p95": 0.991533314534304,
+            "max": 1.5567345418227074
+          },
+          "areaChangePct": 0.5693564238994137
+        }
+      }
+    },
+    {
+      "name": "torso",
+      "N": 128,
+      "id": "s3-local1-r0.016-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1880.7908999999927,
+      "vertices": 163830,
+      "triangles": 327656,
+      "volume": {
+        "iou": 0.9436908180150642,
+        "excessPct": 4.471182558994684,
+        "missingPct": 1.4115042719012059
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 163830,
+            "triangles": 327656,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0037613545951301975,
+            "p95": 0.013261078649964397,
+            "max": 0.03490645148568334
+          },
+          "normalAngleDeg": {
+            "mean": 8.363223600921911,
+            "p95": 26.136746637954637,
+            "max": 102.12263832129926
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003993798699379347,
+            "p95": 0.014587748781059097,
+            "max": 0.04291393750663015
+          },
+          "normalAngleDeg": {
+            "mean": 8.965907493171358,
+            "p95": 30.401480730493418,
+            "max": 109.84924510097636
+          },
+          "samples": 20000
+        }
+      },
+      "armSections": [
+        {
+          "cx": -0.3682076699733734,
+          "cz": 0.012184947714209558,
+          "extentX": 0.13917593812942503,
+          "extentZ": 0.12407040295004845
+        },
+        {
+          "cx": 0.3682076699733734,
+          "cz": 0.012184947714209558,
+          "extentX": 0.13917593812942503,
+          "extentZ": 0.12407040295004845
+        }
+      ],
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 5,
+            "max": 20.931713104248047,
+            "samples": 9668
+          },
+          "displacementModel": {
+            "p95": 0.005376344086021506,
+            "max": 0.022507218391664568
+          },
+          "displacementVoxels": {
+            "p95": 0.7382999165252495,
+            "max": 3.090776407519361
+          },
+          "areaChangePct": 0.8505009929420099
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4.385164737701416,
+            "max": 16,
+            "samples": 4295
+          },
+          "displacementModel": {
+            "p95": 0.004715230900754211,
+            "max": 0.017204301075268817
+          },
+          "displacementVoxels": {
+            "p95": 1.0132052666777192,
+            "max": 3.6968472649310367
+          },
+          "areaChangePct": 0.9166532229709327
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4.099019527435303,
+            "max": 6.280109882354736,
+            "samples": 3440
+          },
+          "displacementModel": {
+            "p95": 0.004407547878962691,
+            "max": 0.00675280632511262
+          },
+          "displacementVoxels": {
+            "p95": 1.0160786045946906,
+            "max": 1.5567345418227074
+          },
+          "areaChangePct": 0.5942092836728008
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 128,
+      "id": "s3-local0-r0.012-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 2462.982999999993,
+      "vertices": 65736,
+      "triangles": 131468,
+      "volume": {
+        "iou": 0.9653279416948412,
+        "excessPct": 3.2032125633257973,
+        "missingPct": 0.3750552399495315
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 65736,
+            "triangles": 131468,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004111054447309338,
+            "p95": 0.016127783196124054,
+            "max": 0.032820905538496
+          },
+          "normalAngleDeg": {
+            "mean": 8.155285931192855,
+            "p95": 27.88814937921209,
+            "max": 113.76644785288987
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004119057807834653,
+            "p95": 0.01612023526672229,
+            "max": 0.038246409903637375
+          },
+          "normalAngleDeg": {
+            "mean": 8.872424072376136,
+            "p95": 31.67869166834271,
+            "max": 107.15653389349359
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 8.848857879638672,
+            "samples": 4788
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252677,
+            "max": 0.009474151905394725
+          },
+          "displacementVoxels": {
+            "p95": 0.65610405969237,
+            "max": 1.4514428946179374
+          },
+          "areaChangePct": 0.3888904942160064
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 27.294687271118164,
+            "samples": 5347
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252676,
+            "max": 0.029223433909120085
+          },
+          "displacementVoxels": {
+            "p95": 0.6006295906505592,
+            "max": 4.098499210646683
+          },
+          "areaChangePct": 0.17701093362598058
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 27.073972702026367,
+            "samples": 3844
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252676,
+            "max": 0.02898712280730874
+          },
+          "displacementVoxels": {
+            "p95": 0.7188799393605139,
+            "max": 4.86573396357023
+          },
+          "areaChangePct": -0.05880605145219996
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 128,
+      "id": "s3-local0-r0.012-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1561.2974999999933,
+      "vertices": 116500,
+      "triangles": 232996,
+      "volume": {
+        "iou": 0.9653279416948412,
+        "excessPct": 3.2032125633257973,
+        "missingPct": 0.3750552399495315
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 116500,
+            "triangles": 232996,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004107939510726819,
+            "p95": 0.0160368093467055,
+            "max": 0.034321624359276576
+          },
+          "normalAngleDeg": {
+            "mean": 8.064098709529631,
+            "p95": 27.579866671541527,
+            "max": 116.17254786671488
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0041270097677571374,
+            "p95": 0.01609891539273575,
+            "max": 0.038243992010177745
+          },
+          "normalAngleDeg": {
+            "mean": 8.925333691070481,
+            "p95": 31.667807907425978,
+            "max": 95.12772267585332
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 8.433980941772461,
+            "samples": 4790
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252677,
+            "max": 0.009029958181769231
+          },
+          "displacementVoxels": {
+            "p95": 0.65610405969237,
+            "max": 1.3833922838162473
+          },
+          "areaChangePct": 0.402616041070689
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 27.294687271118164,
+            "samples": 5349
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252676,
+            "max": 0.029223433909120085
+          },
+          "displacementVoxels": {
+            "p95": 0.6006295906505592,
+            "max": 4.098499210646683
+          },
+          "areaChangePct": 0.18168516034629922
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 26.07680892944336,
+            "samples": 3844
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252676,
+            "max": 0.027919495641802308
+          },
+          "displacementVoxels": {
+            "p95": 0.7188799393605139,
+            "max": 4.6865237054784865
+          },
+          "areaChangePct": -0.035902641939237874
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 128,
+      "id": "s3-local0-r0.016-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 2163.574099999998,
+      "vertices": 65660,
+      "triangles": 131316,
+      "volume": {
+        "iou": 0.9630284916228785,
+        "excessPct": 3.4573483543298513,
+        "missingPct": 0.3676258670270339
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 65660,
+            "triangles": 131316,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004340378156450838,
+            "p95": 0.016359736918639844,
+            "max": 0.031591360689854076
+          },
+          "normalAngleDeg": {
+            "mean": 8.1502911072304,
+            "p95": 27.074867638239027,
+            "max": 120.20036682309463
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004469020840853689,
+            "p95": 0.01679843093563909,
+            "max": 0.045982691599565986
+          },
+          "normalAngleDeg": {
+            "mean": 8.97733302243947,
+            "p95": 30.913255975960993,
+            "max": 104.52266371166816
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 10.180339813232422,
+            "samples": 4774
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252677,
+            "max": 0.010899721427443707
+          },
+          "displacementVoxels": {
+            "p95": 0.65610405969237,
+            "max": 1.6698405701274137
+          },
+          "areaChangePct": 0.43969909748509456
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 6.324555397033691,
+            "max": 42.7551155090332,
+            "samples": 5305
+          },
+          "displacementModel": {
+            "p95": 0.006771472587830504,
+            "max": 0.04577635493472505
+          },
+          "displacementVoxels": {
+            "p95": 0.9496787797917827,
+            "max": 6.419996881601997
+          },
+          "areaChangePct": 0.10161362435475349
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 5.099019527435303,
+            "max": 43.046485900878906,
+            "samples": 3808
+          },
+          "displacementModel": {
+            "p95": 0.00545933568247891,
+            "max": 0.04608831466903522
+          },
+          "displacementVoxels": {
+            "p95": 0.9163957121701916,
+            "max": 7.73631379352676
+          },
+          "areaChangePct": -0.1101839700893852
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 128,
+      "id": "s3-local0-r0.016-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1595.9352000000072,
+      "vertices": 116106,
+      "triangles": 232208,
+      "volume": {
+        "iou": 0.9630284916228785,
+        "excessPct": 3.4573483543298513,
+        "missingPct": 0.3676258670270339
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 116106,
+            "triangles": 232208,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004293768807918688,
+            "p95": 0.015963293682027976,
+            "max": 0.03187217081459616
+          },
+          "normalAngleDeg": {
+            "mean": 8.067135459271613,
+            "p95": 26.7705046380426,
+            "max": 116.46151639382586
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004477483457980094,
+            "p95": 0.01677692735464457,
+            "max": 0.04412725476430158
+          },
+          "normalAngleDeg": {
+            "mean": 9.032231701354783,
+            "p95": 30.945706021268865,
+            "max": 104.34636484305334
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 10.180339813232422,
+            "samples": 4776
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252677,
+            "max": 0.010899721427443707
+          },
+          "displacementVoxels": {
+            "p95": 0.65610405969237,
+            "max": 1.6698405701274137
+          },
+          "areaChangePct": 0.450775854595891
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 6.211102485656738,
+            "max": 41.43669891357422,
+            "samples": 5306
+          },
+          "displacementModel": {
+            "p95": 0.006650002661302717,
+            "max": 0.044364773997402795
+          },
+          "displacementVoxels": {
+            "p95": 0.9326429858621694,
+            "max": 6.222026876592638
+          },
+          "areaChangePct": 0.10527171483152462
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 5.082762718200684,
+            "max": 41.04875183105469,
+            "samples": 3808
+          },
+          "displacementModel": {
+            "p95": 0.005441930105139918,
+            "max": 0.043949413095347625
+          },
+          "displacementVoxels": {
+            "p95": 0.913474038660997,
+            "max": 7.377281056783343
+          },
+          "areaChangePct": -0.08728056057642311
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 128,
+      "id": "s3-local1-r0.012-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 2547.849900000001,
+      "vertices": 66016,
+      "triangles": 132028,
+      "volume": {
+        "iou": 0.9658533250466128,
+        "excessPct": 3.050526140504813,
+        "missingPct": 0.4683066793905352
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 66016,
+            "triangles": 132028,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.00404496777032871,
+            "p95": 0.015657937680829494,
+            "max": 0.03362293512653012
+          },
+          "normalAngleDeg": {
+            "mean": 8.408878344900263,
+            "p95": 29.198219077745495,
+            "max": 115.41415359730361
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004036667424855335,
+            "p95": 0.015696175391730356,
+            "max": 0.03803978237564348
+          },
+          "normalAngleDeg": {
+            "mean": 9.213649826441712,
+            "p95": 32.780900216948,
+            "max": 107.15653389349359
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 8.433980941772461,
+            "samples": 4788
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252677,
+            "max": 0.009029958181769231
+          },
+          "displacementVoxels": {
+            "p95": 0.65610405969237,
+            "max": 1.3833922838162473
+          },
+          "areaChangePct": 0.3816665221872261
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 5.385164737701416,
+            "max": 27.294687271118164,
+            "samples": 5362
+          },
+          "displacementModel": {
+            "p95": 0.005765701003962971,
+            "max": 0.029223433909120085
+          },
+          "displacementVoxels": {
+            "p95": 0.8086223229978569,
+            "max": 4.098499210646683
+          },
+          "areaChangePct": 0.0319066780473926
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 27.073972702026367,
+            "samples": 3844
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252676,
+            "max": 0.02898712280730874
+          },
+          "displacementVoxels": {
+            "p95": 0.7188799393605139,
+            "max": 4.86573396357023
+          },
+          "areaChangePct": -0.05880605145219996
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 128,
+      "id": "s3-local1-r0.012-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1669.173299999995,
+      "vertices": 117018,
+      "triangles": 234032,
+      "volume": {
+        "iou": 0.9658533250466128,
+        "excessPct": 3.050526140504813,
+        "missingPct": 0.4683066793905352
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 117018,
+            "triangles": 234032,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0041073519203225686,
+            "p95": 0.015712676058982494,
+            "max": 0.033002987930492576
+          },
+          "normalAngleDeg": {
+            "mean": 8.520229414128709,
+            "p95": 29.996508664529898,
+            "max": 116.39861455918819
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0040452382540925045,
+            "p95": 0.015649213920713383,
+            "max": 0.03806126347421963
+          },
+          "normalAngleDeg": {
+            "mean": 9.287995364340674,
+            "p95": 33.323874079166615,
+            "max": 94.3922829912631
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 8.433980941772461,
+            "samples": 4790
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252677,
+            "max": 0.009029958181769231
+          },
+          "displacementVoxels": {
+            "p95": 0.65610405969237,
+            "max": 1.3833922838162473
+          },
+          "areaChangePct": 0.3958736671771607
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 5.324555397033691,
+            "max": 27.294687271118164,
+            "samples": 5364
+          },
+          "displacementModel": {
+            "p95": 0.005700808776267335,
+            "max": 0.029223433909120085
+          },
+          "displacementVoxels": {
+            "p95": 0.7995213821291429,
+            "max": 4.098499210646683
+          },
+          "areaChangePct": 0.03698735926513027
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 26.07680892944336,
+            "samples": 3844
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252676,
+            "max": 0.027919495641802308
+          },
+          "displacementVoxels": {
+            "p95": 0.7188799393605139,
+            "max": 4.6865237054784865
+          },
+          "areaChangePct": -0.035902641939237874
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 128,
+      "id": "s3-local1-r0.016-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 2281.09580000001,
+      "vertices": 65814,
+      "triangles": 131624,
+      "volume": {
+        "iou": 0.963922524765982,
+        "excessPct": 3.2872413329319765,
+        "missingPct": 0.43910155824692415
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 65814,
+            "triangles": 131624,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004223492002955044,
+            "p95": 0.01556123613206213,
+            "max": 0.031163976692829314
+          },
+          "normalAngleDeg": {
+            "mean": 8.230515535582345,
+            "p95": 26.82765229373747,
+            "max": 116.2483716280987
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004359193317541846,
+            "p95": 0.016157413426389874,
+            "max": 0.045982691599565986
+          },
+          "normalAngleDeg": {
+            "mean": 9.088931034379444,
+            "p95": 30.504036416475333,
+            "max": 104.52266371166816
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 9.816654205322266,
+            "samples": 4774
+          },
+          "displacementModel": {
+            "p95": 0.004282655246252677,
+            "max": 0.010510336408267951
+          },
+          "displacementVoxels": {
+            "p95": 0.65610405969237,
+            "max": 1.6101866691770286
+          },
+          "areaChangePct": 0.43006713478005415
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 6.7082037925720215,
+            "max": 42.7551155090332,
+            "samples": 5310
+          },
+          "displacementModel": {
+            "p95": 0.0071822310412976665,
+            "max": 0.04577635493472505
+          },
+          "displacementVoxels": {
+            "p95": 1.0072864244832656,
+            "max": 6.419996881601997
+          },
+          "areaChangePct": -0.01625817989676056
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 5.099019527435303,
+            "max": 43.046485900878906,
+            "samples": 3808
+          },
+          "displacementModel": {
+            "p95": 0.00545933568247891,
+            "max": 0.04608831466903522
+          },
+          "displacementVoxels": {
+            "p95": 0.9163957121701916,
+            "max": 7.73631379352676
+          },
+          "areaChangePct": -0.1101839700893852
+        }
+      }
+    },
+    {
+      "name": "head",
+      "N": 128,
+      "id": "s3-local1-r0.016-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1596.1619999999966,
+      "vertices": 116344,
+      "triangles": 232684,
+      "volume": {
+        "iou": 0.963922524765982,
+        "excessPct": 3.2872413329319765,
+        "missingPct": 0.43910155824692415
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 116344,
+            "triangles": 232684,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004250207788940085,
+            "p95": 0.015784023244548053,
+            "max": 0.03043877387509589
+          },
+          "normalAngleDeg": {
+            "mean": 8.24200199138244,
+            "p95": 26.62786892792365,
+            "max": 118.3959436593268
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004368528894844066,
+            "p95": 0.016159866979758738,
+            "max": 0.04412725476430158
+          },
+          "normalAngleDeg": {
+            "mean": 9.142918313403204,
+            "p95": 30.5749957576119,
+            "max": 104.34636484305334
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4.099019527435303,
+            "max": 9.770329475402832,
+            "samples": 4774
+          },
+          "displacementModel": {
+            "p95": 0.004388671870915742,
+            "max": 0.010460738196362776
+          },
+          "displacementVoxels": {
+            "p95": 0.6723458381771504,
+            "max": 1.6025882083359553
+          },
+          "areaChangePct": 0.44210708816135463
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 6.6157732009887695,
+            "max": 41.43669891357422,
+            "samples": 5311
+          },
+          "displacementModel": {
+            "p95": 0.007083268951808103,
+            "max": 0.044364773997402795
+          },
+          "displacementVoxels": {
+            "p95": 0.993407287386706,
+            "max": 6.222026876592638
+          },
+          "areaChangePct": -0.01077104418160387
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 5.082762718200684,
+            "max": 41.04875183105469,
+            "samples": 3808
+          },
+          "displacementModel": {
+            "p95": 0.005441930105139918,
+            "max": 0.043949413095347625
+          },
+          "displacementVoxels": {
+            "p95": 0.913474038660997,
+            "max": 7.377281056783343
+          },
+          "areaChangePct": -0.08728056057642311
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 128,
+      "id": "s3-local0-r0.012-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 2465.877099999998,
+      "vertices": 79914,
+      "triangles": 159824,
+      "volume": {
+        "iou": 0.9859474676688109,
+        "excessPct": 1.0835254118140094,
+        "missingPct": 0.33695409718607844
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 79914,
+            "triangles": 159824,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0016093862453285246,
+            "p95": 0.003767811944353471,
+            "max": 0.0071863057962933685
+          },
+          "normalAngleDeg": {
+            "mean": 4.675173932708031,
+            "p95": 15.471718335889834,
+            "max": 73.47290515026421
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0016451321109344332,
+            "p95": 0.0038973200854591885,
+            "max": 0.009392214677108953
+          },
+          "normalAngleDeg": {
+            "mean": 5.095080181319526,
+            "p95": 19.639387692491116,
+            "max": 71.88299081306562
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 7.211102485656738,
+            "samples": 4706
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.007753873640491116
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 1.622484442898573
+          },
+          "areaChangePct": 1.0388773372821924
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 7.211102485656738,
+            "samples": 4706
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.007753873640491116
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 1.622484442898573
+          },
+          "areaChangePct": 1.0388773372821924
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 4,
+            "samples": 1960
+          },
+          "displacementModel": {
+            "p95": 0.0032258064516129032,
+            "max": 0.004301075268817204
+          },
+          "displacementVoxels": {
+            "p95": 1.103448275862069,
+            "max": 1.471264367816092
+          },
+          "areaChangePct": 0.9034491493224132
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 128,
+      "id": "s3-local0-r0.012-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1617.5172999999922,
+      "vertices": 152342,
+      "triangles": 304680,
+      "volume": {
+        "iou": 0.9859474676688109,
+        "excessPct": 1.0835254118140094,
+        "missingPct": 0.33695409718607844
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 152342,
+            "triangles": 304680,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0016032386196385303,
+            "p95": 0.00375390393171319,
+            "max": 0.00697178171252099
+          },
+          "normalAngleDeg": {
+            "mean": 4.627966906485449,
+            "p95": 13.59542881077628,
+            "max": 73.07929945175788
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0016433338030200947,
+            "p95": 0.003904279901238835,
+            "max": 0.009436610660427412
+          },
+          "normalAngleDeg": {
+            "mean": 5.120330866031052,
+            "p95": 20.218650891803968,
+            "max": 68.90078509292664
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 7.211102485656738,
+            "samples": 4706
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.007753873640491116
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 1.622484442898573
+          },
+          "areaChangePct": 1.0419463988398947
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 7.211102485656738,
+            "samples": 4706
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.007753873640491116
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 1.622484442898573
+          },
+          "areaChangePct": 1.0419463988398947
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 4,
+            "samples": 1960
+          },
+          "displacementModel": {
+            "p95": 0.0032258064516129032,
+            "max": 0.004301075268817204
+          },
+          "displacementVoxels": {
+            "p95": 1.103448275862069,
+            "max": 1.471264367816092
+          },
+          "areaChangePct": 0.9034491493224132
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 128,
+      "id": "s3-local0-r0.016-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 2644.1921999999904,
+      "vertices": 79642,
+      "triangles": 159280,
+      "volume": {
+        "iou": 0.9782209385128345,
+        "excessPct": 1.5654677815104465,
+        "missingPct": 0.6465327862757954
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 79642,
+            "triangles": 159280,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0020719600174117603,
+            "p95": 0.004932257009289684,
+            "max": 0.00823814123910005
+          },
+          "normalAngleDeg": {
+            "mean": 5.5660919745034745,
+            "p95": 15.742142990024837,
+            "max": 77.49664320246917
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0021345557306390035,
+            "p95": 0.005118234897408833,
+            "max": 0.011581140853651835
+          },
+          "normalAngleDeg": {
+            "mean": 6.0767453351806475,
+            "p95": 18.856092210531077,
+            "max": 76.14032692173315
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 9.848857879638672,
+            "samples": 4704
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.010590169763052335
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 2.215974425799255
+          },
+          "areaChangePct": 0.9214857327000836
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 9.848857879638672,
+            "samples": 4704
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.010590169763052335
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 2.215974425799255
+          },
+          "areaChangePct": 0.9214857327000836
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 5,
+            "samples": 1956
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.005376344086021506
+          },
+          "displacementVoxels": {
+            "p95": 1.471264367816092,
+            "max": 1.8390804597701151
+          },
+          "areaChangePct": 1.2369654240722758
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 128,
+      "id": "s3-local0-r0.016-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1810.566399999996,
+      "vertices": 151522,
+      "triangles": 303040,
+      "volume": {
+        "iou": 0.9782209385128345,
+        "excessPct": 1.5654677815104465,
+        "missingPct": 0.6465327862757954
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 151522,
+            "triangles": 303040,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.002080894779169732,
+            "p95": 0.004949546009730676,
+            "max": 0.008595067442064256
+          },
+          "normalAngleDeg": {
+            "mean": 5.43024705604951,
+            "p95": 15.171866244604479,
+            "max": 77.55406567112931
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0021334108308153146,
+            "p95": 0.005108518400763873,
+            "max": 0.011522228634421323
+          },
+          "normalAngleDeg": {
+            "mean": 6.0683502289540066,
+            "p95": 18.706441449006824,
+            "max": 75.69178369236194
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 9.848857879638672,
+            "samples": 4704
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.010590169763052335
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 2.215974425799255
+          },
+          "areaChangePct": 0.9268565904260625
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 9.848857879638672,
+            "samples": 4704
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.010590169763052335
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 2.215974425799255
+          },
+          "areaChangePct": 0.9268565904260625
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 5,
+            "samples": 1956
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.005376344086021506
+          },
+          "displacementVoxels": {
+            "p95": 1.471264367816092,
+            "max": 1.8390804597701151
+          },
+          "areaChangePct": 1.2454088740659432
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 128,
+      "id": "s3-local1-r0.012-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 2389.5834999999934,
+      "vertices": 79914,
+      "triangles": 159824,
+      "volume": {
+        "iou": 0.9859474676688109,
+        "excessPct": 1.0835254118140094,
+        "missingPct": 0.33695409718607844
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 79914,
+            "triangles": 159824,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0016093862453285246,
+            "p95": 0.003767811944353471,
+            "max": 0.0071863057962933685
+          },
+          "normalAngleDeg": {
+            "mean": 4.675173932708031,
+            "p95": 15.471718335889834,
+            "max": 73.47290515026421
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0016451321109344332,
+            "p95": 0.0038973200854591885,
+            "max": 0.009392214677108953
+          },
+          "normalAngleDeg": {
+            "mean": 5.095080181319526,
+            "p95": 19.639387692491116,
+            "max": 71.88299081306562
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 7.211102485656738,
+            "samples": 4706
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.007753873640491116
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 1.622484442898573
+          },
+          "areaChangePct": 1.0388773372821924
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 7.211102485656738,
+            "samples": 4706
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.007753873640491116
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 1.622484442898573
+          },
+          "areaChangePct": 1.0388773372821924
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 4,
+            "samples": 1960
+          },
+          "displacementModel": {
+            "p95": 0.0032258064516129032,
+            "max": 0.004301075268817204
+          },
+          "displacementVoxels": {
+            "p95": 1.103448275862069,
+            "max": 1.471264367816092
+          },
+          "areaChangePct": 0.9034491493224132
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 128,
+      "id": "s3-local1-r0.012-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1668.1630000000005,
+      "vertices": 152342,
+      "triangles": 304680,
+      "volume": {
+        "iou": 0.9859474676688109,
+        "excessPct": 1.0835254118140094,
+        "missingPct": 0.33695409718607844
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 152342,
+            "triangles": 304680,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0016032386196385303,
+            "p95": 0.00375390393171319,
+            "max": 0.00697178171252099
+          },
+          "normalAngleDeg": {
+            "mean": 4.627966906485449,
+            "p95": 13.59542881077628,
+            "max": 73.07929945175788
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0016433338030200947,
+            "p95": 0.003904279901238835,
+            "max": 0.009436610660427412
+          },
+          "normalAngleDeg": {
+            "mean": 5.120330866031052,
+            "p95": 20.218650891803968,
+            "max": 68.90078509292664
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 7.211102485656738,
+            "samples": 4706
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.007753873640491116
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 1.622484442898573
+          },
+          "areaChangePct": 1.0419463988398947
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 7.211102485656738,
+            "samples": 4706
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.007753873640491116
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 1.622484442898573
+          },
+          "areaChangePct": 1.0419463988398947
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 4,
+            "samples": 1960
+          },
+          "displacementModel": {
+            "p95": 0.0032258064516129032,
+            "max": 0.004301075268817204
+          },
+          "displacementVoxels": {
+            "p95": 1.103448275862069,
+            "max": 1.471264367816092
+          },
+          "areaChangePct": 0.9034491493224132
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 128,
+      "id": "s3-local1-r0.016-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 2301.8341000000073,
+      "vertices": 79642,
+      "triangles": 159280,
+      "volume": {
+        "iou": 0.9782209385128345,
+        "excessPct": 1.5654677815104465,
+        "missingPct": 0.6465327862757954
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 79642,
+            "triangles": 159280,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0020719600174117603,
+            "p95": 0.004932257009289684,
+            "max": 0.00823814123910005
+          },
+          "normalAngleDeg": {
+            "mean": 5.5660919745034745,
+            "p95": 15.742142990024837,
+            "max": 77.49664320246917
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0021345557306390035,
+            "p95": 0.005118234897408833,
+            "max": 0.011581140853651835
+          },
+          "normalAngleDeg": {
+            "mean": 6.0767453351806475,
+            "p95": 18.856092210531077,
+            "max": 76.14032692173315
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 9.848857879638672,
+            "samples": 4704
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.010590169763052335
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 2.215974425799255
+          },
+          "areaChangePct": 0.9214857327000836
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 9.848857879638672,
+            "samples": 4704
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.010590169763052335
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 2.215974425799255
+          },
+          "areaChangePct": 0.9214857327000836
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 5,
+            "samples": 1956
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.005376344086021506
+          },
+          "displacementVoxels": {
+            "p95": 1.471264367816092,
+            "max": 1.8390804597701151
+          },
+          "areaChangePct": 1.2369654240722758
+        }
+      }
+    },
+    {
+      "name": "bottle",
+      "N": 128,
+      "id": "s3-local1-r0.016-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1692.074099999998,
+      "vertices": 151522,
+      "triangles": 303040,
+      "volume": {
+        "iou": 0.9782209385128345,
+        "excessPct": 1.5654677815104465,
+        "missingPct": 0.6465327862757954
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 151522,
+            "triangles": 303040,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.002080894779169732,
+            "p95": 0.004949546009730676,
+            "max": 0.008595067442064256
+          },
+          "normalAngleDeg": {
+            "mean": 5.43024705604951,
+            "p95": 15.171866244604479,
+            "max": 77.55406567112931
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0021334108308153146,
+            "p95": 0.005108518400763873,
+            "max": 0.011522228634421323
+          },
+          "normalAngleDeg": {
+            "mean": 6.0683502289540066,
+            "p95": 18.706441449006824,
+            "max": 75.69178369236194
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 9.848857879638672,
+            "samples": 4704
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.010590169763052335
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 2.215974425799255
+          },
+          "areaChangePct": 0.9268565904260625
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 9.848857879638672,
+            "samples": 4704
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.010590169763052335
+          },
+          "displacementVoxels": {
+            "p95": 0.8999924469944949,
+            "max": 2.215974425799255
+          },
+          "areaChangePct": 0.9268565904260625
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 5,
+            "samples": 1956
+          },
+          "displacementModel": {
+            "p95": 0.004301075268817204,
+            "max": 0.005376344086021506
+          },
+          "displacementVoxels": {
+            "p95": 1.471264367816092,
+            "max": 1.8390804597701151
+          },
+          "areaChangePct": 1.2454088740659432
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 128,
+      "id": "s3-local0-r0.012-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 1962.7925999999861,
+      "vertices": 81588,
+      "triangles": 163176,
+      "volume": {
+        "iou": 0.9750444690340684,
+        "excessPct": 0.9223580349962458,
+        "missingPct": 1.596212996100941
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 81588,
+            "triangles": 163176,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004644779535886373,
+            "p95": 0.02006284658330293,
+            "max": 0.045589184519585775
+          },
+          "normalAngleDeg": {
+            "mean": 6.930259438474967,
+            "p95": 30.91155821877242,
+            "max": 90.61409839119081
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004157228282055109,
+            "p95": 0.01788279403420723,
+            "max": 0.045290550762962775
+          },
+          "normalAngleDeg": {
+            "mean": 7.562204958062591,
+            "p95": 35.679852819790604,
+            "max": 90.61409839119081
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 12,
+            "samples": 7488
+          },
+          "displacementModel": {
+            "p95": 0.004373177842565598,
+            "max": 0.01749271137026239
+          },
+          "displacementVoxels": {
+            "p95": 0.4802431846839587,
+            "max": 1.9209727387358349
+          },
+          "areaChangePct": 1.0315587026838011
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 6,
+            "max": 7,
+            "samples": 5004
+          },
+          "displacementModel": {
+            "p95": 0.008746355685131196,
+            "max": 0.010204081632653062
+          },
+          "displacementVoxels": {
+            "p95": 1.2260301429056206,
+            "max": 1.4303685000565576
+          },
+          "areaChangePct": 0.8833003730962915
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 2,
+            "max": 5.4031243324279785,
+            "samples": 4546
+          },
+          "displacementModel": {
+            "p95": 0.002915451895043732,
+            "max": 0.007876274537067025
+          },
+          "displacementVoxels": {
+            "p95": 0.3506178277416681,
+            "max": 0.9472158582270243
+          },
+          "areaChangePct": 0.20264673060992558
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 128,
+      "id": "s3-local0-r0.012-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1284.400399999984,
+      "vertices": 157972,
+      "triangles": 315944,
+      "volume": {
+        "iou": 0.9750444690340684,
+        "excessPct": 0.9223580349962458,
+        "missingPct": 1.596212996100941
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 157972,
+            "triangles": 315944,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004689559285929801,
+            "p95": 0.02034368742448511,
+            "max": 0.045622278039002505
+          },
+          "normalAngleDeg": {
+            "mean": 6.903664585734629,
+            "p95": 31.921979854907768,
+            "max": 97.17315341329673
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004153213667645921,
+            "p95": 0.017950826844306652,
+            "max": 0.045290864133701716
+          },
+          "normalAngleDeg": {
+            "mean": 7.581244681117614,
+            "p95": 36.46276480558417,
+            "max": 81.09637930213718
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 11.206555366516113,
+            "samples": 7488
+          },
+          "displacementModel": {
+            "p95": 0.004373177842565598,
+            "max": 0.016336086540110952
+          },
+          "displacementVoxels": {
+            "p95": 0.4802431846839587,
+            "max": 1.793957279517602
+          },
+          "areaChangePct": 1.0290609818540581
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 6,
+            "max": 7,
+            "samples": 5004
+          },
+          "displacementModel": {
+            "p95": 0.008746355685131196,
+            "max": 0.010204081632653062
+          },
+          "displacementVoxels": {
+            "p95": 1.2260301429056206,
+            "max": 1.4303685000565576
+          },
+          "areaChangePct": 0.894003955228445
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 2,
+            "max": 4.830951690673828,
+            "samples": 4548
+          },
+          "displacementModel": {
+            "p95": 0.002915451895043732,
+            "max": 0.007042203630719867
+          },
+          "displacementVoxels": {
+            "p95": 0.3506178277416681,
+            "max": 0.8469088938544983
+          },
+          "areaChangePct": 0.21223137327390854
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 128,
+      "id": "s3-local0-r0.016-nets",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 2134.24920000002,
+      "vertices": 81544,
+      "triangles": 163088,
+      "volume": {
+        "iou": 0.9748844480696031,
+        "excessPct": 0.9318865270933144,
+        "missingPct": 1.6030735104108305
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 81544,
+            "triangles": 163088,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004736534519748965,
+            "p95": 0.017743252813301885,
+            "max": 0.04486279319407038
+          },
+          "normalAngleDeg": {
+            "mean": 6.9029399526393815,
+            "p95": 29.028477350138782,
+            "max": 74.79176185169818
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004379670419085782,
+            "p95": 0.01677148402051411,
+            "max": 0.04484095005271586
+          },
+          "normalAngleDeg": {
+            "mean": 7.5735304762246365,
+            "p95": 33.74491000917467,
+            "max": 75.31085885818091
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 14.65247631072998,
+            "samples": 7474
+          },
+          "displacementModel": {
+            "p95": 0.0058309037900874635,
+            "max": 0.021359294913600554
+          },
+          "displacementVoxels": {
+            "p95": 0.6403242462452782,
+            "max": 2.3455839623237424
+          },
+          "areaChangePct": 1.3520995425008013
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 5,
+            "max": 6,
+            "samples": 5008
+          },
+          "displacementModel": {
+            "p95": 0.007288629737609331,
+            "max": 0.008746355685131196
+          },
+          "displacementVoxels": {
+            "p95": 1.0216917857546841,
+            "max": 1.2260301429056206
+          },
+          "areaChangePct": 1.0132724418438703
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 6.8102498054504395,
+            "samples": 4542
+          },
+          "displacementModel": {
+            "p95": 0.004373177842565598,
+            "max": 0.009927477850510846
+          },
+          "displacementVoxels": {
+            "p95": 0.5259267416125021,
+            "max": 1.1938974965825755
+          },
+          "areaChangePct": 0.33546249323940386
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 128,
+      "id": "s3-local0-r0.016-mc",
+      "family": "s3",
+      "local": 0,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1520.771299999993,
+      "vertices": 156904,
+      "triangles": 313808,
+      "volume": {
+        "iou": 0.9748844480696031,
+        "excessPct": 0.9318865270933144,
+        "missingPct": 1.6030735104108305
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 156904,
+            "triangles": 313808,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004727618851790804,
+            "p95": 0.017878898107372858,
+            "max": 0.044895475489377244
+          },
+          "normalAngleDeg": {
+            "mean": 6.810394508316275,
+            "p95": 29.95638789821937,
+            "max": 80.45287874599452
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004382526413183108,
+            "p95": 0.016880714612306995,
+            "max": 0.044929254477621215
+          },
+          "normalAngleDeg": {
+            "mean": 7.600746185964394,
+            "p95": 34.484270711586525,
+            "max": 77.75511270473042
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 14.65247631072998,
+            "samples": 7476
+          },
+          "displacementModel": {
+            "p95": 0.0058309037900874635,
+            "max": 0.021359294913600554
+          },
+          "displacementVoxels": {
+            "p95": 0.6403242462452782,
+            "max": 2.3455839623237424
+          },
+          "areaChangePct": 1.3558461237454156
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 5,
+            "max": 6,
+            "samples": 5008
+          },
+          "displacementModel": {
+            "p95": 0.007288629737609331,
+            "max": 0.008746355685131196
+          },
+          "displacementVoxels": {
+            "p95": 1.0216917857546841,
+            "max": 1.2260301429056206
+          },
+          "areaChangePct": 1.026524495912251
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 6.8102498054504395,
+            "samples": 4542
+          },
+          "displacementModel": {
+            "p95": 0.004373177842565598,
+            "max": 0.009927477850510846
+          },
+          "displacementVoxels": {
+            "p95": 0.5259267416125021,
+            "max": 1.1938974965825755
+          },
+          "areaChangePct": 0.34230866657082026
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 128,
+      "id": "s3-local1-r0.012-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "nets",
+      "buildMs": 2221.1477000000014,
+      "vertices": 81600,
+      "triangles": 163200,
+      "volume": {
+        "iou": 0.9764936818496428,
+        "excessPct": 0.7721889995464438,
+        "missingPct": 1.5965941357848237
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 81600,
+            "triangles": 163200,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004417766015285739,
+            "p95": 0.01924536391733244,
+            "max": 0.04560233792032635
+          },
+          "normalAngleDeg": {
+            "mean": 6.621284136428056,
+            "p95": 30.49554314413499,
+            "max": 90.74836379108046
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0039877630274940505,
+            "p95": 0.016833687280078974,
+            "max": 0.045290550762962775
+          },
+          "normalAngleDeg": {
+            "mean": 7.01770233950299,
+            "p95": 34.00972859040039,
+            "max": 91.0438243537352
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 12,
+            "samples": 7490
+          },
+          "displacementModel": {
+            "p95": 0.004373177842565598,
+            "max": 0.01749271137026239
+          },
+          "displacementVoxels": {
+            "p95": 0.4802431846839587,
+            "max": 1.9209727387358349
+          },
+          "areaChangePct": 1.0153235172904724
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 6,
+            "max": 7,
+            "samples": 5004
+          },
+          "displacementModel": {
+            "p95": 0.008746355685131196,
+            "max": 0.010204081632653062
+          },
+          "displacementVoxels": {
+            "p95": 1.2260301429056206,
+            "max": 1.4303685000565576
+          },
+          "areaChangePct": 0.8833003730962915
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 2,
+            "max": 5.4031243324279785,
+            "samples": 4546
+          },
+          "displacementModel": {
+            "p95": 0.002915451895043732,
+            "max": 0.007876274537067025
+          },
+          "displacementVoxels": {
+            "p95": 0.3506178277416681,
+            "max": 0.9472158582270243
+          },
+          "areaChangePct": 0.1978544092779341
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 128,
+      "id": "s3-local1-r0.012-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.012,
+      "extractor": "mc",
+      "buildMs": 1651.1392999999516,
+      "vertices": 157532,
+      "triangles": 315064,
+      "volume": {
+        "iou": 0.9764936818496428,
+        "excessPct": 0.7721889995464438,
+        "missingPct": 1.5965941357848237
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 157532,
+            "triangles": 315064,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004425095375571162,
+            "p95": 0.01906051338999083,
+            "max": 0.04573038896540575
+          },
+          "normalAngleDeg": {
+            "mean": 6.520779237436015,
+            "p95": 30.821038177950914,
+            "max": 97.21229222314973
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003985420115252724,
+            "p95": 0.016875253666362965,
+            "max": 0.045290864133701716
+          },
+          "normalAngleDeg": {
+            "mean": 7.026807139609514,
+            "p95": 35.492150240911265,
+            "max": 81.10678072331574
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 11.206555366516113,
+            "samples": 7490
+          },
+          "displacementModel": {
+            "p95": 0.004373177842565598,
+            "max": 0.016336086540110952
+          },
+          "displacementVoxels": {
+            "p95": 0.4802431846839587,
+            "max": 1.793957279517602
+          },
+          "areaChangePct": 1.0119932228508153
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 6,
+            "max": 7,
+            "samples": 5004
+          },
+          "displacementModel": {
+            "p95": 0.008746355685131196,
+            "max": 0.010204081632653062
+          },
+          "displacementVoxels": {
+            "p95": 1.2260301429056206,
+            "max": 1.4303685000565576
+          },
+          "areaChangePct": 0.894003955228445
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 2,
+            "max": 4.830951690673828,
+            "samples": 4548
+          },
+          "displacementModel": {
+            "p95": 0.002915451895043732,
+            "max": 0.007042203630719867
+          },
+          "displacementVoxels": {
+            "p95": 0.3506178277416681,
+            "max": 0.8469088938544983
+          },
+          "areaChangePct": 0.20606981727563378
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 128,
+      "id": "s3-local1-r0.016-nets",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "nets",
+      "buildMs": 2279.896000000008,
+      "vertices": 81540,
+      "triangles": 163080,
+      "volume": {
+        "iou": 0.9761038725338214,
+        "excessPct": 0.8030613139409463,
+        "missingPct": 1.6057414881980097
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 81540,
+            "triangles": 163080,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004529298946016951,
+            "p95": 0.01752999088239856,
+            "max": 0.0448734852942261
+          },
+          "normalAngleDeg": {
+            "mean": 6.607169016631393,
+            "p95": 29.89364226204382,
+            "max": 75.0573921589895
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004224240907019723,
+            "p95": 0.015818844651361567,
+            "max": 0.04484095005271586
+          },
+          "normalAngleDeg": {
+            "mean": 7.141653217930952,
+            "p95": 33.48005614193253,
+            "max": 76.13015739616519
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 14.65247631072998,
+            "samples": 7474
+          },
+          "displacementModel": {
+            "p95": 0.0058309037900874635,
+            "max": 0.021359294913600554
+          },
+          "displacementVoxels": {
+            "p95": 0.6403242462452782,
+            "max": 2.3455839623237424
+          },
+          "areaChangePct": 1.3129685828348299
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 5,
+            "max": 6,
+            "samples": 5008
+          },
+          "displacementModel": {
+            "p95": 0.007288629737609331,
+            "max": 0.008746355685131196
+          },
+          "displacementVoxels": {
+            "p95": 1.0216917857546841,
+            "max": 1.2260301429056206
+          },
+          "areaChangePct": 1.0132724418438703
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 6.8102498054504395,
+            "samples": 4540
+          },
+          "displacementModel": {
+            "p95": 0.004373177842565598,
+            "max": 0.009927477850510846
+          },
+          "displacementVoxels": {
+            "p95": 0.5259267416125021,
+            "max": 1.1938974965825755
+          },
+          "areaChangePct": 0.3279317025748458
+        }
+      }
+    },
+    {
+      "name": "mug",
+      "N": 128,
+      "id": "s3-local1-r0.016-mc",
+      "family": "s3",
+      "local": 1,
+      "radius": 0.016,
+      "extractor": "mc",
+      "buildMs": 1550.7490000000107,
+      "vertices": 156532,
+      "triangles": 313064,
+      "volume": {
+        "iou": 0.9761038725338214,
+        "excessPct": 0.8030613139409463,
+        "missingPct": 1.6057414881980097
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 156532,
+            "triangles": 313064,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004506409909129394,
+            "p95": 0.017368194280297178,
+            "max": 0.04495603859136991
+          },
+          "normalAngleDeg": {
+            "mean": 6.487326319813213,
+            "p95": 29.784259692198127,
+            "max": 80.07955717422179
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004227195659354151,
+            "p95": 0.015898568368751642,
+            "max": 0.044929254477621215
+          },
+          "normalAngleDeg": {
+            "mean": 7.169938727985497,
+            "p95": 34.16345441747502,
+            "max": 77.77914298073846
+          },
+          "samples": 20000
+        }
+      },
+      "silhouettes": {
+        "front": {
+          "displacementPx": {
+            "p95": 4,
+            "max": 14.65247631072998,
+            "samples": 7476
+          },
+          "displacementModel": {
+            "p95": 0.0058309037900874635,
+            "max": 0.021359294913600554
+          },
+          "displacementVoxels": {
+            "p95": 0.6403242462452782,
+            "max": 2.3455839623237424
+          },
+          "areaChangePct": 1.319212884909187
+        },
+        "side": {
+          "displacementPx": {
+            "p95": 5,
+            "max": 6,
+            "samples": 5008
+          },
+          "displacementModel": {
+            "p95": 0.007288629737609331,
+            "max": 0.008746355685131196
+          },
+          "displacementVoxels": {
+            "p95": 1.0216917857546841,
+            "max": 1.2260301429056206
+          },
+          "areaChangePct": 1.026524495912251
+        },
+        "top": {
+          "displacementPx": {
+            "p95": 3,
+            "max": 6.8102498054504395,
+            "samples": 4540
+          },
+          "displacementModel": {
+            "p95": 0.004373177842565598,
+            "max": 0.009927477850510846
+          },
+          "displacementVoxels": {
+            "p95": 0.5259267416125021,
+            "max": 1.1938974965825755
+          },
+          "areaChangePct": 0.33546249323940386
+        }
+      }
+    }
+  ]
+}

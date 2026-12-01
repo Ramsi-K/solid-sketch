@@ -1,0 +1,347 @@
+{
+  "status": "offline experiments; app unchanged",
+  "pipeline": "S3 continuous rounded field + split-row local depth + physical Gaussian smoothing + marching cubes",
+  "options": {
+    "dims": {
+      "nx": 128,
+      "ny": 128,
+      "nz": 128
+    },
+    "exponent": 2,
+    "localDepth": true,
+    "extractor": "mc",
+    "smoothing": {
+      "kind": "physical",
+      "radius": 0.016
+    }
+  },
+  "screening": {
+    "resolution": 64,
+    "cases": 56,
+    "samplesPerDirection": 4000
+  },
+  "confirmation": {
+    "resolution": 128,
+    "cases": 32,
+    "samplesPerDirection": 20000
+  },
+  "baseline": [
+    {
+      "shape": "torso",
+      "volume": {
+        "iou": 0.9325182842070053,
+        "excessPct": 6.612068922967577,
+        "missingPct": 0.5822964121952785
+      },
+      "normalP95": 33.721682417795044,
+      "armSections": [
+        {
+          "cx": -0.36785105454921724,
+          "cz": 0.008066491276025767,
+          "extentX": 0.13989995741844174,
+          "extentZ": 0.15641787630319595
+        },
+        {
+          "cx": 0.36785105454921724,
+          "cz": 0.008066491276025767,
+          "extentX": 0.13989995741844174,
+          "extentZ": 0.15641787630319595
+        }
+      ]
+    },
+    {
+      "shape": "head",
+      "volume": {
+        "iou": 0.9630284916228785,
+        "excessPct": 3.4573483543298513,
+        "missingPct": 0.3676258670270339
+      },
+      "normalP95": 27.074867638239027
+    },
+    {
+      "shape": "bottle",
+      "volume": {
+        "iou": 0.9782209385128345,
+        "excessPct": 1.5654677815104465,
+        "missingPct": 0.6465327862757954
+      },
+      "normalP95": 15.742142990024837
+    },
+    {
+      "shape": "mug",
+      "volume": {
+        "iou": 0.9748844480696031,
+        "excessPct": 0.9318865270933144,
+        "missingPct": 1.6030735104108305
+      },
+      "normalP95": 29.028477350138782
+    }
+  ],
+  "recommended": [
+    {
+      "shape": "torso",
+      "volume": {
+        "iou": 0.9436908180150642,
+        "excessPct": 4.471182558994684,
+        "missingPct": 1.4115042719012059
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.0037613545951301975,
+            "p95": 0.013261078649964397,
+            "max": 0.03490645148568334
+          },
+          "normalAngleDeg": {
+            "mean": 8.363223600921911,
+            "p95": 26.136746637954637,
+            "max": 102.12263832129926
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.003993798699379347,
+            "p95": 0.014587748781059097,
+            "max": 0.04291393750663015
+          },
+          "normalAngleDeg": {
+            "mean": 8.965907493171358,
+            "p95": 30.401480730493418,
+            "max": 109.84924510097636
+          },
+          "samples": 20000
+        }
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 163830,
+            "triangles": 327656,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "triangles": 327656,
+      "buildMs": 1880.7908999999927,
+      "outlineP95": 0.005376344086021506,
+      "outlineMax": 0.022507218391664568,
+      "armSections": [
+        {
+          "cx": -0.3682076699733734,
+          "cz": 0.012184947714209558,
+          "extentX": 0.13917593812942503,
+          "extentZ": 0.12407040295004845
+        },
+        {
+          "cx": 0.3682076699733734,
+          "cz": 0.012184947714209558,
+          "extentX": 0.13917593812942503,
+          "extentZ": 0.12407040295004845
+        }
+      ]
+    },
+    {
+      "shape": "head",
+      "volume": {
+        "iou": 0.963922524765982,
+        "excessPct": 3.2872413329319765,
+        "missingPct": 0.43910155824692415
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004250207788940085,
+            "p95": 0.015784023244548053,
+            "max": 0.03043877387509589
+          },
+          "normalAngleDeg": {
+            "mean": 8.24200199138244,
+            "p95": 26.62786892792365,
+            "max": 118.3959436593268
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004368528894844066,
+            "p95": 0.016159866979758738,
+            "max": 0.04412725476430158
+          },
+          "normalAngleDeg": {
+            "mean": 9.142918313403204,
+            "p95": 30.5749957576119,
+            "max": 104.34636484305334
+          },
+          "samples": 20000
+        }
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 116344,
+            "triangles": 232684,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "triangles": 232684,
+      "buildMs": 1596.1619999999966,
+      "outlineP95": 0.007083268951808103,
+      "outlineMax": 0.044364773997402795
+    },
+    {
+      "shape": "bottle",
+      "volume": {
+        "iou": 0.9782209385128345,
+        "excessPct": 1.5654677815104465,
+        "missingPct": 0.6465327862757954
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.002080894779169732,
+            "p95": 0.004949546009730676,
+            "max": 0.008595067442064256
+          },
+          "normalAngleDeg": {
+            "mean": 5.43024705604951,
+            "p95": 15.171866244604479,
+            "max": 77.55406567112931
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.0021334108308153146,
+            "p95": 0.005108518400763873,
+            "max": 0.011522228634421323
+          },
+          "normalAngleDeg": {
+            "mean": 6.0683502289540066,
+            "p95": 18.706441449006824,
+            "max": 75.69178369236194
+          },
+          "samples": 20000
+        }
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 151522,
+            "triangles": 303040,
+            "euler": 2,
+            "genus": 0
+          }
+        ],
+        "genus": 0
+      },
+      "triangles": 303040,
+      "buildMs": 1692.074099999998,
+      "outlineP95": 0.004301075268817204,
+      "outlineMax": 0.010590169763052335
+    },
+    {
+      "shape": "mug",
+      "volume": {
+        "iou": 0.9761038725338214,
+        "excessPct": 0.8030613139409463,
+        "missingPct": 1.6057414881980097
+      },
+      "surfaceError": {
+        "candidateToReference": {
+          "distance": {
+            "mean": 0.004506409909129394,
+            "p95": 0.017368194280297178,
+            "max": 0.04495603859136991
+          },
+          "normalAngleDeg": {
+            "mean": 6.487326319813213,
+            "p95": 29.784259692198127,
+            "max": 80.07955717422179
+          },
+          "samples": 20000
+        },
+        "referenceToCandidate": {
+          "distance": {
+            "mean": 0.004227195659354151,
+            "p95": 0.015898568368751642,
+            "max": 0.044929254477621215
+          },
+          "normalAngleDeg": {
+            "mean": 7.169938727985497,
+            "p95": 34.16345441747502,
+            "max": 77.77914298073846
+          },
+          "samples": 20000
+        }
+      },
+      "validity": {
+        "finite": true,
+        "validIndices": true,
+        "closed": true,
+        "manifold": true,
+        "consistentWinding": true,
+        "degenerateTriangles": 0,
+        "ok": true
+      },
+      "topology": {
+        "components": 1,
+        "perComponent": [
+          {
+            "vertices": 156532,
+            "triangles": 313064,
+            "euler": 0,
+            "genus": 1
+          }
+        ],
+        "genus": 1
+      },
+      "triangles": 313064,
+      "buildMs": 1550.7490000000107,
+      "outlineP95": 0.007288629737609331,
+      "outlineMax": 0.021359294913600554
+    }
+  ],
+  "limits": [
+    "Only synthetic organic fixtures tested for adoption; no real drawing evaluation.",
+    "No application integration or end-to-end worker tests.",
+    "Single-run timings with concurrent rendering; not a benchmark.",
+    "Typed-array/process peak memory not newly measured.",
+    "Keep mechanical objects on the unchanged strict path."
+  ]
+}

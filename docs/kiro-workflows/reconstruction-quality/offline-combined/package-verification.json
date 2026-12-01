@@ -1,0 +1,26 @@
+[
+  {
+    "shape": "torso",
+    "samePositions": true,
+    "sameIndices": true,
+    "triangles": 327656
+  },
+  {
+    "shape": "head",
+    "samePositions": true,
+    "sameIndices": true,
+    "triangles": 232684
+  },
+  {
+    "shape": "bottle",
+    "samePositions": true,
+    "sameIndices": true,
+    "triangles": 303040
+  },
+  {
+    "shape": "mug",
+    "samePositions": true,
+    "sameIndices": true,
+    "triangles": 313064
+  }
+]

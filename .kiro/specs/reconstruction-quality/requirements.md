@@ -1,4 +1,4 @@
-# Requirements: Reconstruction quality (Spec 6; Stage 1 approved by Ramsi 2026-12-01, Stage 2 not yet approved)
+# Requirements: Reconstruction quality (Spec 6; Stage 1 done; Stage 2 approved by Ramsi 2026-12-01)
 
 ## Introduction
 
