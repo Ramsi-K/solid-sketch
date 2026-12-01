@@ -195,3 +195,43 @@ test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ 
   await expect(page.getByLabel('Invert').first()).not.toBeChecked();
   await page.screenshot({ path: 'docs/kiro-workflows/image-input/task-8/mask-controls.png' });
 });
+test('views: side camera, swap, clear, two-view mode', async ({ page }) => {
+  const load = (label: string, name: string, rect: { x: number; y: number; w: number; h: number }) =>
+    page.getByLabel(label, { exact: true }).setInputFiles({ name, mimeType: 'image/png', buffer: transparentRectPng(64, 64, rect) });
+  const voxels = async () => {
+    await build(page).click();
+    await expect(ready(page)).toBeVisible();
+    return (await page.getByText(/^Occupied voxels:/).innerText()).replace(/\D/g, '');
+  };
+  await load('Front image', 'front.png', { x: 12, y: 8, w: 40, h: 48 });
+  await load('Top image', 'top.png', { x: 12, y: 20, w: 40, h: 24 });
+  // Side is missing: Build is off and the card names it.
+  await expect(build(page)).toBeDisabled();
+  await expect(page.getByText('Side view missing.')).toBeVisible();
+  // A right-facing drawing marked Right builds the same as its mirror marked Left.
+  await load('Side image', 'right.png', { x: 4, y: 8, w: 20, h: 48 });
+  await expect(page.getByText('right.png', { exact: true })).toBeVisible();
+  await page.getByLabel('Right (face points right)').check();
+  await expect(page.getByText('Shown mirrored so the face points left.')).toBeVisible();
+  const marked = await voxels();
+  await load('Side image', 'left.png', { x: 40, y: 8, w: 20, h: 48 });
+  await expect(page.getByText('left.png', { exact: true })).toBeVisible();
+  await expect(page.getByLabel('Left (face points left)')).toBeChecked();
+  expect(await voxels()).toBe(marked);
+  // Swap exchanges the drawings; swapping back restores them.
+  await page.getByRole('button', { name: 'Swap front and side' }).click();
+  await expect(page.getByLabel('Front drawing').getByText('left.png')).toBeVisible();
+  await expect(page.getByLabel('Side drawing').getByText('front.png')).toBeVisible();
+  await page.getByRole('button', { name: 'Swap front and side' }).click();
+  await expect(page.getByLabel('Front drawing').getByText('front.png')).toBeVisible();
+  // Clear the top: Build is off and two-view mode is offered; the top slot is marked not used.
+  await page.getByRole('button', { name: 'Clear top' }).click();
+  await expect(build(page)).toBeDisabled();
+  await expect(page.getByText('Top view missing. Add it, or turn on two-view mode.')).toBeVisible();
+  await page.getByRole('switch', { name: 'Two-view mode' }).click();
+  await expect(build(page)).toBeEnabled();
+  await expect(page.getByText('Not used in two-view mode.')).toBeVisible();
+  await expect(page.getByText('Without a top view, narrow features may extend through the object\'s depth.')).toBeVisible();
+  await build(page).click();
+  await expect(ready(page)).toBeVisible();
+});

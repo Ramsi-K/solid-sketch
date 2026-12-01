@@ -18,7 +18,7 @@ import { objParts, OBJ_MIME } from '../export/obj';
 interface Slot { name: string; mask: Mask; frame: Frame; pixels?: Pixels; settings?: MaskSettings }
 const NAMES: ViewName[] = ['front', 'side', 'top'];
 const LABELS = { front: 'Front', side: 'Side', top: 'Top' };
-const DIRECTIONS = { front: 'Facing you.', side: 'Face points left. Mirror a right-facing profile.', top: 'Back at the top; front at the bottom.' };
+const DIRECTIONS = { front: 'Facing you.', side: 'Seen from the character\u2019s left, face on the image left. Choose Right if the face points right.', top: 'Back at the top; front at the bottom.' };
 function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = name; a.click();
@@ -148,6 +148,21 @@ export function Studio() {
     const i=(y*px.width+sx)*4,a=px.data[i+3]!/255,c=[0,1,2].map(k=>px.data[i+k]!*a+255*(1-a)) as [number,number,number];
     settings(n,{background:c});
   }
+  function clearSlot(n:ViewName){
+    tickets.current[n]++;queue.current.cancel(n);invalidate();
+    if(picking===n)setPicking(null);
+    setSlots(p=>{const q={...p};delete q[n];return q;});
+    setPending(p=>({...p,[n]:undefined}));setErrors(p=>({...p,[n]:undefined}));setNotes(p=>({...p,[n]:undefined}));
+    setMessage(LABELS[n]+' view cleared.');
+  }
+  function swapViews(){
+    if(pending.front||pending.side)return;
+    tickets.current.front++;tickets.current.side++;invalidate();setPicking(null);
+    setSlots(p=>{const q={...p};if(p.side)q.front=p.side;else delete q.front;if(p.front)q.side=p.front;else delete q.side;return q;});
+    setErrors(p=>({...p,front:p.side?.replace('Side view','Front view'),side:p.front?.replace('Front view','Side view')}));
+    setNotes(p=>({...p,front:p.side,side:p.front}));
+    setMessage('Front and side drawings swapped.');
+  }
   function frame(n:ViewName,patch:Partial<Frame>) {
     const slot=slots[n];if(!slot)return;
     invalidate();setSlots(p=>({...p,[n]:{...slot,frame:clampFrame({...slot.frame,...patch},slot.mask)}}));
@@ -192,15 +207,17 @@ export function Studio() {
       <option value="">Choose an example…</option>{EXAMPLES.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</select></label>
       <a className="link-btn" href="compare.html">Open the reconstruction comparison</a></section>
     <h2>1. Add and align your views</h2><p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
-    <div className="row"><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/></div>
+    <div className="row"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/></div>
     <div className="input-grid">{NAMES.map(n=><section className="side input-slot" key={n} aria-label={LABELS[n]+' drawing'} onDragOver={e=>{e.preventDefault();setDragOver(n);}} onDragLeave={()=>setDragOver(d=>d===n?null:d)} onDrop={e=>drop(n,e)} style={dragOver===n?{outline:'4px dashed #1f5fbf'}:undefined}>
       <h3>{LABELS[n]} {n==='top'&&twoView?'(not used)':''}</h3><p>{DIRECTIONS[n]}</p>
+      {n==='top'&&twoView&&<p className="note">Not used in two-view mode. Kept if you add one.</p>}
+      {!slots[n]&&!pending[n]&&required.includes(n)&&<p className="warn" role="status">{LABELS[n]} view missing.{n==='top'?' Add it, or turn on two-view mode.':''}</p>}
       <label className="file-label">Choose PNG or JPEG<input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)upload(n,f);e.target.value='';}}/></label>
       <p className="drop-hint">{dragOver===n?'Drop to use as the '+LABELS[n].toLowerCase()+' view':'Or drop a PNG or JPEG here.'}</p>
       {notes[n]&&<p role="status">{notes[n]}</p>}
       {pending[n]&&<p role="status">{pending[n]==='waiting'?'Waiting for an earlier image…':'Reading the image…'}</p>}
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
-      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined}/>
+      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined}/>
         {slots[n]!.settings&&<div className="mask-controls">
           <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha" disabled={!hasAlpha(slots[n]!.pixels!)}>Transparency</option><option value="background">Difference from corner background</option></select></label>
           {!hasAlpha(slots[n]!.pixels!)&&<p className="note">This image has no transparency, so Transparency is off.</p>}
@@ -210,7 +227,9 @@ export function Studio() {
             <button className="btn" title="Auto background: use the colour from the image corners." disabled={!slots[n]!.settings!.background} onClick={()=>settings(n,{background:undefined})}>Auto background</button></div>}
           {picking===n&&<p className="note" role="status">Click the background colour in the picture above, or use the arrow keys (Shift moves 10 pixels) and press Enter. The picture has focus.</p>}
           <label><input type="checkbox" title="Invert: swap inside and outside." checked={slots[n]!.settings!.invert} onChange={e=>settings(n,{invert:e.target.checked})}/> Invert</label>
-          <label><input type="checkbox" checked={slots[n]!.settings!.mirror} onChange={e=>settings(n,{mirror:e.target.checked})}/> Mirror horizontally</label>
+          {n==='side'?<fieldset><legend>Side camera</legend><label><input type="radio" name="side-camera" title="Left: the face points to the left of the image." checked={!slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:false})}/> Left (face points left)</label>
+            <label><input type="radio" name="side-camera" title="Right: the face points to the right of the image; the picture is mirrored." checked={slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:true})}/> Right (face points right)</label></fieldset>
+          :<label><input type="checkbox" checked={slots[n]!.settings!.mirror} onChange={e=>settings(n,{mirror:e.target.checked})}/> Mirror horizontally</label>}
           <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
           <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,fill:undefined});}}>Reset mask</button>
           {tightSmall(slots[n]!.mask)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask)} pixels at its longest, so the result will be coarse.</p>}
@@ -245,6 +264,7 @@ export function Studio() {
     </section>
     <h2>3. Inspect and finish in Blender</h2>
     {result?<><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/><AxisLegend/>
+      <p>Occupied voxels: {result.output.count.toLocaleString()}</p>
       <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · Width {result.output.size.W.toFixed(3)}, height {result.output.size.H.toFixed(3)}, depth {result.output.size.D.toFixed(3)}</p>
       {result.output.warnings.filter(w=>!(dims&&w===dims.warning)).map(w=><p key={w} className="warn">{w}</p>)}
     </>:<div className="voxel-host placeholder">Your model will appear here after building.</div>}
