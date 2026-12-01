@@ -38,3 +38,34 @@ describe('CompatPanel missing views (task 19)', () => {
     }), { numRuns: 40 });
   });
 });
+
+describe('CompatPanel top-aspect warning (task 20)', () => {
+  const mk = (w: number, h: number) => {
+    const mask = renderShapes(100, 100, [rect(0, 0, w, h)]);
+    return { mask, frame: tightFrame(mask) };
+  };
+  const renderAspect = (topW: number, depthTyped: boolean) => {
+    const slots = { front: mk(40, 40), side: mk(40, 40), top: mk(topW, 40) };
+    const dims = linkedDimensions({ front: slots.front.frame, side: slots.side.frame, top: slots.top.frame }, 1, depthTyped ? 0.5 : undefined);
+    return renderToStaticMarkup(<CompatPanel slots={slots} twoView={false} dims={dims} emptyResult={false} {...(depthTyped ? { depthTyped: true } : {})} />);
+  };
+  it('states the percentage and the stretch sentence once', () => {
+    const html = renderAspect(80, false);
+    expect(html.match(/stretched to fit/g)?.length).toBe(1);
+    expect(html.match(/\d+% off|by \d+%/g)?.length).toBe(1);
+  });
+  it('typed Depth replaces the warning with a short note', () => {
+    const html = renderAspect(40, true);
+    expect(html).toMatch(/Top view stretched to match your depth\./);
+    expect(html).not.toMatch(/stretched to fit/);
+    expect(html).not.toMatch(/differs from the front/);
+  });
+  it('property: percentage appears once; a typed Depth never shows the warning', () => {
+    fc.assert(fc.property(fc.integer({ min: 10, max: 100 }), fc.boolean(), (topW, typed) => {
+      const html = renderAspect(topW, typed);
+      expect(html.match(/stretched to fit/g)?.length ?? 0).toBeLessThanOrEqual(1);
+      expect(html.match(/by \d+%|\d+% off/g)?.length ?? 0).toBeLessThanOrEqual(1);
+      if (typed) expect(html).not.toMatch(/differs from the front/);
+    }), { numRuns: 40 });
+  });
+});

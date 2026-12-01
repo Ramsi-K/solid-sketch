@@ -336,7 +336,7 @@ export function Studio() {
         <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
       </>}
     </section>)}</div>
-    <CompatPanel slots={NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))?{}:slots} twoView={twoView} dims={dims} emptyResult={!!result&&!stale&&result.output.count===0}/>
+    <CompatPanel slots={NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))?{}:slots} twoView={twoView} dims={dims} depthTyped={depth!==''&&depthValid} emptyResult={!!result&&!stale&&result.output.count===0}/>
     <h2>2. Build your model</h2><section className="side"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
       <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." disabled={surface==='smooth'} on={surface==='smooth'?false:rounded} onChange={v=>{invalidate();setRounded(v);}}/>
