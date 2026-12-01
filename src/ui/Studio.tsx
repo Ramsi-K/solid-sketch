@@ -10,7 +10,7 @@ import { buildMask } from '../input/pipeline';
 import { tightFrame, type Mask } from '../reconstruction/mask';
 import type { Frame, ViewName } from '../reconstruction/convention';
 import { clampFrame, croppedShare } from '../alignment/frames';
-import { mirrorFrame } from '../alignment/mirror';
+import { mirrorFrameForTurns } from '../alignment/mirror';
 import { gridLines, pairedFraction, type Dimension } from '../alignment/grid';
 import { linkedDimensions } from '../alignment/dimensions';
 import type { BuildInput, BuildOutput } from '../workers/build';
@@ -142,7 +142,7 @@ export function Studio() {
     const reshaped=updated.flip!==slot.settings.flip||updated.turns!==slot.settings.turns;
     let alignedFrame:Frame;
     if(reshaped){try{alignedFrame=tightFrame(mask);}catch{alignedFrame={x:0,y:0,w:mask.width,h:mask.height};}}
-    else alignedFrame=clampFrame(updated.mirror !== slot.settings.mirror ? mirrorFrame(slot.frame,mask.width) : slot.frame,mask);
+    else alignedFrame=clampFrame(updated.mirror !== slot.settings.mirror ? mirrorFrameForTurns(slot.frame,mask.width,mask.height,updated.turns??0) : slot.frame,mask);
     setSlots(p=>({...p,[n]:{...slot,settings:updated,mask,frame:alignedFrame}}));
     setErrors(p=>({...p,[n]:buildMask(slot.pixels!,updated).status==='empty'?'Empty silhouette in the '+LABELS[n].toLowerCase()+' view. Change the threshold or press Invert.':undefined}));
   }

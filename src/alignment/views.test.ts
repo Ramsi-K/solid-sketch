@@ -6,11 +6,19 @@ import { mirrorHorizontal, pixelAt, type Mask } from '../reconstruction/mask';
 import { topAspectWarning } from '../reconstruction/sizing';
 import { linkedDimensions } from './dimensions';
 import { DIMENSION_VIEWS, gridLines, pairedFraction } from './grid';
-import { mirrorFrame } from './mirror';
+import { mirrorFrame, mirrorFrameForTurns } from './mirror';
 const frameArb = fc.record({ x: fc.integer({ min: -50, max: 50 }), y: fc.integer({ min: -50, max: 50 }),
   w: fc.integer({ min: 1, max: 300 }), h: fc.integer({ min: 1, max: 300 }) });
 const maskArb = fc.tuple(fc.integer({ min: 1, max: 16 }), fc.integer({ min: 1, max: 16 })).chain(([width, height]) =>
   fc.uint8Array({ minLength: width * height, maxLength: width * height, min: 0, max: 1 }).map((data): Mask => ({ width, height, data })));
+describe('mirrorFrameForTurns', () => {
+  it('after an odd number of turns the frame flips up-down, matching the mask', () => {
+    const f = { x: 1, y: 0, w: 2, h: 3 };
+    expect(mirrorFrameForTurns(f, 5, 8, 1)).toEqual({ x: 1, y: 5, w: 2, h: 3 });
+    expect(mirrorFrameForTurns(f, 5, 8, 3)).toEqual({ x: 1, y: 5, w: 2, h: 3 });
+    expect(mirrorFrameForTurns(f, 5, 8, 2)).toEqual(mirrorFrame(f, 5));
+  });
+});
 describe('mirrorFrame', () => {
   it('twice is identity and keeps the frame valid', () => {
     fc.assert(fc.property(frameArb, fc.integer({ min: 1, max: 500 }), (f, width) => {
