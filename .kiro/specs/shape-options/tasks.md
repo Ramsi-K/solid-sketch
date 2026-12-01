@@ -135,6 +135,22 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - **Decision (Ramsi):** the default surface is Blocks (voxel faces).
   - Records: `docs/kiro-workflows/shape-options/task-10/`.
   - _Requirements: R13, R1_
+- [ ] 11. Fix: Smooth surface controls contradict their note
+  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. With Rounded shapes on and Smoothing Medium, switching Surface to Smooth (distance) disables the controls but they still show on and Medium, while the note says they are "switched off".
+  - Reproduce first. **Decision (Ramsi):** while Smooth is selected, the disabled controls display off. The user's earlier values are kept and restored when switching back to Blocks. Worker behaviour is already correct; do not change it.
+  - Regression test that fails without the fix: set Rounded on and Medium, switch to Smooth, expect both controls to display off and disabled; switch to Blocks, expect on and Medium again. Property idea: for any sequence of surface switches and control changes, the stored values equal the last values set while Blocks was selected, and the build request is unchanged.
+  - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
+  - Validate: `npx vitest run src/ui src/workers`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
+  - Records: `docs/kiro-workflows/shape-options/task-11/`.
+  - _Requirements: R12, R13_
+- [ ] 12. Fix: displayed dimensions differ from the exported mesh
+  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. The distance-surface torso showed depth 0.355, but its OBJ measured about 0.3531. The page shows the reconstruction volume size, not the mesh bounds.
+  - Reproduce first. **Decision (Ramsi):** compute the actual mesh bounds (one pass over the vertices) and display those, so the numbers match the downloaded OBJ for both surfaces.
+  - Regression test that fails without the fix: build the distance-surface torso and compare the displayed dimensions with the bounds parsed from the OBJ text, within the OBJ's printed precision. Property idea: for any built mesh and either surface, the displayed width, height and depth equal the vertex min/max extents, and the pass allocates no copy of the vertex buffer.
+  - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
+  - Validate: `npx vitest run src/reconstruction src/export src/ui`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
+  - Records: `docs/kiro-workflows/shape-options/task-12/`.
+  - _Requirements: R13, R12_
 - [ ] **Review checkpoint F.** Show Ramsi the result (see Schedule). Stop. Record her decisions in the DevLog.
 
 ## Stretch tasks (only after Ramsi says to continue and Spec 5 is not at risk)

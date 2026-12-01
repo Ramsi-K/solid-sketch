@@ -162,6 +162,38 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Hatched labelled bands on the canvases at the disagreeing lines, the cropped percentage, the almost-full warning (R6.5), the inside count and share (R6.6).
   - _Requirements: R6.5, R6.6, R8.6 (percentage), R10.3 (bands)_
 
+- [ ] 17. Fix: empty image crashes the editor
+  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. With other views loaded, importing an all-white PNG into Front blanks the whole page: the empty mask produces a frame with negative dimensions and the compatibility checker throws "Invalid typed array length: -96". Reload needed.
+  - Reproduce first (load the other views, import an all-white PNG into Front). Fix: detect empty masks before creating frames or running compatibility checks, keep the editor visible, show the existing "empty silhouette" recovery message. Import path near `src/ui/Studio.tsx` line 181.
+  - Regression test that fails without the fix: an all-white image through the import path leaves the editor rendered, creates no frame, does not call the compatibility check, and shows the empty silhouette message. Property idea: any image with no inside pixels (any size, any threshold, inverted or not where the result is empty) never produces a frame with width or height below 1.
+  - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
+  - Validate: `npx vitest run src/input src/alignment src/ui`, `npm run typecheck`, `npm run build`, `npm run check:deps`, one Playwright check of the all-white import.
+  - Records: `docs/kiro-workflows/image-input/task-17/`.
+  - _Requirements: R2, R4, R10, R12_
+- [ ] 18. Fix: Lock aspect ratio ignored by numeric frame fields
+  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. With the lock on for a 200 x 300 frame, typing width 100 left height at 300. Pointer resize already respects the lock (`resizeFrame`); the numeric fields bypass it.
+  - Reproduce first. Fix: with the lock on, typing width sets height to keep the ratio, and typing height sets width. Lock off: unchanged.
+  - Regression test that fails without the fix: lock a 200 x 300 frame, enter width 100, expect height 150; enter height 90, expect width 60. Property idea: for any frame and any typed value with the lock on, the new ratio equals the old ratio within one pixel of rounding, and with the lock off only the typed field changes.
+  - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
+  - Validate: `npx vitest run src/alignment src/ui`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
+  - Records: `docs/kiro-workflows/image-input/task-18/`.
+  - _Requirements: R8, R9_
+- [ ] 19. Fix: "Views agree" shown when a required view is missing
+  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. In three-view mode with Top cleared, Build is disabled, but `src/ui/CompatPanel.tsx` (around line 21) still says "Views agree" from Front and Side only.
+  - Reproduce first. Fix: say which required view is missing and do not report agreement until all required views are loaded. In two-view mode keep checking Front and Side.
+  - Regression test that fails without the fix: three-view mode with Top empty shows the missing-view message naming Top and no "Views agree"; two-view mode with Front and Side still shows "Views agree". Property idea: for any subset of loaded views and either mode, "Views agree" appears only when every required view is loaded and the check passes.
+  - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
+  - Validate: `npx vitest run src/alignment src/ui`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
+  - Records: `docs/kiro-workflows/image-input/task-19/`.
+  - _Requirements: R10, R11, R12_
+- [ ] 20. Fix: confusing top-aspect warning
+  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. The warning repeats its percentage and "The top view is stretched to fit."
+  - Reproduce first. Fix: state the warning once, without the repeated percentage. **Decision (Ramsi):** when the user has typed a Depth, replace the warning with the short note "Top view stretched to match your depth."
+  - Regression test that fails without the fix: the warning text contains the percentage once and the stretch sentence once; with a typed Depth the note replaces the warning. Property idea: for any aspect mismatch, the percentage appears at most once in the message, and a typed Depth never shows the warning.
+  - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
+  - Validate: `npx vitest run src/alignment src/ui`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
+  - Records: `docs/kiro-workflows/image-input/task-20/`.
+  - _Requirements: R9, R10, R12_
 ## Requirement coverage
 
 | Requirement                                       | Tier                           | Tasks                                                            |
