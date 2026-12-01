@@ -26,7 +26,8 @@ The submission is due 2026-12-04 14:00 PST, and Spec 3 and Spec 5 remain. If che
   - Tests: the R4 property ideas for the field and the extractor.
   - Ends with a written S2 result: pass, or the specific failure that marching cubes could fix.
   - _Requirements: R4.1 (S2), R4.2_
-- [ ] Q3b. Marching cubes: S1 (pure), ONLY IF Q3 records an S2 failure that marching cubes could fix
+- [x] Q3b. Marching cubes: S1 (pure), ONLY IF Q3 records an S2 failure that marching cubes could fix
+  - Status: built in commit `899d38a` (`src/reconstruction/marchingCubes.ts`, `runS1` in `tools/quality/candidates.ts`). `marchingCubes.test.ts` 9 passed; `npm run quality:s1` passed (472 s, 72 cells); `npm run typecheck`, `npm run check:deps` clean. All 72 S1 meshes valid; the 6 S2 failures (torso 128 voxel 0.5, five chair cells) are manifold under S1. Cost 1.74 to 2.0 times the triangles of S2. Normal-angle 95th percentile on organic cells averages 1.0 degree higher than S2. Existing hashes unchanged. Review APPROVED. Not run: full `npm test`, e2e, renders of S1. Record: `docs/kiro-workflows/reconstruction-quality/task-Q3b/`.
   - `src/reconstruction/marchingCubes.ts` (new, not wired), case table in TypeScript, no dependency. Same field as S2.
   - _Requirements: R4.1 (S1)_
 - [ ] Q4. Continuous rounded field: S3 (pure)
