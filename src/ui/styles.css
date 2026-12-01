@@ -119,3 +119,17 @@ h2 { font-size: 24px; margin: 0 0 6px; }
   .studio .drawings, .studio .viewport, .studio .properties { overflow: visible; }
   .studio .viewport .voxel-host { height: 420px; }
 }
+
+/* Top bar and tool row (Spec 7 task 2) */
+.studio .topbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.studio .topbar .btn, .studio .toolrow .btn { min-height: 44px; padding: 4px 14px; font-size: var(--text-size); border-width: 1px; border-color: var(--ws-line); color: var(--ws-text); }
+.studio .topbar .btn:hover, .studio .toolrow .btn:hover { background: var(--ws-accent-soft); }
+.studio .topbar .btn.primary { background: var(--ws-accent); border-color: var(--ws-accent); color: #fff; }
+.studio .topbar .btn.primary:hover { background: #1e40af; }
+.studio .topbar .btn:disabled, .studio .toolrow .btn:disabled { opacity: 1; color: #5b6472; background: #eef0f3; border-color: var(--ws-line); }
+.studio .topbar .btn.primary:disabled { color: #5b6472; background: #eef0f3; border-color: var(--ws-line); }
+.studio .topbar .btn .icon, .studio .toolrow .btn .icon { flex: none; }
+.studio .topbar a.btn { text-decoration: none; margin: 0; }
+.studio .topbar select { min-height: 44px; border: 1px solid var(--ws-line); border-radius: 6px; background: #fff; color: var(--ws-text); }
+.studio .topbar-tools label > .icon { flex: none; color: var(--ws-accent); }
+.studio .toolrow .btn.switch.on { background: var(--ws-accent-soft); color: var(--ws-text); border-color: var(--ws-accent); }

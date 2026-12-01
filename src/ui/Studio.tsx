@@ -2,6 +2,7 @@ import {exportName} from './exportName';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshView';
 import { EXAMPLES, loadExample, type ExampleId } from './examples';
+import { Icon } from './icons';
 import { AxisLegend, CameraButtons, ShadeButtons, Switch } from './viewControls';
 import { resultLabel, resultViews } from './resultLabel';
 import { PRESETS, type PresetName, type PresetValues } from './presets';
@@ -310,11 +311,14 @@ export function Studio() {
   }
   return <main className="studio">
     <header className="topbar"><h1>Solid Sketch</h1>
-    <section className="topbar-tools" aria-label="Examples"><label>Start with an example <select aria-label="Example" defaultValue="" disabled={exampleBusy} onChange={e=>{if(e.target.value)void example(e.target.value as ExampleId);e.target.value='';}}>
+    <section className="topbar-tools" aria-label="Examples"><label><Icon name="example"/>Start with an example <select aria-label="Example" defaultValue="" disabled={exampleBusy} onChange={e=>{if(e.target.value)void example(e.target.value as ExampleId);e.target.value='';}}>
       <option value="">Choose an example…</option>{EXAMPLES.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</select></label>
-      <span className="row"><button type="button" className="btn" title="Blocky: set Blocks, strict hull, no smoothing, 64³ and build." onClick={()=>applyPreset('blocky')}>Blocky</button> <button type="button" className="btn" title="Rounded: set Smooth with Rounded shapes, no local depth, 128³ and build." onClick={()=>applyPreset('rounded')}>Rounded</button></span>
-      <a className="link-btn" href="compare.html">Open the reconstruction comparison</a></section></header>
-    <div className="toolrow" role="group" aria-label="Drawing tools"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/></div>
+      <span className="row"><button type="button" className="btn" title="Angular: set Blocks, strict hull, no smoothing, 64³ and build." onClick={()=>applyPreset('blocky')}><Icon name="angular"/>Angular</button> <button type="button" className="btn" title="Rounded: set Smooth with Rounded shapes, no local depth, 128³ and build." onClick={()=>applyPreset('rounded')}><Icon name="rounded"/>Rounded</button></span></section>
+    <section className="topbar-actions" aria-label="Build and export"><button className="btn primary" disabled={!ready||busy} onClick={()=>start()}><Icon name="build"/>Build model</button>
+      {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}><Icon name="cancel"/>Cancel build</button>}
+      <button className="btn" disabled={!result||stale||busy||exporting||!result.output.mesh.triangleCount} onClick={exportObj}><Icon name="download"/>Download OBJ</button>
+      <a className="btn link-btn" href="compare.html"><Icon name="compare"/>Open the reconstruction comparison</a></section></header>
+    <div className="toolrow" role="group" aria-label="Drawing tools"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}><Icon name="swap"/>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/></div>
     <div className="workspace">
     <section className="drawings" aria-label="Drawings">
     <p className="lead">Your drawings, shaped into a 3D base you can finish in Blender. Everything is processed in your browser. No account or AI conversion.</p>
@@ -382,9 +386,7 @@ export function Studio() {
       {roundedField&&localDepth&&<p className="warn" role="status">Local depth (assumption): parts separated from the body in the front view, such as arms or legs, get a depth no larger than their width. The main body keeps the depth from the side view. Thin parts can come out slightly thinner than drawn.</p>}
       {surface==='voxel'&&localDepth&&<p className="note">Local depth is kept for the rounded field and only applies there.</p>}
       {surface==='voxel'&&smoothing>0&&<p className="note">Smoothing moves the surface slightly; inspect thin features and silhouette edges.</p>}
-      <div className="row"><button className="btn primary" disabled={!ready||busy} onClick={()=>start()}>Build model</button>
-      {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}>Cancel build</button>}
-      <button className="btn" disabled={!result||stale||busy||exporting||!result.output.mesh.triangleCount} onClick={exportObj}>Download OBJ</button></div>
+      
       {!!missing.length&&<p>Add {missing.map(n=>LABELS[n]).join(' and ')} to build.</p>}
       {stale&&<p className="warn">Inputs changed. The model below is the previous result. Build again before exporting.</p>}
     </section>

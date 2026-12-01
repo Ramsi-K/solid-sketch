@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { transparentRectPng } from './png';
 const build = (page: Page) => page.getByRole('button', { name: 'Build model', exact: true });
 const ready = (page: Page) => page.getByText('Model ready. Inspect it and export.');
-const preset = (page: Page, name: 'Blocky' | 'Rounded') => page.getByRole('button', { name, exact: true });
+const preset = (page: Page, name: 'Angular' | 'Rounded') => page.getByRole('button', { name, exact: true });
 const stale = (page: Page) => page.getByText('Inputs changed. The model below is the previous result. Build again before exporting.');
 async function head(page: Page) {
   await page.getByLabel('Example', { exact: true }).selectOption('head');
@@ -23,9 +23,9 @@ test.afterEach(async ({ page, baseURL }) => {
   const external = requests.filter((u) => !u.startsWith(baseURL!) && !u.startsWith('blob:') && !u.startsWith('data:'));
   expect(external, 'requests that left the page origin').toEqual([]);
 });
-test('preset Blocky: label, views, settings and file name', async ({ page }) => {
+test('preset Angular: label, views, settings and file name', async ({ page }) => {
   await head(page);
-  await preset(page, 'Blocky').click();
+  await preset(page, 'Angular').click();
   await expect(ready(page)).toBeVisible();
   await expect(page.getByTestId('result-label')).toHaveText('Blocks, strict hull');
   await expect(page.getByTestId('result-views')).toHaveText('Views used: Front, Side, Top');
@@ -45,7 +45,7 @@ test('preset Rounded: label, settings and file name', async ({ page }) => {
 });
 test('after a preset, editing a control makes the result out of date and keeps its label', async ({ page }) => {
   await head(page);
-  await preset(page, 'Blocky').click();
+  await preset(page, 'Angular').click();
   await expect(ready(page)).toBeVisible();
   await page.getByLabel('Smoothing', { exact: true }).selectOption('3');
   await expect(stale(page)).toBeVisible();
@@ -85,7 +85,7 @@ test('a slow download shows "Preparing the file…"', async ({ page }) => {
   });
   await page.goto('/');
   await head(page);
-  await preset(page, 'Blocky').click();
+  await preset(page, 'Angular').click();
   await expect(ready(page)).toBeVisible();
   const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download OBJ' }).click()]);
   expect(file.suggestedFilename()).toBe('solid-sketch-head-64.obj');
@@ -93,7 +93,7 @@ test('a slow download shows "Preparing the file…"', async ({ page }) => {
   await expect(page.getByText('OBJ downloaded. In Blender import with Forward -Z, Up Y.')).toBeVisible();
 });
 test('preset buttons meet the size rules', async ({ page }) => {
-  for (const name of ['Blocky', 'Rounded'] as const) {
+  for (const name of ['Angular', 'Rounded'] as const) {
     const size = await preset(page, name).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
     expect(size, `${name} font size`).toBeGreaterThanOrEqual(17);
   }

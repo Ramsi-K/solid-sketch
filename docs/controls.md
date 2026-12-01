@@ -14,17 +14,17 @@ Note: the Surface menu may get a dedicated rounded entry later (for example Roun
 
 ## Examples
 
-**Start with an example** (menu, "Choose an example…")
+**Start with an example** (top bar, menu, "Choose an example…")
 Loads ready-made front, side and top masks: Head, Torso, Bottle, Mug, Crate, Chair, Steps, Cube. An example only loads. It does not build: the status line reads *Example ready. Build model to preview.* Press Build model, or press a preset. Disabled while an example is loading. Picking one replaces all three views and clears errors. Resolution is set to 8 for Steps and Cube, otherwise to 128 if the rounded field is on, otherwise 64.
 
-**Blocky** and **Rounded** (preset buttons)
+**Angular** and **Rounded** (preset buttons, top bar. Angular was called Blocky; same behaviour)
 Each button sets the controls below to fixed values. Every control stays editable afterwards.
-- *Blocky* ("Blocky: set Blocks, strict hull, no smoothing, 64³ and build."): Surface Blocks (voxel faces), Rounded shapes off, Smoothing Off, Resolution 64³, Local depth off.
+- *Angular* ("Angular: set Blocks, strict hull, no smoothing, 64³ and build."): Surface Blocks (voxel faces), Rounded shapes off, Smoothing Off, Resolution 64³, Local depth off.
 - *Rounded* ("Rounded: set Smooth with Rounded shapes, no local depth, 128³ and build."): Surface Smooth (distance), Rounded shapes on, Smoothing Off, Resolution 128³, Local depth off.
 
 When all required drawings are loaded and valid, a preset builds straight away with those values. Otherwise it only sets the controls and the status line reads *Preset set. Add the missing drawings, then Build.* A preset does not change Two-view mode or Depth. Any setting change, including a preset, cancels a running build.
 
-**Open the reconstruction comparison**
+**Open the reconstruction comparison** (top bar)
 A link to `compare.html` (see the last section).
 
 ## 1. Add and align your views
@@ -33,13 +33,13 @@ Use the same pose and the same physical height in every drawing. Black pixels fo
 
 ### Page-wide buttons
 
-**Swap front and side**
+**Swap front and side** (tool row)
 Exchanges the front and side drawings. Disabled while the front or side image is still reading, and when neither view is loaded. Use it if you loaded them in the wrong slots.
 
-**Overlay grid** (switch, default on)
+**Overlay grid** (tool row, switch, default on)
 Draws guide lines on each blue frame. Lines of the same colour mark the same physical position in the views that share a dimension (height, width, depth). Use it to check that features line up across views.
 
-**Upscale** (switch, default off)
+**Upscale** (tool row, switch, default off)
 Enlarges small images before the mask is made, so slanted edges are not stepped. Turn it on for small drawings. Keep it off for pixel art, because the enlarging smooths the edges. Changing it rebuilds all masks, scales each frame with the image, and marks the model out of date.
 
 ### Each view (Front, Side, Top)
@@ -172,13 +172,13 @@ Default Off. Light is 3 passes and Medium is 8. It applies to Blocks only and is
 **Depth (blank = from side)**
 A build input: it is passed to the build, so changing it makes the shown model out of date until you build again. It is a number in units of the model height. 1 means as deep as tall. Blank (default) takes the depth from the side drawing. Typing a value stretches the side view and the top view's front-to-back direction together. Nothing is discarded. It reshapes the model; it does not set a real-world size. Set the real size in Blender. Must be a positive number up to 100, otherwise *Depth must be a positive number up to 100.* appears and Build is disabled.
 
-**Build model**
+**Build model** (top bar)
 Builds in a background worker. Disabled while loading, while a required view is missing or has an error, when Depth is invalid, and while a build runs. Shows progress in the status line.
 
-**Cancel build**
+**Cancel build** (top bar)
 Appears during a build. Stops it and keeps the previous result; the status line reads *Build cancelled. Previous result retained.* Changing any setting (including pressing a preset) also cancels a running build, and the status line then reads *Inputs changed. Build to update the model.*
 
-**Download OBJ**
+**Download OBJ** (top bar)
 Saves `solid-sketch-<example id or drawing>-<resolution>.obj`. The first part is the id of the example that was built (for example `head`), or `drawing` for your own images. The number is the resolution of the result on screen. A Head example built at 128³ saves `solid-sketch-head-128.obj`. The name is lowercase and uses only letters, digits and hyphens. While the file is prepared the status line reads *Preparing the file…*, then *OBJ downloaded. In Blender import with Forward -Z, Up Y.* Disabled when there is no result, the result is out of date, a build is running, or the model has no triangles. It always saves the result on screen. In Blender, import with Forward −Z and Up Y.
 
 Messages:

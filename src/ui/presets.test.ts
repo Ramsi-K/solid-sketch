@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { PRESETS } from './presets';
 
 describe('presets', () => {
-  it('Blocky: strict hull, no smoothing, 64', () => {
+  it('Angular (key blocky): strict hull, no smoothing, 64', () => {
     expect(PRESETS.blocky).toEqual({ surface: 'voxel', rounded: false, smoothing: 0, resolution: 64, localDepth: false });
   });
   it('Rounded: smooth surface, rounded shapes, no local depth, 128', () => {
