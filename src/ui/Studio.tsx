@@ -28,6 +28,7 @@ function download(blob: Blob, name: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 // Measured in source-image pixels, so enlarging the image does not hide a coarse drawing.
+function hasInside(mask:Mask){return mask.data.some(v=>v===1);}
 function tightSmall(mask:Mask,source?:Pixels){let n=0;for(const v of mask.data)n+=v;if(!n)return 0;const t=tightFrame(mask),m=Math.round(Math.max(t.w,t.h)*(source?source.width/mask.width:1));return m<SMALL_DRAWING_PX?m:0;}
 // Paired guide colours: the same colour marks the same physical position in both views that share a dimension.
 const GUIDE: Record<Dimension, string[]> = { height: ['#dc2626','#ea580c','#ca8a04'], width: ['#16a34a','#0d9488','#0891b2'], depth: ['#7c3aed','#c026d3','#db2777'] };
@@ -178,9 +179,12 @@ export function Studio() {
       onStart:()=>{if(same())setPending(p=>({...p,[n]:'loading'}));},
       onDone:(_,source)=>{
         if(!same())return;
-        const pixels=workingPixels(source,upscaleRef.current), settings=defaultSettings(pixels), mask=extractMask(pixels,settings), frame=tightFrame(mask);
+        const pixels=workingPixels(source,upscaleRef.current), settings=defaultSettings(pixels), mask=extractMask(pixels,settings), isEmpty=!hasInside(mask);
+        // An empty mask has no tight frame; use the whole image so the mask controls stay usable.
+        const frame=isEmpty?{x:0,y:0,w:mask.width,h:mask.height}:tightFrame(mask);
         setSlots(p=>({...p,[n]:{name:file.name,pixels,source,settings,mask,frame}}));setPending(p=>({...p,[n]:undefined}));
-        setMessage('Drawing loaded. Check its black silhouette and frame before building.');
+        if(isEmpty){setErrors(p=>({...p,[n]:'Empty silhouette in the '+LABELS[n].toLowerCase()+' view. Change the threshold or press Invert.'}));setMessage('Empty silhouette. Change the threshold or press Invert.');}
+        else setMessage('Drawing loaded. Check its black silhouette and frame before building.');
       },
       onFail:(_,e)=>{if(!same())return;setPending(p=>({...p,[n]:undefined}));setErrors(p=>({...p,[n]:LABELS[n]+' view: '+(e instanceof Error?e.message:'Could not read image.')}));},
     });
@@ -244,7 +248,7 @@ export function Studio() {
   const bandsByView=useMemo(()=>{
     const { front, side, top }=slots;
     const empty:Partial<Record<ViewName,ViewBands[]>>={};
-    if(!front||!side)return empty;
+    if(!front||!side||[front,side,top].some(v=>v&&!hasInside(v.mask)))return empty;
     const views:ViewInput[]=[{view:'front',mask:front.mask,frame:front.frame},{view:'side',mask:side.mask,frame:side.frame}];
     if(top&&!twoView)views.push({view:'top',mask:top.mask,frame:top.frame});
     const report=compareViews(views);
@@ -331,7 +335,7 @@ export function Studio() {
         <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
       </>}
     </section>)}</div>
-    <CompatPanel slots={slots} twoView={twoView} dims={dims} emptyResult={!!result&&!stale&&result.output.count===0}/>
+    <CompatPanel slots={NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))?{}:slots} twoView={twoView} dims={dims} emptyResult={!!result&&!stale&&result.output.count===0}/>
     <h2>2. Build your model</h2><section className="side"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
       <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." disabled={surface==='smooth'} on={rounded} onChange={v=>{invalidate();setRounded(v);}}/>

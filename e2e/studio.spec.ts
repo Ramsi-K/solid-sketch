@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { transparentRectPng, withOrientation } from './png';
+import { transparentRectPng, whitePng, withOrientation } from './png';
 
 const build = (page: Page) => page.getByRole('button', { name: 'Build model', exact: true });
 const ready = (page: Page) => page.getByText('Model ready. Inspect it and export.');
@@ -424,4 +424,15 @@ test('keyboard only: frame fields, Build and Download', async ({ page }) => {
   await page.getByRole('button', { name: 'Download OBJ' }).focus();
   await page.keyboard.press('Enter');
   expect((await download).suggestedFilename()).toMatch(/\.obj$/);
+});
+test('an all-white image in Front keeps the editor visible and shows the empty silhouette message', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.getByLabel('Example', { exact: true }).selectOption('head');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  await page.getByLabel('Front image', { exact: true }).setInputFiles({ name: 'white.png', mimeType: 'image/png', buffer: whitePng(96, 96) });
+  await expect(page.getByText('Empty silhouette in the front view. Change the threshold or press Invert.')).toBeVisible();
+  await expect(build(page)).toBeVisible();
+  await expect(page.getByLabel('Front image', { exact: true })).toBeVisible();
+  expect(errors).toEqual([]);
 });
