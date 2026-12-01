@@ -4,6 +4,7 @@ import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshVie
 import { EXAMPLES, loadExample, type ExampleId } from './examples';
 import { AxisLegend, CameraButtons, ShadeButtons, Switch } from './viewControls';
 import { resultLabel, resultViews } from './resultLabel';
+import { PRESETS, type PresetName, type PresetValues } from './presets';
 import { createImportQueue } from './state/importQueue';
 import { changeUpscale } from './state/upscale';
 import { decodeImage, defaultSettings, extractMask, sourcePoint, workingPixels, type Pixels, type MaskSettings } from '../input/image';
@@ -150,6 +151,7 @@ export function Studio() {
   const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
   const [surface,setSurface]=useState<'voxel'|'smooth'>('voxel'),[smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
   const [localDepth,setLocalDepth]=useState(false);
+  const current={resolution,rounded,smoothing,surface,localDepth};
   const [revision,setRevision]=useState(0), [upscale,setUpscale]=useState(false), upscaleRef=useRef(false);
   const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
   const worker=useRef<Worker|null>(null);
@@ -267,9 +269,10 @@ export function Studio() {
   const loading=exampleBusy||required.some(n=>pending[n]);
   const missing=required.filter(n=>!slots[n]);
   const ready=!loading&&!missing.length&&!required.some(n=>errors[n])&&depthValid;
-  function start() {
+  function start(o?:PresetValues) {
     if(!ready)return;
     worker.current?.terminate();
+    const {resolution,rounded,smoothing,surface,localDepth}=o??current, roundedField=surface==='smooth'&&rounded;
     const version=rev.current;
     setBusy(true);setMessage('Starting build…');
     const input:BuildInput={masks:{},frames:{},resolution,twoView,rounded,smoothing,surface,localDepth:roundedField&&localDepth,...(depth!==''?{depth:Number(depth)}:{})};
@@ -290,6 +293,12 @@ export function Studio() {
     };
     w.postMessage(input);
   }
+  function applyPreset(name:PresetName) {
+    const p=PRESETS[name];
+    invalidate();
+    setSurface(p.surface);setRounded(p.rounded);setSmoothing(p.smoothing);setResolution(p.resolution);setLocalDepth(p.localDepth);
+    if(ready)start(p);else setMessage('Preset set. Add the missing drawings, then Build.');
+  }
   async function exportObj() {
     if(!result||stale||busy||exporting||!result.output.mesh.triangleCount)return;
     const shown=result;
@@ -304,6 +313,7 @@ export function Studio() {
       <p>Everything is processed in your browser. No account or AI conversion.</p></header>
     <section className="side" aria-label="Examples"><label>Start with an example <select aria-label="Example" defaultValue="" disabled={exampleBusy} onChange={e=>{if(e.target.value)void example(e.target.value as ExampleId);e.target.value='';}}>
       <option value="">Choose an example…</option>{EXAMPLES.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</select></label>
+      <span className="row"><button type="button" className="btn" title="Blocky: set Blocks, strict hull, no smoothing, 64³ and build." onClick={()=>applyPreset('blocky')}>Blocky</button> <button type="button" className="btn" title="Rounded: set Smooth with Rounded shapes, no local depth, 128³ and build." onClick={()=>applyPreset('rounded')}>Rounded</button></span>
       <a className="link-btn" href="compare.html">Open the reconstruction comparison</a></section>
     <h2>1. Add and align your views</h2><p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
     <div className="row"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/></div>
@@ -363,7 +373,7 @@ export function Studio() {
       {roundedField&&localDepth&&<p className="warn" role="status">Local depth (assumption): parts separated from the body in the front view, such as arms or legs, get a depth no larger than their width. The main body keeps the depth from the side view. Thin parts can come out slightly thinner than drawn.</p>}
       {surface==='voxel'&&localDepth&&<p className="note">Local depth is kept for the rounded field and only applies there.</p>}
       {surface==='voxel'&&smoothing>0&&<p className="note">Smoothing moves the surface slightly; inspect thin features and silhouette edges.</p>}
-      <div className="row"><button className="btn primary" disabled={!ready||busy} onClick={start}>Build model</button>
+      <div className="row"><button className="btn primary" disabled={!ready||busy} onClick={()=>start()}>Build model</button>
       {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}>Cancel build</button>}
       <button className="btn" disabled={!result||stale||busy||exporting||!result.output.mesh.triangleCount} onClick={exportObj}>Download OBJ</button></div>
       {!!missing.length&&<p>Add {missing.map(n=>LABELS[n]).join(' and ')} to build.</p>}
