@@ -1,4 +1,8 @@
 # DevLog
+## 2026-11-27: Shape options Task 9, mask edge enlargement
+- Kiro's coder subagent added enlargement in `src/input/` (`decodeImage`, bilinear, pixel-centre aligned) so small drawings are scaled to about 1024 px before thresholding; no enlargement at or above 1024, `src/input/limits.ts` changed only by one new constant. Preview, build and export share the same pixels. Test: `src/input/enlarge.test.ts`. Commit `ba36d8c`: 22 files / 262 tests, typecheck, build and `check:deps` passed.
+- Review (`docs/kiro-workflows/shape-options/task-9/review.md`): approved. In Chrome with the `scratch/topfrontsideviewexampels` drawings (front 120x116), the alignment frame went from about 97 px to about 824 px and the slanted edge in the mask preview lost its staircase. The reviewer did not re-run the suites.
+- Limitations: the edge test bound is 0.15 source px (about 6 working px) plus a 2 px per-row step limit, not one working pixel. The "Small drawing" warning now measures the enlarged mask, so a tiny silhouette on a canvas under 1024 px no longer warns (minor finding, left for a later task). Credit use is not known.
 ## 2026-11-27: Spec 2 Task 8, mask controls
 ## 2026-11-27: Spec 2 Task 9, side camera, swap and two-view mode
 - Kiro's coder subagent added to `src/ui/Studio.tsx`: a Side camera choice (Left or Right, with a note of which way the face points; it reuses the mirror setting so mask and frame mirror together), Swap front and side, Clear per slot (cancels a queued import), missing-view messages, Top marked "(not used)" in two-view mode, and an "Occupied voxels: N" line. Example slots have no Side camera choice because they have no source pixels.

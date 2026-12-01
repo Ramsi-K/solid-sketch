@@ -111,8 +111,8 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - Records: `docs/kiro-workflows/shape-options/task-5/`.
   - _Requirements: R1, R2, R8, R10.2, R11.4_
 
-- [ ] 9. Mask edge enlargement before thresholding
-  - **Status:** Not done.
+- [x] 9. Mask edge enlargement before thresholding
+  - **Status:** Done in `ba36d8c`, review approved (`docs/kiro-workflows/shape-options/task-9/review.json`).
   - In `src/input/`, enlarge small images with smooth interpolation to a working size of about 1024 px on the longest side before thresholding; keep the 2048 cap and the limits in `src/input/limits.ts`. The mask preview shows the enlarged mask. No new dependency, no network.
   - Tests: the R12 property ideas (size rule, determinism, fewer stair steps than nearest-neighbour, empty mask still rejected).
   - Validate: `npx vitest run src/input`, `npm run typecheck`, `npm run build`.
