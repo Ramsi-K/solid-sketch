@@ -263,3 +263,45 @@ test('Upscale off shows a stepped mask, on a smooth one', async ({ page }) => {
   expect(Number(await frameW())).toBeGreaterThan(off * 5);
   await canvas.screenshot({ path: `${dir}/upscale-on.png` });
 });
+test('compatibility panel: examples agree, a shifted side frame warns, no shared volume is explained', async ({ page }) => {
+  const dir = 'docs/kiro-workflows/image-input/task-11';
+  for (const id of ['head', 'torso', 'bottle', 'mug', 'crate', 'chair', 'steps', 'cube']) {
+    await page.getByLabel('Example', { exact: true }).selectOption(id);
+    await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+    await expect(page.getByText('Views agree.', { exact: true }), id).toBeVisible();
+  }
+  await page.getByLabel('Example', { exact: true }).selectOption('crate');
+  await expect(page.getByText('Views agree.', { exact: true })).toBeVisible();
+  await page.getByRole('region', { name: 'Compatibility' }).screenshot({ path: `${dir}/views-agree.png` });
+  // Shift the side frame down by half its height: the height pair warns, with the line list; Build stays on.
+  const h = Number(await page.getByLabel('Side frame h').inputValue());
+  await page.getByLabel('Side frame y').fill(String(Math.round(h / 2)));
+  const panel = page.getByRole('region', { name: 'Compatibility' });
+  await expect(panel.getByTestId('compat-height')).toContainText('Warning');
+  await expect(panel.getByText(/^Lines that differ \(row, counted from the top/)).toBeVisible();
+  await expect(panel.getByText('Views agree.', { exact: true })).toHaveCount(0);
+  await expect(build(page)).toBeEnabled();
+  await panel.screenshot({ path: `${dir}/height-warning.png` });
+});
+test('compatibility panel: no shared volume builds empty and points to the warnings; top aspect shown once', async ({ page }) => {
+  const dir = 'docs/kiro-workflows/image-input/task-11';
+  const load = (label: string, rect: { x: number; y: number; w: number; h: number }) =>
+    page.getByLabel(label, { exact: true }).setInputFiles({ name: label + '.png', mimeType: 'image/png', buffer: transparentRectPng(64, 64, rect) });
+  await load('Front image', { x: 0, y: 8, w: 16, h: 48 });
+  await load('Side image', { x: 20, y: 8, w: 24, h: 48 });
+  await load('Top image', { x: 48, y: 20, w: 16, h: 24 });
+  for (const v of ['Front', 'Side', 'Top']) {
+    await page.getByRole('region', { name: v + ' drawing' }).getByRole('button', { name: 'Use full image' }).click();
+  }
+  const panel = page.getByRole('region', { name: 'Compatibility' });
+  await expect(panel.getByTestId('compat-width')).toContainText('Warning');
+  await expect(build(page)).toBeEnabled();
+  await build(page).click();
+  await expect(page.getByText('The silhouettes have no shared volume. Adjust their frames.')).toBeVisible();
+  await expect(panel.getByText(/^The drawings share no volume, so the model is empty\. See the warnings above\./)).toBeVisible();
+  await panel.screenshot({ path: `${dir}/no-shared-volume.png` });
+  // A top frame far from W : D gives the top-aspect warning once on the page.
+  await page.getByRole('region', { name: 'Top drawing' }).getByLabel('Top frame w').fill('20');
+  await expect(page.getByText(/% off\)/)).toHaveCount(1);
+  await expect(page.getByText('The top view is stretched to fit.')).toHaveCount(1);
+});

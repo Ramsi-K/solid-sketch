@@ -13,6 +13,7 @@ import { clampFrame, croppedShare } from '../alignment/frames';
 import { mirrorFrameForTurns } from '../alignment/mirror';
 import { gridLines, pairedFraction, type Dimension } from '../alignment/grid';
 import { linkedDimensions } from '../alignment/dimensions';
+import { CompatPanel } from './CompatPanel';
 import type { BuildInput, BuildOutput } from '../workers/build';
 import { objParts, OBJ_MIME } from '../export/obj';
 
@@ -263,12 +264,7 @@ export function Studio() {
         <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
       </>}
     </section>)}</div>
-    {dims&&<section className="side" aria-label="Linked dimensions"><h3>Linked dimensions</h3>
-      <p>Front and side frames share one physical height H. Resizing a frame changes the model's proportions, not only the alignment: a wider front frame changes W, a wider side frame changes D.</p>
-      <p>Size in model units: W {dims.size.W.toFixed(3)} : H {dims.size.H.toFixed(3)} : D {dims.size.D.toFixed(3)}</p>
-      <p>Height: front {slots.front!.frame.h} px, side {slots.side!.frame.h} px (shared). Width: front {slots.front!.frame.w} px{slots.top&&!twoView?', top '+slots.top.frame.w+' px':''}. Depth: side {slots.side!.frame.w} px{slots.top&&!twoView?', top '+slots.top.frame.h+' px':''}.</p>
-      {slots.top&&!twoView&&<p>Top frame width to height {dims.topAspect.toFixed(2)}, wanted W : D {dims.wantedAspect.toFixed(2)}.</p>}
-      {dims.warning&&<p className="warn" role="status">{dims.warning} ({Math.round(dims.relativeDifference*100)}% off)</p>}</section>}
+    <CompatPanel slots={slots} twoView={twoView} dims={dims} emptyResult={!!result&&!stale&&result.output.count===0}/>
     <h2>2. Build your model</h2><section className="side"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
       <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." disabled={surface==='smooth'} on={rounded} onChange={v=>{invalidate();setRounded(v);}}/>
