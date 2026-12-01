@@ -15,7 +15,8 @@ The submission is due 2026-12-04 14:00 PST, and Spec 3 and Spec 5 remain. If che
   - `tools/quality/run.test.ts` with its own Vitest config: runs S0, strict Blocks and Smooth (distance) on the six shapes at 64 and 128; writes `results-baselines.json`.
   - Tests: the R3 property ideas.
   - _Requirements: R1, R2, R3_
-- [ ] Q2. Same-camera renders
+- [x] Q2. Same-camera renders
+  - Status: done in commit `6d70de8`. Ran `npm run quality:render-data` (12 manifests, 48 meshes), `npm run quality:sheets` (12 PNGs, 1920 x 1328, no page error), `npm run typecheck`, `npm run check:deps` and `npm run build` (no render page in `dist/`). Review APPROVED, no blockers. Only torso-128, mug-128 and chair-128 were opened by eye. Not run: full `npm test`, Playwright e2e, `quality:test` (no `src/` change). Record: `docs/kiro-workflows/reconstruction-quality/task-Q2/`.
   - A dev-only Three.js page captured with Playwright (decision, Ramsi): fixed camera and framing per shape, fixed lighting, the candidate name in the image, the reference surface beside them, one contact sheet per shape (R3.4). The page is not part of the shipped app build.
   - _Requirements: R3.4_
 - [ ] Q3. Smoothed field with the existing extractor: S2 (pure)
