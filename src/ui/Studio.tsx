@@ -13,6 +13,7 @@ import { clampFrame, croppedShare, matchHeight, moveFrame, resizeFrame, setFrame
 import { mirrorFrameForTurns } from '../alignment/mirror';
 import { gridLines, pairedFraction, type Dimension } from '../alignment/grid';
 import { linkedDimensions } from '../alignment/dimensions';
+import { meshExtents } from '../reconstruction/bounds';
 import { bandsForView, compareViews, PROFILE_LINES, type ViewBands, type ViewInput } from '../alignment/consistency';
 import { CompatPanel } from './CompatPanel';
 import type { BuildInput, BuildOutput } from '../workers/build';
@@ -357,7 +358,7 @@ export function Studio() {
     {result?<><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/><AxisLegend/>
       <p>Surface: {result.description.startsWith('smooth')?'Smooth (distance)':'Blocks (voxel faces)'}</p>
       <p>Occupied voxels: {result.output.count.toLocaleString()}</p>
-      <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · Width {result.output.size.W.toFixed(3)}, height {result.output.size.H.toFixed(3)}, depth {result.output.size.D.toFixed(3)}</p>
+      <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · {(()=>{const b=meshExtents(result.output.mesh)??result.output.size;return <>Width {b.W.toFixed(3)}, height {b.H.toFixed(3)}, depth {b.D.toFixed(3)}</>;})()}</p>
       {result.output.warnings.filter(w=>!(dims&&w===dims.warning)).map(w=><p key={w} className="warn">{w}</p>)}
     </>:<div className="voxel-host placeholder">Your model will appear here after building.</div>}
     <p className="note">This creates an exterior base from silhouettes. Hidden cavities and internal details need additional modeling. Import the OBJ in Blender with Forward −Z and Up Y.</p>

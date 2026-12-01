@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { transparentRectPng, whitePng, withOrientation } from './png';
 
@@ -451,3 +452,28 @@ test('Smooth surface shows Rounded and Smoothing off, and Blocks restores the ea
   await expect(rounded).toHaveText(/Rounded shapes: on/);
   await expect(smoothing).toHaveValue('8');
 });
+for (const surface of ['smooth', 'voxel']) {
+  test(`displayed dimensions match the downloaded OBJ bounds, ${surface} surface (task 12)`, async ({ page }) => {
+    await page.getByLabel('Example', { exact: true }).selectOption('torso');
+    await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+    await page.getByLabel('Surface', { exact: true }).selectOption(surface);
+    await build(page).click();
+    await expect(ready(page)).toBeVisible();
+    const line = await page.getByText(/ vertices · .* triangles · Width/).innerText();
+    const shown = [...line.matchAll(/(?:Width|height|depth) (\d+\.\d+)/g)].map((m) => Number(m[1]));
+    expect(shown).toHaveLength(3);
+    const download = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download OBJ' }).click();
+    const text = readFileSync((await (await download).path())!, 'utf8');
+    const lo = [Infinity, Infinity, Infinity];
+    const hi = [-Infinity, -Infinity, -Infinity];
+    for (const l of text.split('\n')) {
+      if (!l.startsWith('v ')) continue;
+      l.split(' ').slice(1).forEach((s, i) => { lo[i] = Math.min(lo[i]!, Number(s)); hi[i] = Math.max(hi[i]!, Number(s)); });
+    }
+    // Shown with 3 decimals (half-step 0.0005); the OBJ prints 6 decimals.
+    expect(Math.abs(shown[0]! - (hi[0]! - lo[0]!))).toBeLessThanOrEqual(0.0006);
+    expect(Math.abs(shown[1]! - (hi[1]! - lo[1]!))).toBeLessThanOrEqual(0.0006);
+    expect(Math.abs(shown[2]! - (hi[2]! - lo[2]!))).toBeLessThanOrEqual(0.0006);
+  });
+}
