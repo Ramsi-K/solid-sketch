@@ -252,7 +252,8 @@ export function Studio() {
           <div className="row"><button className="btn" title="Flip vertically: turn this drawing upside down. The frame resets." aria-pressed={!!slots[n]!.settings!.flip} onClick={()=>settings(n,{flip:!slots[n]!.settings!.flip})}>Flip vertically</button>
             <button className="btn" title="Rotate 90°: turn this drawing a quarter turn clockwise. The frame resets." onClick={()=>settings(n,{turns:((slots[n]!.settings!.turns??0)+1)%4})}>Rotate 90°</button></div>
           <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
-          <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,fill:undefined,flip:undefined,turns:undefined});}}>Reset mask</button>
+          <label>Speck removal: {slots[n]!.settings!.speckSize??0} px <input aria-label={LABELS[n]+' speck size'} type="range" min="0" max="2000" title="Speck removal: delete drawn regions smaller than this many pixels." value={slots[n]!.settings!.speckSize??0} onChange={e=>settings(n,{speckSize:Number(e.target.value)})}/></label>
+          <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,fill:undefined,speckSize:undefined,flip:undefined,turns:undefined});}}>Reset mask</button>
           {tightSmall(slots[n]!.mask,slots[n]!.source)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask,slots[n]!.source)} pixels at its longest, so the result will be coarse.</p>}
           {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
         </div>}

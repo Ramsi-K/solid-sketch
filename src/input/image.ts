@@ -1,10 +1,11 @@
 import { flipVertical, rotateClockwise, type Mask } from '../reconstruction/mask';
+import { removeSpecks } from './cleanup';
 import { InputError } from './errors';
 import { readImageSize, readJpegOrientation, sniffFormat } from './imageHeader';
 import { checkFile, checkSize } from './limits';
 import { downscaleSize, enlargeBilinear, enlargeSize } from './rgba';
 export interface Pixels { width: number; height: number; data: Uint8ClampedArray }
-export interface MaskSettings { mode: 'alpha' | 'background'; threshold: number; invert: boolean; mirror: boolean; /** Flip upside down, applied after mirror. */ flip?: boolean; /** Clockwise quarter turns 0 to 3, applied last. */ turns?: number; fill?: boolean; background?: [number, number, number] }
+export interface MaskSettings { mode: 'alpha' | 'background'; threshold: number; invert: boolean; mirror: boolean; /** Flip upside down, applied after mirror. */ flip?: boolean; /** Clockwise quarter turns 0 to 3, applied last. */ turns?: number; fill?: boolean; /** Remove inside regions smaller than this many pixels (0 = off). */ speckSize?: number; background?: [number, number, number] }
 export function defaultSettings(p: Pixels): MaskSettings {
   let transparent = 0;
   for (let i = 3; i < p.data.length; i += 4) if (p.data[i]! < 128) transparent++;
@@ -31,6 +32,7 @@ export function extractMask(p: Pixels, s: MaskSettings): Mask {
     data[y * p.width + (s.mirror ? p.width - 1 - x : x)] = Number(s.invert ? !on : on);
   }
   if (s.fill) fillEnclosed(data, p.width, p.height);
+  removeSpecks(data, p.width, p.height, s.speckSize ?? 0);
   let out: Mask = { width: p.width, height: p.height, data };
   if (s.flip) out = flipVertical(out);
   for (let k = 0; k < (s.turns ?? 0) % 4; k++) out = rotateClockwise(out);

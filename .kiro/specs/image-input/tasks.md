@@ -146,7 +146,7 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
 ## Stretch tasks (only after Ramsi says to continue)
 
 - [ ] 13. Fill outline and speck removal (R7)
-  - **Status 2026-11-27:** Partly done: opt-in enclosed-outline fill (`fillEnclosed`). Not done: speck removal.
+  - **Status 2026-12-01:** Coded: enclosed-outline fill (`fillEnclosed`) and speck removal (`removeSpecks` in `src/input/cleanup.ts`, run after fill in `extractMask`, slider 0 to 2000 in `Studio.tsx`, cleared by Reset mask). Awaiting review.
   - `cleanup.ts` `fillOutline` and `removeSpecks`, wired into `buildMask`; controls and the gap hint in `SlotCard.tsx`.
   - Tests: fill is a superset, idempotent, leaves no region unreachable from the border, turns a generated ring into a disc, leaves a ring with a one-pixel gap unchanged; speck removal never adds pixels, keeps all regions at or above the size, never empties a non-empty mask; the order extract, invert, fill, specks is fixed.
   - _Requirements: R7_
