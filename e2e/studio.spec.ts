@@ -29,11 +29,12 @@ test('head example loads in one step and builds a mesh', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Download OBJ' })).toBeEnabled();
 });
 
-test('smooth distance surface builds, is labelled, and switches off rounded shapes and smoothing', async ({ page }) => {
+test('smooth distance surface builds, is labelled, and switches off smoothing', async ({ page }) => {
   await page.getByLabel('Example', { exact: true }).selectOption('head');
   await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
   await page.getByLabel('Surface', { exact: true }).selectOption('smooth');
-  await expect(page.getByRole('switch', { name: /Rounded shapes/ })).toBeDisabled();
+  await expect(page.getByRole('switch', { name: /Rounded shapes/ })).toBeEnabled();
+  await expect(page.getByRole('switch', { name: /Local depth/ })).toBeDisabled();
   await expect(page.getByLabel('Smoothing', { exact: true })).toBeDisabled();
   await build(page).click();
   await expect(ready(page)).toBeVisible();
@@ -437,15 +438,15 @@ test('an all-white image in Front keeps the editor visible and shows the empty s
   await expect(page.getByLabel('Front image', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
-test('Smooth surface shows Rounded and Smoothing off, and Blocks restores the earlier values (task 11)', async ({ page }) => {
+test('Smooth surface turns Smoothing off and keeps Rounded shapes; Blocks restores the earlier values (task 11, Q6)', async ({ page }) => {
   const rounded = page.getByRole('switch', { name: /Rounded shapes/ });
   const smoothing = page.getByLabel('Smoothing', { exact: true });
   await rounded.click();
   await smoothing.selectOption('8');
   await expect(rounded).toHaveText(/Rounded shapes: on/);
   await page.getByLabel('Surface', { exact: true }).selectOption('smooth');
-  await expect(rounded).toBeDisabled();
-  await expect(rounded).toHaveText(/Rounded shapes: off/);
+  await expect(rounded).toBeEnabled();
+  await expect(rounded).toHaveText(/Rounded shapes: on/);
   await expect(smoothing).toBeDisabled();
   await expect(smoothing).toHaveValue('0');
   await page.getByLabel('Surface', { exact: true }).selectOption('voxel');
@@ -477,3 +478,75 @@ for (const surface of ['smooth', 'voxel']) {
     expect(Math.abs(shown[2]! - (hi[2]! - lo[2]!))).toBeLessThanOrEqual(0.0006);
   });
 }
+
+async function objBounds(page: Page) {
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download OBJ' }).click();
+  const text = readFileSync((await (await download).path())!, 'utf8');
+  const lo = [Infinity, Infinity, Infinity];
+  const hi = [-Infinity, -Infinity, -Infinity];
+  for (const l of text.split('\n')) {
+    if (!l.startsWith('v ')) continue;
+    l.split(' ').slice(1).forEach((s, i) => { lo[i] = Math.min(lo[i]!, Number(s)); hi[i] = Math.max(hi[i]!, Number(s)); });
+  }
+  return { text, size: hi.map((h, i) => h - lo[i]!) };
+}
+const shownSize = async (page: Page) => {
+  const line = await page.getByText(/ vertices · .* triangles · Width/).innerText();
+  return [...line.matchAll(/(?:Width|height|depth) (\d+\.\d+)/g)].map((m) => Number(m[1]));
+};
+for (const example of ['torso', 'head', 'bottle']) {
+  test(`rounded field path (Q6): ${example} defaults to 128, is labelled, local depth is an assumption, OBJ bounds match the preview`, async ({ page }) => {
+    await page.getByLabel('Example', { exact: true }).selectOption(example);
+    await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+    await page.getByLabel('Surface', { exact: true }).selectOption('smooth');
+    await page.getByRole('switch', { name: /Rounded shapes/ }).click();
+    await expect(page.getByLabel('Resolution', { exact: true })).toHaveValue('128');
+    await expect(page.getByText(/Rounded field surface \(assumption\)/)).toBeVisible();
+    const depth = page.getByRole('switch', { name: /Local depth/ });
+    await expect(depth).toBeEnabled();
+    await expect(depth).toHaveText(/Local depth: off/);
+    await build(page).click();
+    await expect(ready(page)).toBeVisible();
+    await expect(page.getByText('Surface: Rounded field (assumption)')).toBeVisible();
+    await expect(page.getByText(/Assumed round section/)).toBeVisible();
+    await expect(page.getByText(/Local depth \(assumption\)/)).toHaveCount(0);
+    const shown = await shownSize(page);
+    expect(shown).toHaveLength(3);
+    const { text, size } = await objBounds(page);
+    expect(text).toContain('rounded field');
+    shown.forEach((v, i) => expect(Math.abs(v - size[i]!)).toBeLessThanOrEqual(0.0006));
+    if (example === 'torso') {
+      await depth.click();
+      await expect(page.getByText('Inputs changed. The model below is the previous result. Build again before exporting.')).toBeVisible();
+      await expect(page.getByRole('button', { name: 'Download OBJ' })).toBeDisabled();
+      await expect(page.getByText(/Local depth \(assumption\): parts separated/)).toBeVisible();
+      await build(page).click();
+      await expect(ready(page)).toBeVisible();
+      await expect(page.getByText(/Local depth \(assumption\): where parts/)).toBeVisible();
+      const withDepth = await objBounds(page);
+      expect(withDepth.text).toContain('local depth on');
+      (await shownSize(page)).forEach((v, i) => expect(Math.abs(v - withDepth.size[i]!)).toBeLessThanOrEqual(0.0006));
+    }
+  });
+}
+test('rounded field path (Q6): the drawn front, side and top set builds with Fill enclosed outlines', async ({ page }) => {
+  for (const [label, file] of [['Front', 'front-1.png'], ['Side', 'side-1.png'], ['Top', 'top-1.png']] as const) {
+    await page.getByLabel(`${label} image`, { exact: true }).setInputFiles(`scratch/topfrontsideviewexampels/${file}`);
+    await expect(page.getByText(file, { exact: true })).toBeVisible();
+  }
+  await page.getByLabel('Fill enclosed outlines').first().check();
+  await page.getByLabel('Fill enclosed outlines').nth(1).check();
+  await page.getByLabel('Fill enclosed outlines').nth(2).check();
+  await page.getByLabel('Surface', { exact: true }).selectOption('smooth');
+  await page.getByRole('switch', { name: /Rounded shapes/ }).click();
+  await page.getByLabel('Resolution', { exact: true }).selectOption('96');
+  await build(page).click();
+  await expect(ready(page)).toBeVisible();
+  await expect(page.getByText('Surface: Rounded field (assumption)')).toBeVisible();
+  await page.getByLabel('Reconstructed model').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'docs/kiro-workflows/reconstruction-quality/task-Q6/drawn-set-rounded-field.png' });
+  const shown = await shownSize(page);
+  const { size } = await objBounds(page);
+  shown.forEach((v, i) => expect(Math.abs(v - size[i]!)).toBeLessThanOrEqual(0.0006));
+});

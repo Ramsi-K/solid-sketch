@@ -26,3 +26,16 @@ it('builds the smooth distance surface on request and leaves the voxel path as i
  expect(build({...input,rounded:false,smoothing:0,surface:'voxel'}).mesh.positions).toEqual(build({...input,rounded:false,smoothing:0}).mesh.positions);
  expect(()=>build({...input,surface:'smooth',resolution:256})).toThrow();
 });
+it('runs the rounded field path only for smooth surface with rounded on, labelled, with local depth off by default',()=>{
+ const masks=steppedMasks(),input={masks,frames:{},resolution:8,twoView:false,rounded:true,smoothing:3,surface:'smooth' as const};
+ const field=build(input);
+ expect(field.path).toBe('rounded-field');
+ expect(field.notes.join(' ')).toContain('Assumed round section');
+ expect(field.notes.join(' ')).not.toContain('Local depth');
+ expect(field.mesh.triangleCount).toBeGreaterThan(0);
+ expect(build({...input,localDepth:false}).mesh.positions).toEqual(field.mesh.positions);
+ expect(build({...input,localDepth:true}).notes.join(' ')).toContain('Local depth (assumption)');
+ expect(build({...input,rounded:false}).path).toBe('smooth');
+ expect(build({...input,rounded:false,surface:'voxel'}).path).toBe('blocks');
+ expect(build({...input,smoothing:0}).mesh.positions).toEqual(field.mesh.positions); // smoothing levels do not apply to the field path
+});

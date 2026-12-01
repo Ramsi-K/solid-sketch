@@ -18,6 +18,7 @@ import { bandsForView, compareViews, PROFILE_LINES, type ViewBands, type ViewInp
 import { CompatPanel } from './CompatPanel';
 import type { BuildInput, BuildOutput } from '../workers/build';
 import { objParts, OBJ_MIME } from '../export/obj';
+import { ROUNDED_DEFAULT_RESOLUTION } from '../reconstruction/roundField';
 
 interface Slot { name: string; mask: Mask; frame: Frame; pixels?: Pixels; source?: Pixels; settings?: MaskSettings }
 const NAMES: ViewName[] = ['front', 'side', 'top'];
@@ -146,6 +147,7 @@ export function Studio() {
   const [exampleBusy,setExampleBusy]=useState(false), [picking,setPicking]=useState<ViewName|null>(null);
   const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
   const [surface,setSurface]=useState<'voxel'|'smooth'>('voxel'),[smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
+  const [localDepth,setLocalDepth]=useState(false);
   const [revision,setRevision]=useState(0), [upscale,setUpscale]=useState(false), upscaleRef=useRef(false);
   const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
   const worker=useRef<Worker|null>(null);
@@ -153,6 +155,7 @@ export function Studio() {
   const [result,setResult]=useState<{output:BuildOutput;revision:number;description:string}|null>(null);
   const [mode,setMode]=useState<ShadeMode>('solid');
   const [camera,setCamera]=useState<CameraRequest>({preset:'reset',nonce:0});
+  const roundedField=surface==='smooth'&&rounded, fieldResolution=(current:number)=>current===8?8:ROUNDED_DEFAULT_RESOLUTION;
   const stale=!!result && result.revision!==revision;
   function invalidate() {
     rev.current++;setRevision(rev.current);
@@ -168,13 +171,13 @@ export function Studio() {
       if(ticket!==tickets.current.example)return;
       const next:Partial<Record<ViewName,Slot>>={};
       for(const n of NAMES)next[n]={name:id+' '+n,mask:masks[n],frame:tightFrame(masks[n])};
-      setSlots(next);setResolution(id==='cube'||id==='steps'?8:64);setMessage('Example ready. Build model to preview.');
+      setSlots(next);setResolution(id==='cube'||id==='steps'?8:roundedField?ROUNDED_DEFAULT_RESOLUTION:64);setMessage('Example ready. Build model to preview.');
     }catch(e){if(ticket===tickets.current.example)setMessage(e instanceof Error?e.message:'Could not load example.');}
     finally{if(ticket===tickets.current.example)setExampleBusy(false);}
   }
   function upload(n:ViewName,file:File,note?:string) {
     tickets.current.example++;setExampleBusy(false);
-    const ticket=++tickets.current[n], same=()=>ticket===tickets.current[n];invalidate();setResolution(64);
+    const ticket=++tickets.current[n], same=()=>ticket===tickets.current[n];invalidate();setResolution(roundedField?ROUNDED_DEFAULT_RESOLUTION:64);
     setPending(p=>({...p,[n]:'waiting'}));setErrors(p=>({...p,[n]:undefined}));setNotes(p=>({...p,[n]:note}));
     queue.current.enqueue(n,file,{
       onStart:()=>{if(same())setPending(p=>({...p,[n]:'loading'}));},
@@ -266,9 +269,9 @@ export function Studio() {
     worker.current?.terminate();
     const version=rev.current;
     setBusy(true);setMessage('Starting build…');
-    const input:BuildInput={masks:{},frames:{},resolution,twoView,rounded,smoothing,surface,...(depth!==''?{depth:Number(depth)}:{})};
+    const input:BuildInput={masks:{},frames:{},resolution,twoView,rounded,smoothing,surface,localDepth:roundedField&&localDepth,...(depth!==''?{depth:Number(depth)}:{})};
     for(const n of required){input.masks[n]=slots[n]!.mask;input.frames[n]=slots[n]!.frame;}
-    const description=(surface==='smooth'?'smooth distance surface (approximation)':(rounded?'assumed round section':'strict hull')+', smoothing '+smoothing+' passes')+', '+required.join(' + ');
+    const description=(roundedField?'assumed rounded field surface (marching cubes, smoothing radius 0.016, local depth '+(localDepth?'on':'off')+')':surface==='smooth'?'smooth distance surface (approximation)':(rounded?'assumed round section':'strict hull')+', smoothing '+smoothing+' passes')+', '+required.join(' + ');
     let w:Worker;
     try{w=new Worker(new URL('../workers/reconstruct.worker.ts',import.meta.url),{type:'module'});}
     catch{setBusy(false);setMessage('Cannot start the background worker. Reload and try again.');return;}
@@ -339,14 +342,18 @@ export function Studio() {
     <CompatPanel slots={NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))?{}:slots} twoView={twoView} dims={dims} depthTyped={depth!==''&&depthValid} emptyResult={!!result&&!stale&&result.output.count===0}/>
     <h2>2. Build your model</h2><section className="side"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
-      <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." disabled={surface==='smooth'} on={surface==='smooth'?false:rounded} onChange={v=>{invalidate();setRounded(v);}}/>
+      <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." on={rounded} onChange={v=>{invalidate();setRounded(v);if(v&&surface==='smooth')setResolution(fieldResolution);}}/>
+      <Switch label="Local depth" tip="Local depth: limit the depth of separated parts to their width." disabled={!roundedField} on={roundedField&&localDepth} onChange={v=>{invalidate();setLocalDepth(v);}}/>
       <label>Resolution <select aria-label="Resolution" value={resolution} onChange={e=>{invalidate();setResolution(Number(e.target.value));}}>{[8,64,96,128].map(n=><option key={n} value={n}>{n}³</option>)}</select></label>
-      <label>Surface <select aria-label="Surface" title="Surface: blocks keep the grid, smooth follows edges." value={surface} onChange={e=>{invalidate();setSurface(e.target.value as 'voxel'|'smooth');}}><option value="voxel">Blocks (voxel faces)</option><option value="smooth">Smooth (distance)</option></select></label>
-      <label>Smoothing <select aria-label="Smoothing" disabled={surface==='smooth'} value={surface==='smooth'?0:smoothing} onChange={e=>{invalidate();setSmoothing(Number(e.target.value));}}><option value="0">Off</option><option value="3">Light</option><option value="8">Medium</option></select></label>
+      <label>Surface <select aria-label="Surface" title="Surface: blocks keep the grid, smooth follows edges." value={surface} onChange={e=>{invalidate();const v=e.target.value as 'voxel'|'smooth';setSurface(v);if(v==='smooth'&&rounded)setResolution(fieldResolution);}}><option value="voxel">Blocks (voxel faces)</option><option value="smooth">Smooth (distance)</option></select></label>
+      <label>Smoothing <select aria-label="Smoothing" disabled={surface==='smooth'} value={surface==='smooth'?0:smoothing} title="Smoothing: blocks only. The rounded field has its own fixed smoothing." onChange={e=>{invalidate();setSmoothing(Number(e.target.value));}}><option value="0">Off</option><option value="3">Light</option><option value="8">Medium</option></select></label>
       <label>Depth (blank = from side)<input aria-label="Depth" type="text" inputMode="decimal" value={depth} onChange={e=>{invalidate();setDepth(e.target.value);}}/></label>
     </div>{!depthValid&&<p className="warn">Depth must be a positive number up to 100.</p>}
       {twoView&&<p className="warn">Without a top view, narrow features may extend through the object's depth.</p>}
-      {surface==='smooth'&&<p className="note" role="status">Smooth (distance) surface: an approximation that follows the silhouette edges, so slanted edges stay flat. It cannot recover hidden concavities. Rounded shapes and Smoothing do not apply to it and are switched off.</p>}
+      {surface==='smooth'&&!rounded&&<p className="note" role="status">Smooth (distance) surface: an approximation that follows the silhouette edges, so slanted edges stay flat. It cannot recover hidden concavities. Smoothing does not apply to it and is switched off. Turn on Rounded shapes to use the rounded field.</p>}
+      {roundedField&&<p className="note" role="status">Rounded field surface (assumption): every slice is rounded to an oval chosen by this switch, then lightly smoothed (radius 0.016 of the height) and extracted with marching cubes. The drawings do not show this shape. Resolution 128 is the default here; lower resolutions build faster previews. Smoothing is fixed. Turn off Rounded shapes for the strict outline.</p>}
+      {roundedField&&localDepth&&<p className="warn" role="status">Local depth (assumption): parts separated from the body in the front view, such as arms or legs, get a depth no larger than their width. The main body keeps the depth from the side view. Thin parts can come out slightly thinner than drawn.</p>}
+      {surface==='voxel'&&localDepth&&<p className="note">Local depth is kept for the rounded field and only applies there.</p>}
       {surface==='voxel'&&smoothing>0&&<p className="note">Smoothing moves the surface slightly; inspect thin features and silhouette edges.</p>}
       <div className="row"><button className="btn primary" disabled={!ready||busy} onClick={start}>Build model</button>
       {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}>Cancel build</button>}
@@ -356,7 +363,8 @@ export function Studio() {
     </section>
     <h2>3. Inspect and finish in Blender</h2>
     {result?<><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/><AxisLegend/>
-      <p>Surface: {result.description.startsWith('smooth')?'Smooth (distance)':'Blocks (voxel faces)'}</p>
+      <p>Surface: {result.output.path==='rounded-field'?'Rounded field (assumption)':result.output.path==='smooth'?'Smooth (distance)':'Blocks (voxel faces)'}</p>
+      {result.output.path==='rounded-field'&&result.output.notes.map(t=><p key={t} className="note">{t}</p>)}
       <p>Occupied voxels: {result.output.count.toLocaleString()}</p>
       <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · {(()=>{const b=meshExtents(result.output.mesh)??result.output.size;return <>Width {b.W.toFixed(3)}, height {b.H.toFixed(3)}, depth {b.D.toFixed(3)}</>;})()}</p>
       {result.output.warnings.filter(w=>!(dims&&w===dims.warning)).map(w=><p key={w} className="warn">{w}</p>)}
