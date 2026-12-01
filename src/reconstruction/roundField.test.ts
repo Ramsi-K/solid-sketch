@@ -243,6 +243,26 @@ describe('local depth (assumption, off by default) and marching cubes extractor 
     }
     expect(on.notes.join(' ')).toMatch(/assumption|drawings do not show/i);
   });
+  it('treats near-equal separated parts alike, with and without a wider body (main body fraction 0.8)', () => {
+    const part = (x0: number, x1: number) => rect(x0, 30, x1, 70);
+    const depths = (front: Mask, ax: number, bx: number, w: number) => {
+      const v = (t: Mask) => views(front, full(80, 100), t);
+      const off = roundField(v(full(w, 80)), { dims }), on = roundField(v(full(w, 80)), { dims, localDepth: true });
+      const j = Math.floor(dims.ny * 0.5), sp = spacingOf(dims, on.size);
+      const at = (f: typeof on, px: number) => depthAt(f.field, Math.floor((dims.nx * px) / w), j) * sp.z;
+      return { sp, offA: at(off, ax), offB: at(off, bx), onA: at(on, ax), onB: at(on, bx) };
+    };
+    // no body: parts 30 and 31 px wide; both count as main body, so neither is capped
+    const two = depths(renderShapes(71, 100, [part(0, 30), part(40, 71)]), 15, 55, 71);
+    expect(two.onA).toBe(two.offA);
+    expect(two.onB).toBe(two.offB);
+    expect(Math.abs(two.onA - two.onB)).toBeLessThanOrEqual(two.sp.z);
+    // wider body (50 px, full height): both parts are under 0.8 of it and both are capped alike
+    const three = depths(renderShapes(131, 100, [part(0, 30), rect(40, 0, 90, 100), part(100, 131)]), 15, 115, 131);
+    expect(three.onA).toBeLessThan(0.6 * three.offA);
+    expect(three.onB).toBeLessThan(0.6 * three.offB);
+    expect(Math.abs(three.onA - three.onB)).toBeLessThanOrEqual(three.sp.z);
+  });
   it('a body that is the only run in every row is unchanged, byte for byte (single-run rows)', () => {
     const m = ellipsoidMasks(0.3, 0.5, 0.25, 60);
     const v = views(m.front, m.side, m.top);

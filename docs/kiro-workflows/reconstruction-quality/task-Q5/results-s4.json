@@ -1,7 +1,7 @@
 {
  "spec": "reconstruction-quality",
  "task": "Q5",
- "when": "2026-12-01T16:00:32.569Z",
+ "when": "2026-12-01T16:11:14.579Z",
  "resolutions": [
   64,
   96,
@@ -526,7 +526,7 @@
    },
    "axisAlignedShareDiagnostic": 0.065629,
    "cost": {
-    "wallMs": 1202.0157,
+    "wallMs": 526.2313,
     "appTypedArrayBytes": 6460673,
     "typedArrayBytesWithScoringOccupancy": 6722817,
     "triangles": 85212,
@@ -713,7 +713,7 @@
    },
    "axisAlignedShareDiagnostic": 0.054846,
    "cost": {
-    "wallMs": 1235.2067,
+    "wallMs": 548.8861,
     "appTypedArrayBytes": 6396737,
     "typedArrayBytesWithScoringOccupancy": 6658881,
     "triangles": 81660,
@@ -895,7 +895,7 @@
    },
    "axisAlignedShareDiagnostic": 0.076527,
    "cost": {
-    "wallMs": 1595.9857,
+    "wallMs": 654.2816,
     "appTypedArrayBytes": 19533225,
     "typedArrayBytesWithScoringOccupancy": 20417961,
     "triangles": 191456,
@@ -1077,7 +1077,7 @@
    },
    "axisAlignedShareDiagnostic": 0.064894,
    "cost": {
-    "wallMs": 937.6754,
+    "wallMs": 575.7007,
     "appTypedArrayBytes": 19403553,
     "typedArrayBytesWithScoringOccupancy": 20288289,
     "triangles": 184252,
@@ -1264,7 +1264,7 @@
    },
    "axisAlignedShareDiagnostic": 0.091118,
    "cost": {
-    "wallMs": 835.6518,
+    "wallMs": 838.6119,
     "appTypedArrayBytes": 43642609,
     "typedArrayBytesWithScoringOccupancy": 45739761,
     "triangles": 341172,
@@ -1451,7 +1451,7 @@
    },
    "axisAlignedShareDiagnostic": 0.074821,
    "cost": {
-    "wallMs": 839.7967,
+    "wallMs": 849.504,
     "appTypedArrayBytes": 43399321,
     "typedArrayBytesWithScoringOccupancy": 45496473,
     "triangles": 327656,
@@ -1598,7 +1598,7 @@
    },
    "axisAlignedShareDiagnostic": 0.035894,
    "cost": {
-    "wallMs": 470.248,
+    "wallMs": 453.6445,
     "appTypedArrayBytes": 5966609,
     "typedArrayBytesWithScoringOccupancy": 6228753,
     "triangles": 57764,
@@ -1745,7 +1745,7 @@
    },
    "axisAlignedShareDiagnostic": 0.035894,
    "cost": {
-    "wallMs": 472.5638,
+    "wallMs": 447.854,
     "appTypedArrayBytes": 5966609,
     "typedArrayBytesWithScoringOccupancy": 6228753,
     "triangles": 57764,
@@ -1887,7 +1887,7 @@
    },
    "axisAlignedShareDiagnostic": 0.039869,
    "cost": {
-    "wallMs": 567.5127,
+    "wallMs": 545.6778,
     "appTypedArrayBytes": 18440193,
     "typedArrayBytesWithScoringOccupancy": 19324929,
     "triangles": 130732,
@@ -2029,7 +2029,7 @@
    },
    "axisAlignedShareDiagnostic": 0.03988,
    "cost": {
-    "wallMs": 601.0857,
+    "wallMs": 545.4245,
     "appTypedArrayBytes": 18439761,
     "typedArrayBytesWithScoringOccupancy": 19324497,
     "triangles": 130708,
@@ -2176,7 +2176,7 @@
    },
    "axisAlignedShareDiagnostic": 0.048223,
    "cost": {
-    "wallMs": 764.7021,
+    "wallMs": 760.3223,
     "appTypedArrayBytes": 41681257,
     "typedArrayBytesWithScoringOccupancy": 43778409,
     "triangles": 232208,
@@ -2323,7 +2323,7 @@
    },
    "axisAlignedShareDiagnostic": 0.048243,
    "cost": {
-    "wallMs": 760.1946,
+    "wallMs": 758.1247,
     "appTypedArrayBytes": 41679961,
     "typedArrayBytesWithScoringOccupancy": 43777113,
     "triangles": 232136,
@@ -2470,7 +2470,7 @@
    },
    "axisAlignedShareDiagnostic": 0.187979,
    "cost": {
-    "wallMs": 498.4864,
+    "wallMs": 502.9134,
     "appTypedArrayBytes": 6286937,
     "typedArrayBytesWithScoringOccupancy": 6549081,
     "triangles": 75560,
@@ -2617,7 +2617,7 @@
    },
    "axisAlignedShareDiagnostic": 0.187979,
    "cost": {
-    "wallMs": 504.4015,
+    "wallMs": 508.2075,
     "appTypedArrayBytes": 6286937,
     "typedArrayBytesWithScoringOccupancy": 6549081,
     "triangles": 75560,
@@ -2759,7 +2759,7 @@
    },
    "axisAlignedShareDiagnostic": 0.227981,
    "cost": {
-    "wallMs": 1303.5711,
+    "wallMs": 570.3543,
     "appTypedArrayBytes": 19151913,
     "typedArrayBytesWithScoringOccupancy": 20036649,
     "triangles": 170272,
@@ -2901,7 +2901,7 @@
    },
    "axisAlignedShareDiagnostic": 0.227981,
    "cost": {
-    "wallMs": 1383.3973,
+    "wallMs": 601.2909,
     "appTypedArrayBytes": 19151913,
     "typedArrayBytesWithScoringOccupancy": 20036649,
     "triangles": 170272,
@@ -3048,7 +3048,7 @@
    },
    "axisAlignedShareDiagnostic": 0.255635,
    "cost": {
-    "wallMs": 2458.9104,
+    "wallMs": 876.7696,
     "appTypedArrayBytes": 42956233,
     "typedArrayBytesWithScoringOccupancy": 45053385,
     "triangles": 303040,
@@ -3195,7 +3195,7 @@
    },
    "axisAlignedShareDiagnostic": 0.255635,
    "cost": {
-    "wallMs": 2409.2076,
+    "wallMs": 896.3919,
     "appTypedArrayBytes": 42956233,
     "typedArrayBytesWithScoringOccupancy": 45053385,
     "triangles": 303040,
@@ -3342,7 +3342,7 @@
    },
    "axisAlignedShareDiagnostic": 0.291275,
    "cost": {
-    "wallMs": 1285.3494,
+    "wallMs": 453.4166,
     "appTypedArrayBytes": 6342641,
     "typedArrayBytesWithScoringOccupancy": 6604785,
     "triangles": 78656,
@@ -3489,7 +3489,7 @@
    },
    "axisAlignedShareDiagnostic": 0.284798,
    "cost": {
-    "wallMs": 868.7397,
+    "wallMs": 473.2945,
     "appTypedArrayBytes": 6341057,
     "typedArrayBytesWithScoringOccupancy": 6603201,
     "triangles": 78568,
@@ -3631,7 +3631,7 @@
    },
    "axisAlignedShareDiagnostic": 0.30134,
    "cost": {
-    "wallMs": 558.9578,
+    "wallMs": 541.0207,
     "appTypedArrayBytes": 19280193,
     "typedArrayBytesWithScoringOccupancy": 20164929,
     "triangles": 177400,
@@ -3773,7 +3773,7 @@
    },
    "axisAlignedShareDiagnostic": 0.293851,
    "cost": {
-    "wallMs": 984.2126,
+    "wallMs": 548.9585,
     "appTypedArrayBytes": 19270113,
     "typedArrayBytesWithScoringOccupancy": 20154849,
     "triangles": 176840,
@@ -3920,7 +3920,7 @@
    },
    "axisAlignedShareDiagnostic": 0.320104,
    "cost": {
-    "wallMs": 1835.7539,
+    "wallMs": 737.4417,
     "appTypedArrayBytes": 43150033,
     "typedArrayBytesWithScoringOccupancy": 45247185,
     "triangles": 313808,
@@ -4067,7 +4067,7 @@
    },
    "axisAlignedShareDiagnostic": 0.312717,
    "cost": {
-    "wallMs": 1947.6644,
+    "wallMs": 764.4672,
     "appTypedArrayBytes": 43136641,
     "typedArrayBytesWithScoringOccupancy": 45233793,
     "triangles": 313064,

@@ -35,7 +35,7 @@ export { ASSUMED_ROUND_LABEL };
 export interface RoundFieldOptions extends HullOptions {
   /**
    * Artist assumption, off by default: in a height row where the front view has two or more separated runs, cap the
-   * depth of each separated run at its own width. The main body run (the widest run of the row) keeps its depth (R5.2).
+   * depth of each separated run at its own width. The main body run (every run at least MAIN_BODY_FRACTION of the widest run of the row) keeps its depth (R5.2).
    */
   readonly localDepth?: boolean;
   /** Surface extractor. Default 'nets' (surface nets); 'mc' is marching cubes. */
@@ -71,6 +71,8 @@ export interface RoundSurfaceResult extends RoundFieldResult {
 export const COMBINED_SMOOTHING: FieldSmoothing = { kind: 'physical', radius: 0.016 };
 /** Default resolution of the rounded path; lower resolutions are valid, faster previews. */
 export const ROUNDED_DEFAULT_RESOLUTION = 128;
+/** A run of a split row is main body, and not capped, when it is at least this fraction of the widest run in the row. */
+export const MAIN_BODY_FRACTION = 0.8;
 export const LOCAL_DEPTH_NOTE =
   'Local depth (assumption): where parts such as arms or legs are separated from the body in the front view, their depth is limited to their width. ' +
   'The main body keeps the depth the side view gives it. The drawings do not show this; turn it off for the strict rounded shape.';
@@ -119,8 +121,8 @@ interface Axis {
 /**
  * For each voxel position (pixel-edge coordinate), the run that strictly contains it. When `cap` is given and the row
  * has two or more runs, `cap[n]` is the half width of the run if it is separated (not the widest run of the row), else
- * Infinity; with one run it is Infinity everywhere. Runs as wide as the widest within 1e-9 all count as main body, so
- * equal parts (a pair of legs) are treated alike.
+ * Infinity; with one run it is Infinity everywhere. A run counts as main body when it is at least MAIN_BODY_FRACTION
+ * of the widest run, so a near-equal pair of parts (two legs of 100 and 101 px) is treated alike.
  */
 function assign(positions: Float64Array, runs: readonly RunExtent[], unit: number, out: Axis, cap?: Float64Array): void {
   let widest = 0;
@@ -134,7 +136,7 @@ function assign(positions: Float64Array, runs: readonly RunExtent[], unit: numbe
       if (u > r.start && u < r.end) {
         out.offset[n] = (u - (r.start + r.end) / 2) * unit;
         out.half[n] = ((r.end - r.start) / 2) * unit;
-        if (cap && runs.length > 1 && r.end - r.start < widest * (1 - 1e-9)) cap[n] = out.half[n]!;
+        if (cap && runs.length > 1 && r.end - r.start < widest * MAIN_BODY_FRACTION) cap[n] = out.half[n]!;
         break;
       }
     }
