@@ -17,7 +17,9 @@ export interface BuildInput {
 }
 /** 'blocks' voxel faces, 'smooth' distance surface, 'rounded-field' the assumed rounded field surface. */
 export type BuildPath = 'blocks' | 'smooth' | 'rounded-field';
-export interface BuildOutput { mesh: Mesh; size: Size; views: readonly ViewName[]; warnings: readonly string[]; count: number; path: BuildPath; notes: readonly string[] }
+export interface BuildOutput { mesh: Mesh; size: Size; views: readonly ViewName[]; warnings: readonly string[]; count: number; path: BuildPath; notes: readonly string[];
+  /** What actually ran, for the result label. shape and smoothing apply to blocks, localDepth to rounded-field. */
+  shape?: 'strict' | 'rounded'; smoothing?: number; localDepth?: boolean }
 export function build(input: BuildInput): BuildOutput {
   if (![8,64,96,128].includes(input.resolution)) throw new Error('Unsupported resolution.');
   if (![0,3,8].includes(input.smoothing)) throw new Error('Unsupported smoothing level.');
@@ -26,7 +28,7 @@ export function build(input: BuildInput): BuildOutput {
   const options = { dims, frames: input.frames, depth: input.depth };
   if (input.surface === 'smooth' && input.rounded) {
     const r = reconstructRound(views, { ...options, extractor: 'mc', smoothing: COMBINED_SMOOTHING, localDepth: !!input.localDepth });
-    return { mesh: r.mesh, size: r.size, views: r.viewsUsed, warnings: r.warnings, count: r.count, path: 'rounded-field', notes: r.notes };
+    return { mesh: r.mesh, size: r.size, views: r.viewsUsed, warnings: r.warnings, count: r.count, path: 'rounded-field', notes: r.notes, localDepth: !!input.localDepth };
   }
   if (input.surface === 'smooth') {
     const smooth = reconstructSmooth(views, options);
@@ -34,7 +36,7 @@ export function build(input: BuildInput): BuildOutput {
   }
   const hull = input.rounded ? reconstructSection(views, { ...options, exponent: 2 }) : reconstructHull(views, options);
   const raw = buildMesh(hull.occupancy, dims, hull.size);
-  return { mesh: input.smoothing ? smoothMesh(raw, input.smoothing, hull.size, input.resolution) : raw, size: hull.size, views: hull.viewsUsed, warnings: hull.warnings, count: hull.count, path: 'blocks', notes: [] };
+  return { mesh: input.smoothing ? smoothMesh(raw, input.smoothing, hull.size, input.resolution) : raw, size: hull.size, views: hull.viewsUsed, warnings: hull.warnings, count: hull.count, path: 'blocks', notes: [], shape: input.rounded ? 'rounded' : 'strict', smoothing: input.smoothing };
 }
 
 const INVALID_REQUEST = 'The build request was not valid.';

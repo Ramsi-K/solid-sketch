@@ -38,7 +38,7 @@ test('smooth distance surface builds, is labelled, and switches off smoothing', 
   await expect(page.getByLabel('Smoothing', { exact: true })).toBeDisabled();
   await build(page).click();
   await expect(ready(page)).toBeVisible();
-  await expect(page.getByText('Surface: Smooth (distance)')).toBeVisible();
+  await expect(page.getByTestId('result-label')).toHaveText('Smooth (distance)');
   await expect(page.getByRole('button', { name: 'Download OBJ' })).toBeEnabled();
 });
 
@@ -508,7 +508,7 @@ for (const example of ['torso', 'head', 'bottle']) {
     await expect(depth).toHaveText(/Local depth: off/);
     await build(page).click();
     await expect(ready(page)).toBeVisible();
-    await expect(page.getByText('Surface: Rounded field (assumption)')).toBeVisible();
+    await expect(page.getByTestId('result-label')).toHaveText('Rounded field (assumption)');
     await expect(page.getByText(/Assumed round section/)).toBeVisible();
     await expect(page.getByText(/Local depth \(assumption\)/)).toHaveCount(0);
     const shown = await shownSize(page);
@@ -543,7 +543,7 @@ test('rounded field path (Q6): the drawn front, side and top set builds with Fil
   await page.getByLabel('Resolution', { exact: true }).selectOption('96');
   await build(page).click();
   await expect(ready(page)).toBeVisible();
-  await expect(page.getByText('Surface: Rounded field (assumption)')).toBeVisible();
+  await expect(page.getByTestId('result-label')).toHaveText('Rounded field (assumption)');
   await page.getByLabel('Reconstructed model').scrollIntoViewIfNeeded();
   await page.screenshot({ path: 'docs/kiro-workflows/reconstruction-quality/task-Q6/drawn-set-rounded-field.png' });
   const shown = await shownSize(page);

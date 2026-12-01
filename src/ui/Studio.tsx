@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshView';
 import { EXAMPLES, loadExample, type ExampleId } from './examples';
 import { AxisLegend, CameraButtons, ShadeButtons, Switch } from './viewControls';
+import { resultLabel, resultViews } from './resultLabel';
 import { createImportQueue } from './state/importQueue';
 import { changeUpscale } from './state/upscale';
 import { decodeImage, defaultSettings, extractMask, sourcePoint, workingPixels, type Pixels, type MaskSettings } from '../input/image';
@@ -363,7 +364,8 @@ export function Studio() {
     </section>
     <h2>3. Inspect and finish in Blender</h2>
     {result?<><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/><AxisLegend/>
-      <p>Surface: {result.output.path==='rounded-field'?'Rounded field (assumption)':result.output.path==='smooth'?'Smooth (distance)':'Blocks (voxel faces)'}</p>
+      <p data-testid="result-label">{resultLabel(result.output)}</p>
+      <p data-testid="result-views">{resultViews(result.output)}</p>
       {result.output.path==='rounded-field'&&result.output.notes.map(t=><p key={t} className="note">{t}</p>)}
       <p>Occupied voxels: {result.output.count.toLocaleString()}</p>
       <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · {(()=>{const b=meshExtents(result.output.mesh)??result.output.size;return <>Width {b.W.toFixed(3)}, height {b.H.toFixed(3)}, depth {b.D.toFixed(3)}</>;})()}</p>
