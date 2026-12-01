@@ -1,4 +1,4 @@
-# Requirements: Reconstruction quality (Spec 6, draft for Ramsi's approval)
+# Requirements: Reconstruction quality (Spec 6; Stage 1 approved by Ramsi 2026-12-01, Stage 2 not yet approved)
 
 ## Introduction
 
@@ -54,14 +54,14 @@ Files copied into `docs/kiro-workflows/reconstruction-quality/offline-experiment
 ### Reference geometry (inspected)
 
 - `blender-<name>-truth.json` holds, on a 256 × 256 raster of columns (x and height), the exact inside intervals along depth from ray casts. It is exact along depth and sampled at 256 across x and height. It is not an analytic shape. At resolution 128 it gives about two samples per voxel across x and height; it cannot score features smaller than one raster column.
-- `docs/fixtures/blender-<name>-model.obj` holds the Blender models the fixtures were made from. Whether each is one closed outer surface (or overlapping closed parts) is not yet checked. The generator is `tools/blender/make-shape-fixtures.py`.
+- `docs/fixtures/blender-<name>-model.obj` holds the Blender models the fixtures were made from. Whether each is closed, and whether its parts overlap, is not yet checked. Some shapes legitimately have holes (mug handle, chair) or separate parts. The generator is `tools/blender/make-shape-fixtures.py`.
 
 ## Glossary
 
 - **Field:** a signed scalar value on the sample grid, negative inside, zero on the surface, in model units.
 - **Candidate:** one complete path from validated views to a mesh, run on identical inputs.
 - **Baseline:** an existing app path, unchanged.
-- **Reference surface:** the outer surface of the Blender model, from `docs/fixtures/blender-<name>-model.obj`, regenerated in Blender as one closed outer surface if task Q1 finds overlapping parts.
+- **Reference surface:** the boundary of the union of the Blender model's parts, from `docs/fixtures/blender-<name>-model.obj`. It keeps every hole and every legitimately separate part of the original.
 - **Surface error:** for points sampled uniformly by area on the candidate mesh, the distance to the nearest reference surface point and the angle between the candidate normal and the reference normal there. Reported as area-weighted mean and 95th percentile, both directions (candidate to reference, reference to candidate).
 - **Boundary displacement:** for one view, the distance between the outline of the mesh's orthographic projection (rasterised at the mask's pixel size) and the outline of the input mask, in model units and in voxels of that resolution. Reported as 95th percentile and maximum.
 - **Axis-aligned share (diagnostic only):** the share of mesh area whose normal is within 5° of a coordinate axis. Legitimate flat faces raise it and bevelled steps lower it, so it never decides a candidate.
@@ -88,7 +88,11 @@ _Property-test idea:_ the existing pinned fixture hashes and the Spec 1 property
 ### R3. Comparable evaluation harness
 
 1. THE SYSTEM SHALL provide one in-repo experiment harness under `tools/` that runs every candidate on identical inputs and writes one results file per run under `docs/kiro-workflows/reconstruction-quality/`. Stage 1 runs resolutions 64 and 128. Resolution 96 is added only in the final measurement (R7.4).
-2. **Reference.** Before any candidate is scored, the harness SHALL check each `docs/fixtures/blender-<name>-model.obj` for one closed outer surface. WHERE a model has overlapping or open parts, it SHALL be regenerated in Blender (development aid) as one closed outer surface and saved beside the original, with the Blender steps recorded. Occupancy scores use the existing 256-column truth intervals, and the results SHALL state that they cannot resolve features smaller than one raster column. Surface scores use the reference surface.
+2. **Reference.** Before any candidate is scored, the harness SHALL check each `docs/fixtures/blender-<name>-model.obj` for closedness and overlapping parts.
+   - WHERE parts overlap, the reference surface SHALL be the boundary of their exact union (for example a Blender boolean union, development aid), saved beside the original with the Blender steps recorded. It SHALL keep the original's holes and separate parts. It SHALL NOT be merged into one component, filled, or remeshed in a way that changes the geometry.
+   - THE prepared reference SHALL be checked against the 256-column truth intervals (they come from the same models), and the agreement SHALL be reported.
+   - Preparation is bounded: IF it turns into a substantial modeling or tooling job (for example a boolean that fails or changes the shape), THEN the task SHALL stop and report the specific blocker to Ramsi before expanding.
+     Occupancy scores use the existing 256-column truth intervals, and the results SHALL state that they cannot resolve features smaller than one raster column. Surface scores use the reference surface.
 3. FOR each candidate, shape and resolution, THE harness SHALL report:
    - **volume** against the truth intervals: IoU, excess volume %, missing volume %;
    - **surface error** against the reference surface (glossary): distance and normal angle, mean and 95th percentile, both directions;
@@ -98,10 +102,10 @@ _Property-test idea:_ the existing pinned fixture hashes and the Spec 1 property
    - **mesh validity:** finite coordinates, valid indices, consistent winding, closedness, degenerate (zero-area) triangles;
    - **axis-aligned share** (diagnostic only);
    - **cost:** wall time, peak typed-array bytes, triangle count.
-4. THE harness SHALL produce same-camera renders of every candidate with fixed flat lighting, the same framing per shape and the candidate name in the image, plus a render of the reference surface. The renders come from the in-repo code, not the offline scripts.
+4. THE harness SHALL produce same-camera renders of every candidate with a fixed camera, fixed framing per shape and fixed lighting, the candidate name in the image, plus a render of the reference surface. Decision (Ramsi): renders come from a dev-only browser page (Three.js) captured with Playwright, not shipped in the app build. Blender is used only for reference preparation where needed and for export verification.
 5. THE results SHALL separate organic shapes (torso, head, bottle, mug) from mechanical shapes (crate, chair), and SHALL say when a gain appears on one fixture only. A gain on the fixtures is evidence for these shapes, not proof that a method generalises; the real-drawing step (R7.3) is the check on that.
 
-_Property-test ideas:_ over generated grids and meshes: IoU of a grid with itself is 1; excess and missing are 0 for identical grids and swap when the inputs swap; the surface error of a mesh against itself is 0 in both directions; translating a mesh by d gives a distance error of d within the sampling tolerance; a single cube has genus 0 and one component, a generated torus genus 1; flipping all triangles is reported as a winding failure; boundary displacement of a mask against itself is 0, and against the same mask shifted by k pixels is k pixels.
+_Property-test ideas:_ over generated grids and meshes: IoU of a grid with itself is 1; excess and missing are 0 for identical grids and swap when the inputs swap; the surface error of a mesh against itself is 0 in both directions; for two concentric finely tessellated spheres of radii r and r + d, the distance error is d in both directions within the tessellation tolerance and the normal angle is near 0; a single cube has genus 0 and one component, a generated torus genus 1, two separate cubes two components; flipping all triangles is reported as a winding failure; boundary displacement of a mask against itself is 0, and between rasterised concentric discs of radii R and R + k pixels it is k within one pixel (95th percentile and maximum).
 
 ### R4. Surface quality candidates
 
@@ -113,7 +117,7 @@ _Property-test ideas:_ over generated grids and meshes: IoU of a grid with itsel
 2. **Smoothing scale.** THE experiment SHALL compare two ways to set the field smoothing radius:
    - **physical:** a fixed radius in model units (as the offline experiment, radius 0.008, 0.016, 0.024 at height 1), converted per axis with `sigma_axis = radius / spacing_axis`, so it covers the same physical width on anisotropic grids and at every resolution;
    - **voxel-relative:** a fixed number of voxels per axis (0.5, 1, 1.5).
-   The results SHALL show both at 64 and 128, and state which one keeps the same look across resolutions. Physical is the default unless the results show otherwise.
+     The results SHALL show both at 64 and 128, and state which one keeps the same look across resolutions. Physical is the default unless the results show otherwise.
 3. THE existing Smooth (distance) path is a baseline for terraces only, not a rounded candidate.
 
 _Property-test ideas:_ field smoothing of a constant field returns the constant; smoothing with radius 0 leaves the inside set unchanged; on an anisotropic grid, the physical setting gives per-axis sigmas proportional to 1 / spacing; every mesh extracted from a generated field is closed, finite and consistently wound. For S3: when the input silhouettes are rendered from an axis-aligned ellipsoid, each horizontal slice of that ellipsoid is an ellipse whose half-axes equal the front and side half-widths at that height, which is exactly the exponent-2 assumption; S3 SHALL then agree with the ellipsoid within half a voxel. This tests the implementation on an input that satisfies the assumption. It says nothing about inputs that do not (three silhouettes do not determine a shape in general).
@@ -133,15 +137,15 @@ _Property-test ideas:_ for rows with a single front run the output equals the ro
 
 ### R7. Acceptance and stop/go
 
-1. **Early stop/go (checkpoint Q),** after S2 and S3 run at 64 and 128 (and S1 only if built). No single number decides. A candidate goes forward only if all of these hold:
+1. **Early stop/go (checkpoint Q),** after S2 and S3 run at 64 and 128 (and S1 only if built). No single number decides. The improvement gates apply to the intended organic path (Rounded shapes on) on the organic shapes (torso, head, bottle, mug). A candidate goes forward only if all of these hold:
    - **validity:** every mesh is finite, closed, consistently wound, with valid indices and no degenerate triangles;
    - **outline:** boundary displacement 95th percentile at most 0.008 model units (half a voxel at 64, one voxel at 128) in every view, with the maximum reported. The tolerance value is an open point for Ramsi at the checkpoint;
-   - **topology and thin parts:** the same component count and genus as S0, and chair-leg and arm widths not below S0 by more than one voxel;
-   - **volume:** missing volume not more than 1 point above S0 on any shape;
+   - **topology and thin parts:** the same component count and genus as S0, and torso arm widths not below S0 by more than one voxel;
+   - **volume:** missing volume not more than 1 point above S0 on any organic shape;
    - **surface:** lower normal-angle surface error (95th percentile, candidate to reference) than S0 on at least three of the four organic shapes;
-   - **mechanical:** with Rounded shapes off, the crate and chair results are unchanged from Blocks;
    - **visual:** Ramsi judges the renders better than S0.
-   A smoother picture, a higher IoU or a lower axis-aligned share alone is not enough. Ramsi decides go, change or stop.
+     **Mechanical shapes** (crate, chair) are checked on the strict path they use: with Rounded shapes off, their Blocks occupancy and mesh hashes SHALL be unchanged. Rounded results on mechanical shapes are reported as diagnostics only and SHALL NOT reject an organic candidate.
+     A smoother picture, a higher IoU or a lower axis-aligned share alone is not enough. Ramsi decides go, change or stop.
 2. **Real drawings.** Before final acceptance, the chosen pipeline runs on Ramsi's drawings (`scratch/topfrontsideviewexampels/` and at least one organic drawing set she supplies), with renders and every metric that needs no reference (validity, outline, topology, cost).
 3. **Final visual acceptance.** Ramsi accepts or rejects from the renders and from her own drawings in the app.
 4. **Cost.** The final measurement runs at 64, 96 and 128. At 128 the chosen pipeline SHALL stay within the existing voxel and triangle caps and the 512 MiB peak budget, and its runtime SHALL be recorded. Any full-size array it adds is listed in the task's memory note.

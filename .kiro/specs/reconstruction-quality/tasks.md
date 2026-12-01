@@ -1,4 +1,4 @@
-# Tasks: Reconstruction quality (Spec 6, draft for Ramsi's approval)
+# Tasks: Reconstruction quality (Spec 6; Stage 1 approved by Ramsi 2026-12-01, Stage 2 not yet approved)
 
 Each task is one implement step plus one separate review. Records go in `docs/kiro-workflows/reconstruction-quality/task-<id>/`. No app code changes before checkpoint Q. Experiment code lives in `tools/quality/`; pure helpers it needs go in new files in `src/reconstruction/`, not wired into the app. Validate each task with its own affected tests, `npm run typecheck` and `npm run check:deps`.
 
@@ -9,13 +9,13 @@ The submission is due 2026-12-04 14:00 PST, and Spec 3 and Spec 5 remain. If che
 ## Stage 1 (up to checkpoint Q), resolutions 64 and 128
 
 - [ ] Q1. Reference check and metrics (pure)
-  - Check each `docs/fixtures/blender-<name>-model.obj` for one closed outer surface. Where it is not, regenerate it in Blender as one closed outer surface (development aid), save it beside the original and record the steps (R3.2).
+  - Check each `docs/fixtures/blender-<name>-model.obj` for closedness and overlapping parts. Where parts overlap, build the boundary of their exact union in Blender (development aid), keeping holes and separate parts, no remesh; save beside the original, record the steps, and report agreement with the truth intervals (R3.2). If this becomes a substantial modeling or tooling job, stop and report the specific blocker.
   - `tools/quality/metrics.ts`: volume scores from the truth intervals, surface error against the reference surface, boundary displacement and projected area change per view, components, genus, thin-part widths, validity checks, axis-aligned share (diagnostic), cost (R3.3).
   - `tools/quality/run.test.ts` with its own Vitest config: runs S0, strict Blocks and Smooth (distance) on the six shapes at 64 and 128; writes `results-baselines.json`.
   - Tests: the R3 property ideas.
   - _Requirements: R1, R2, R3_
 - [ ] Q2. Same-camera renders
-  - Deterministic renders with a fixed camera per shape and flat lighting, the candidate name in the image, the reference surface beside them, one contact sheet per shape (R3.4). The method (a dev-only Three.js page captured with Playwright, or a Blender script) is decided by Ramsi before the task starts. Development aid only, nothing shipped.
+  - A dev-only Three.js page captured with Playwright (decision, Ramsi): fixed camera and framing per shape, fixed lighting, the candidate name in the image, the reference surface beside them, one contact sheet per shape (R3.4). The page is not part of the shipped app build.
   - _Requirements: R3.4_
 - [ ] Q3. Smoothed field with the existing extractor: S2 (pure)
   - `src/reconstruction/field.ts` (new, not wired): exact 3D signed distance of an occupancy grid (the same distance method `distance.ts` uses in 2D), separable Gaussian smoothing with per-axis sigma, physical and voxel-relative settings (R4.2).
