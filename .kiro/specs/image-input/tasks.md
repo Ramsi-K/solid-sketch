@@ -185,8 +185,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npx vitest run src/alignment src/ui`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
   - Records: `docs/kiro-workflows/image-input/task-19/`.
   - _Requirements: R10, R11, R12_
-- [ ] 20. Fix: confusing top-aspect warning
-  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. The warning repeats its percentage and "The top view is stretched to fit."
+- [x] 20. Fix: confusing top-aspect warning
+  - **Status 2026-12-01:** Done in `1ce5a82`. Regression tests: `CompatPanel top-aspect warning (task 20)` in `src/ui/CompatPanel.test.tsx` (3 tests: percentage and stretch sentence once; typed Depth replaces the warning with the note; property test); all 3 failed before the fix (4 other tests passed). Ran: `npx vitest run src/alignment src/ui src/reconstruction/sizing.test.ts` all passed; `npm run typecheck` clean. Not run: `npm run build`, `npm run check:deps`, a browser check. Review APPROVED, no findings (`docs/kiro-workflows/image-input/task-20/review.md`); the reviewer did not re-run the suites. Reported by Ramsi from manual testing. The warning repeated its percentage and "The top view is stretched to fit."
   - Reproduce first. Fix: state the warning once, without the repeated percentage. **Decision (Ramsi):** when the user has typed a Depth, replace the warning with the short note "Top view stretched to match your depth."
   - Regression test that fails without the fix: the warning text contains the percentage once and the stretch sentence once; with a typed Depth the note replaces the warning. Property idea: for any aspect mismatch, the percentage appears at most once in the message, and a typed Depth never shows the warning.
   - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
