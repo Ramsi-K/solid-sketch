@@ -7,7 +7,8 @@
  */
 import { reconstructHull } from '../../src/reconstruction/hull';
 import { reconstructSection } from '../../src/reconstruction/section';
-import { reconstructSmooth } from '../../src/reconstruction/distance';
+import { extractSurfaceNets, reconstructSmooth } from '../../src/reconstruction/distance';
+import { smoothedField, type FieldSmoothing } from '../../src/reconstruction/field';
 import { buildMesh, type Mesh } from '../../src/reconstruction/mesh';
 import { smoothMesh } from '../../src/reconstruction/smooth';
 import { validateViews, type ValidatedViews } from '../../src/reconstruction/views';
@@ -60,4 +61,33 @@ export function runCandidate(name: CandidateName, views: ValidatedViews, resolut
   const wallMs = performance.now() - t0;
   const bytes = hull.occupancy.byteLength + raw.positions.byteLength + raw.indices.byteLength + (name === 's0' ? mesh.positions.byteLength + smoothingBytes(raw) : 0);
   return { name, mesh, size: hull.size, occupancy: hull.occupancy, wallMs, typedArrayBytes: bytes };
+}
+
+/**
+ * S2 (spec 6, Q3): Rounded shapes on (exponent 2), rounded occupancy to a signed distance field, Gaussian field
+ * smoothing, then the existing surface nets from distance.ts. Occupancy is where the smoothed field is negative.
+ * Typed-array accounting adds the padded field, the 1 byte inside flags and the squared-distance working array
+ * of signedDistance3D (both released before extraction), and the surface nets cell index.
+ */
+export interface S2Result extends Omit<CandidateResult, 'name'> {
+  readonly name: 's2';
+  readonly smoothing: FieldSmoothing;
+  readonly sigmas: { readonly x: number; readonly y: number; readonly z: number };
+}
+export function runS2(views: ValidatedViews, resolution: number, smoothing: FieldSmoothing): S2Result {
+  const dims: Dims = { nx: resolution, ny: resolution, nz: resolution };
+  const t0 = performance.now();
+  const hull = reconstructSection(views, { dims, exponent: 2 });
+  const { field, sigmas } = smoothedField(hull.occupancy, dims, hull.size, smoothing);
+  const mesh = extractSurfaceNets(field, dims, hull.size);
+  const wallMs = performance.now() - t0;
+  const sx = resolution + 2;
+  const occupancy = new Uint8Array(resolution ** 3);
+  for (let j = 0; j < resolution; j++) for (let k = 0; k < resolution; k++) for (let i = 0; i < resolution; i++) {
+    occupancy[(j * resolution + k) * resolution + i] = field[((k + 1) * sx + (j + 1)) * sx + (i + 1)]! < 0 ? 1 : 0;
+  }
+  const padded = sx ** 3;
+  const bytes = hull.occupancy.byteLength + field.byteLength + 4 * padded /* toOutside, transient */ + padded /* inside flags, transient */
+    + 4 * (resolution + 1) ** 3 /* cell index */ + mesh.positions.byteLength + mesh.indices.byteLength + occupancy.byteLength;
+  return { name: 's2', mesh, size: hull.size, occupancy, wallMs, typedArrayBytes: bytes, smoothing, sigmas };
 }

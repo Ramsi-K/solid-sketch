@@ -22,6 +22,7 @@
     "experiment:shapes": "vitest run --config tools/vitest.experiment.config.ts tools/blender-shapes-experiment.test.ts",
     "quality:test": "vitest run --config tools/quality/vitest.config.ts tools/quality/metrics.test.ts tools/quality/reference.test.ts",
     "quality:baselines": "vitest run --config tools/quality/vitest.config.ts tools/quality/run.test.ts",
+    "quality:s2": "vitest run --config tools/quality/vitest.config.ts tools/quality/s2.test.ts",
     "e2e": "npm run build && playwright test",
     "quality:render-data": "vitest run --config tools/quality/vitest.config.ts tools/quality/exportRenderData.test.ts",
     "quality:sheets": "node tools/quality/render/capture.mjs"
