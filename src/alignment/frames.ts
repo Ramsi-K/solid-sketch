@@ -69,6 +69,16 @@ export function resizeFrame(
   return clampFrame({ x: left, y: top, w: right - left, h: bottom - top }, image);
 }
 /**
+ * Type a width or height into the numeric frame fields. With lockAspect the other size follows so the
+ * ratio is kept (rounded, at least 1 pixel); without it only the typed field changes. x and y are kept.
+ */
+export function setFrameSize(frame: Frame, key: 'w' | 'h', value: number, lockAspect: boolean): Frame {
+  if (!lockAspect) return { ...frame, [key]: value };
+  return key === 'w'
+    ? { ...frame, w: value, h: Math.max(1, Math.round((value * frame.h) / frame.w)) }
+    : { ...frame, h: value, w: Math.max(1, Math.round((value * frame.w) / frame.h)) };
+}
+/**
  * Set the side frame's y and h so the side silhouette's top and bottom rows sit at the same
  * fractions of the side frame as the front silhouette's do of the front frame (R9.6).
  * x and w are kept. A mask with no inside pixel, or a front silhouette that spans no height

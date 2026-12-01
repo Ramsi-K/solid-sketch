@@ -9,7 +9,7 @@ import { SMALL_DRAWING_PX } from '../input/limits';
 import { buildMask, maskStats } from '../input/pipeline';
 import { tightFrame, type Mask } from '../reconstruction/mask';
 import type { Frame, ViewName } from '../reconstruction/convention';
-import { clampFrame, croppedShare, matchHeight, moveFrame, resizeFrame, type Handle } from '../alignment/frames';
+import { clampFrame, croppedShare, matchHeight, moveFrame, resizeFrame, setFrameSize, type Handle } from '../alignment/frames';
 import { mirrorFrameForTurns } from '../alignment/mirror';
 import { gridLines, pairedFraction, type Dimension } from '../alignment/grid';
 import { linkedDimensions } from '../alignment/dimensions';
@@ -328,7 +328,7 @@ export function Studio() {
           {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
         </div>}
         {(()=>{const share=croppedShare(slots[n]!.mask,slots[n]!.frame);return share>=1?<p className="warn" role="status">Frame contains nothing: this view adds no volume and the build will be empty.</p>:share>0?<p className="warn" role="status">Part of the silhouette is outside the frame ({Math.round(share*100)}%).</p>:null;})()}
-        <fieldset><legend>Alignment frame (pixels)</legend><div className="frame-fields">{(['x','y','w','h'] as const).map(key=><label key={key}>{({x:'Left',y:'Top',w:'Width',h:'Height'})[key]}<input aria-label={LABELS[n]+' frame '+key} type="number" min={key==='w'||key==='h'?1:-8192} max="8192" value={slots[n]!.frame[key]} onChange={e=>{const value=Number(e.target.value);if(Number.isInteger(value)&&Math.abs(value)<=8192&&(!(key==='w'||key==='h')||value>=1))frame(n,{[key]:value});}}/></label>)}</div>
+        <fieldset><legend>Alignment frame (pixels)</legend><div className="frame-fields">{(['x','y','w','h'] as const).map(key=><label key={key}>{({x:'Left',y:'Top',w:'Width',h:'Height'})[key]}<input aria-label={LABELS[n]+' frame '+key} type="number" min={key==='w'||key==='h'?1:-8192} max="8192" value={slots[n]!.frame[key]} onChange={e=>{const value=Number(e.target.value);if(Number.isInteger(value)&&Math.abs(value)<=8192&&(!(key==='w'||key==='h')||value>=1))frame(n,key==='w'||key==='h'?setFrameSize(slots[n]!.frame,key,value,!!lockAspect[n]):{[key]:value});}}/></label>)}</div>
         <label><input type="checkbox" title="Lock aspect: keep the frame's shape when you resize it." checked={!!lockAspect[n]} onChange={e=>setLockAspect(p=>({...p,[n]:e.target.checked}))}/> Lock aspect ratio</label>
         {n==='side'&&<button className="btn" title="Match height: set the side frame so the drawing's top and bottom sit where the front's do." disabled={!slots.front} onClick={()=>frame('side',matchHeight(slots.front!.mask,slots.front!.frame,slots.side!.mask,slots.side!.frame))}>Match height to front</button>}
         <button className="btn" onClick={()=>{try{frame(n,tightFrame(slots[n]!.mask));}catch{setMessage('Cannot fit an empty mask.');}}}>Fit silhouette</button>

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fc from 'fast-check';
 import { assertFrame, type Frame } from '../reconstruction/convention';
 import type { Mask } from '../reconstruction/mask';
-import { clampFrame, croppedShare, moveFrame, resizeFrame, type Handle } from './frames';
+import { clampFrame, croppedShare, moveFrame, resizeFrame, setFrameSize, type Handle } from './frames';
 const maskArb = fc.tuple(fc.integer({ min: 1, max: 20 }), fc.integer({ min: 1, max: 20 })).chain(([width, height]) =>
   fc.uint8Array({ minLength: width * height, maxLength: width * height, min: 0, max: 1 }).map((data): Mask => ({ width, height, data })));
 const frameArb = fc.record({ x: fc.integer({ min: -200, max: 200 }), y: fc.integer({ min: -200, max: 200 }),
@@ -71,5 +71,28 @@ describe('frames', () => {
       expect(share).toBeCloseTo(total ? (total - inside) / total : 1, 12);
       expect(share === 1).toBe(inside === 0);
     }));
+  });
+});
+
+describe('setFrameSize (numeric width and height fields)', () => {
+  const f: Frame = { x: 10, y: 20, w: 200, h: 300 };
+  it('lock on: typing width sets height, typing height sets width', () => {
+    expect(setFrameSize(f, 'w', 100, true)).toEqual({ x: 10, y: 20, w: 100, h: 150 });
+    expect(setFrameSize(f, 'h', 90, true)).toEqual({ x: 10, y: 20, w: 60, h: 90 });
+  });
+  it('lock off: only the typed field changes', () => {
+    expect(setFrameSize(f, 'w', 100, false)).toEqual({ x: 10, y: 20, w: 100, h: 300 });
+    expect(setFrameSize(f, 'h', 90, false)).toEqual({ x: 10, y: 20, w: 200, h: 90 });
+  });
+  it('property: lock keeps the ratio within one pixel; unlocked changes only the typed field', () => {
+    fc.assert(fc.property(fc.integer({ min: 1, max: 500 }), fc.integer({ min: 1, max: 500 }), fc.integer({ min: 1, max: 500 }),
+      fc.constantFrom<'w' | 'h'>('w', 'h'), (w, h, value, key) => {
+        const base: Frame = { x: 0, y: 0, w, h };
+        const locked = setFrameSize(base, key, value, true);
+        if (key === 'w') { expect(locked.w).toBe(value); expect(Math.abs(locked.h - (value * h) / w)).toBeLessThanOrEqual(1); }
+        else { expect(locked.h).toBe(value); expect(Math.abs(locked.w - (value * w) / h)).toBeLessThanOrEqual(1); }
+        expect(locked.h).toBeGreaterThanOrEqual(1); expect(locked.w).toBeGreaterThanOrEqual(1);
+        expect(setFrameSize(base, key, value, false)).toEqual({ ...base, [key]: value });
+      }));
   });
 });
