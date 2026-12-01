@@ -1,50 +1,55 @@
 # Tasks: Reconstruction quality (Spec 6, draft for Ramsi's approval)
 
-Each task is one implement step plus one separate review. Records go in `docs/kiro-workflows/reconstruction-quality/task-<id>/`. No app code changes before checkpoint Q. Experiment code lives in `tools/quality/` and pure helpers it needs in `src/reconstruction/` (new files only, not wired into the app). Validate each task with its own affected tests, `npm run typecheck` and `npm run check:deps`.
+Each task is one implement step plus one separate review. Records go in `docs/kiro-workflows/reconstruction-quality/task-<id>/`. No app code changes before checkpoint Q. Experiment code lives in `tools/quality/`; pure helpers it needs go in new files in `src/reconstruction/`, not wired into the app. Validate each task with its own affected tests, `npm run typecheck` and `npm run check:deps`.
 
 ## Schedule
 
-The submission is due 2026-12-04 14:00 PST, and Spec 3 and Spec 5 remain. Checkpoint Q comes after task Q4. If checkpoint Q is not reached within about one day of starting, the run stops and Ramsi decides what to drop.
+The submission is due 2026-12-04 14:00 PST, and Spec 3 and Spec 5 remain. If checkpoint Q is not reached within about one day of starting, the run stops and Ramsi decides what to drop.
 
-## Experiment tasks (stage 1, up to checkpoint Q)
+## Stage 1 (up to checkpoint Q), resolutions 64 and 128
 
-- [ ] Q1. Harness and metrics (pure)
-  - `tools/quality/metrics.ts`: IoU, excess, missing, silhouette preservation per view, components, genus, validity checks, terrace score, thin-feature probe (R3.2). Reference sampled from the analytic truth at twice the candidate resolution (R3.4).
-  - `tools/quality/run.test.ts` (own Vitest config, like `experiment:shapes`): runs baselines S0, strict Blocks and Smooth (distance) on the six Blender shapes at 64, 96, 128; writes `results-baselines.json`; records time and peak array bytes.
+- [ ] Q1. Reference check and metrics (pure)
+  - Check each `docs/fixtures/blender-<name>-model.obj` for one closed outer surface. Where it is not, regenerate it in Blender as one closed outer surface (development aid), save it beside the original and record the steps (R3.2).
+  - `tools/quality/metrics.ts`: volume scores from the truth intervals, surface error against the reference surface, boundary displacement and projected area change per view, components, genus, thin-part widths, validity checks, axis-aligned share (diagnostic), cost (R3.3).
+  - `tools/quality/run.test.ts` with its own Vitest config: runs S0, strict Blocks and Smooth (distance) on the six shapes at 64 and 128; writes `results-baselines.json`.
   - Tests: the R3 property ideas.
   - _Requirements: R1, R2, R3_
 - [ ] Q2. Same-camera renders
-  - Deterministic renders from the in-repo meshes with fixed camera per shape and flat lighting, candidate name in the image, one contact sheet per shape (R3.3). Method chosen in this task (a dev-only Three.js page captured with Playwright, or a Blender script through the Blender MCP); development aid only, nothing shipped.
-  - Output: `renders/baselines-<shape>-<res>.png`.
-  - _Requirements: R3.3_
-- [ ] Q3. Field candidates S1 and S2 (pure)
-  - `src/reconstruction/field.ts` (new, not wired): signed distance of an occupancy grid (3D exact distance, same method as `distance.ts` uses in 2D), separable Gaussian smoothing with radius in voxels. Marching cubes in TypeScript (`src/reconstruction/marchingCubes.ts`); surface nets reused from `distance.ts`.
-  - Harness runs S1 and S2 at radius 0.5, 1 and 1.5 voxels.
-  - Tests: R4 property ideas for the field and both extractors.
-  - _Requirements: R4.1 (S1, S2), R4.2, R4.3_
-- [ ] Q4. Continuous rounded field S3 (pure)
-  - `src/reconstruction/roundField.ts` (new, not wired): superellipse field with sub-pixel extents from the per-view 2D distances, intersected with the strict hull field, then the better extractor from Q3.
-  - Harness runs S3 with and without light field smoothing; renders S1 to S3 beside the baselines.
-  - Tests: R4 property ideas for S3.
+  - Deterministic renders with a fixed camera per shape and flat lighting, the candidate name in the image, the reference surface beside them, one contact sheet per shape (R3.4). The method (a dev-only Three.js page captured with Playwright, or a Blender script) is decided by Ramsi before the task starts. Development aid only, nothing shipped.
+  - _Requirements: R3.4_
+- [ ] Q3. Smoothed field with the existing extractor: S2 (pure)
+  - `src/reconstruction/field.ts` (new, not wired): exact 3D signed distance of an occupancy grid (the same distance method `distance.ts` uses in 2D), separable Gaussian smoothing with per-axis sigma, physical and voxel-relative settings (R4.2).
+  - S2 = this field + the existing surface nets from `distance.ts`. Harness runs both smoothing settings at 64 and 128.
+  - Tests: the R4 property ideas for the field and the extractor.
+  - Ends with a written S2 result: pass, or the specific failure that marching cubes could fix.
+  - _Requirements: R4.1 (S2), R4.2_
+- [ ] Q3b. Marching cubes: S1 (pure), ONLY IF Q3 records an S2 failure that marching cubes could fix
+  - `src/reconstruction/marchingCubes.ts` (new, not wired), case table in TypeScript, no dependency. Same field as S2.
+  - _Requirements: R4.1 (S1)_
+- [ ] Q4. Continuous rounded field: S3 (pure)
+  - `src/reconstruction/roundField.ts` (new, not wired): the superellipse test as a continuous value with sub-pixel run extents from the per-view 2D distances, intersected with the strict hull field, extracted with the extractor chosen in Q3 or Q3b. Runs with and without light field smoothing.
+  - Renders of S2, S3 (and S1 if built) beside the baselines and the reference.
+  - Tests: the R4 property ideas for S3, including the axis-aligned ellipsoid case.
   - _Requirements: R4.1 (S3)_
-- [ ] **Checkpoint Q (stop/go).** Show Ramsi the results tables and renders at 64 and 128. Apply R7.1. She decides: which surface candidate goes on, whether local depth is tested, and the control changes in the app. Record in the DevLog.
+- [ ] **Checkpoint Q (stop/go).** Show Ramsi the results tables and renders at 64 and 128. Apply R7.1. She decides: which candidate goes on, the outline tolerance, whether local depth is tested, and the control changes in the app. Record in the DevLog.
 
 ## Stage 2 (only after go)
 
-- [ ] Q5. Local depth experiment (R5), on the chosen candidate, all six shapes; report per shape.
-- [ ] Q6. Real-drawing evaluation (R7.3) on Ramsi's drawings; decide on input processing (R6.1).
+- [ ] Q5. Local depth experiment (R5), on the chosen candidate, all six shapes, reported per shape.
+- [ ] Q6. Real-drawing evaluation (R7.2) on Ramsi's drawings; decide on input processing (R6.1).
 - [ ] Q7. Wire the chosen pipeline into the worker and the Surface control (R8); e2e run; existing hashes unchanged.
-- [ ] Q8. Final measurement at 64, 96, 128 (R7.4), full suite, final review, DevLog.
-- [ ] **Final acceptance.** Ramsi accepts from renders and her own drawings in the app.
+- [ ] Q8. Final measurement at 64, 96 and 128 (R7.4), full suite, final review, DevLog.
+- [ ] **Final acceptance (R7.3).** Ramsi accepts from the renders and her own drawings in the app.
 
 ## Estimate
 
-These are estimates from past runs (about 25 credits for a small pure task with one review; larger tasks and fix rounds cost more). They are not a cap.
+Estimates from past runs (about 25 credits for a small pure task with one review; larger tasks and fix rounds cost more). They are not a cap.
 
-| Part | Tasks | Estimate |
-|---|---|---|
-| Stage 1 (Q1 to Q4) | 4 | 120 to 250 credits |
-| Stage 2 (Q5 to Q8) | 4 | 120 to 250 credits |
-| Total | 8 | 240 to 500 credits |
+| Part                            | Tasks  | Estimate           |
+| ------------------------------- | ------ | ------------------ |
+| Stage 1 (Q1 to Q4, without Q3b) | 4      | 130 to 270 credits |
+| Q3b, only if needed             | 1      | 40 to 80 credits   |
+| Stage 2 (Q5 to Q8)              | 4      | 120 to 250 credits |
+| Total                           | 8 or 9 | 250 to 600 credits |
 
-Wall time: stage 1 about half a day to a day of workflow time; stage 2 about the same.
+Q1 is the largest task (reference check, possibly Blender work, and the surface metrics). Wall time: stage 1 about half a day to a day of workflow time; stage 2 about the same.

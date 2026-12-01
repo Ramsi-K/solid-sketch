@@ -7,6 +7,7 @@ The base mesh is not yet a useful modeling start. On the built-in torso with Rou
 This spec finds, by bounded experiment, a classical geometry and image-processing pipeline that gives a cleaner continuous surface and a more useful shape, then builds it in small reviewed tasks. It runs before the rest of Spec 3. It reuses the conventions in `.kiro/steering/reconstruction.md`, the limits in `src/reconstruction/limits.ts`, and the Blender fixtures and ground truth from Spec 1 (`src/reconstruction/fixtures-data/blender-*.json`, `blender-*-truth.json`).
 
 Two research questions are kept separate:
+
 - **Surface quality:** remove voxel terraces and faceting.
 - **Shape quality:** reduce excess depth (slab arms, flat sides) and unnatural transitions without destroying important features.
 
@@ -27,20 +28,20 @@ Files copied into `docs/kiro-workflows/reconstruction-quality/offline-experiment
 - **Local depth rule** (`export-inputs.mjs`): in rows where the front view has more than one separate run, cap the side half-depth `b` at the run's half-width `a` (scaled to physical units), so a separate arm gets a round section. Other rows are unchanged. An earlier version applied the cap everywhere and damaged the head; that earlier result is reported by Ramsi, not in these files.
 - **Results (selected rows):**
 
-| Shape | Method | IoU | Extra % | Missing % | Max projection change % | Components |
-|---|---|---|---|---|---|---|
-| torso | hull | 0.856 | 16.82 | 0.04 | 0.00 | 1 |
-| torso | rounded | 0.938 | 5.69 | 0.89 | 0.00 | 1 |
-| torso | local depth | 0.949 | 3.39 | 1.91 | 0.00 | 1 |
-| torso | local depth + field 0.016 | 0.945 | 2.75 | 2.95 | 0.95 | 1 |
-| head | rounded | 0.958 | 3.67 | 0.71 | 0.08 | 1 |
-| head | local depth | 0.958 | 3.67 | 0.71 | 0.08 | 1 |
-| head | rounded + field 0.016 | 0.961 | 3.32 | 0.75 | 0.57 | 1 |
-| crate | hull | 1.000 | 0 | 0 | 0 | 1 |
-| crate | rounded | 0.788 | 0 | 21.19 | 21.19 | 1 |
-| chair | hull | 1.000 | 0 | 0 | 0 | 1 |
-| chair | rounded | 0.807 | 0 | 19.28 | 14.99 | 5 |
-| chair | rounded + field 0.016 | 0.650 | 0.09 | 34.98 | 23.26 | 5 |
+| Shape | Method                    | IoU   | Extra % | Missing % | Max projection change % | Components |
+| ----- | ------------------------- | ----- | ------- | --------- | ----------------------- | ---------- |
+| torso | hull                      | 0.856 | 16.82   | 0.04      | 0.00                    | 1          |
+| torso | rounded                   | 0.938 | 5.69    | 0.89      | 0.00                    | 1          |
+| torso | local depth               | 0.949 | 3.39    | 1.91      | 0.00                    | 1          |
+| torso | local depth + field 0.016 | 0.945 | 2.75    | 2.95      | 0.95                    | 1          |
+| head  | rounded                   | 0.958 | 3.67    | 0.71      | 0.08                    | 1          |
+| head  | local depth               | 0.958 | 3.67    | 0.71      | 0.08                    | 1          |
+| head  | rounded + field 0.016     | 0.961 | 3.32    | 0.75      | 0.57                    | 1          |
+| crate | hull                      | 1.000 | 0       | 0         | 0                       | 1          |
+| crate | rounded                   | 0.788 | 0       | 21.19     | 21.19                   | 1          |
+| chair | hull                      | 1.000 | 0       | 0         | 0                       | 1          |
+| chair | rounded                   | 0.807 | 0       | 19.28     | 14.99                   | 5          |
+| chair | rounded + field 0.016     | 0.650 | 0.09    | 34.98     | 23.26                   | 5          |
 
 - **What it shows:**
   - Field smoothing changes the volume scores very little. It is a surface-quality change.
@@ -48,14 +49,22 @@ Files copied into `docs/kiro-workflows/reconstruction-quality/offline-experiment
   - Local depth turns the torso's slab arms round (extra 5.69% to 3.39%, missing 0.89% to 1.91%) and leaves the head unchanged. That is one organic fixture with separated arms. It is not evidence that the rule generalises.
   - Rounding removes a fifth of the crate and chair and splits the chair into 5 pieces. Field smoothing on the chair makes it worse (missing 35%).
   - Two meshes were checked (torso and head, local depth + field 0.016): closed (every edge shared by exactly two triangles), no zero-area triangles, finite coordinates.
-- **What it does not show:** resolutions 96 and 128, runtime or memory in the browser, real drawings, a terrace measure, or whether the gain comes from the field or from marching cubes. The smoothing radius is in absolute units, so at 128 the same radius covers 2 voxels. The reference render ("sampled at 64") is itself blocky, because the truth was voxelised before extraction.
+- **What it does not show:** resolutions 96 and 128, runtime or memory in the browser, real drawings, a surface measure against the reference, or whether the gain comes from the field or from marching cubes. The smoothing radius is in physical model units, per axis (`sigma = radius / spacing`), so it covers the same physical width on anisotropic grids and at every resolution: about 1 voxel at 64, 2 voxels at 128 for radius 0.016. The reference render ("sampled at 64") is itself blocky, because the truth was voxelised at 64 before extraction.
+
+### Reference geometry (inspected)
+
+- `blender-<name>-truth.json` holds, on a 256 × 256 raster of columns (x and height), the exact inside intervals along depth from ray casts. It is exact along depth and sampled at 256 across x and height. It is not an analytic shape. At resolution 128 it gives about two samples per voxel across x and height; it cannot score features smaller than one raster column.
+- `docs/fixtures/blender-<name>-model.obj` holds the Blender models the fixtures were made from. Whether each is one closed outer surface (or overlapping closed parts) is not yet checked. The generator is `tools/blender/make-shape-fixtures.py`.
 
 ## Glossary
 
 - **Field:** a signed scalar value on the sample grid, negative inside, zero on the surface, in model units.
 - **Candidate:** one complete path from validated views to a mesh, run on identical inputs.
 - **Baseline:** an existing app path, unchanged.
-- **Terrace score:** the share of mesh surface area whose normal is within 5° of a coordinate axis, minus the same share for the reference mesh. Voxel steps raise it. Its exact definition is fixed in task Q1 before any candidate is scored.
+- **Reference surface:** the outer surface of the Blender model, from `docs/fixtures/blender-<name>-model.obj`, regenerated in Blender as one closed outer surface if task Q1 finds overlapping parts.
+- **Surface error:** for points sampled uniformly by area on the candidate mesh, the distance to the nearest reference surface point and the angle between the candidate normal and the reference normal there. Reported as area-weighted mean and 95th percentile, both directions (candidate to reference, reference to candidate).
+- **Boundary displacement:** for one view, the distance between the outline of the mesh's orthographic projection (rasterised at the mask's pixel size) and the outline of the input mask, in model units and in voxels of that resolution. Reported as 95th percentile and maximum.
+- **Axis-aligned share (diagnostic only):** the share of mesh area whose normal is within 5° of a coordinate axis. Legitimate flat faces raise it and bevelled steps lower it, so it never decides a candidate.
 
 ## Requirements
 
@@ -78,56 +87,68 @@ _Property-test idea:_ the existing pinned fixture hashes and the Spec 1 property
 
 ### R3. Comparable evaluation harness
 
-1. THE SYSTEM SHALL provide one in-repo experiment harness under `tools/` that runs every candidate on identical inputs at resolutions 64, 96 and 128 and writes one results file per run under `docs/kiro-workflows/reconstruction-quality/`.
-2. FOR each candidate, shape and resolution, THE harness SHALL report:
-   - against the reference: IoU, excess volume %, missing volume %;
-   - silhouette preservation: the largest change between each input view's mask and the mesh's projection along that view, in %;
-   - thin features and topology: connected components, holes (genus from the Euler characteristic of a closed mesh), and the result of a thin-feature probe on the chair legs and the torso arms (minimum cross-section width at fixed sample heights);
-   - mesh validity: finite coordinates, valid indices, consistent winding, closedness, degenerate (zero-area) triangles;
-   - surface quality: the terrace score;
-   - cost: wall time and peak typed-array bytes, triangle count.
-3. THE harness SHALL produce same-camera renders of every candidate with fixed flat lighting, the same framing per shape and the candidate name in the image. The renders come from the in-repo code (not the offline scripts).
-4. THE harness SHALL score the reference by extracting a surface from the analytic truth at a finer sampling than the candidate, so the reference itself is not terraced.
-5. THE results SHALL separate organic shapes (torso, head, bottle, mug) from mechanical shapes (crate, chair), and SHALL state per shape whether a gain is seen on one fixture only.
+1. THE SYSTEM SHALL provide one in-repo experiment harness under `tools/` that runs every candidate on identical inputs and writes one results file per run under `docs/kiro-workflows/reconstruction-quality/`. Stage 1 runs resolutions 64 and 128. Resolution 96 is added only in the final measurement (R7.4).
+2. **Reference.** Before any candidate is scored, the harness SHALL check each `docs/fixtures/blender-<name>-model.obj` for one closed outer surface. WHERE a model has overlapping or open parts, it SHALL be regenerated in Blender (development aid) as one closed outer surface and saved beside the original, with the Blender steps recorded. Occupancy scores use the existing 256-column truth intervals, and the results SHALL state that they cannot resolve features smaller than one raster column. Surface scores use the reference surface.
+3. FOR each candidate, shape and resolution, THE harness SHALL report:
+   - **volume** against the truth intervals: IoU, excess volume %, missing volume %;
+   - **surface error** against the reference surface (glossary): distance and normal angle, mean and 95th percentile, both directions;
+   - **boundary displacement** per view (glossary): 95th percentile and maximum, in model units and voxels;
+   - **projected area change** per view, in % of the mask area (diagnostic);
+   - **thin features and topology:** connected components, genus from the Euler characteristic of the closed mesh, and the minimum cross-section width of the chair legs and the torso arms at fixed sample heights;
+   - **mesh validity:** finite coordinates, valid indices, consistent winding, closedness, degenerate (zero-area) triangles;
+   - **axis-aligned share** (diagnostic only);
+   - **cost:** wall time, peak typed-array bytes, triangle count.
+4. THE harness SHALL produce same-camera renders of every candidate with fixed flat lighting, the same framing per shape and the candidate name in the image, plus a render of the reference surface. The renders come from the in-repo code, not the offline scripts.
+5. THE results SHALL separate organic shapes (torso, head, bottle, mug) from mechanical shapes (crate, chair), and SHALL say when a gain appears on one fixture only. A gain on the fixtures is evidence for these shapes, not proof that a method generalises; the real-drawing step (R7.3) is the check on that.
 
-_Property-test ideas:_ the metric functions over generated meshes and grids: IoU of a grid with itself is 1; excess and missing are 0 for identical grids and swap when inputs swap; a single voxel cube has genus 0 and one component; a torus mesh has genus 1; the terrace score of an axis-aligned box is the maximum and of a finely sampled sphere is near 0; flipping all triangles is reported as a winding failure.
+_Property-test ideas:_ over generated grids and meshes: IoU of a grid with itself is 1; excess and missing are 0 for identical grids and swap when the inputs swap; the surface error of a mesh against itself is 0 in both directions; translating a mesh by d gives a distance error of d within the sampling tolerance; a single cube has genus 0 and one component, a generated torus genus 1; flipping all triangles is reported as a winding failure; boundary displacement of a mask against itself is 0, and against the same mask shifted by k pixels is k pixels.
 
 ### R4. Surface quality candidates
 
-1. THE experiment SHALL compare, on the same rounded volume:
+1. THE experiment SHALL compare, on the same rounded volume (Rounded shapes on, exponent 2):
    - **S0** the existing Rounded shapes + Smoothing Medium (baseline);
-   - **S1** rounded occupancy → signed distance field → Gaussian field smoothing → marching cubes (reproduces the offline experiment in TypeScript);
-   - **S2** the same smoothed field → the existing surface nets extractor from `distance.ts` (separates the field effect from the extractor effect);
-   - **S3** one additional method: a **continuous rounded field**. The superellipse value is evaluated as a continuous field with sub-pixel extents taken from the per-view 2D signed distances (as `distance.ts` already computes), instead of voxelising first and rebuilding a distance afterwards. Justification: the terraces come from whole-voxel extents in `section.ts`; smoothing a binary field hides them only by blurring, which costs thin features (chair: missing 19% to 35% at radius 0.016). S3 removes the cause instead.
-2. THE field smoothing radius SHALL be given in voxels (not model units), so a setting means the same at 64, 96 and 128.
-3. Smoothing SHALL NOT move the surface across a view's silhouette by more than a stated tolerance (R3.2 silhouette preservation, target at most 1 voxel).
-4. THE existing Smooth (distance) path is a baseline for terraces only; it is not a rounded candidate.
+   - **S2** rounded occupancy → signed distance field → Gaussian field smoothing → the existing surface nets extractor from `distance.ts`. This is the cheap reuse path and runs first;
+   - **S1** the same smoothed field → marching cubes, built ONLY IF S2 fails a stated check that marching cubes could fix (holes, non-manifold output, or visibly worse renders than the offline marching cubes renders on the same field). The task that builds S1 SHALL record which S2 result justified it;
+   - **S3** a **continuous rounded field**: the superellipse test is evaluated as a continuous value, with sub-pixel run extents taken from the per-view 2D signed distances (which `distance.ts` already computes), instead of whole-voxel run extents. Motivation: the whole-voxel extents in `section.ts` make the radius change in one-voxel jumps from row to row. Continuous extents may reduce this quantisation. Whether they reduce the visible ridges, and by how much, is what the experiment measures; it is not assumed.
+2. **Smoothing scale.** THE experiment SHALL compare two ways to set the field smoothing radius:
+   - **physical:** a fixed radius in model units (as the offline experiment, radius 0.008, 0.016, 0.024 at height 1), converted per axis with `sigma_axis = radius / spacing_axis`, so it covers the same physical width on anisotropic grids and at every resolution;
+   - **voxel-relative:** a fixed number of voxels per axis (0.5, 1, 1.5).
+   The results SHALL show both at 64 and 128, and state which one keeps the same look across resolutions. Physical is the default unless the results show otherwise.
+3. THE existing Smooth (distance) path is a baseline for terraces only, not a rounded candidate.
 
-_Property-test ideas:_ for generated ellipsoid silhouettes, S3's field is negative exactly where the analytic ellipsoid is inside, within half a voxel; the field smoothing of a constant field is the same constant; the field of a box with smoothing radius 0 has the same inside set as the strict hull; every extracted mesh from a generated field is closed, finite and consistently wound.
+_Property-test ideas:_ field smoothing of a constant field returns the constant; smoothing with radius 0 leaves the inside set unchanged; on an anisotropic grid, the physical setting gives per-axis sigmas proportional to 1 / spacing; every mesh extracted from a generated field is closed, finite and consistently wound. For S3: when the input silhouettes are rendered from an axis-aligned ellipsoid, each horizontal slice of that ellipsoid is an ellipse whose half-axes equal the front and side half-widths at that height, which is exactly the exponent-2 assumption; S3 SHALL then agree with the ellipsoid within half a voxel. This tests the implementation on an input that satisfies the assumption. It says nothing about inputs that do not (three silhouettes do not determine a shape in general).
 
 ### R5. Shape quality: local depth (separate experiment)
 
-1. THE experiment SHALL test the local depth rule as a separate option, layered on the best surface candidate, never merged into it.
+1. THE experiment SHALL test the local depth rule as a separate option, layered on the chosen surface candidate, never merged into it.
 2. THE rule SHALL apply only to height rows where the front view has two or more separated runs, and SHALL cap the depth of a separated run at its width.
-3. THE results SHALL report it on every shape, and SHALL NOT describe it as generally valid unless it improves or keeps every shape's missing volume and silhouette preservation. If adopted, it is an artist assumption with its own label.
+3. THE results SHALL report it on every shape. It SHALL NOT be described as generally valid. If adopted, it is an artist assumption with its own label.
 
-_Property-test ideas:_ for rows with a single front run the output equals the rounded output byte for byte; the rule never adds a voxel (subset of rounded); a generated figure with two separated cylinders gets round cylinders.
+_Property-test ideas:_ for rows with a single front run the output equals the rounded output byte for byte; the rule never adds a voxel (subset of rounded); a generated figure with two separated vertical cylinders beside a wider body gets cylinders whose depth equals their width.
 
-### R6. Input processing
+### R6. Input processing and secondary methods
 
 1. Contour smoothing or sub-pixel edge processing on the masks SHALL be tested only if the real-drawing evaluation (R7.3) shows defects that the built-in silhouettes do not show. The built-in silhouettes are clean, so input noise does not explain their defects.
 2. Triangle reduction, remeshing and adaptive grids are out of scope unless a measured result (triangle count, runtime or Blender cleanup) shows they are needed. If so, they become a new open question for Ramsi.
 
 ### R7. Acceptance and stop/go
 
-1. **Early stop/go (checkpoint Q).** After the harness and the S1 to S3 runs at 64, the results and renders go to Ramsi. Each candidate is kept only if it lowers the terrace score on the organic shapes, keeps silhouette preservation within 1 voxel, keeps the crate and chair unchanged when Rounded shapes is off, and passes every validity check. A smoother picture or a higher IoU alone is not enough. Ramsi decides go, change or stop.
-2. **Visual acceptance.** Ramsi accepts or rejects from the same-camera renders, on organic and mechanical shapes, at 64 and 128.
-3. **Real drawings.** Before final acceptance, the chosen pipeline runs on Ramsi's drawings (`scratch/topfrontsideviewexampels/` and at least one organic drawing she supplies), with renders and the same metrics except reference scores.
-4. **Cost.** At resolution 128 the chosen pipeline SHALL stay within the existing voxel and triangle caps and the 512 MiB peak budget, and its runtime SHALL be recorded. No new duplicate full-size arrays beyond those listed in the task's memory note.
+1. **Early stop/go (checkpoint Q),** after S2 and S3 run at 64 and 128 (and S1 only if built). No single number decides. A candidate goes forward only if all of these hold:
+   - **validity:** every mesh is finite, closed, consistently wound, with valid indices and no degenerate triangles;
+   - **outline:** boundary displacement 95th percentile at most 0.008 model units (half a voxel at 64, one voxel at 128) in every view, with the maximum reported. The tolerance value is an open point for Ramsi at the checkpoint;
+   - **topology and thin parts:** the same component count and genus as S0, and chair-leg and arm widths not below S0 by more than one voxel;
+   - **volume:** missing volume not more than 1 point above S0 on any shape;
+   - **surface:** lower normal-angle surface error (95th percentile, candidate to reference) than S0 on at least three of the four organic shapes;
+   - **mechanical:** with Rounded shapes off, the crate and chair results are unchanged from Blocks;
+   - **visual:** Ramsi judges the renders better than S0.
+   A smoother picture, a higher IoU or a lower axis-aligned share alone is not enough. Ramsi decides go, change or stop.
+2. **Real drawings.** Before final acceptance, the chosen pipeline runs on Ramsi's drawings (`scratch/topfrontsideviewexampels/` and at least one organic drawing set she supplies), with renders and every metric that needs no reference (validity, outline, topology, cost).
+3. **Final visual acceptance.** Ramsi accepts or rejects from the renders and from her own drawings in the app.
+4. **Cost.** The final measurement runs at 64, 96 and 128. At 128 the chosen pipeline SHALL stay within the existing voxel and triangle caps and the 512 MiB peak budget, and its runtime SHALL be recorded. Any full-size array it adds is listed in the task's memory note.
 
 ### R8. Adoption into the app (after go)
 
-1. THE chosen pipeline SHALL run in the existing worker, behind the existing Surface and Rounded shapes controls (exact control changes are a decision at checkpoint Q), and SHALL export through the existing OBJ writer.
+1. THE chosen pipeline SHALL run in the existing worker, behind the existing Surface and Rounded shapes controls (exact control changes are decided at checkpoint Q), and SHALL export through the existing OBJ writer.
 2. THE page SHALL label the result with the path used and its assumptions.
 3. Pure geometry stays in `src/reconstruction/` with no React, DOM, worker or Three.js imports.
 
@@ -135,9 +156,10 @@ _Property-test ideas:_ the worker result for the chosen pipeline equals a direct
 
 ## Assumptions and tradeoffs (stated, to be confirmed)
 
-- Rounding stays an artist choice. For boxy objects the strict hull is already exact (crate, chair IoU 1.0), so the quality work targets the rounded path, and Blocks stays the right choice for mechanical shapes.
-- Field smoothing trades thin features for smoothness. The radius in voxels is the lever; the chair is the test that shows the cost.
-- Marching cubes needs a case table written in TypeScript (no dependency). The marching tetrahedra code in `tools/spike/` is closed by construction and may stand in if marching cubes ambiguities cause holes. If S2 (surface nets) matches S1, the existing extractor is used and no new extractor is built.
+- Rounding stays an artist choice. For boxy objects the strict hull is already exact (crate and chair IoU 1.0 in the offline experiment), so the quality work targets the rounded path, and Blocks stays the right choice for mechanical shapes.
+- Field smoothing trades thin features for smoothness. The chair and the torso arms are the tests that show the cost.
+- The existing surface nets extractor is reused first. Marching cubes (a TypeScript case table, no dependency) is built only on a recorded S2 failure. The marching tetrahedra code in `tools/spike/` is closed by construction and is a fallback if marching cubes ambiguities cause holes.
+- The fixture scores describe six Blender shapes. They do not establish that a method works on drawings in general.
 
 ## Out of scope
 
