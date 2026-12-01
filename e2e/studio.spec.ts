@@ -393,7 +393,7 @@ test('JPEGs in every slot build a mesh; upload, build and download send nothing'
   await expect(page.getByText(/triangles/)).toBeVisible();
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download OBJ' }).click();
-  expect((await download).suggestedFilename()).toMatch(/\.obj$/);
+  expect((await download).suggestedFilename()).toMatch(/^solid-sketch-[a-z0-9-]+-\d+\.obj$/);
   // Only same-origin GETs for the app's own files (the worker script) and local blob URLs; no request carries a body.
   const sent = after.filter((r) => r.method !== 'GET' || r.body !== null || !(r.url.startsWith(baseURL!) || r.url.startsWith('blob:')));
   expect(sent).toEqual([]);
@@ -425,7 +425,7 @@ test('keyboard only: frame fields, Build and Download', async ({ page }) => {
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download OBJ' }).focus();
   await page.keyboard.press('Enter');
-  expect((await download).suggestedFilename()).toMatch(/\.obj$/);
+  expect((await download).suggestedFilename()).toMatch(/^solid-sketch-[a-z0-9-]+-\d+\.obj$/);
 });
 test('an all-white image in Front keeps the editor visible and shows the empty silhouette message', async ({ page }) => {
   const errors: string[] = [];

@@ -1,3 +1,4 @@
+import {exportName} from './exportName';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshView';
 import { EXAMPLES, loadExample, type ExampleId } from './examples';
@@ -153,7 +154,8 @@ export function Studio() {
   const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
   const worker=useRef<Worker|null>(null);
   const [busy,setBusy]=useState(false), [message,setMessage]=useState('Load an example or add your drawings.');
-  const [result,setResult]=useState<{output:BuildOutput;revision:number;description:string}|null>(null);
+  const [result,setResult]=useState<{output:BuildOutput;revision:number;description:string;source:string|null;resolution:number}|null>(null);
+  const [exporting,setExporting]=useState(false), sourceId=useRef<string|null>(null);
   const [mode,setMode]=useState<ShadeMode>('solid');
   const [camera,setCamera]=useState<CameraRequest>({preset:'reset',nonce:0});
   const roundedField=surface==='smooth'&&rounded, fieldResolution=(current:number)=>current===8?8:ROUNDED_DEFAULT_RESOLUTION;
@@ -172,12 +174,12 @@ export function Studio() {
       if(ticket!==tickets.current.example)return;
       const next:Partial<Record<ViewName,Slot>>={};
       for(const n of NAMES)next[n]={name:id+' '+n,mask:masks[n],frame:tightFrame(masks[n])};
-      setSlots(next);setResolution(id==='cube'||id==='steps'?8:roundedField?ROUNDED_DEFAULT_RESOLUTION:64);setMessage('Example ready. Build model to preview.');
+      sourceId.current=id;setSlots(next);setResolution(id==='cube'||id==='steps'?8:roundedField?ROUNDED_DEFAULT_RESOLUTION:64);setMessage('Example ready. Build model to preview.');
     }catch(e){if(ticket===tickets.current.example)setMessage(e instanceof Error?e.message:'Could not load example.');}
     finally{if(ticket===tickets.current.example)setExampleBusy(false);}
   }
   function upload(n:ViewName,file:File,note?:string) {
-    tickets.current.example++;setExampleBusy(false);
+    tickets.current.example++;setExampleBusy(false);sourceId.current=null;
     const ticket=++tickets.current[n], same=()=>ticket===tickets.current[n];invalidate();setResolution(roundedField?ROUNDED_DEFAULT_RESOLUTION:64);
     setPending(p=>({...p,[n]:'waiting'}));setErrors(p=>({...p,[n]:undefined}));setNotes(p=>({...p,[n]:note}));
     queue.current.enqueue(n,file,{
@@ -272,6 +274,7 @@ export function Studio() {
     setBusy(true);setMessage('Starting build…');
     const input:BuildInput={masks:{},frames:{},resolution,twoView,rounded,smoothing,surface,localDepth:roundedField&&localDepth,...(depth!==''?{depth:Number(depth)}:{})};
     for(const n of required){input.masks[n]=slots[n]!.mask;input.frames[n]=slots[n]!.frame;}
+    const source=sourceId.current, builtResolution=resolution;
     const description=(roundedField?'assumed rounded field surface (marching cubes, smoothing radius 0.016, local depth '+(localDepth?'on':'off')+')':surface==='smooth'?'smooth distance surface (approximation)':(rounded?'assumed round section':'strict hull')+', smoothing '+smoothing+' passes')+', '+required.join(' + ');
     let w:Worker;
     try{w=new Worker(new URL('../workers/reconstruct.worker.ts',import.meta.url),{type:'module'});}
@@ -283,14 +286,18 @@ export function Studio() {
       if(worker.current!==w||version!==rev.current)return;
       if(event.data.error){fail(event.data.error);return;}
       if(event.data.stage)setMessage(event.data.stage);
-      if(event.data.output){setResult({output:event.data.output,revision:version,description});setCamera(c=>({preset:'reset',nonce:c.nonce+1}));fail(event.data.output.count?'Model ready. Inspect it and export.':'The silhouettes have no shared volume. Adjust their frames.');}
+      if(event.data.output){setResult({output:event.data.output,revision:version,description,source,resolution:builtResolution});setCamera(c=>({preset:'reset',nonce:c.nonce+1}));fail(event.data.output.count?'Model ready. Inspect it and export.':'The silhouettes have no shared volume. Adjust their frames.');}
     };
     w.postMessage(input);
   }
-  function exportObj() {
-    if(!result||stale||busy||!result.output.mesh.triangleCount)return;
-    try{const parts=objParts(result.output.mesh,{height:result.output.size.H,source:result.description});download(new Blob(parts,{type:OBJ_MIME}),'solid-sketch.obj');setMessage('OBJ downloaded. In Blender import with Forward -Z, Up Y.');}
-    catch(e){setMessage(e instanceof Error?e.message:'Export failed.');}
+  async function exportObj() {
+    if(!result||stale||busy||exporting||!result.output.mesh.triangleCount)return;
+    const shown=result;
+    setExporting(true);setMessage('Preparing the file…');
+    await new Promise<void>(r=>setTimeout(r,0));
+    try{const parts=objParts(shown.output.mesh,{height:shown.output.size.H,source:shown.description});download(new Blob(parts,{type:OBJ_MIME}),exportName(shown.source,shown.resolution));setMessage('OBJ downloaded. In Blender import with Forward -Z, Up Y.');}
+    catch(e){console.error(e);setMessage('Export failed. '+(e instanceof Error?e.message:String(e)));}
+    finally{setExporting(false);}
   }
   return <main className="page studio">
     <header><h1>Solid Sketch</h1><p className="lead">Your drawings, shaped into a 3D base you can finish in Blender.</p>
@@ -358,7 +365,7 @@ export function Studio() {
       {surface==='voxel'&&smoothing>0&&<p className="note">Smoothing moves the surface slightly; inspect thin features and silhouette edges.</p>}
       <div className="row"><button className="btn primary" disabled={!ready||busy} onClick={start}>Build model</button>
       {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}>Cancel build</button>}
-      <button className="btn" disabled={!result||stale||busy||!result.output.mesh.triangleCount} onClick={exportObj}>Download OBJ</button></div>
+      <button className="btn" disabled={!result||stale||busy||exporting||!result.output.mesh.triangleCount} onClick={exportObj}>Download OBJ</button></div>
       {!!missing.length&&<p>Add {missing.map(n=>LABELS[n]).join(' and ')} to build.</p>}
       <p role="status" aria-live="polite">{message}</p>{stale&&<p className="warn">Inputs changed. The model below is the previous result. Build again before exporting.</p>}
     </section>
