@@ -111,6 +111,20 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - Records: `docs/kiro-workflows/shape-options/task-5/`.
   - _Requirements: R1, R2, R8, R10.2, R11.4_
 
+- [ ] 9. Mask edge enlargement before thresholding
+  - **Status:** Not done.
+  - In `src/input/`, enlarge small images with smooth interpolation to a working size of about 1024 px on the longest side before thresholding; keep the 2048 cap and the limits in `src/input/limits.ts`. The mask preview shows the enlarged mask. No new dependency, no network.
+  - Tests: the R12 property ideas (size rule, determinism, fewer stair steps than nearest-neighbour, empty mask still rejected).
+  - Validate: `npx vitest run src/input`, `npm run typecheck`, `npm run build`.
+  - Records: `docs/kiro-workflows/shape-options/task-9/`.
+  - _Requirements: R12, R1_
+- [ ] 10. Distance-based smooth surface
+  - **Status:** Not done.
+  - Pure code in `src/reconstruction/`: per-view signed distance, maximum, zero-level surface with interpolated vertices; triangle cap checked before allocating mesh buffers. Selectable next to the voxel-face surface, built in the existing worker. OBJ export and the voxel-face path unchanged.
+  - Tests: the R13 property ideas (finite, closed and oriented, deterministic, voxel-face hashes unchanged, over-cap error before allocation).
+  - Validate: `npx vitest run src/reconstruction src/workers`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
+  - Records: `docs/kiro-workflows/shape-options/task-10/`.
+  - _Requirements: R13, R1_
 - [ ] **Review checkpoint F.** Show Ramsi the result (see Schedule). Stop. Record her decisions in the DevLog.
 
 ## Stretch tasks (only after Ramsi says to continue and Spec 5 is not at risk)
@@ -148,7 +162,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
 
 | Requirement | Tasks |
 |---|---|
-| R1 No AI, no dev tools, no network | 1, 2, 3, 4a, 4b, 5, 7 |
+| R1 No AI, no dev tools, no network | 1, 2, 3, 4a, 4b, 5, 7, 9, 10 |
 | R2 Rounded shapes switch (existing) | 3, 5 |
 | R3 Optional, off by default, separate | 1, 3, 4a |
 | R4 Smoothing filter | 1 |
@@ -159,6 +173,8 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
 | R9 GLB export (stretch) | 7, 8 |
 | R10 Time and memory | 1, 5 |
 | R11 Interface, states, keyboard | 4b, 5, 6, 8 |
+| R12 Mask edges follow blended colours | 9 |
+| R13 Distance-based smooth surface | 10 |
 
 ## Notes
 
