@@ -169,8 +169,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npx vitest run src/input src/alignment src/ui`, `npm run typecheck`, `npm run build`, `npm run check:deps`, one Playwright check of the all-white import.
   - Records: `docs/kiro-workflows/image-input/task-17/`.
   - _Requirements: R2, R4, R10, R12_
-- [ ] 18. Fix: Lock aspect ratio ignored by numeric frame fields
-  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. With the lock on for a 200 x 300 frame, typing width 100 left height at 300. Pointer resize already respects the lock (`resizeFrame`); the numeric fields bypass it.
+- [x] 18. Fix: Lock aspect ratio ignored by numeric frame fields
+  - **Status 2026-12-01:** Done in `9b61cba`. Regression test: `setFrameSize (numeric width and height fields)` in `src/alignment/frames.test.ts` (200x300, width 100 gives height 150; height 90 gives width 60; lock off changes only the typed field; property test over sizes 1..500); 3 of 9 tests failed before the fix (`setFrameSize` did not exist). Ran: `npx vitest run src/alignment src/ui` 8 files, 62 tests passed; `npm run typecheck` clean; `npm run build` ok; `npm run check:deps` OK (13 packages). Not run: browser check of the numeric field. Review APPROVED, no findings (`docs/kiro-workflows/image-input/task-18/review.md`). Reported by Ramsi from manual testing: with the lock on for a 200 x 300 frame, typing width 100 left height at 300. Pointer resize already respects the lock (`resizeFrame`); the numeric fields bypass it.
   - Reproduce first. Fix: with the lock on, typing width sets height to keep the ratio, and typing height sets width. Lock off: unchanged.
   - Regression test that fails without the fix: lock a 200 x 300 frame, enter width 100, expect height 150; enter height 90, expect width 60. Property idea: for any frame and any typed value with the lock on, the new ratio equals the old ratio within one pixel of rounding, and with the lock off only the typed field changes.
   - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
