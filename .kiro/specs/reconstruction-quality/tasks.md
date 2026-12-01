@@ -60,7 +60,8 @@ The submission is due 2026-12-04 14:00 PST, and Spec 3 and Spec 5 remain. If che
   - _Requirements: R2, R8_
 - [x] Q7. Final check: full suite, typecheck, build, check:deps, check:kiro, e2e; Blender import of one exported OBJ for export verification; DevLog.
   - Status: done in commit `fed0d42` (docs and scripts only; no source changed, code last changed in `8e894ce`). Ran `npm test` (33 files, 351 passed), `npm run typecheck` (clean), `npm run check:deps` (OK), `npm run check:kiro` (OK), `npm run e2e` (build + Playwright, 24 passed). Ran `q7-verify.mjs` in the browser at 128 on the rounded path: torso (889 ms, 341,172 triangles), torso with Local depth (855 ms, 327,656), and the `scratch/topfrontsideviewexampels/` front-1, side-1, top-1 set (843 ms, 322,844); displayed size and downloaded OBJ bounds agree to printed precision. Ran headless Blender 5.2.3 import of the torso OBJ: 170,588 vertices, 341,172 triangles, 0 non-manifold edges, bounds match. Inspected only: the torso and drawn-set screenshots; the Local depth screenshot was not viewed and the shoulder notch was not judged. Not run: memory measurement, browser runs at 64 and 96 (96 only in the Q6 e2e), real organic drawings (not supplied). Review APPROVED, no findings; the reviewer did not re-run suites. Record: `docs/kiro-workflows/reconstruction-quality/task-Q7/`.
-- [ ] **Final acceptance (R7.3).** Ramsi accepts in the app. Her organic drawings are an extra check when she supplies them.
+- [x] **Final acceptance (R7.3).** Ramsi accepts in the app. Her organic drawings are an extra check when she supplies them.
+  - **Accepted by Ramsi, 2026-12-01,** in the app. The simple matching front/side/top drawing set is an extra test later.
 
 ## Estimate
 
