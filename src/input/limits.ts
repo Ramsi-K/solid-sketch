@@ -15,3 +15,5 @@ export function checkSize(width: number, height: number): void {
 }
 /** Images with a shorter long side are enlarged (smooth interpolation) to this before thresholding. */
 export const ENLARGE_TO_PX = 1024;
+/** A mask covering at least this share of the image gets the almost-full warning (R6.5). */
+export const ALMOST_FULL_SHARE = 0.95;

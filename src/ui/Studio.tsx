@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshView';
 import { EXAMPLES, loadExample, type ExampleId } from './examples';
 import { AxisLegend, CameraButtons, ShadeButtons, Switch } from './viewControls';
@@ -6,13 +6,14 @@ import { createImportQueue } from './state/importQueue';
 import { changeUpscale } from './state/upscale';
 import { decodeImage, defaultSettings, extractMask, sourcePoint, workingPixels, type Pixels, type MaskSettings } from '../input/image';
 import { SMALL_DRAWING_PX } from '../input/limits';
-import { buildMask } from '../input/pipeline';
+import { buildMask, maskStats } from '../input/pipeline';
 import { tightFrame, type Mask } from '../reconstruction/mask';
 import type { Frame, ViewName } from '../reconstruction/convention';
 import { clampFrame, croppedShare, matchHeight, moveFrame, resizeFrame, type Handle } from '../alignment/frames';
 import { mirrorFrameForTurns } from '../alignment/mirror';
 import { gridLines, pairedFraction, type Dimension } from '../alignment/grid';
 import { linkedDimensions } from '../alignment/dimensions';
+import { bandsForView, compareViews, PROFILE_LINES, type ViewBands, type ViewInput } from '../alignment/consistency';
 import { CompatPanel } from './CompatPanel';
 import type { BuildInput, BuildOutput } from '../workers/build';
 import { objParts, OBJ_MIME } from '../export/obj';
@@ -36,7 +37,7 @@ const HANDLE_AT: Record<Handle, readonly [number, number]> = { nw: [0, 0], ne: [
 const HANDLE_CURSOR: Record<Handle | 'move', string> = { n: 'ns-resize', s: 'ns-resize', e: 'ew-resize', w: 'ew-resize', ne: 'nesw-resize', sw: 'nesw-resize', nw: 'nwse-resize', se: 'nwse-resize', move: 'move' };
 interface Geo { ox: number; oy: number; scale: number }
 interface Drag { handle: Handle | 'move'; startX: number; startY: number; start: Frame; geo: Geo; id: number }
-function MaskCanvas({ slot, view, grid, onPick, lockAspect, onFrame }: { slot: Slot; view: ViewName; grid: boolean; onPick?: (x: number, y: number) => void; lockAspect?: boolean; onFrame?: (f: Frame) => void }) {
+function MaskCanvas({ slot, view, grid, bands, onPick, lockAspect, onFrame }: { slot: Slot; view: ViewName; grid: boolean; bands?: ViewBands[]; onPick?: (x: number, y: number) => void; lockAspect?: boolean; onFrame?: (f: Frame) => void }) {
   const ref = useRef<HTMLCanvasElement>(null), geo = useRef<Geo>({ ox: 0, oy: 0, scale: 1 }), drag = useRef<Drag | null>(null), stop = useRef<() => void>(() => {});
   const [tick, setTick] = useState(0);
   useEffect(() => () => stop.current(), []);
@@ -64,10 +65,31 @@ function MaskCanvas({ slot, view, grid, onPick, lockAspect, onFrame }: { slot: S
       for(const r of g.rows){const y=oy+r.at*scale;ctx.strokeStyle=guide(rowDim,view,r.index);
         ctx.beginPath();ctx.moveTo(ox+frame.x*scale,y);ctx.lineTo(ox+(frame.x+frame.w)*scale,y);ctx.stroke();}
     }
+    if(bands?.length){
+      // Hatched strips along the frame edge at the lines where the views disagree (R10.3), each with a text label.
+      const STRIP=16;
+      bands.forEach((b,k)=>{
+        const colour=GUIDE[b.dimension][0]!, n=PROFILE_LINES;
+        ctx.save();ctx.beginPath();
+        for(const a of b.lines){
+          if(b.axis==='rows'){const lo=Math.floor(a*frame.h/n),hi=Math.max(Math.ceil((a+1)*frame.h/n),lo+1);ctx.rect(ox+frame.x*scale,oy+(frame.y+lo)*scale,STRIP,(hi-lo)*scale);}
+          else{const lo=Math.floor(a*frame.w/n),hi=Math.max(Math.ceil((a+1)*frame.w/n),lo+1);ctx.rect(ox+(frame.x+lo)*scale,oy+frame.y*scale,(hi-lo)*scale,STRIP);}
+        }
+        ctx.fillStyle='rgba(255,255,255,0.7)';ctx.fill();ctx.clip();
+        ctx.strokeStyle=colour;ctx.lineWidth=2;ctx.beginPath();
+        const x0=ox+frame.x*scale,y0=oy+frame.y*scale,x1=x0+frame.w*scale,y1=y0+frame.h*scale;
+        for(let d=-(y1-y0);d<x1-x0;d+=7){ctx.moveTo(x0+d,y1);ctx.lineTo(x0+d+(y1-y0),y0);}
+        ctx.stroke();ctx.restore();
+        ctx.font='bold 17px sans-serif';ctx.textBaseline='top';
+        const ty=4+k*24,tw=ctx.measureText(b.label).width;
+        ctx.fillStyle='#fff';ctx.fillRect(4,ty-2,tw+8,22);ctx.strokeStyle=colour;ctx.lineWidth=2;ctx.strokeRect(4,ty-2,tw+8,22);
+        ctx.fillStyle='#111827';ctx.fillText(b.label,8,ty);
+      });
+    }
     if(!picking&&onFrame){ctx.fillStyle='#fff';ctx.strokeStyle='#2563eb';ctx.lineWidth=2;
       for(const [fx,fy] of Object.values(HANDLE_AT)){const x=ox+(frame.x+fx*frame.w)*scale,y=oy+(frame.y+fy*frame.h)*scale;ctx.fillRect(x-6,y-6,12,12);ctx.strokeRect(x-6,y-6,12,12);}}
     if(picking){const x=ox+(cursor.x+0.5)*scale,y=oy+(cursor.y+0.5)*scale;ctx.lineWidth=2;ctx.strokeStyle='#dc2626';ctx.beginPath();ctx.moveTo(x-14,y);ctx.lineTo(x+14,y);ctx.moveTo(x,y-14);ctx.lineTo(x,y+14);ctx.stroke();ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.stroke();}
-  },[slot,view,grid,picking,cursor,tick,!!onFrame]);
+  },[slot,view,grid,bands,picking,cursor,tick,!!onFrame]);
   const toCanvas = (e: React.PointerEvent<HTMLCanvasElement>) => { const r = ref.current!.getBoundingClientRect(); return { x: (e.clientX - r.left) * 280 / r.width, y: (e.clientY - r.top) * 220 / r.height }; };
   const hit = (cx: number, cy: number): Handle | 'move' | null => {
     const { ox, oy, scale } = geo.current, f = slot.frame;
@@ -219,6 +241,15 @@ export function Studio() {
     const slot=slots[n];if(!slot)return;
     invalidate();setSlots(p=>({...p,[n]:{...slot,frame:clampFrame({...slot.frame,...patch},slot.mask)}}));
   }
+  const bandsByView=useMemo(()=>{
+    const { front, side, top }=slots;
+    const empty:Partial<Record<ViewName,ViewBands[]>>={};
+    if(!front||!side)return empty;
+    const views:ViewInput[]=[{view:'front',mask:front.mask,frame:front.frame},{view:'side',mask:side.mask,frame:side.frame}];
+    if(top&&!twoView)views.push({view:'top',mask:top.mask,frame:top.frame});
+    const report=compareViews(views);
+    return {front:bandsForView(report,'front'),side:bandsForView(report,'side'),top:bandsForView(report,'top')};
+  },[slots,twoView]);
   const depthValid=depth==='' || (/^(\d+\.?\d*|\.\d+)$/.test(depth)&&Number(depth)>0&&Number(depth)<=100);
   const dims=slots.front&&slots.side?linkedDimensions({front:slots.front.frame,side:slots.side.frame,...(slots.top&&!twoView?{top:slots.top.frame}:{})},1,depth!==''&&depthValid?Number(depth):undefined):null;
   const required=twoView?NAMES.slice(0,2):NAMES;
@@ -269,7 +300,7 @@ export function Studio() {
       {notes[n]&&<p role="status">{notes[n]}</p>}
       {pending[n]&&<p role="status">{pending[n]==='waiting'?'Waiting for an earlier image…':'Reading the image…'}</p>}
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
-      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined} lockAspect={lockAspect[n]} onFrame={f=>frame(n,f)}/>
+      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} bands={bandsByView[n]} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined} lockAspect={lockAspect[n]} onFrame={f=>frame(n,f)}/>
         {slots[n]!.settings&&<div className="mask-controls">
           <p className="note">For best results, remove the background first.</p>
           <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha" disabled={!hasAlpha(slots[n]!.pixels!)}>Transparency</option><option value="background">Difference from corner background</option></select></label>
@@ -288,6 +319,7 @@ export function Studio() {
           <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
           <label>Speck removal: {slots[n]!.settings!.speckSize??0} px <input aria-label={LABELS[n]+' speck size'} type="range" min="0" max="2000" title="Speck removal: delete drawn regions smaller than this many pixels." value={slots[n]!.settings!.speckSize??0} onChange={e=>settings(n,{speckSize:Number(e.target.value)})}/></label>
           <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,fill:undefined,speckSize:undefined,flip:undefined,turns:undefined});}}>Reset mask</button>
+          {(()=>{const st=maskStats(slots[n]!.mask);return <><p className="note" data-testid={'inside-'+n}>Inside: {st.inside.toLocaleString('en-US')} of {st.total.toLocaleString('en-US')} pixels ({(st.share*100).toFixed(1)}% of the image).</p>{st.almostFull&&<p className="warn" role="status">Almost the whole image is inside the silhouette. Try Invert or a different threshold.</p>}</>;})()}
           {tightSmall(slots[n]!.mask,slots[n]!.source)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask,slots[n]!.source)} pixels at its longest, so the result will be coarse.</p>}
           {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
         </div>}

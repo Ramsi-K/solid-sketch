@@ -144,3 +144,35 @@ export function compareViews(views: readonly ViewInput[]): CompatReport {
     : pairs.filter((p) => !p.ok).map((p) => p.message);
   return { pairs, ok, findings };
 }
+
+/** One run of disagreeing lines to draw on a view's canvas (R10.3, Stretch). */
+export interface ViewBands {
+  readonly dimension: Dimension;
+  /** `rows`: horizontal strips at frame rows; `cols`: vertical strips at frame columns. */
+  readonly axis: 'rows' | 'cols';
+  /** Disagreeing line indices (0 to PROFILE_LINES - 1) in this view's own frame, increasing. */
+  readonly lines: readonly number[];
+  /** For example "Height: 12 lines disagree". */
+  readonly label: string;
+}
+
+const TITLE: Record<Dimension, string> = { height: 'Height', width: 'Width', depth: 'Depth' };
+
+/** The disagreeing lines of every failing pair, expressed in `view`'s own frame. Empty when the view takes no part. */
+export function bandsForView(report: CompatReport, view: ViewName): ViewBands[] {
+  const out: ViewBands[] = [];
+  for (const p of report.pairs) {
+    if (p.ok || !p.views.includes(view)) continue;
+    let axis: 'rows' | 'cols' = 'rows';
+    let lines: readonly number[] = p.lines;
+    if (p.dimension === 'width') axis = 'cols';
+    else if (p.dimension === 'depth') {
+      if (view === 'side') {
+        axis = 'cols';
+        lines = [...p.lines].map((i) => PROFILE_LINES - 1 - i).sort((a, b) => a - b);
+      }
+    }
+    out.push({ dimension: p.dimension, axis, lines, label: `${TITLE[p.dimension]}: ${p.count} lines disagree` });
+  }
+  return out;
+}

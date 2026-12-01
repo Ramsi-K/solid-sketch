@@ -349,3 +349,19 @@ test('Escape after an earlier drag does not revert later mask changes', async ({
   await expect(page.getByLabel('Invert').first()).toBeChecked();
   await expect(fx).toHaveValue(x1);
 });
+test('inside count and share, almost-full warning, hatched band screenshots', async ({ page }) => {
+  const dir = 'docs/kiro-workflows/image-input/task-16';
+  await page.getByLabel('Front image', { exact: true }).setInputFiles({ name: 'big.png', mimeType: 'image/png', buffer: transparentRectPng(64, 64, { x: 0, y: 0, w: 63, h: 63 }) });
+  await expect(page.getByText('big.png', { exact: true })).toBeVisible();
+  await expect(page.getByTestId('inside-front')).toContainText(/^Inside: [\d,]+ of [\d,]+ pixels \(9\d\.\d% of the image\)\.$/);
+  await expect(page.getByText('Almost the whole image is inside the silhouette. Try Invert or a different threshold.')).toBeVisible();
+  await page.getByRole('region', { name: 'Front drawing' }).screenshot({ path: `${dir}/almost-full.png` });
+  // Bands: a shifted side frame draws labelled hatched strips on the front and side canvases.
+  await page.getByLabel('Example', { exact: true }).selectOption('crate');
+  await expect(page.getByText('Views agree.', { exact: true })).toBeVisible();
+  const h = Number(await page.getByLabel('Side frame h').inputValue());
+  await page.getByLabel('Side frame y').fill(String(Math.round(h / 2)));
+  await expect(page.getByRole('region', { name: 'Compatibility' }).getByTestId('compat-height')).toContainText('Warning');
+  await page.getByLabel('Front mask and blue alignment frame').screenshot({ path: `${dir}/bands-front.png` });
+  await page.getByLabel('Side mask and blue alignment frame').screenshot({ path: `${dir}/bands-side.png` });
+});
