@@ -1,4 +1,9 @@
 # DevLog
+## 2026-11-27: Spec 2 Task 8, mask controls
+- Kiro's coder subagent added to `src/ui/Studio.tsx` (there is no `SlotCard.tsx`): Transparency disabled with a note when the image has no alpha, a threshold number field that marks invalid values and keeps the last valid one, Pick background and Auto background, tooltips, and a Reset mask that restores the defaults. `extractMask` in `src/input/image.ts` takes an optional `background` colour.
+- `e2e/studio.spec.ts` "mask controls" builds a JPEG in the page with `canvas.toBlob`, then runs threshold, invert, reset, pick and auto background, the empty-silhouette state (Build disabled) and a keyboard-only run. Screenshot: `docs/kiro-workflows/image-input/task-8/mask-controls.png`.
+- Failures: the first e2e run failed because an invalid-value alert vanished on blur and shifted the Invert box, and a second because of an off-screen mouse click; both were test fixes. The review (`docs/kiro-workflows/image-input/task-8/review.json`) had 2 findings: Reset mask left Mirror and Fill on, and Pick background had no keyboard path. Both were fixed (keyboard crosshair with arrows, Shift for 10 pixels, Enter to pick), then approved.
+- Checks run: `npm run e2e` (6 passed), `npm run typecheck`, `npx vitest run src/input src/ui` (39 passed). Not done: the border-median default background (R5.2, R5.3); fill outline and speck size are task 13. Credit use is not known.
 
 ## 2026-11-27: Spec 2 Task 7d, Playwright setup and first runs
 - Kiro's coder subagent added `playwright.config.ts`, `e2e/studio.spec.ts` (5 tests), `e2e/png.ts` (PNG encoder with `node:zlib`, EXIF splicer) and `npm run e2e`. Tests: head example builds, transparent PNGs in three slots build, a text file named `.png` is refused and the old file stays, a tag-6 JPEG is upright, the 17 px / 34 px sweep, no external request.

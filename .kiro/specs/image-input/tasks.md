@@ -110,8 +110,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npm run e2e` (bounded), `npm run build`, `npm run check:deps`.
   - Records: `docs/kiro-workflows/image-input/task-7d/`.
   - _Requirements: R1.3, R2.6, R12.1_
-- [ ] 8. Mask controls
-  - **Status 2026-11-27:** Partly done: mode, threshold, invert, mirror and fill controls; an empty mask shows an error and blocks Build. Not done: Reset mask; no keyboard-only run recorded.
+- [x] 8. Mask controls
+  - **Status 2026-11-27:** Done in `3a79800` and `6913c74`; review approved after one fix pass (`docs/kiro-workflows/image-input/task-8/review.json`). `Studio.tsx` (no `SlotCard.tsx`): Transparency disabled without alpha, threshold number field with invalid marking, Pick and Auto background (mouse and keyboard crosshair), Reset mask restores defaults, tooltips. `e2e/studio.spec.ts` "mask controls" including a keyboard-only run; `npm run e2e` 6 passed, `npx vitest run src/input src/ui` 39 passed. Not done: border-median default background (R5.2, R5.3); fill outline and speck size stay in task 13.
   - In `SlotCard.tsx`: mode switch (Alpha disabled with a note when there is no transparency), threshold sliders with number fields and invalid-field marking, Pick background and Auto background, Invert, Reset mask; empty-silhouette state; keyboard operation and tooltips. Fill outline and speck size are not here (task 13).
   - Validate: `npm run e2e`: a JPEG made in the page (`canvas.toBlob`) with a dark shape on white, change threshold, invert, Reset mask; the empty-silhouette state disables Build; a keyboard-only run through the controls; screenshots.
   - Records: `docs/kiro-workflows/image-input/task-8/`.
