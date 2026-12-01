@@ -1,5 +1,12 @@
 # DevLog
 
+## 2026-12-01: Spec 2 Task 14, flip and rotate per view
+
+- Kiro's coder subagent added Flip vertically and Rotate 90° buttons next to Mirror horizontally for each view, with one unit test per transform in `image.test.ts`. The frame resets with `tightFrame` on use, Reset mask clears both, and Pick background maps back through `sourcePoint`. Commit `96bc3ae`: vitest 65 passed, typecheck clean, `check:deps` OK, `npm run e2e` 8 passed and 1 failed.
+- Failure: the review's first pass found that toggling Mirror or Side camera after an odd number of turns moved the frame sideways. Fix `1551eaf`: `mirrorFrameForTurns` in `src/alignment/mirror.ts` flips the frame up-down when turns is odd, with a unit test for turns 1, 2 and 3. Checks: vitest src/alignment src/input src/ui passed, typecheck clean.
+- Review (`docs/kiro-workflows/image-input/task-14/review.md`, `review.json`): pass 2 APPROVED, no findings. The reviewer did not re-run the suites.
+- Limitation: the e2e test "mask controls" (line 151) expects width > 640 and gets 48. It fails identically without this change and is not fixed here. Credit use is not known.
+
 ## 2026-12-01: Image input checkpoint D decisions
 
 - Ramsi answered the open questions in `.kiro/specs/image-input/design.md` section 14. Recorded under checkpoint D in `.kiro/specs/image-input/tasks.md`.

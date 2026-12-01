@@ -150,8 +150,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - `cleanup.ts` `fillOutline` and `removeSpecks`, wired into `buildMask`; controls and the gap hint in `SlotCard.tsx`.
   - Tests: fill is a superset, idempotent, leaves no region unreachable from the border, turns a generated ring into a disc, leaves a ring with a one-pixel gap unchanged; speck removal never adds pixels, keeps all regions at or above the size, never empties a non-empty mask; the order extract, invert, fill, specks is fixed.
   - _Requirements: R7_
-- [ ] 14. Flip and rotate per view (optional; only if Ramsi answers yes to open question 5)
-  - **Status 2026-11-27:** Not done (optional).
+- [x] 14. Flip and rotate per view (optional; only if Ramsi answers yes to open question 5)
+  - **Status 2026-12-01:** Done in `96bc3ae` and `1551eaf`. Flip vertically and Rotate 90° per view next to Mirror horizontally, frame resets with `tightFrame`, Reset mask clears both, `mirrorFrameForTurns` (`src/alignment/mirror.ts`) keeps the frame in place when mirror is toggled after an odd number of turns. Review pass 2 APPROVED with no findings (`docs/kiro-workflows/image-input/task-14/review.md`). Recorded checks: vitest 65 passed, typecheck clean, `check:deps` OK, `npm run e2e` 8 passed and 1 failed (mask controls test, line 151 expects width > 640, got 48; fails identically without this change). Fix pass: vitest src/alignment src/input src/ui passed, typecheck clean. The reviewer did not re-run the suites.
   - **Approved (Ramsi, 2026-12-01), small task.** Two buttons per view next to Mirror horizontally: "Flip vertically" (existing `flipVertical`) and "Rotate 90°". Frame resets on use. One unit test per transform, no new requirement document.
 - [ ] 15. Pointer drag, Escape, aspect lock, match height
   - **Status 2026-11-27:** Not done (stretch).
