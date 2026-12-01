@@ -8,7 +8,8 @@ The submission is due 2026-12-04 14:00 PST, and Spec 3 and Spec 5 remain. If che
 
 ## Stage 1 (up to checkpoint Q), resolutions 64 and 128
 
-- [ ] Q1. Reference check and metrics (pure)
+- [x] Q1. Reference check and metrics (pure)
+  - Status: done in commit `61a2854`. Ran Blender 5.2.3 headless (`tools/blender/make-reference-union.py`, one run), `npm run quality:test` (41 tests passed), `npm run quality:baselines` (36 rows, 98 s), `npm run typecheck` and `npm run check:deps` (clean). Review APPROVED, no findings. Not run: full `npm test`, Playwright (no `src/` change). Record: `docs/kiro-workflows/reconstruction-quality/task-Q1/`.
   - Check each `docs/fixtures/blender-<name>-model.obj` for closedness and overlapping parts. Where parts overlap, build the boundary of their exact union in Blender (development aid), keeping holes and separate parts, no remesh; save beside the original, record the steps, and report agreement with the truth intervals (R3.2). If this becomes a substantial modeling or tooling job, stop and report the specific blocker.
   - `tools/quality/metrics.ts`: volume scores from the truth intervals, surface error against the reference surface, boundary displacement and projected area change per view, components, genus, thin-part widths, validity checks, axis-aligned share (diagnostic), cost (R3.3).
   - `tools/quality/run.test.ts` with its own Vitest config: runs S0, strict Blocks and Smooth (distance) on the six shapes at 64 and 128; writes `results-baselines.json`.
