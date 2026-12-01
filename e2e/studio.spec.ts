@@ -413,7 +413,7 @@ test('keyboard only: frame fields, Build and Download', async ({ page }) => {
   await expect(ready(page)).toBeVisible();
   const before = await voxels();
   // Type a new side frame top and height through the number fields, moving between them with Tab.
-  await page.getByRole('region', { name: 'Side drawing' }).getByRole('heading').click();
+  await page.getByLabel('Side image', { exact: true }).focus(); // focus selects the Side view
   const y = page.getByLabel('Side frame y', { exact: true });
   const h0 = Number(await page.getByLabel('Side frame h', { exact: true }).inputValue());
   await y.focus();
@@ -556,4 +556,39 @@ test('rounded field path (Q6): the drawn front, side and top set builds with Fil
   const shown = await shownSize(page);
   const { size } = await objBounds(page);
   shown.forEach((v, i) => expect(Math.abs(v - size[i]!)).toBeLessThanOrEqual(0.0006));
+});
+
+const controls = (page: Page, view: string) => page.getByRole('region', { name: view + ' controls' });
+test('Tab focus selects a drawing and the properties section follows (no click)', async ({ page }) => {
+  await page.getByLabel('Example', { exact: true }).selectOption('head');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  await expect(controls(page, 'Front').getByRole('heading', { name: 'Front' })).toBeVisible();
+  await page.getByLabel('Front image', { exact: true }).focus();
+  for (let i = 0; i < 40 && !(await page.getByLabel('Side image', { exact: true }).evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press('Tab');
+  await expect(page.getByLabel('Side image', { exact: true })).toBeFocused();
+  await expect(controls(page, 'Side').getByRole('heading', { name: 'Side' })).toBeVisible();
+  await expect(controls(page, 'Front')).toHaveCount(0);
+});
+test('selecting a drawing keeps a built model current and shows only that view\'s controls', async ({ page }) => {
+  const png = transparentRectPng(64, 64, { x: 12, y: 8, w: 40, h: 48 });
+  for (const n of ['Front', 'Side', 'Top']) {
+    await page.getByLabel(`${n} image`, { exact: true }).setInputFiles({ name: `${n}.png`, mimeType: 'image/png', buffer: png });
+    await expect(page.getByText(`${n}.png`, { exact: true })).toBeVisible();
+  }
+  await build(page).click();
+  await expect(ready(page)).toBeVisible();
+  const own = async (view: 'Front' | 'Side' | 'Top') => {
+    await page.getByRole('region', { name: view + ' drawing' }).getByRole('heading').click();
+    await expect(controls(page, view)).toHaveCount(1);
+    for (const other of ['Front', 'Side', 'Top']) if (other !== view) await expect(controls(page, other)).toHaveCount(0);
+    const c = controls(page, view);
+    await expect(c.getByRole('group', { name: 'Side camera' })).toHaveCount(view === 'Side' ? 1 : 0);
+    await expect(c.getByLabel('Mirror horizontally')).toHaveCount(view === 'Side' ? 0 : 1);
+    await expect(c.getByRole('button', { name: 'Match height to front' })).toHaveCount(view === 'Side' ? 1 : 0);
+    await expect(page.getByText(/Inputs changed/)).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Download OBJ' })).toBeEnabled();
+  };
+  await own('Side');
+  await own('Top');
+  await own('Front');
 });

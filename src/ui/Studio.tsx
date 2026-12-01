@@ -322,7 +322,7 @@ export function Studio() {
           <NumberField label={LABELS[n]+' threshold value'} value={slots[n]!.settings!.threshold} onValid={v=>settings(n,{threshold:v})}/>
           {slots[n]!.settings!.mode==='background'&&<div className="row"><button className={'btn'+(picking===n?' on':'')} title="Pick background: click the drawing to choose the background colour." aria-pressed={picking===n} onClick={()=>setPicking(picking===n?null:n)}>Pick background</button>
             <button className="btn" title="Auto background: use the colour from the image corners." disabled={!slots[n]!.settings!.background} onClick={()=>settings(n,{background:undefined})}>Auto background</button></div>}
-          {picking===n&&<p className="note" role="status">Click the background colour in the drawing, or use the arrow keys (Shift moves 10 pixels) and press Enter. The picture has focus.</p>}
+          {picking===n&&<p className="note" role="status">Click the background colour in the picture above, or use the arrow keys (Shift moves 10 pixels) and press Enter. The picture has focus.</p>}
           <label><input type="checkbox" title="Invert: swap inside and outside." checked={slots[n]!.settings!.invert} onChange={e=>settings(n,{invert:e.target.checked})}/> Invert</label>
           {n==='side'?<fieldset><legend>Side camera</legend><label><input type="radio" name="side-camera" title="Left: the face points to the left of the image." checked={!slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:false})}/> Left (face points left)</label>
             <label><input type="radio" name="side-camera" title="Right: the face points to the right of the image; the picture is mirrored." checked={slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:true})}/> Right (face points right)</label></fieldset>
@@ -351,28 +351,30 @@ export function Studio() {
       <span className="row"><button type="button" className="btn" title="Angular: set Blocks, strict hull, no smoothing, 64³ and build." onClick={()=>applyPreset('blocky')}><Icon name="angular"/>Angular</button> <button type="button" className="btn" title="Rounded: set Smooth with Rounded shapes, no local depth, 128³ and build." onClick={()=>applyPreset('rounded')}><Icon name="rounded"/>Rounded</button></span></section>
     <section className="topbar-actions" aria-label="Build and export"><button className="btn primary" disabled={!ready||busy} onClick={()=>start()}><Icon name="build"/>Build model</button>
       {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}><Icon name="cancel"/>Cancel build</button>}
-      <button className="btn" disabled={!result||stale||busy||exporting||!result.output.mesh.triangleCount} onClick={exportObj}><Icon name="download"/>Download OBJ</button>
-      <a className="btn link-btn" href="compare.html"><Icon name="compare"/>Open the reconstruction comparison</a></section></header>
-    <div className="toolrow" role="group" aria-label="Drawing tools"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}><Icon name="swap"/>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/></div>
+      <button className="btn" disabled={!result||stale||busy||exporting||!result.output.mesh.triangleCount} onClick={exportObj}><Icon name="download"/>Download OBJ</button></section></header>
+    <div className="toolrow" role="group" aria-label="Drawing tools"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}><Icon name="swap"/>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/><a className="btn link-btn" href="compare.html"><Icon name="compare"/>Open the reconstruction comparison</a></div>
     <div className="workspace">
     <section className="drawings" aria-label="Drawings">
-    <p className="lead">Your drawings, shaped into a 3D base you can finish in Blender. Everything is processed in your browser. No account or AI conversion.</p>
-    <h2>1. Add and align your views</h2><p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
+    <h2>1. Add and align your views</h2>
     <div className="input-grid">{NAMES.map(n=><section className={'side input-slot'+(selected===n?' selected':'')} key={n} aria-label={LABELS[n]+' drawing'} onClick={()=>select(n)} onFocus={()=>select(n)} onDragOver={e=>{e.preventDefault();setDragOver(n);}} onDragLeave={()=>setDragOver(d=>d===n?null:d)} onDrop={e=>drop(n,e)} style={dragOver===n?{outline:'4px dashed #1f5fbf'}:undefined}>
       <header className="slot-head"><h3>{LABELS[n]}{n==='top'&&twoView?' (not used)':''}</h3><span className="sel-tag" style={selected===n?undefined:{visibility:"hidden"}}>Selected</span>
         <label className="btn file-btn">Choose PNG or JPEG<input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)upload(n,f);e.target.value='';}}/></label>
         {slots[n]&&<button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>}</header>
-      <div className="slot-body"><p>{DIRECTIONS[n]}</p>
+      <div className={'slot-body'+(slots[n]?' has-mask':'')}>
+      {slots[n]&&<><p className="filename">{slots[n]!.name}</p>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} bands={bandsByView[n]} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined} lockAspect={lockAspect[n]} onFrame={f=>frame(n,f)}/></>}
+      <p>{DIRECTIONS[n]}</p>
       {n==='top'&&twoView&&<p className="note">Not used in two-view mode. Kept if you add one.</p>}
       {!slots[n]&&!pending[n]&&required.includes(n)&&<p className="warn" role="status">{LABELS[n]} view missing.{n==='top'?' Add it, or turn on two-view mode.':''}</p>}
       <p className="drop-hint">{dragOver===n?'Drop to use as the '+LABELS[n].toLowerCase()+' view':'Or drop a PNG or JPEG here.'}</p>
       {notes[n]&&<p role="status">{notes[n]}</p>}
       {pending[n]&&<p role="status">{pending[n]==='waiting'?'Waiting for an earlier image…':'Reading the image…'}</p>}
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
-      {slots[n]&&<><p className="filename">{slots[n]!.name}</p>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} bands={bandsByView[n]} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined} lockAspect={lockAspect[n]} onFrame={f=>frame(n,f)}/>
+      {slots[n]&&<>
         {(()=>{const share=croppedShare(slots[n]!.mask,slots[n]!.frame);return share>=1?<p className="warn" role="status">Frame contains nothing: this view adds no volume and the build will be empty.</p>:share>0?<p className="warn" role="status">Part of the silhouette is outside the frame ({Math.round(share*100)}%).</p>:null;})()}
       </>}</div>
     </section>)}</div>
+    <p className="lead">Your drawings, shaped into a 3D base you can finish in Blender. Everything is processed in your browser. No account or AI conversion.</p>
+    <p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
     </section>
     <section className="viewport" aria-label="Viewport">
     <h2>3. Inspect and finish in Blender</h2>
