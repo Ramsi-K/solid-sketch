@@ -143,12 +143,12 @@ test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ 
   await expect(page.getByLabel('Front mask mode').locator('option[value="alpha"]')).toBeDisabled();
   await expect(page.getByText('This image has no transparency')).toBeVisible();
   const dark = await width();
-  expect(dark).toBeLessThan(30 * 16);
+  expect(dark).toBeLessThan(30);
   // Lower the threshold through the number field: the grey block joins the shape.
   const field = page.getByLabel('Front threshold value');
   await field.fill('40');
   await expect(page.getByLabel('Front threshold', { exact: true })).toHaveValue('40');
-  expect(await width()).toBeGreaterThan(40 * 16);
+  expect(await width()).toBeGreaterThan(40);
   // A bad value is marked, and the last valid one is kept.
   await field.fill('300');
   await expect(field).toHaveAttribute('aria-invalid', 'true');
@@ -160,7 +160,7 @@ test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ 
   await expect(field).toHaveAttribute('aria-invalid', 'false');
   // Invert swaps inside and outside: the silhouette now spans the paper.
   await page.getByLabel('Invert').first().check();
-  expect(await width()).toBeGreaterThan(55 * 16);
+  expect(await width()).toBeGreaterThan(55);
   await page.getByLabel('Mirror horizontally').first().check();
   await page.getByLabel('Fill enclosed outlines').first().check();
   // Reset mask restores the defaults, including Mirror and Fill.
@@ -169,7 +169,7 @@ test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ 
   await expect(page.getByLabel('Invert').first()).not.toBeChecked();
   await expect(page.getByLabel('Mirror horizontally').first()).not.toBeChecked();
   await expect(page.getByLabel('Fill enclosed outlines').first()).not.toBeChecked();
-  expect(await width()).toBeLessThan(30 * 16);
+  expect(await width()).toBeLessThan(30);
   // Pick background on the black block: the paper becomes the drawing, Auto background returns.
   await page.getByRole('button', { name: 'Pick background' }).first().click();
   await page.getByLabel(/shape.jpg mask/).click({ position: { x: 40, y: 40 } });
@@ -364,4 +364,64 @@ test('inside count and share, almost-full warning, hatched band screenshots', as
   await expect(page.getByRole('region', { name: 'Compatibility' }).getByTestId('compat-height')).toContainText('Warning');
   await page.getByLabel('Front mask and blue alignment frame').screenshot({ path: `${dir}/bands-front.png` });
   await page.getByLabel('Side mask and blue alignment frame').screenshot({ path: `${dir}/bands-side.png` });
+});
+const jpegRect = (page: Page, rect: { x: number; y: number; w: number; h: number }) => page.evaluate(async (r) => {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 64;
+  const ctx = c.getContext('2d')!;
+  ctx.fillStyle = 'white'; ctx.fillRect(0, 0, 64, 64);
+  ctx.fillStyle = 'black'; ctx.fillRect(r.x, r.y, r.w, r.h);
+  const blob = await new Promise<Blob>((res) => c.toBlob((b) => res(b!), 'image/jpeg', 1));
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let s = '';
+  for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s);
+}, rect);
+test('JPEGs in every slot build a mesh; upload, build and download send nothing', async ({ page, baseURL }) => {
+  const after: { url: string; method: string; body: string | null }[] = [];
+  page.on('request', (r) => after.push({ url: r.url(), method: r.method(), body: r.postData() }));
+  const rects = { Front: { x: 12, y: 8, w: 40, h: 48 }, Side: { x: 20, y: 8, w: 24, h: 48 }, Top: { x: 12, y: 20, w: 40, h: 24 } };
+  for (const [n, rect] of Object.entries(rects)) {
+    const buffer = Buffer.from(await jpegRect(page, rect), 'base64');
+    await page.getByLabel(`${n} image`, { exact: true }).setInputFiles({ name: `${n}.jpg`, mimeType: 'image/jpeg', buffer });
+    await expect(page.getByText(`${n}.jpg`, { exact: true })).toBeVisible();
+  }
+  await build(page).click();
+  await expect(ready(page)).toBeVisible();
+  await expect(page.getByText(/triangles/)).toBeVisible();
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download OBJ' }).click();
+  expect((await download).suggestedFilename()).toMatch(/\.obj$/);
+  // Only same-origin GETs for the app's own files (the worker script) and local blob URLs; no request carries a body.
+  const sent = after.filter((r) => r.method !== 'GET' || r.body !== null || !(r.url.startsWith(baseURL!) || r.url.startsWith('blob:')));
+  expect(sent).toEqual([]);
+});
+test('keyboard only: frame fields, Build and Download', async ({ page }) => {
+  const voxels = async () => (await page.getByText(/^Occupied voxels:/).innerText()).replace(/\D/g, '');
+  await page.getByLabel('Example', { exact: true }).focus();
+  await page.getByLabel('Example', { exact: true }).selectOption('crate');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  await build(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(ready(page)).toBeVisible();
+  const before = await voxels();
+  // Type a new side frame top and height through the number fields, moving between them with Tab.
+  const y = page.getByLabel('Side frame y', { exact: true });
+  const h0 = Number(await page.getByLabel('Side frame h', { exact: true }).inputValue());
+  await y.focus();
+  await page.keyboard.press('Control+A');
+  await page.keyboard.type(String(Math.round(h0 / 2)));
+  await page.keyboard.press('Tab'); // to Side frame w
+  await page.keyboard.press('Tab'); // to Side frame h
+  await expect(page.getByLabel('Side frame h', { exact: true })).toBeFocused();
+  await expect(y).toHaveValue(String(Math.round(h0 / 2)));
+  await expect(page.getByRole('region', { name: 'Compatibility' }).getByTestId('compat-height')).toContainText('Warning');
+  await build(page).focus();
+  await page.keyboard.press('Enter');
+  await expect(ready(page)).toBeVisible();
+  expect(await voxels()).not.toBe(before);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download OBJ' }).focus();
+  await page.keyboard.press('Enter');
+  expect((await download).suggestedFilename()).toMatch(/\.obj$/);
 });

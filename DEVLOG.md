@@ -1,19 +1,35 @@
 # DevLog
+
+## 2026-12-01: Spec 2 Task 12, browser runs, full suite, wrap-up
+
+- Kiro's coder subagent ran the whole Task 12 check list once: `npm test` 28 files, 288 tests passed; typecheck clean; build passed; `check:deps` OK (13 packages); `check:kiro` OK (34 paths); `npm run e2e` 16 passed. Record: `docs/kiro-workflows/image-input/task-12/coder-notes.md`.
+- Correction: the "mask controls" e2e test, failing since task 11 ("expected > 640, got 48"), assumed a 16× enlarged working image. Upscale has been off by default since shape-options task 9b, so the checks now use pixels. The app did not change.
+- New Playwright runs in `e2e/studio.spec.ts`: JPEGs in all three slots build and download, with a request log after load showing only body-less GETs to the page origin or `blob:`; a keyboard-only run that edits a frame through its number fields and builds and downloads with Enter.
+- Spec 2 Kiro usage: the spec in `.kiro/specs/image-input/` (EARS R1 to R13), 35 `fc.assert` property tests in `src/input` and `src/alignment`, coder and reviewer subagents with records under `docs/kiro-workflows/image-input/`. Hooks reported nothing to this step, and it used no MCP server.
+- Limitations: arrow-key nudging and Show image are not planned (checkpoint D). One slip: a check launched the bare `python` interpreter against the tech steering; it exited without side effects. Credit use is not known.
+
 ## 2026-12-01: Spec 2 Task 16, bands, inside count and almost-full warning
+
 - Kiro's coder subagent added hatched, labelled bands on the canvases at the disagreeing lines (`bandsForView` in `src/alignment/consistency.ts`, same rule as the compatibility panel: a pair counts above 3 of 64 lines; top gets no bands in two-view mode), the almost-full warning (`maskStats`, share of 0.95 or more, `ALMOST_FULL_SHARE`) and a per-slot "Inside: N of M pixels (x.x% of the image)" line in `src/ui/Studio.tsx`. Tests: `src/alignment/bands.test.ts` (rows, empty case, fast-check depth mirroring and count) and an e2e test for the inside line. Commit `f7b820a`: vitest src/alignment src/input 86 passed, typecheck clean, `check:deps` OK, `npm run e2e` 13 passed and 1 failed.
 - Failure: the e2e test "mask controls" (line 151, width assertion) fails; tasks 11, 14 and 15 recorded the same failure before this change. It is not fixed here.
 - Review (`docs/kiro-workflows/image-input/task-16/review.md`, `review.json`): APPROVED, no findings. The reviewer did not re-run the suites. Screenshots: `almost-full.png`, `bands-front.png`, `bands-side.png` in the same folder.
 - Limitation: built-in example slots have no mask controls, so they show neither the inside count nor the almost-full warning. Credit use is not known.
+
 ## 2026-12-01: Spec 2 Task 15, pointer drag, Escape, aspect lock, match height
+
 - Kiro's coder subagent added pointer drag on the frame canvas (move and eight handles, pointer capture, Escape cancels), a Lock aspect ratio checkbox per view through `resizeFrame`, and `matchHeight` with a "Match height to front" button on the side view (`src/alignment/frames.ts`, `src/alignment/matchHeight.test.ts`). Commit `fccc8b2`: vitest src/alignment src/ui 56 passed, typecheck clean, `check:deps` OK, `npm run e2e` 11 passed and 1 failed.
 - Failure: the review's first pass (`docs/kiro-workflows/image-input/task-15/review-pass1.md`) found that the Escape listener added at drag start was not removed after a normal drag, so a later Escape could overwrite the mask. Fix `084712c`: one stable `keyListener` in `src/ui/Studio.tsx`, removed on pointer up, pointer cancel, Escape and unmount, plus an e2e test (drag, release, Invert, drag again, Escape). Checks: vitest src/alignment src/ui 56 passed, typecheck clean, `check:deps` OK, e2e 12 passed and 1 failed.
 - Review (`docs/kiro-workflows/image-input/task-15/review.md`, `review.json`): pass 2 APPROVED, no findings. The reviewer did not re-run the suites.
 - Limitation: the e2e test "mask controls" (line 151) expects width > 640 and gets 48. It fails the same way without this change and is not fixed here. Credit use is not known.
+
 ## 2026-12-01: Spec 2 Task 11, compatibility panel
+
 - Kiro's coder subagent added `src/ui/CompatPanel.tsx`, which compares the views with `compareViews` in `src/alignment/consistency.ts` (64 lines, a pair warns above 3 disagreeing lines). It shows W : H : D, frame pixel sizes, per-pair line counts and the 1-based list of disagreeing lines, a "Views agree" state, and an empty-result message after Build that points to the warnings. The top-aspect warning is shown once (`Studio.tsx` filters the duplicate build warning). Build stays enabled while a warning shows. Commit `aa601d9`: typecheck clean, `check:deps` OK, `npm run e2e` 10 passed and 1 failed. No vitest run.
 - Failure: the e2e test "mask controls" (line 151, width assertion) fails; the task 14 record shows the same failure without this change. It is not fixed here.
 - Review (`docs/kiro-workflows/image-input/task-11/review.md`, `review.json`): APPROVED, no findings. The reviewer did not re-run the suites. Screenshots: `views-agree.png`, `height-warning.png`, `no-shared-volume.png` in the same folder. Credit use is not known.
+
 ## 2026-12-01: Spec 2 Task 13, fill outline and speck removal
+
 - Kiro's coder subagent added enclosed-outline fill (`fillEnclosed`) and speck removal (`removeSpecks`) in `src/input/cleanup.ts`. `extractMask` in `src/input/image.ts` runs extract, invert, fill, then specks, then flip and turns. The Speck size slider (0 to 2000, default 0) is in `src/ui/Studio.tsx`, and Reset mask clears it. Tests are in `src/input/cleanup.test.ts`. Commit `11ab0b0`: vitest src/input src/ui 53 passed, typecheck clean, `check:deps` OK.
 - Review (`docs/kiro-workflows/image-input/task-13/review.md`, `review.json`): APPROVED, no findings. The reviewer did not re-run the suites.
 - Limitations: no browser or e2e run exercised the slider, and `buildMask` timing under slider drag was not measured. Credit use is not known.
