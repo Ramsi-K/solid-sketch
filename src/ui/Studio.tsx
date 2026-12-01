@@ -75,14 +75,15 @@ function MaskCanvas({ slot, view, grid, onPick, lockAspect, onFrame }: { slot: S
     const ix = (cx - ox) / scale, iy = (cy - oy) / scale;
     return ix >= f.x && ix < f.x + f.w && iy >= f.y && iy < f.y + f.h ? 'move' : null;
   };
+  const keyRef = useRef<(e: KeyboardEvent) => void>(() => {}), keyListener = useRef((e: KeyboardEvent) => keyRef.current(e)).current;
   const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && drag.current) { e.preventDefault(); const start = drag.current.start; endDrag(); onFrame?.(start); } };
-  function endDrag() { const d = drag.current; drag.current = null; stop.current = () => {}; document.removeEventListener('keydown', onKey, true); setTick(t => t + 1); if (d && ref.current?.hasPointerCapture(d.id)) ref.current.releasePointerCapture(d.id); }
+  function endDrag() { const d = drag.current; drag.current = null; stop.current = () => {}; document.removeEventListener('keydown', keyListener, true); setTick(t => t + 1); if (d && ref.current?.hasPointerCapture(d.id)) ref.current.releasePointerCapture(d.id); }
   const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (!onFrame || e.button !== 0 || drag.current) return;
     const p = toCanvas(e), handle = hit(p.x, p.y); if (!handle) return;
     e.preventDefault(); ref.current!.setPointerCapture(e.pointerId);
     drag.current = { handle, startX: p.x, startY: p.y, start: slot.frame, geo: { ...geo.current }, id: e.pointerId };
-    stop.current = endDrag; document.addEventListener('keydown', onKey, true);
+    stop.current = endDrag; keyRef.current = onKey; document.addEventListener('keydown', keyListener, true);
   };
   const moveDrag = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const p = toCanvas(e), d = drag.current;

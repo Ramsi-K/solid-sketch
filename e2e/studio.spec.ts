@@ -321,3 +321,31 @@ test('frame drag moves the frame and Escape cancels it', async ({ page }) => {
   expect(Number(await left.inputValue())).toBeGreaterThan(x0);
   expect(Number(await top.inputValue())).toBeGreaterThanOrEqual(0);
 });
+test('Escape after an earlier drag does not revert later mask changes', async ({ page }) => {
+  const base64 = await page.evaluate(async () => {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = 'white'; ctx.fillRect(0, 0, 64, 64);
+    ctx.fillStyle = 'black'; ctx.fillRect(4, 4, 56, 56);
+    const blob = await new Promise<Blob>((res) => c.toBlob((b) => res(b!), 'image/png'));
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let s = '';
+    for (const b of bytes) s += String.fromCharCode(b);
+    return btoa(s);
+  });
+  await page.getByLabel('Front image', { exact: true }).setInputFiles({ name: 'shape.png', mimeType: 'image/png', buffer: Buffer.from(base64, 'base64') });
+  await expect(page.getByText('shape.png', { exact: true })).toBeVisible();
+  const canvas = page.locator('canvas.mask-editor').first();
+  const box = (await canvas.boundingBox())!;
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx + 6, cy + 4, { steps: 3 }); await page.mouse.up();
+  await page.getByLabel('Invert').first().check();
+  await canvas.scrollIntoViewIfNeeded();
+  const fx = page.getByLabel('Front frame x', { exact: true }), x1 = await fx.inputValue();
+  const box2 = (await canvas.boundingBox())!, cx2 = box2.x + box2.width / 2, cy2 = box2.y + box2.height / 2;
+  await page.mouse.move(cx2, cy2); await page.mouse.down(); await page.mouse.move(cx2 + 6, cy2 + 4, { steps: 3 });
+  await page.keyboard.press('Escape'); await page.mouse.up();
+  await expect(page.getByLabel('Invert').first()).toBeChecked();
+  await expect(fx).toHaveValue(x1);
+});
