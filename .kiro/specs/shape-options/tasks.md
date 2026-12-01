@@ -126,8 +126,8 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - Validate: `npx vitest run src/input src/ui`, `npm run typecheck`, `npm run build`, one Playwright check with Ramsi's `front-1.png` on and off.
   - Records: `docs/kiro-workflows/shape-options/task-9b/`.
   - _Requirements: R12.6, R12.7, R1_
-- [ ] 10. Distance-based smooth surface
-  - **Status:** Not done.
+- [x] 10. Distance-based smooth surface
+  - **Status 2026-12-01:** Done, commit `b991fe7`; review approved (`docs/kiro-workflows/shape-options/task-10/review.md`), two minor findings left open.
   - Pure code in `src/reconstruction/`: per-view signed distance, maximum, zero-level surface with interpolated vertices; triangle cap checked before allocating mesh buffers. Selectable next to the voxel-face surface, built in the existing worker. OBJ export and the voxel-face path unchanged.
   - Tests: the R13 property ideas (finite, closed and oriented, deterministic, voxel-face hashes unchanged, over-cap error before allocation).
   - Validate: `npx vitest run src/reconstruction src/workers`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
