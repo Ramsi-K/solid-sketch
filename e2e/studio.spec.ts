@@ -247,3 +247,19 @@ test('views: side camera, swap, clear, two-view mode', async ({ page }) => {
   await build(page).click();
   await expect(ready(page)).toBeVisible();
 });
+test('Upscale off shows a stepped mask, on a smooth one', async ({ page }) => {
+  const dir = 'docs/kiro-workflows/shape-options/task-9b';
+  await page.getByLabel('Front image').setInputFiles('scratch/topfrontsideviewexampels/front-1.png');
+  const canvas = page.getByRole('region', { name: 'Front drawing' }).locator('canvas').first();
+  await expect(page.getByText('Drawing loaded.')).toBeVisible();
+  const upscale = page.getByRole('switch', { name: 'Upscale' });
+  await expect(upscale).toHaveAttribute('aria-checked', 'false');
+  const frameW = () => page.getByLabel('Front frame w').inputValue();
+  const off = Number(await frameW());
+  expect(off).toBeLessThan(200);
+  await canvas.screenshot({ path: `${dir}/upscale-off.png` });
+  await upscale.click();
+  await expect(upscale).toHaveAttribute('aria-checked', 'true');
+  expect(Number(await frameW())).toBeGreaterThan(off * 5);
+  await canvas.screenshot({ path: `${dir}/upscale-on.png` });
+});

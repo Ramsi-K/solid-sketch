@@ -10,6 +10,12 @@ export function defaultSettings(p: Pixels): MaskSettings {
   for (let i = 3; i < p.data.length; i += 4) if (p.data[i]! < 128) transparent++;
   return { mode: transparent * 100 >= p.width * p.height ? 'alpha' : 'background', threshold: 128, invert: false, mirror: false };
 }
+/** Pixels used for the mask. Upscale off: the source as is (no interpolation). On: small images enlarged smoothly (R12.1, R12.6). */
+export function workingPixels(source: Pixels, upscale: boolean): Pixels {
+  if (!upscale) return source;
+  const [w, h] = enlargeSize(source.width, source.height);
+  return w === source.width && h === source.height ? source : { width: w, height: h, data: enlargeBilinear(source, w, h) };
+}
 export function extractMask(p: Pixels, s: MaskSettings): Mask {
   if (!Number.isInteger(p.width) || !Number.isInteger(p.height) || p.width < 1 || p.height < 1 ||
       p.width * p.height > 2048 ** 2 || p.data.length !== p.width * p.height * 4) throw new Error('Invalid image pixels.');
@@ -60,10 +66,7 @@ export async function decodeImage(file: File): Promise<Pixels> {
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (!ctx) throw new Error('No 2D canvas.');
       ctx.drawImage(bitmap, 0, 0);
-      const native = { width: canvas.width, height: canvas.height, data: ctx.getImageData(0, 0, canvas.width, canvas.height).data };
-      // Small drawings are enlarged smoothly so the threshold sees the blended edge colours (R12).
-      const [ew, eh] = enlargeSize(native.width, native.height);
-      return ew === native.width && eh === native.height ? native : { width: ew, height: eh, data: enlargeBilinear(native, ew, eh) };
+      return { width: canvas.width, height: canvas.height, data: ctx.getImageData(0, 0, canvas.width, canvas.height).data };
     } finally { bitmap.close(); }
   } catch (cause) {
     console.error(cause);

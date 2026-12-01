@@ -119,8 +119,8 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - Validate: `npx vitest run src/input`, `npm run typecheck`, `npm run build`.
   - Records: `docs/kiro-workflows/shape-options/task-9/`.
   - _Requirements: R12, R1_
-- [ ] 9b. Upscale toggle
-  - **Status:** Not done. Runs after task 10, as its own code and review step.
+- [x] 9b. Upscale toggle
+  - **Status 2026-12-01:** Done; review approved (`docs/kiro-workflows/shape-options/task-9b/review.md`), no findings.
   - Add an "Upscale" toggle, **off by default** (Ramsi), next to the mask controls. Off: threshold at original size, no interpolation (pixel art keeps hard edges). On: the task 9 enlargement. Tooltip: "Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." Changing it rebuilds the masks and marks the result Out of date.
   - Tests: the R12.6 and R12.7 property ideas.
   - Validate: `npx vitest run src/input src/ui`, `npm run typecheck`, `npm run build`, one Playwright check with Ramsi's `front-1.png` on and off.

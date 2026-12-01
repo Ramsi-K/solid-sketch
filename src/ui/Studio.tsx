@@ -3,7 +3,8 @@ import { MeshView, type CameraRequest, type ShadeMode } from '../preview/MeshVie
 import { EXAMPLES, loadExample, type ExampleId } from './examples';
 import { AxisLegend, CameraButtons, ShadeButtons, Switch } from './viewControls';
 import { createImportQueue } from './state/importQueue';
-import { decodeImage, defaultSettings, extractMask, type Pixels, type MaskSettings } from '../input/image';
+import { changeUpscale } from './state/upscale';
+import { decodeImage, defaultSettings, extractMask, workingPixels, type Pixels, type MaskSettings } from '../input/image';
 import { SMALL_DRAWING_PX } from '../input/limits';
 import { buildMask } from '../input/pipeline';
 import { tightFrame, type Mask } from '../reconstruction/mask';
@@ -15,7 +16,7 @@ import { linkedDimensions } from '../alignment/dimensions';
 import type { BuildInput, BuildOutput } from '../workers/build';
 import { objParts, OBJ_MIME } from '../export/obj';
 
-interface Slot { name: string; mask: Mask; frame: Frame; pixels?: Pixels; settings?: MaskSettings }
+interface Slot { name: string; mask: Mask; frame: Frame; pixels?: Pixels; source?: Pixels; settings?: MaskSettings }
 const NAMES: ViewName[] = ['front', 'side', 'top'];
 const LABELS = { front: 'Front', side: 'Side', top: 'Top' };
 const DIRECTIONS = { front: 'Facing you.', side: 'Seen from the character\u2019s left, face on the image left. Choose Right if the face points right.', top: 'Back at the top; front at the bottom.' };
@@ -24,7 +25,8 @@ function download(blob: Blob, name: string) {
   const a = document.createElement('a'); a.href = url; a.download = name; a.click();
   window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
-function tightSmall(mask:Mask){let n=0;for(const v of mask.data)n+=v;if(!n)return 0;const t=tightFrame(mask),m=Math.max(t.w,t.h);return m<SMALL_DRAWING_PX?m:0;}
+// Measured in source-image pixels, so enlarging the image does not hide a coarse drawing.
+function tightSmall(mask:Mask,source?:Pixels){let n=0;for(const v of mask.data)n+=v;if(!n)return 0;const t=tightFrame(mask),m=Math.round(Math.max(t.w,t.h)*(source?source.width/mask.width:1));return m<SMALL_DRAWING_PX?m:0;}
 // Paired guide colours: the same colour marks the same physical position in both views that share a dimension.
 const GUIDE: Record<Dimension, string[]> = { height: ['#dc2626','#ea580c','#ca8a04'], width: ['#16a34a','#0d9488','#0891b2'], depth: ['#7c3aed','#c026d3','#db2777'] };
 const GRID_DIVISIONS = 4;
@@ -87,7 +89,7 @@ export function Studio() {
   const [exampleBusy,setExampleBusy]=useState(false), [picking,setPicking]=useState<ViewName|null>(null);
   const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
   const [surface,setSurface]=useState<'voxel'|'smooth'>('voxel'),[smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
-  const [revision,setRevision]=useState(0);
+  const [revision,setRevision]=useState(0), [upscale,setUpscale]=useState(false), upscaleRef=useRef(false);
   const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
   const worker=useRef<Worker|null>(null);
   const [busy,setBusy]=useState(false), [message,setMessage]=useState('Load an example or add your drawings.');
@@ -119,10 +121,10 @@ export function Studio() {
     setPending(p=>({...p,[n]:'waiting'}));setErrors(p=>({...p,[n]:undefined}));setNotes(p=>({...p,[n]:note}));
     queue.current.enqueue(n,file,{
       onStart:()=>{if(same())setPending(p=>({...p,[n]:'loading'}));},
-      onDone:(_,pixels)=>{
+      onDone:(_,source)=>{
         if(!same())return;
-        const settings=defaultSettings(pixels), mask=extractMask(pixels,settings), frame=tightFrame(mask);
-        setSlots(p=>({...p,[n]:{name:file.name,pixels,settings,mask,frame}}));setPending(p=>({...p,[n]:undefined}));
+        const pixels=workingPixels(source,upscaleRef.current), settings=defaultSettings(pixels), mask=extractMask(pixels,settings), frame=tightFrame(mask);
+        setSlots(p=>({...p,[n]:{name:file.name,pixels,source,settings,mask,frame}}));setPending(p=>({...p,[n]:undefined}));
         setMessage('Drawing loaded. Check its black silhouette and frame before building.');
       },
       onFail:(_,e)=>{if(!same())return;setPending(p=>({...p,[n]:undefined}));setErrors(p=>({...p,[n]:LABELS[n]+' view: '+(e instanceof Error?e.message:'Could not read image.')}));},
@@ -162,6 +164,18 @@ export function Studio() {
     setErrors(p=>({...p,front:p.side?.replace('Side view','Front view'),side:p.front?.replace('Front view','Side view')}));
     setNotes(p=>({...p,front:p.side,side:p.front}));
     setMessage('Front and side drawings swapped.');
+  }
+  function toggleUpscale(value:boolean){
+    const next=changeUpscale(upscaleRef.current,value,rev.current);
+    if(next.revision===rev.current)return;
+    invalidate();upscaleRef.current=next.upscale;setUpscale(next.upscale);
+    setSlots(p=>{const q={...p};for(const n of NAMES){
+      const slot=p[n];if(!slot?.source||!slot.settings)continue;
+      const pixels=workingPixels(slot.source,next.upscale),k=pixels.width/slot.pixels!.width,mask=extractMask(pixels,slot.settings);
+      const f=slot.frame,scaled={x:Math.round(f.x*k),y:Math.round(f.y*k),w:Math.max(1,Math.round(f.w*k)),h:Math.max(1,Math.round(f.h*k))};
+      q[n]={...slot,pixels,mask,frame:clampFrame(scaled,mask)};
+    }return q;});
+    setMessage(next.upscale?'Upscale on: masks rebuilt from enlarged images. Build to update the model.':'Upscale off: masks rebuilt at the original image size. Build to update the model.');
   }
   function frame(n:ViewName,patch:Partial<Frame>) {
     const slot=slots[n];if(!slot)return;
@@ -207,7 +221,7 @@ export function Studio() {
       <option value="">Choose an example…</option>{EXAMPLES.map(e=><option key={e.id} value={e.id}>{e.label}</option>)}</select></label>
       <a className="link-btn" href="compare.html">Open the reconstruction comparison</a></section>
     <h2>1. Add and align your views</h2><p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
-    <div className="row"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/></div>
+    <div className="row"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/></div>
     <div className="input-grid">{NAMES.map(n=><section className="side input-slot" key={n} aria-label={LABELS[n]+' drawing'} onDragOver={e=>{e.preventDefault();setDragOver(n);}} onDragLeave={()=>setDragOver(d=>d===n?null:d)} onDrop={e=>drop(n,e)} style={dragOver===n?{outline:'4px dashed #1f5fbf'}:undefined}>
       <h3>{LABELS[n]} {n==='top'&&twoView?'(not used)':''}</h3><p>{DIRECTIONS[n]}</p>
       {n==='top'&&twoView&&<p className="note">Not used in two-view mode. Kept if you add one.</p>}
@@ -232,7 +246,7 @@ export function Studio() {
           :<label><input type="checkbox" checked={slots[n]!.settings!.mirror} onChange={e=>settings(n,{mirror:e.target.checked})}/> Mirror horizontally</label>}
           <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
           <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,fill:undefined});}}>Reset mask</button>
-          {tightSmall(slots[n]!.mask)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask)} pixels at its longest, so the result will be coarse.</p>}
+          {tightSmall(slots[n]!.mask,slots[n]!.source)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask,slots[n]!.source)} pixels at its longest, so the result will be coarse.</p>}
           {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
         </div>}
         {(()=>{const share=croppedShare(slots[n]!.mask,slots[n]!.frame);return share>=1?<p className="warn" role="status">Frame contains nothing: this view adds no volume and the build will be empty.</p>:share>0?<p className="warn" role="status">Part of the silhouette is outside the frame ({Math.round(share*100)}%).</p>:null;})()}
@@ -251,7 +265,7 @@ export function Studio() {
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
       <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." disabled={surface==='smooth'} on={rounded} onChange={v=>{invalidate();setRounded(v);}}/>
       <label>Resolution <select aria-label="Resolution" value={resolution} onChange={e=>{invalidate();setResolution(Number(e.target.value));}}>{[8,64,96,128].map(n=><option key={n} value={n}>{n}³</option>)}</select></label>
-      <label>Surface <select aria-label="Surface" title="Surface: voxel faces keep the blocky grid, smooth follows the silhouette edges." value={surface} onChange={e=>{invalidate();setSurface(e.target.value as 'voxel'|'smooth');}}><option value="voxel">Blocks (voxel faces)</option><option value="smooth">Smooth (distance)</option></select></label>
+      <label>Surface <select aria-label="Surface" title="Surface: blocks keep the grid, smooth follows edges." value={surface} onChange={e=>{invalidate();setSurface(e.target.value as 'voxel'|'smooth');}}><option value="voxel">Blocks (voxel faces)</option><option value="smooth">Smooth (distance)</option></select></label>
       <label>Smoothing <select aria-label="Smoothing" disabled={surface==='smooth'} value={smoothing} onChange={e=>{invalidate();setSmoothing(Number(e.target.value));}}><option value="0">Off</option><option value="3">Light</option><option value="8">Medium</option></select></label>
       <label>Depth (blank = from side)<input aria-label="Depth" type="text" inputMode="decimal" value={depth} onChange={e=>{invalidate();setDepth(e.target.value);}}/></label>
     </div>{!depthValid&&<p className="warn">Depth must be a positive number up to 100.</p>}
