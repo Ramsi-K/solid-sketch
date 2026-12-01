@@ -28,6 +28,18 @@ test('head example loads in one step and builds a mesh', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Download OBJ' })).toBeEnabled();
 });
 
+test('smooth distance surface builds, is labelled, and switches off rounded shapes and smoothing', async ({ page }) => {
+  await page.getByLabel('Example', { exact: true }).selectOption('head');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  await page.getByLabel('Surface', { exact: true }).selectOption('smooth');
+  await expect(page.getByRole('switch', { name: /Rounded shapes/ })).toBeDisabled();
+  await expect(page.getByLabel('Smoothing', { exact: true })).toBeDisabled();
+  await build(page).click();
+  await expect(ready(page)).toBeVisible();
+  await expect(page.getByText('Surface: Smooth (distance)')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Download OBJ' })).toBeEnabled();
+});
+
 test('transparent PNGs in every slot build a mesh', async ({ page }) => {
   const png = transparentRectPng(64, 64, { x: 12, y: 8, w: 40, h: 48 });
   for (const n of ['Front', 'Side', 'Top']) {
@@ -131,12 +143,12 @@ test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ 
   await expect(page.getByLabel('Front mask mode').locator('option[value="alpha"]')).toBeDisabled();
   await expect(page.getByText('This image has no transparency')).toBeVisible();
   const dark = await width();
-  expect(dark).toBeLessThan(30);
+  expect(dark).toBeLessThan(30 * 16);
   // Lower the threshold through the number field: the grey block joins the shape.
   const field = page.getByLabel('Front threshold value');
   await field.fill('40');
   await expect(page.getByLabel('Front threshold', { exact: true })).toHaveValue('40');
-  expect(await width()).toBeGreaterThan(40);
+  expect(await width()).toBeGreaterThan(40 * 16);
   // A bad value is marked, and the last valid one is kept.
   await field.fill('300');
   await expect(field).toHaveAttribute('aria-invalid', 'true');
@@ -148,7 +160,7 @@ test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ 
   await expect(field).toHaveAttribute('aria-invalid', 'false');
   // Invert swaps inside and outside: the silhouette now spans the paper.
   await page.getByLabel('Invert').first().check();
-  expect(await width()).toBeGreaterThan(55);
+  expect(await width()).toBeGreaterThan(55 * 16);
   await page.getByLabel('Mirror horizontally').first().check();
   await page.getByLabel('Fill enclosed outlines').first().check();
   // Reset mask restores the defaults, including Mirror and Fill.
@@ -157,7 +169,7 @@ test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ 
   await expect(page.getByLabel('Invert').first()).not.toBeChecked();
   await expect(page.getByLabel('Mirror horizontally').first()).not.toBeChecked();
   await expect(page.getByLabel('Fill enclosed outlines').first()).not.toBeChecked();
-  expect(await width()).toBeLessThan(30);
+  expect(await width()).toBeLessThan(30 * 16);
   // Pick background on the black block: the paper becomes the drawing, Auto background returns.
   await page.getByRole('button', { name: 'Pick background' }).first().click();
   await page.getByLabel(/shape.jpg mask/).click({ position: { x: 40, y: 40 } });

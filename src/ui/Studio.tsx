@@ -86,7 +86,7 @@ export function Studio() {
   const queue=useRef(createImportQueue<ViewName,File,Pixels>(decodeImage));
   const [exampleBusy,setExampleBusy]=useState(false), [picking,setPicking]=useState<ViewName|null>(null);
   const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
-  const [smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
+  const [surface,setSurface]=useState<'voxel'|'smooth'>('voxel'),[smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
   const [revision,setRevision]=useState(0);
   const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
   const worker=useRef<Worker|null>(null);
@@ -178,9 +178,9 @@ export function Studio() {
     worker.current?.terminate();
     const version=rev.current;
     setBusy(true);setMessage('Starting build…');
-    const input:BuildInput={masks:{},frames:{},resolution,twoView,rounded,smoothing,...(depth!==''?{depth:Number(depth)}:{})};
+    const input:BuildInput={masks:{},frames:{},resolution,twoView,rounded,smoothing,surface,...(depth!==''?{depth:Number(depth)}:{})};
     for(const n of required){input.masks[n]=slots[n]!.mask;input.frames[n]=slots[n]!.frame;}
-    const description=(rounded?'assumed round section':'strict hull')+', '+required.join(' + ')+', smoothing '+smoothing+' passes';
+    const description=(surface==='smooth'?'smooth distance surface (approximation)':(rounded?'assumed round section':'strict hull')+', smoothing '+smoothing+' passes')+', '+required.join(' + ');
     let w:Worker;
     try{w=new Worker(new URL('../workers/reconstruct.worker.ts',import.meta.url),{type:'module'});}
     catch{setBusy(false);setMessage('Cannot start the background worker. Reload and try again.');return;}
@@ -249,13 +249,15 @@ export function Studio() {
       {dims.warning&&<p className="warn" role="status">{dims.warning} ({Math.round(dims.relativeDifference*100)}% off)</p>}</section>}
     <h2>2. Build your model</h2><section className="side"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
-      <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." on={rounded} onChange={v=>{invalidate();setRounded(v);}}/>
+      <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." disabled={surface==='smooth'} on={rounded} onChange={v=>{invalidate();setRounded(v);}}/>
       <label>Resolution <select aria-label="Resolution" value={resolution} onChange={e=>{invalidate();setResolution(Number(e.target.value));}}>{[8,64,96,128].map(n=><option key={n} value={n}>{n}³</option>)}</select></label>
-      <label>Smoothing <select aria-label="Smoothing" value={smoothing} onChange={e=>{invalidate();setSmoothing(Number(e.target.value));}}><option value="0">Off</option><option value="3">Light</option><option value="8">Medium</option></select></label>
+      <label>Surface <select aria-label="Surface" title="Surface: voxel faces keep the blocky grid, smooth follows the silhouette edges." value={surface} onChange={e=>{invalidate();setSurface(e.target.value as 'voxel'|'smooth');}}><option value="voxel">Blocks (voxel faces)</option><option value="smooth">Smooth (distance)</option></select></label>
+      <label>Smoothing <select aria-label="Smoothing" disabled={surface==='smooth'} value={smoothing} onChange={e=>{invalidate();setSmoothing(Number(e.target.value));}}><option value="0">Off</option><option value="3">Light</option><option value="8">Medium</option></select></label>
       <label>Depth (blank = from side)<input aria-label="Depth" type="text" inputMode="decimal" value={depth} onChange={e=>{invalidate();setDepth(e.target.value);}}/></label>
     </div>{!depthValid&&<p className="warn">Depth must be a positive number up to 100.</p>}
       {twoView&&<p className="warn">Without a top view, narrow features may extend through the object's depth.</p>}
-      {smoothing>0&&<p className="note">Smoothing moves the surface slightly; inspect thin features and silhouette edges.</p>}
+      {surface==='smooth'&&<p className="note" role="status">Smooth (distance) surface: an approximation that follows the silhouette edges, so slanted edges stay flat. It cannot recover hidden concavities. Rounded shapes and Smoothing do not apply to it and are switched off.</p>}
+      {surface==='voxel'&&smoothing>0&&<p className="note">Smoothing moves the surface slightly; inspect thin features and silhouette edges.</p>}
       <div className="row"><button className="btn primary" disabled={!ready||busy} onClick={start}>Build model</button>
       {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}>Cancel build</button>}
       <button className="btn" disabled={!result||stale||busy||!result.output.mesh.triangleCount} onClick={exportObj}>Download OBJ</button></div>
@@ -264,6 +266,7 @@ export function Studio() {
     </section>
     <h2>3. Inspect and finish in Blender</h2>
     {result?<><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/><AxisLegend/>
+      <p>Surface: {result.description.startsWith('smooth')?'Smooth (distance)':'Blocks (voxel faces)'}</p>
       <p>Occupied voxels: {result.output.count.toLocaleString()}</p>
       <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · Width {result.output.size.W.toFixed(3)}, height {result.output.size.H.toFixed(3)}, depth {result.output.size.D.toFixed(3)}</p>
       {result.output.warnings.filter(w=>!(dims&&w===dims.warning)).map(w=><p key={w} className="warn">{w}</p>)}

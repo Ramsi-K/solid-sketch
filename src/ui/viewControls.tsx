@@ -64,9 +64,9 @@ export function GridButtons({ values, value, onValue }: { values: readonly numbe
 }
 
 /** An on/off switch drawn as a button with a track and a knob. */
-export function Switch({ label, tip, on, onChange }: { label: string; tip: string; on: boolean; onChange: (on: boolean) => void }) {
+export function Switch({ label, tip, on, onChange, disabled }: { label: string; tip: string; on: boolean; onChange: (on: boolean) => void; disabled?: boolean }) {
   return (
-    <button className={`btn switch${on ? ' on' : ''}`} role="switch" aria-checked={on} title={tip} onClick={() => onChange(!on)}>
+    <button className={`btn switch${on ? ' on' : ''}`} role="switch" aria-checked={on} title={tip} disabled={disabled} onClick={() => onChange(!on)}>
       <svg width="52" height="34" viewBox="0 0 52 34" aria-hidden="true">
         <rect x="2" y="6" width="48" height="22" rx="11" fill={on ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2.5" />
         <circle cx={on ? 39 : 13} cy="17" r="8" fill={on ? '#1d1b16' : 'currentColor'} />
