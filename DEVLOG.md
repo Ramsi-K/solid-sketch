@@ -1,4 +1,10 @@
 # DevLog
+## 2026-12-02: Spec 3 final verification
+- Kiro's coder subagent ran the full set once on `main` at `e367260`: `npm test` 37 files, 374 tests passed; `npm run typecheck` passed; `npm run build` passed (Vite chunk-size warning for one 804.86 kB chunk); `npm run check:deps` passed (13 packages); `npm run check:kiro` passed (36 paths); `npm run e2e` 35 passed (33.5 s). No source file changed and no fix was needed. Results: `docs/kiro-workflows/app/final-verify.md`.
+- The e2e run rewrote `docs/kiro-workflows/shape-options/task-9b/upscale-off.png` and `upscale-on.png`; both were restored to the committed versions.
+- Shell limit: the session hook reported 27, then 28, of 32 leaked Git Bash shells. Following `.agents/tasks/app-finish/context.json`, `npm run reap-shells` closed 59 processes (31 shells).
+- Review checkpoint E stays `[ ]`.
+- Kiro features used: coder subagent, workspace hooks, steering. MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-02: Spec 3 task 9, controls.md
 - Kiro's coder subagent edited `docs/controls.md` only; no source, test or dependency file changed. Added: the Blocky preset (voxel, Rounded shapes off, Smoothing Off, resolution 64, local depth off) and the Rounded preset (smooth, rounded on, Smoothing Off, resolution 128, local depth off); presets build straight away when drawings are loaded and otherwise only set the controls ("Preset set. Add the missing drawings, then Build."); examples load only and do not build; the result label and the "Views used" line; the file name `solid-sketch-<example id or drawing>-<resolution>.obj` with the head-128 example; "Preparing the file…"; Cancel build, which any setting change also triggers; Depth as a build input; new entries in the Messages list. The fixed name `solid-sketch.obj` appears 0 times (`grep -c`).
 - Ran: `npm run check:kiro` passed (36 paths). No unit or e2e tests ran (docs only).
