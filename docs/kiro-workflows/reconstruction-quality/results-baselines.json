@@ -1,0 +1,5568 @@
+{
+ "spec": "reconstruction-quality",
+ "task": "Q1",
+ "when": "2026-12-01T12:39:46.751Z",
+ "resolutions": [
+  64,
+  128
+ ],
+ "samplesPerDirection": 20000,
+ "notes": [
+  "Inputs: the six Blender shapes at the full 1024 x 1024 mask size, tight frames, height 1, cubic grids.",
+  "Volume scores use the 256-column truth intervals sampled at the voxel centers (nearest column). They cannot resolve features smaller than one raster column (about 0.0013 of the window).",
+  "volumeExact scores the same occupancy against casts through the reference surface at the voxel centers. It has no raster limit. At 128 the voxel centers fall on the boundaries of the 256 truth columns, so the nearest-column lookup picks a side by rounding; the two scores can differ there (see coder notes).",
+  "Volume scores describe the occupancy (S0: rounded occupancy before smoothing; smooth: field < 0), the surface error and silhouette numbers describe the mesh.",
+  "Surface error: points uniform by area, distance to the nearest reference triangle, angle between face normals (nearest triangle, not interpolated). Samples are seeded.",
+  "typedArrayBytes is an accounting of the large typed arrays (see candidates.ts), not a process measurement. wallMs is one run on this machine.",
+  "Axis-aligned share is a diagnostic and decides nothing.",
+  "The improvement gates (R7.1) apply to the organic shapes with Rounded shapes on (S0 and later candidates). On crate and chair only the strict Blocks hashes matter; their S0 rows are diagnostics."
+ ],
+ "references": {
+  "head": {
+   "file": "docs/fixtures/blender-head-model-union.obj",
+   "kind": "exact union of the parts",
+   "originalParts": [
+    {
+     "name": "Skull.001",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.004454,
+     "components": 1
+    },
+    {
+     "name": "Jaw.001",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.001554,
+     "components": 1
+    },
+    {
+     "name": "Chin.001",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000069,
+     "components": 1
+    },
+    {
+     "name": "EarL.001",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000095,
+     "components": 1
+    },
+    {
+     "name": "EarR.001",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000095,
+     "components": 1
+    },
+    {
+     "name": "Neck.001",
+     "weldedVertices": 256,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000443,
+     "components": 1
+    },
+    {
+     "name": "Nose.001",
+     "weldedVertices": 128,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000024,
+     "components": 1
+    }
+   ],
+   "originalPartsOverlap": true,
+   "reference": {
+    "triangles": 44266,
+    "weldedVertices": 22133,
+    "collapsedTriangles": 4,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "signedVolume": 0.005382,
+    "components": 1
+   },
+   "truthAgreement": {
+    "columns": 65536,
+    "referenceLength": 3444.296921,
+    "truthLength": 3444.294059,
+    "commonLength": 3444.283788,
+    "iou": 0.999993,
+    "columnsWithDifferentIntervalCount": 0,
+    "columnsWithEndpointDifferenceOver1e4": 0,
+    "maxEndpointDifference": 0.000024
+   },
+   "blenderVolumeUnits3": 0.005382,
+   "truthVolumeUnits3": 0.005382
+  },
+  "torso": {
+   "file": "docs/fixtures/blender-torso-model-union.obj",
+   "kind": "exact union of the parts",
+   "originalParts": [
+    {
+     "name": "Chest",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.003222,
+     "components": 1
+    },
+    {
+     "name": "Belly",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.002203,
+     "components": 1
+    },
+    {
+     "name": "Hips",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.00205,
+     "components": 1
+    },
+    {
+     "name": "ShoulderL",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000339,
+     "components": 1
+    },
+    {
+     "name": "ShoulderR",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000339,
+     "components": 1
+    },
+    {
+     "name": "Neck.003",
+     "weldedVertices": 256,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000231,
+     "components": 1
+    },
+    {
+     "name": "ArmLRod",
+     "weldedVertices": 128,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000541,
+     "components": 1
+    },
+    {
+     "name": "ArmLTop",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000092,
+     "components": 1
+    },
+    {
+     "name": "ArmLEnd",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000092,
+     "components": 1
+    },
+    {
+     "name": "ArmRRod",
+     "weldedVertices": 128,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000541,
+     "components": 1
+    },
+    {
+     "name": "ArmRTop",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000092,
+     "components": 1
+    },
+    {
+     "name": "ArmREnd",
+     "weldedVertices": 8066,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000092,
+     "components": 1
+    }
+   ],
+   "originalPartsOverlap": true,
+   "reference": {
+    "triangles": 79246,
+    "weldedVertices": 39625,
+    "collapsedTriangles": 0,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "signedVolume": 0.008183,
+    "components": 1
+   },
+   "truthAgreement": {
+    "columns": 65536,
+    "referenceLength": 2636.595282,
+    "truthLength": 2636.598192,
+    "commonLength": 2636.58425,
+    "iou": 0.999991,
+    "columnsWithDifferentIntervalCount": 0,
+    "columnsWithEndpointDifferenceOver1e4": 0,
+    "maxEndpointDifference": 0.000023
+   },
+   "blenderVolumeUnits3": 0.008183,
+   "truthVolumeUnits3": 0.008183
+  },
+  "bottle": {
+   "file": "docs/fixtures/blender-bottle-model-union.obj",
+   "kind": "exact union of the parts",
+   "originalParts": [
+    {
+     "name": "Body",
+     "weldedVertices": 256,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.001256,
+     "components": 1
+    },
+    {
+     "name": "Shoulder",
+     "weldedVertices": 256,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000195,
+     "components": 1
+    },
+    {
+     "name": "Neck.002",
+     "weldedVertices": 256,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000061,
+     "components": 1
+    },
+    {
+     "name": "Lip",
+     "weldedVertices": 256,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000018,
+     "components": 1
+    }
+   ],
+   "originalPartsOverlap": true,
+   "reference": {
+    "triangles": 1532,
+    "weldedVertices": 768,
+    "collapsedTriangles": 0,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "signedVolume": 0.001516,
+    "components": 1
+   },
+   "truthAgreement": {
+    "columns": 65536,
+    "referenceLength": 1139.499223,
+    "truthLength": 1139.501554,
+    "commonLength": 1139.494242,
+    "iou": 0.999989,
+    "columnsWithDifferentIntervalCount": 0,
+    "columnsWithEndpointDifferenceOver1e4": 0,
+    "maxEndpointDifference": 0.000008
+   },
+   "blenderVolumeUnits3": 0.001516,
+   "truthVolumeUnits3": 0.001511
+  },
+  "mug": {
+   "file": "docs/fixtures/blender-mug-model-union.obj",
+   "kind": "exact union of the parts",
+   "originalParts": [
+    {
+     "name": "Cup",
+     "weldedVertices": 256,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000942,
+     "components": 1
+    },
+    {
+     "name": "Handle",
+     "weldedVertices": 3072,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000051,
+     "components": 1
+    }
+   ],
+   "originalPartsOverlap": true,
+   "reference": {
+    "triangles": 5532,
+    "weldedVertices": 2766,
+    "collapsedTriangles": 0,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "signedVolume": 0.00098,
+    "components": 1
+   },
+   "truthAgreement": {
+    "columns": 65536,
+    "referenceLength": 2005.903847,
+    "truthLength": 2005.903957,
+    "commonLength": 2005.892348,
+    "iou": 0.999988,
+    "columnsWithDifferentIntervalCount": 0,
+    "columnsWithEndpointDifferenceOver1e4": 0,
+    "maxEndpointDifference": 0.000005
+   },
+   "blenderVolumeUnits3": 0.00098,
+   "truthVolumeUnits3": 0.000983
+  },
+  "crate": {
+   "file": "docs/fixtures/blender-crate-model.obj",
+   "kind": "original (single closed part)",
+   "originalParts": [
+    {
+     "name": "Crate",
+     "weldedVertices": 8,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.006912,
+     "components": 1
+    }
+   ],
+   "originalPartsOverlap": false,
+   "reference": {
+    "triangles": 12,
+    "weldedVertices": 8,
+    "collapsedTriangles": 0,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "signedVolume": 0.006912,
+    "components": 1
+   },
+   "truthAgreement": {
+    "columns": 65536,
+    "referenceLength": 6458.879856,
+    "truthLength": 6458.88,
+    "commonLength": 6458.879856,
+    "iou": 1,
+    "columnsWithDifferentIntervalCount": 0,
+    "columnsWithEndpointDifferenceOver1e4": 0,
+    "maxEndpointDifference": 0
+   },
+   "blenderVolumeUnits3": 0.006912,
+   "truthVolumeUnits3": 0.006869
+  },
+  "chair": {
+   "file": "docs/fixtures/blender-chair-model-union.obj",
+   "kind": "exact union of the parts",
+   "originalParts": [
+    {
+     "name": "Seat",
+     "weldedVertices": 8,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.0012,
+     "components": 1
+    },
+    {
+     "name": "Back",
+     "weldedVertices": 8,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.00088,
+     "components": 1
+    },
+    {
+     "name": "LegFL",
+     "weldedVertices": 8,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000065,
+     "components": 1
+    },
+    {
+     "name": "LegFR",
+     "weldedVertices": 8,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000065,
+     "components": 1
+    },
+    {
+     "name": "LegBL",
+     "weldedVertices": 8,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000065,
+     "components": 1
+    },
+    {
+     "name": "LegBR",
+     "weldedVertices": 8,
+     "collapsedTriangles": 0,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "signedVolume": 0.000065,
+     "components": 1
+    }
+   ],
+   "originalPartsOverlap": false,
+   "reference": {
+    "triangles": 80,
+    "weldedVertices": 42,
+    "collapsedTriangles": 0,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "signedVolume": 0.002339,
+    "components": 1
+   },
+   "truthAgreement": {
+    "columns": 65536,
+    "referenceLength": 642.00004,
+    "truthLength": 642.000054,
+    "commonLength": 641.999991,
+    "iou": 1,
+    "columnsWithDifferentIntervalCount": 0,
+    "columnsWithEndpointDifferenceOver1e4": 0,
+    "maxEndpointDifference": 0.000001
+   },
+   "blenderVolumeUnits3": 0.002339,
+   "truthVolumeUnits3": 0.0024
+  }
+ },
+ "rows": [
+  {
+   "shape": "head",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.957685,
+    "excessPct": 3.674659,
+    "missingPct": 0.71235,
+    "meshVolumeRatio": 1.028444
+   },
+   "volumeExact": {
+    "iou": 0.959932,
+    "excessPct": 3.461066,
+    "missingPct": 0.684426
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.004926,
+      "p95": 0.018019,
+      "max": 0.042927
+     },
+     "normalAngleDeg": {
+      "mean": 17.706702,
+      "p95": 43.947001,
+      "max": 126.016443
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.004507,
+      "p95": 0.016006,
+      "max": 0.035871
+     },
+     "normalAngleDeg": {
+      "mean": 18.172804,
+      "p95": 45.892639,
+      "max": 128.959594
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 4,
+      "max": 6.615773,
+      "samples": 4884
+     },
+     "displacementModel": {
+      "p95": 0.004283,
+      "max": 0.007083
+     },
+     "displacementVoxels": {
+      "p95": 0.328052,
+      "max": 0.542579
+     },
+     "areaChangePct": 0.469317
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 7,
+      "max": 25,
+      "samples": 5483
+     },
+     "displacementModel": {
+      "p95": 0.007495,
+      "max": 0.026767
+     },
+     "displacementVoxels": {
+      "p95": 0.525551,
+      "max": 1.876967
+     },
+     "areaChangePct": 1.075479
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 4.242641,
+      "max": 8.219544,
+      "samples": 3958
+     },
+     "displacementModel": {
+      "p95": 0.004542,
+      "max": 0.0088
+     },
+     "displacementVoxels": {
+      "p95": 0.381244,
+      "max": 0.738608
+     },
+     "areaChangePct": 0.833808
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 16748,
+      "triangles": 33492,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.113088,
+   "cost": {
+    "wallMs": 103.9394,
+    "typedArrayBytes": 2405752,
+    "triangles": 33492
+   },
+   "hashes": {
+    "occupancy": "16c8c2af",
+    "mesh": "ea40831a"
+   }
+  },
+  {
+   "shape": "head",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 0.869019,
+    "excessPct": 15.025045,
+    "missingPct": 0.041058,
+    "meshVolumeRatio": 1.148067
+   },
+   "volumeExact": {
+    "iou": 0.871257,
+    "excessPct": 14.776639,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.018236,
+      "p95": 0.056434,
+      "max": 0.109077
+     },
+     "normalAngleDeg": {
+      "mean": 40.706084,
+      "p95": 72.948726,
+      "max": 149.559455
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.012247,
+      "p95": 0.039095,
+      "max": 0.073366
+     },
+     "normalAngleDeg": {
+      "mean": 38.724188,
+      "p95": 73.385588,
+      "max": 152.391356
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 5.09902,
+      "max": 8.219544,
+      "samples": 5530
+     },
+     "displacementModel": {
+      "p95": 0.005459,
+      "max": 0.0088
+     },
+     "displacementVoxels": {
+      "p95": 0.418186,
+      "max": 0.67411
+     },
+     "areaChangePct": 0.00289
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 6,
+      "max": 21.135944,
+      "samples": 6232
+     },
+     "displacementModel": {
+      "p95": 0.006424,
+      "max": 0.022629
+     },
+     "displacementVoxels": {
+      "p95": 0.450472,
+      "max": 1.586859
+     },
+     "areaChangePct": 0.650327
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 5.324555,
+      "max": 7.28011,
+      "samples": 4752
+     },
+     "displacementModel": {
+      "p95": 0.005701,
+      "max": 0.007795
+     },
+     "displacementVoxels": {
+      "p95": 0.478465,
+      "max": 0.654191
+     },
+     "areaChangePct": 0.468591
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 16636,
+      "triangles": 33268,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 28.1385,
+    "typedArrayBytes": 860992,
+    "triangles": 33268
+   },
+   "hashes": {
+    "occupancy": "0ef755ef",
+    "mesh": "f509d8d8"
+   }
+  },
+  {
+   "shape": "head",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 0.869089,
+    "excessPct": 15.008622,
+    "missingPct": 0.047216,
+    "meshVolumeRatio": 1.140945
+   },
+   "volumeExact": {
+    "iou": 0.871429,
+    "excessPct": 14.754098,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.016305,
+      "p95": 0.053043,
+      "max": 0.1008
+     },
+     "normalAngleDeg": {
+      "mean": 16.736127,
+      "p95": 40.788308,
+      "max": 90
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.013306,
+      "p95": 0.042199,
+      "max": 0.078748
+     },
+     "normalAngleDeg": {
+      "mean": 16.841959,
+      "p95": 43.60474,
+      "max": 90.00151
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 5.082763,
+      "samples": 4816
+     },
+     "displacementModel": {
+      "p95": 0.001071,
+      "max": 0.005442
+     },
+     "displacementVoxels": {
+      "p95": 0.082013,
+      "max": 0.416853
+     },
+     "areaChangePct": -0.051049
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 25.172504,
+      "samples": 5415
+     },
+     "displacementModel": {
+      "p95": 0.001071,
+      "max": 0.026951
+     },
+     "displacementVoxels": {
+      "p95": 0.075079,
+      "max": 1.889919
+     },
+     "areaChangePct": -0.023981
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 5,
+      "samples": 3916
+     },
+     "displacementModel": {
+      "p95": 0.001071,
+      "max": 0.005353
+     },
+     "displacementVoxels": {
+      "p95": 0.08986,
+      "max": 0.4493
+     },
+     "areaChangePct": -0.045188
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 16632,
+      "triangles": 33260,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.146263,
+   "cost": {
+    "wallMs": 585.2853,
+    "typedArrayBytes": 3161604,
+    "triangles": 33260
+   },
+   "hashes": {
+    "occupancy": "2e55c9bd",
+    "mesh": "b3580777"
+   }
+  },
+  {
+   "shape": "head",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.963584,
+    "excessPct": 2.950877,
+    "missingPct": 0.798206,
+    "meshVolumeRatio": 1.021844
+   },
+   "volumeExact": {
+    "iou": 0.965801,
+    "excessPct": 2.839173,
+    "missingPct": 0.677866
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.004194,
+      "p95": 0.016993,
+      "max": 0.044415
+     },
+     "normalAngleDeg": {
+      "mean": 18.245468,
+      "p95": 47.319986,
+      "max": 158.864381
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.00358,
+      "p95": 0.014464,
+      "max": 0.034761
+     },
+     "normalAngleDeg": {
+      "mean": 18.418956,
+      "p95": 47.743881,
+      "max": 133.870869
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 2,
+      "max": 3,
+      "samples": 4902
+     },
+     "displacementModel": {
+      "p95": 0.002141,
+      "max": 0.003212
+     },
+     "displacementVoxels": {
+      "p95": 0.328052,
+      "max": 0.492078
+     },
+     "areaChangePct": 0.065979
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 2.236068,
+      "max": 9.049875,
+      "samples": 5511
+     },
+     "displacementModel": {
+      "p95": 0.002394,
+      "max": 0.009689
+     },
+     "displacementVoxels": {
+      "p95": 0.335762,
+      "max": 1.358906
+     },
+     "areaChangePct": 0.275373
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 2.236068,
+      "max": 5,
+      "samples": 3970
+     },
+     "displacementModel": {
+      "p95": 0.002394,
+      "max": 0.005353
+     },
+     "displacementVoxels": {
+      "p95": 0.401866,
+      "max": 0.8986
+     },
+     "areaChangePct": 0.176418
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 67130,
+      "triangles": 134256,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.134561,
+   "cost": {
+    "wallMs": 236.5413,
+    "typedArrayBytes": 10689656,
+    "triangles": 134256
+   },
+   "hashes": {
+    "occupancy": "2ad0089f",
+    "mesh": "488fa421"
+   }
+  },
+  {
+   "shape": "head",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 0.874917,
+    "excessPct": 14.200558,
+    "missingPct": 0.084022,
+    "meshVolumeRatio": 1.141393
+   },
+   "volumeExact": {
+    "iou": 0.876101,
+    "excessPct": 14.133613,
+    "missingPct": 0.007429
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.017345,
+      "p95": 0.055547,
+      "max": 0.102213
+     },
+     "normalAngleDeg": {
+      "mean": 40.604227,
+      "p95": 72.551857,
+      "max": 180
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.011954,
+      "p95": 0.039205,
+      "max": 0.068017
+     },
+     "normalAngleDeg": {
+      "mean": 38.843719,
+      "p95": 72.834548,
+      "max": 122.910008
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 2.828427,
+      "max": 4.385165,
+      "samples": 5494
+     },
+     "displacementModel": {
+      "p95": 0.003028,
+      "max": 0.004695
+     },
+     "displacementVoxels": {
+      "p95": 0.463936,
+      "max": 0.719281
+     },
+     "areaChangePct": -0.168559
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 3,
+      "max": 8,
+      "samples": 6151
+     },
+     "displacementModel": {
+      "p95": 0.003212,
+      "max": 0.008565
+     },
+     "displacementVoxels": {
+      "p95": 0.450472,
+      "max": 1.201259
+     },
+     "areaChangePct": 0.116449
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 2.605551,
+      "max": 3.605551,
+      "samples": 4672
+     },
+     "displacementModel": {
+      "p95": 0.00279,
+      "max": 0.00386
+     },
+     "displacementVoxels": {
+      "p95": 0.46827,
+      "max": 0.64799
+     },
+     "areaChangePct": 0.047664
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 66390,
+      "triangles": 132776,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 83.4945,
+    "typedArrayBytes": 4487144,
+    "triangles": 132776
+   },
+   "hashes": {
+    "occupancy": "ef19dea7",
+    "mesh": "1fe48b45"
+   }
+  },
+  {
+   "shape": "head",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 0.875052,
+    "excessPct": 14.191336,
+    "missingPct": 0.076593,
+    "meshVolumeRatio": 1.141988
+   },
+   "volumeExact": {
+    "iou": 0.876191,
+    "excessPct": 14.127209,
+    "missingPct": 0.002818
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.0169,
+      "p95": 0.054323,
+      "max": 0.101782
+     },
+     "normalAngleDeg": {
+      "mean": 17.600359,
+      "p95": 42.526262,
+      "max": 151.393093
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.013089,
+      "p95": 0.041669,
+      "max": 0.071131
+     },
+     "normalAngleDeg": {
+      "mean": 16.668475,
+      "p95": 43.570983,
+      "max": 138.416465
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 3,
+      "samples": 4832
+     },
+     "displacementModel": {
+      "p95": 0.001071,
+      "max": 0.003212
+     },
+     "displacementVoxels": {
+      "p95": 0.164026,
+      "max": 0.492078
+     },
+     "areaChangePct": -0.003853
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 8.219544,
+      "samples": 5459
+     },
+     "displacementModel": {
+      "p95": 0.001071,
+      "max": 0.0088
+     },
+     "displacementVoxels": {
+      "p95": 0.150157,
+      "max": 1.234225
+     },
+     "areaChangePct": -0.004268
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 2.236068,
+      "samples": 3938
+     },
+     "displacementModel": {
+      "p95": 0.001071,
+      "max": 0.002394
+     },
+     "displacementVoxels": {
+      "p95": 0.17972,
+      "max": 0.401866
+     },
+     "areaChangePct": -0.025998
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 66390,
+      "triangles": 132776,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.154954,
+   "cost": {
+    "wallMs": 1086.5936,
+    "typedArrayBytes": 22064700,
+    "triangles": 132776
+   },
+   "hashes": {
+    "occupancy": "be12dce5",
+    "mesh": "77d10260"
+   }
+  },
+  {
+   "shape": "torso",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.937703,
+    "excessPct": 5.694554,
+    "missingPct": 0.889897,
+    "meshVolumeRatio": 1.049673
+   },
+   "volumeExact": {
+    "iou": 0.939087,
+    "excessPct": 5.569026,
+    "missingPct": 0.861474
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.005112,
+      "p95": 0.025137,
+      "max": 0.041913
+     },
+     "normalAngleDeg": {
+      "mean": 20.783979,
+      "p95": 55.916951,
+      "max": 126.497571
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.003631,
+      "p95": 0.016002,
+      "max": 0.041276
+     },
+     "normalAngleDeg": {
+      "mean": 20.127832,
+      "p95": 49.967992,
+      "max": 111.722064
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 4,
+      "max": 7.944272,
+      "samples": 9867
+     },
+     "displacementModel": {
+      "p95": 0.004301,
+      "max": 0.008542
+     },
+     "displacementVoxels": {
+      "p95": 0.29532,
+      "max": 0.586526
+     },
+     "areaChangePct": 0.452759
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 3,
+      "max": 7.071068,
+      "samples": 4393
+     },
+     "displacementModel": {
+      "p95": 0.003226,
+      "max": 0.007603
+     },
+     "displacementVoxels": {
+      "p95": 0.346579,
+      "max": 0.816896
+     },
+     "areaChangePct": 0.278802
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 2.828427,
+      "max": 5.385165,
+      "samples": 3495
+     },
+     "displacementModel": {
+      "p95": 0.003041,
+      "max": 0.00579
+     },
+     "displacementVoxels": {
+      "p95": 0.35056,
+      "max": 0.667446
+     },
+     "areaChangePct": 0.737113
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 24758,
+      "triangles": 49512,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "torso arms",
+    "heights": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.136927
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.137196
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.137112
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.136719
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.205647,
+   "cost": {
+    "wallMs": 82.917,
+    "typedArrayBytes": 3431032,
+    "triangles": 49512
+   },
+   "hashes": {
+    "occupancy": "22858977",
+    "mesh": "f889c7f6"
+   }
+  },
+  {
+   "shape": "torso",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 0.8557,
+    "excessPct": 16.817285,
+    "missingPct": 0.039463,
+    "meshVolumeRatio": 1.168982
+   },
+   "volumeExact": {
+    "iou": 0.856996,
+    "excessPct": 16.677509,
+    "missingPct": 0.007885
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.012477,
+      "p95": 0.039096,
+      "max": 0.054177
+     },
+     "normalAngleDeg": {
+      "mean": 38.718632,
+      "p95": 75.54248,
+      "max": 140.503878
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.007749,
+      "p95": 0.024883,
+      "max": 0.04722
+     },
+     "normalAngleDeg": {
+      "mean": 35.260864,
+      "p95": 72.61158,
+      "max": 133.567187
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 5.385165,
+      "max": 9,
+      "samples": 10782
+     },
+     "displacementModel": {
+      "p95": 0.00579,
+      "max": 0.009677
+     },
+     "displacementVoxels": {
+      "p95": 0.397587,
+      "max": 0.66447
+     },
+     "areaChangePct": -0.310883
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 4,
+      "max": 7.28011,
+      "samples": 4821
+     },
+     "displacementModel": {
+      "p95": 0.004301,
+      "max": 0.007828
+     },
+     "displacementVoxels": {
+      "p95": 0.462106,
+      "max": 0.841045
+     },
+     "areaChangePct": -0.114995
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 3.605551,
+      "max": 6.324555,
+      "samples": 3962
+     },
+     "displacementModel": {
+      "p95": 0.003877,
+      "max": 0.006801
+     },
+     "displacementVoxels": {
+      "p95": 0.446878,
+      "max": 0.783876
+     },
+     "areaChangePct": 0.179618
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 24658,
+      "triangles": 49312,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "torso arms",
+    "heights": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.135753
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.135753
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.135753
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.136719
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 14.9126,
+    "typedArrayBytes": 1149784,
+    "triangles": 49312
+   },
+   "hashes": {
+    "occupancy": "907fe877",
+    "mesh": "cbfcdf7d"
+   }
+  },
+  {
+   "shape": "torso",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 0.85506,
+    "excessPct": 16.91397,
+    "missingPct": 0.031571,
+    "meshVolumeRatio": 1.169096
+   },
+   "volumeExact": {
+    "iou": 0.856354,
+    "excessPct": 16.774105,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.011688,
+      "p95": 0.03777,
+      "max": 0.050564
+     },
+     "normalAngleDeg": {
+      "mean": 19.350322,
+      "p95": 60.258272,
+      "max": 153.280214
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.008528,
+      "p95": 0.028147,
+      "max": 0.050737
+     },
+     "normalAngleDeg": {
+      "mean": 18.01741,
+      "p95": 49.355292,
+      "max": 129.361253
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 6.615773,
+      "samples": 9790
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.007114
+     },
+     "displacementVoxels": {
+      "p95": 0.07383,
+      "max": 0.488442
+     },
+     "areaChangePct": -0.081018
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 6.403124,
+      "samples": 4323
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.006885
+     },
+     "displacementVoxels": {
+      "p95": 0.115526,
+      "max": 0.73973
+     },
+     "areaChangePct": -0.058325
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 4,
+      "samples": 3450
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.004301
+     },
+     "displacementVoxels": {
+      "p95": 0.123942,
+      "max": 0.495767
+     },
+     "areaChangePct": -0.047446
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 24792,
+      "triangles": 49580,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "torso arms",
+    "heights": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.136559
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.136559
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.136559
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.136719
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.192271,
+   "cost": {
+    "wallMs": 530.8283,
+    "typedArrayBytes": 3455364,
+    "triangles": 49580
+   },
+   "hashes": {
+    "occupancy": "091c04ad",
+    "mesh": "b62d8a54"
+   }
+  },
+  {
+   "shape": "torso",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.93822,
+    "excessPct": 5.81287,
+    "missingPct": 0.724199,
+    "meshVolumeRatio": 1.04988
+   },
+   "volumeExact": {
+    "iou": 0.941941,
+    "excessPct": 5.527189,
+    "missingPct": 0.599572
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.004921,
+      "p95": 0.025119,
+      "max": 0.045427
+     },
+     "normalAngleDeg": {
+      "mean": 22.302846,
+      "p95": 60.465642,
+      "max": 143.047979
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.003028,
+      "p95": 0.015356,
+      "max": 0.040197
+     },
+     "normalAngleDeg": {
+      "mean": 19.887209,
+      "p95": 51.646152,
+      "max": 136.826547
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 3,
+      "max": 4.830952,
+      "samples": 9893
+     },
+     "displacementModel": {
+      "p95": 0.003226,
+      "max": 0.005195
+     },
+     "displacementVoxels": {
+      "p95": 0.44298,
+      "max": 0.713338
+     },
+     "areaChangePct": 0.368538
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1.414214,
+      "max": 8.486833,
+      "samples": 4391
+     },
+     "displacementModel": {
+      "p95": 0.001521,
+      "max": 0.009126
+     },
+     "displacementVoxels": {
+      "p95": 0.326758,
+      "max": 1.960908
+     },
+     "areaChangePct": 0.230404
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 1.236068,
+      "max": 3,
+      "samples": 3506
+     },
+     "displacementModel": {
+      "p95": 0.001329,
+      "max": 0.003226
+     },
+     "displacementVoxels": {
+      "p95": 0.306401,
+      "max": 0.74365
+     },
+     "areaChangePct": 0.333254
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 101336,
+      "triangles": 202668,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "torso arms",
+    "heights": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.13647
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.136453
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.136431
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.136719
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.211488,
+   "cost": {
+    "wallMs": 228.2533,
+    "typedArrayBytes": 15068024,
+    "triangles": 202668
+   },
+   "hashes": {
+    "occupancy": "dbd5a267",
+    "mesh": "7f850dae"
+   }
+  },
+  {
+   "shape": "torso",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 0.850036,
+    "excessPct": 17.547611,
+    "missingPct": 0.080329,
+    "meshVolumeRatio": 1.173404
+   },
+   "volumeExact": {
+    "iou": 0.852163,
+    "excessPct": 17.31539,
+    "missingPct": 0.028134
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.01253,
+      "p95": 0.0393,
+      "max": 0.052996
+     },
+     "normalAngleDeg": {
+      "mean": 39.436315,
+      "p95": 80.015359,
+      "max": 145.025646
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.007911,
+      "p95": 0.026062,
+      "max": 0.046542
+     },
+     "normalAngleDeg": {
+      "mean": 36.219973,
+      "p95": 76.170245,
+      "max": 141.630716
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 3,
+      "max": 5,
+      "samples": 10738
+     },
+     "displacementModel": {
+      "p95": 0.003226,
+      "max": 0.005376
+     },
+     "displacementVoxels": {
+      "p95": 0.44298,
+      "max": 0.7383
+     },
+     "areaChangePct": 0
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 2,
+      "max": 7.246211,
+      "samples": 4747
+     },
+     "displacementModel": {
+      "p95": 0.002151,
+      "max": 0.007792
+     },
+     "displacementVoxels": {
+      "p95": 0.462106,
+      "max": 1.674258
+     },
+     "areaChangePct": 0.036401
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 2,
+      "max": 3.123106,
+      "samples": 3888
+     },
+     "displacementModel": {
+      "p95": 0.002151,
+      "max": 0.003358
+     },
+     "displacementVoxels": {
+      "p95": 0.495767,
+      "max": 0.774166
+     },
+     "areaChangePct": 0.064392
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 100036,
+      "triangles": 200068,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "torso arms",
+    "heights": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.135753
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.135753
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.135753
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.136719
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 89.644,
+    "typedArrayBytes": 5698400,
+    "triangles": 200068
+   },
+   "hashes": {
+    "occupancy": "dea4becf",
+    "mesh": "85b58acb"
+   }
+  },
+  {
+   "shape": "torso",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 0.850154,
+    "excessPct": 17.524871,
+    "missingPct": 0.085767,
+    "meshVolumeRatio": 1.172421
+   },
+   "volumeExact": {
+    "iou": 0.852426,
+    "excessPct": 17.283555,
+    "missingPct": 0.024432
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.011918,
+      "p95": 0.038626,
+      "max": 0.051127
+     },
+     "normalAngleDeg": {
+      "mean": 20.430872,
+      "p95": 61.270168,
+      "max": 132.990176
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.008449,
+      "p95": 0.02782,
+      "max": 0.048165
+     },
+     "normalAngleDeg": {
+      "mean": 18.066375,
+      "p95": 53.559104,
+      "max": 110.419905
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 0.414214,
+      "max": 3.472136,
+      "samples": 9820
+     },
+     "displacementModel": {
+      "p95": 0.000445,
+      "max": 0.003733
+     },
+     "displacementVoxels": {
+      "p95": 0.061163,
+      "max": 0.512696
+     },
+     "areaChangePct": 0.009421
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 7.944272,
+      "samples": 4326
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.008542
+     },
+     "displacementVoxels": {
+      "p95": 0.231053,
+      "max": 1.835548
+     },
+     "areaChangePct": 0.002896
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 2,
+      "samples": 3452
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.002151
+     },
+     "displacementVoxels": {
+      "p95": 0.247883,
+      "max": 0.495767
+     },
+     "areaChangePct": 0.003389
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 100296,
+      "triangles": 200588,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "torso arms",
+    "heights": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.136559
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.136559
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.136559
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.351,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.451,
+      "loops": 2,
+      "minWidth": 0.136719
+     },
+     {
+      "heightFraction": 0.551,
+      "loops": 2,
+      "minWidth": 0.136719
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.233299,
+   "cost": {
+    "wallMs": 1041.1147,
+    "typedArrayBytes": 23285316,
+    "triangles": 200588
+   },
+   "hashes": {
+    "occupancy": "6ecaf40b",
+    "mesh": "b9f20ba1"
+   }
+  },
+  {
+   "shape": "bottle",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.98567,
+    "excessPct": 0.834571,
+    "missingPct": 0.610398,
+    "meshVolumeRatio": 1.007276
+   },
+   "volumeExact": {
+    "iou": 0.990071,
+    "excessPct": 0.849366,
+    "missingPct": 0.151963
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.001162,
+      "p95": 0.00298,
+      "max": 0.00578
+     },
+     "normalAngleDeg": {
+      "mean": 12.136301,
+      "p95": 29.178969,
+      "max": 87.206973
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.001149,
+      "p95": 0.002954,
+      "max": 0.007979
+     },
+     "normalAngleDeg": {
+      "mean": 12.414827,
+      "p95": 30.52033,
+      "max": 88.827205
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 2.162278,
+      "max": 6.81025,
+      "samples": 4735
+     },
+     "displacementModel": {
+      "p95": 0.002325,
+      "max": 0.007323
+     },
+     "displacementVoxels": {
+      "p95": 0.243254,
+      "max": 0.766147
+     },
+     "areaChangePct": 0.594247
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 2.162278,
+      "max": 6.81025,
+      "samples": 4735
+     },
+     "displacementModel": {
+      "p95": 0.002325,
+      "max": 0.007323
+     },
+     "displacementVoxels": {
+      "p95": 0.243254,
+      "max": 0.766147
+     },
+     "areaChangePct": 0.594247
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 2.236068,
+      "max": 2.828427,
+      "samples": 1980
+     },
+     "displacementModel": {
+      "p95": 0.002404,
+      "max": 0.003041
+     },
+     "displacementVoxels": {
+      "p95": 0.411231,
+      "max": 0.52017
+     },
+     "areaChangePct": 0.696585
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 19994,
+      "triangles": 39984,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.301656,
+   "cost": {
+    "wallMs": 57.4522,
+    "typedArrayBytes": 2821240,
+    "triangles": 39984
+   },
+   "hashes": {
+    "occupancy": "b67af3b5",
+    "mesh": "d541747a"
+   }
+  },
+  {
+   "shape": "bottle",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 0.953349,
+    "excessPct": 4.442944,
+    "missingPct": 0.42944,
+    "meshVolumeRatio": 1.045054
+   },
+   "volumeExact": {
+    "iou": 0.956895,
+    "excessPct": 4.504627,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.004522,
+      "p95": 0.023268,
+      "max": 0.049834
+     },
+     "normalAngleDeg": {
+      "mean": 32.450239,
+      "p95": 68.913859,
+      "max": 90
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.002837,
+      "p95": 0.014473,
+      "max": 0.033165
+     },
+     "normalAngleDeg": {
+      "mean": 29.989656,
+      "p95": 71.712749,
+      "max": 90
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 3,
+      "max": 5.708204,
+      "samples": 4948
+     },
+     "displacementModel": {
+      "p95": 0.003226,
+      "max": 0.006138
+     },
+     "displacementVoxels": {
+      "p95": 0.337497,
+      "max": 0.642168
+     },
+     "areaChangePct": 0.23862
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 3,
+      "max": 5.708204,
+      "samples": 4948
+     },
+     "displacementModel": {
+      "p95": 0.003226,
+      "max": 0.006138
+     },
+     "displacementVoxels": {
+      "p95": 0.337497,
+      "max": 0.642168
+     },
+     "areaChangePct": 0.23862
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 2.828427,
+      "max": 4.123106,
+      "samples": 2296
+     },
+     "displacementModel": {
+      "p95": 0.003041,
+      "max": 0.004433
+     },
+     "displacementVoxels": {
+      "p95": 0.52017,
+      "max": 0.758272
+     },
+     "areaChangePct": 0.405286
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 20074,
+      "triangles": 40144,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 14.7282,
+    "typedArrayBytes": 984760,
+    "triangles": 40144
+   },
+   "hashes": {
+    "occupancy": "40c52059",
+    "mesh": "8c74d9b1"
+   }
+  },
+  {
+   "shape": "bottle",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 0.951482,
+    "excessPct": 4.43214,
+    "missingPct": 0.634706,
+    "meshVolumeRatio": 1.039169
+   },
+   "volumeExact": {
+    "iou": 0.958887,
+    "excessPct": 4.287536,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.00338,
+      "p95": 0.022445,
+      "max": 0.042541
+     },
+     "normalAngleDeg": {
+      "mean": 8.16956,
+      "p95": 36.364456,
+      "max": 90
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.002299,
+      "p95": 0.015683,
+      "max": 0.036649
+     },
+     "normalAngleDeg": {
+      "mean": 7.422987,
+      "p95": 35.092894,
+      "max": 90
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 5.403124,
+      "samples": 4712
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.00581
+     },
+     "displacementVoxels": {
+      "p95": 0.112499,
+      "max": 0.607846
+     },
+     "areaChangePct": -0.01688
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 5.403124,
+      "samples": 4712
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.00581
+     },
+     "displacementVoxels": {
+      "p95": 0.112499,
+      "max": 0.607846
+     },
+     "areaChangePct": -0.01688
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 1,
+      "samples": 1960
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.001075
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.183908
+     },
+     "areaChangePct": 0.008443
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 20058,
+      "triangles": 40112,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.221137,
+   "cost": {
+    "wallMs": 592.4153,
+    "typedArrayBytes": 3284940,
+    "triangles": 40112
+   },
+   "hashes": {
+    "occupancy": "9c44d619",
+    "mesh": "eadc5b05"
+   }
+  },
+  {
+   "shape": "bottle",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.98922,
+    "excessPct": 0.669391,
+    "missingPct": 0.415788,
+    "meshVolumeRatio": 1.004439
+   },
+   "volumeExact": {
+    "iou": 0.996499,
+    "excessPct": 0.210216,
+    "missingPct": 0.140595
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.000561,
+      "p95": 0.001267,
+      "max": 0.003294
+     },
+     "normalAngleDeg": {
+      "mean": 11.187064,
+      "p95": 29.68487,
+      "max": 88.079591
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.000551,
+      "p95": 0.001239,
+      "max": 0.003343
+     },
+     "normalAngleDeg": {
+      "mean": 11.170987,
+      "p95": 29.847285,
+      "max": 87.138061
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 3.123106,
+      "samples": 4755
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.003358
+     },
+     "displacementVoxels": {
+      "p95": 0.224998,
+      "max": 0.702693
+     },
+     "areaChangePct": 0.210998
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 3.123106,
+      "samples": 4755
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.003358
+     },
+     "displacementVoxels": {
+      "p95": 0.224998,
+      "max": 0.702693
+     },
+     "areaChangePct": 0.210998
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 2,
+      "samples": 1968
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.002151
+     },
+     "displacementVoxels": {
+      "p95": 0.367816,
+      "max": 0.735632
+     },
+     "areaChangePct": 0.426394
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 80066,
+      "triangles": 160128,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.318733,
+   "cost": {
+    "wallMs": 220.8244,
+    "typedArrayBytes": 12345464,
+    "triangles": 160128
+   },
+   "hashes": {
+    "occupancy": "a8613a95",
+    "mesh": "b9868f9c"
+   }
+  },
+  {
+   "shape": "bottle",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 0.956956,
+    "excessPct": 4.218146,
+    "missingPct": 0.267824,
+    "meshVolumeRatio": 1.041398
+   },
+   "volumeExact": {
+    "iou": 0.962718,
+    "excessPct": 3.814983,
+    "missingPct": 0.055427
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.003717,
+      "p95": 0.02167,
+      "max": 0.046267
+     },
+     "normalAngleDeg": {
+      "mean": 32.653002,
+      "p95": 71.712749,
+      "max": 90
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.002334,
+      "p95": 0.014167,
+      "max": 0.035375
+     },
+     "normalAngleDeg": {
+      "mean": 30.292282,
+      "p95": 71.712749,
+      "max": 90
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1.236068,
+      "max": 3.162278,
+      "samples": 4934
+     },
+     "displacementModel": {
+      "p95": 0.001329,
+      "max": 0.0034
+     },
+     "displacementVoxels": {
+      "p95": 0.278113,
+      "max": 0.711507
+     },
+     "areaChangePct": 0.021483
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1.236068,
+      "max": 3.162278,
+      "samples": 4934
+     },
+     "displacementModel": {
+      "p95": 0.001329,
+      "max": 0.0034
+     },
+     "displacementVoxels": {
+      "p95": 0.278113,
+      "max": 0.711507
+     },
+     "areaChangePct": 0.021483
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 1.414214,
+      "samples": 2220
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.001521
+     },
+     "displacementVoxels": {
+      "p95": 0.367816,
+      "max": 0.52017
+     },
+     "areaChangePct": 0.206865
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 80490,
+      "triangles": 160976,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 89.5607,
+    "typedArrayBytes": 4994744,
+    "triangles": 160976
+   },
+   "hashes": {
+    "occupancy": "c3a641ad",
+    "mesh": "d22ac2b9"
+   }
+  },
+  {
+   "shape": "bottle",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 0.956945,
+    "excessPct": 4.191059,
+    "missingPct": 0.294911,
+    "meshVolumeRatio": 1.039787
+   },
+   "volumeExact": {
+    "iou": 0.963245,
+    "excessPct": 3.759556,
+    "missingPct": 0.054075
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.003309,
+      "p95": 0.021571,
+      "max": 0.044846
+     },
+     "normalAngleDeg": {
+      "mean": 8.696889,
+      "p95": 34.348254,
+      "max": 90
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.002224,
+      "p95": 0.015502,
+      "max": 0.03661
+     },
+     "normalAngleDeg": {
+      "mean": 7.750005,
+      "p95": 33.112532,
+      "max": 90
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 2.605551,
+      "samples": 4738
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.002802
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.586244
+     },
+     "areaChangePct": -0.00844
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 2.605551,
+      "samples": 4738
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.002802
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.586244
+     },
+     "areaChangePct": -0.00844
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 1,
+      "samples": 1960
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.001075
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.367816
+     },
+     "areaChangePct": -0.008443
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 80474,
+      "triangles": 160944,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.264157,
+   "cost": {
+    "wallMs": 998.4671,
+    "typedArrayBytes": 22571724,
+    "triangles": 160944
+   },
+   "hashes": {
+    "occupancy": "126cb61d",
+    "mesh": "c2254da5"
+   }
+  },
+  {
+   "shape": "mug",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.967463,
+    "excessPct": 1.37434,
+    "missingPct": 1.924075,
+    "meshVolumeRatio": 0.991213
+   },
+   "volumeExact": {
+    "iou": 0.967629,
+    "excessPct": 1.214945,
+    "missingPct": 2.061448
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.005926,
+      "p95": 0.027492,
+      "max": 0.050231
+     },
+     "normalAngleDeg": {
+      "mean": 13.567481,
+      "p95": 43.819225,
+      "max": 106.096795
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.004638,
+      "p95": 0.019566,
+      "max": 0.046661
+     },
+     "normalAngleDeg": {
+      "mean": 13.448279,
+      "p95": 44.958339,
+      "max": 89.996648
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 4,
+      "max": 7.062258,
+      "samples": 7571
+     },
+     "displacementModel": {
+      "p95": 0.005831,
+      "max": 0.010295
+     },
+     "displacementVoxels": {
+      "p95": 0.320162,
+      "max": 0.565267
+     },
+     "areaChangePct": 0.393183
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 9,
+      "max": 9,
+      "samples": 5014
+     },
+     "displacementModel": {
+      "p95": 0.01312,
+      "max": 0.01312
+     },
+     "displacementVoxels": {
+      "p95": 0.919523,
+      "max": 0.919523
+     },
+     "areaChangePct": -0.286958
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 4.123106,
+      "max": 7,
+      "samples": 4627
+     },
+     "displacementModel": {
+      "p95": 0.00601,
+      "max": 0.010204
+     },
+     "displacementVoxels": {
+      "p95": 0.361409,
+      "max": 0.613581
+     },
+     "areaChangePct": 1.569143
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 1,
+    "perComponent": [
+     {
+      "vertices": 20552,
+      "triangles": 41104,
+      "euler": 0,
+      "genus": 1
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.418712,
+   "cost": {
+    "wallMs": 48.7951,
+    "typedArrayBytes": 2892808,
+    "triangles": 41104
+   },
+   "hashes": {
+    "occupancy": "aab591cd",
+    "mesh": "78615e1d"
+   }
+  },
+  {
+   "shape": "mug",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 0.984336,
+    "excessPct": 1.582018,
+    "missingPct": 0.009162,
+    "meshVolumeRatio": 1.011953
+   },
+   "volumeExact": {
+    "iou": 0.987462,
+    "excessPct": 1.269754,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.004682,
+      "p95": 0.016674,
+      "max": 0.04134
+     },
+     "normalAngleDeg": {
+      "mean": 27.199549,
+      "p95": 71.712791,
+      "max": 90.001585
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.003182,
+      "p95": 0.010018,
+      "max": 0.028791
+     },
+     "normalAngleDeg": {
+      "mean": 24.401552,
+      "p95": 71.372293,
+      "max": 90.001347
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 5,
+      "max": 8.433981,
+      "samples": 8126
+     },
+     "displacementModel": {
+      "p95": 0.007289,
+      "max": 0.012294
+     },
+     "displacementVoxels": {
+      "p95": 0.400203,
+      "max": 0.67506
+     },
+     "areaChangePct": -0.389228
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 5024
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 5.324555,
+      "max": 8.062258,
+      "samples": 5228
+     },
+     "displacementModel": {
+      "p95": 0.007762,
+      "max": 0.011753
+     },
+     "displacementVoxels": {
+      "p95": 0.466721,
+      "max": 0.706693
+     },
+     "areaChangePct": 0.900272
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 1,
+    "perComponent": [
+     {
+      "vertices": 20004,
+      "triangles": 40008,
+      "euler": 0,
+      "genus": 1
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 14.4216,
+    "typedArrayBytes": 982288,
+    "triangles": 40008
+   },
+   "hashes": {
+    "occupancy": "67f2ba6d",
+    "mesh": "7c6025a3"
+   }
+  },
+  {
+   "shape": "mug",
+   "group": "organic",
+   "resolution": 64,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 0.985284,
+    "excessPct": 1.484287,
+    "missingPct": 0.009162,
+    "meshVolumeRatio": 1.006419
+   },
+   "volumeExact": {
+    "iou": 0.988413,
+    "excessPct": 1.172315,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.001806,
+      "p95": 0.013676,
+      "max": 0.028622
+     },
+     "normalAngleDeg": {
+      "mean": 5.126684,
+      "p95": 28.196993,
+      "max": 115.007593
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.001387,
+      "p95": 0.00921,
+      "max": 0.029365
+     },
+     "normalAngleDeg": {
+      "mean": 5.091476,
+      "p95": 28.162169,
+      "max": 86.562733
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 7.246211,
+      "samples": 7498
+     },
+     "displacementModel": {
+      "p95": 0.001458,
+      "max": 0.010563
+     },
+     "displacementVoxels": {
+      "p95": 0.080041,
+      "max": 0.579991
+     },
+     "areaChangePct": -0.021231
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 3.605551,
+      "samples": 5004
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.005256
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.368376
+     },
+     "areaChangePct": -0.031601
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 4.656854,
+      "samples": 4550
+     },
+     "displacementModel": {
+      "p95": 0.001458,
+      "max": 0.006788
+     },
+     "displacementVoxels": {
+      "p95": 0.087654,
+      "max": 0.408194
+     },
+     "areaChangePct": -0.023962
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 1,
+    "perComponent": [
+     {
+      "vertices": 20000,
+      "triangles": 40000,
+      "euler": 0,
+      "genus": 1
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.36559,
+   "cost": {
+    "wallMs": 491.8242,
+    "typedArrayBytes": 3282900,
+    "triangles": 40000
+   },
+   "hashes": {
+    "occupancy": "38eced1d",
+    "mesh": "e5d6eb54"
+   }
+  },
+  {
+   "shape": "mug",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.971816,
+    "excessPct": 1.165764,
+    "missingPct": 1.68546,
+    "meshVolumeRatio": 0.991889
+   },
+   "volumeExact": {
+    "iou": 0.974266,
+    "excessPct": 0.992869,
+    "missingPct": 1.606123
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.004558,
+      "p95": 0.02458,
+      "max": 0.049835
+     },
+     "normalAngleDeg": {
+      "mean": 13.006572,
+      "p95": 42.116838,
+      "max": 98.397142
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.003359,
+      "p95": 0.016653,
+      "max": 0.045782
+     },
+     "normalAngleDeg": {
+      "mean": 12.982628,
+      "p95": 42.209837,
+      "max": 96.526923
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 4,
+      "max": 8.219544,
+      "samples": 7559
+     },
+     "displacementModel": {
+      "p95": 0.005831,
+      "max": 0.011982
+     },
+     "displacementVoxels": {
+      "p95": 0.640324,
+      "max": 1.315793
+     },
+     "areaChangePct": 0.619643
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 7.615773,
+      "max": 9,
+      "samples": 5041
+     },
+     "displacementModel": {
+      "p95": 0.011102,
+      "max": 0.01312
+     },
+     "displacementVoxels": {
+      "p95": 1.556195,
+      "max": 1.839045
+     },
+     "areaChangePct": -0.398581
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 2.162278,
+      "max": 4,
+      "samples": 4647
+     },
+     "displacementModel": {
+      "p95": 0.003152,
+      "max": 0.005831
+     },
+     "displacementVoxels": {
+      "p95": 0.379067,
+      "max": 0.701236
+     },
+     "areaChangePct": 0.146508
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 1,
+    "perComponent": [
+     {
+      "vertices": 81628,
+      "triangles": 163256,
+      "euler": 0,
+      "genus": 1
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.461483,
+   "cost": {
+    "wallMs": 228.1508,
+    "typedArrayBytes": 12545544,
+    "triangles": 163256
+   },
+   "hashes": {
+    "occupancy": "2a1520d5",
+    "mesh": "2d62a9a3"
+   }
+  },
+  {
+   "shape": "mug",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 0.985155,
+    "excessPct": 1.29967,
+    "missingPct": 0.204102,
+    "meshVolumeRatio": 1.007891
+   },
+   "volumeExact": {
+    "iou": 0.988593,
+    "excessPct": 1.07672,
+    "missingPct": 0.076228
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.002944,
+      "p95": 0.012574,
+      "max": 0.032047
+     },
+     "normalAngleDeg": {
+      "mean": 26.910426,
+      "p95": 70.302245,
+      "max": 101.430498
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.00204,
+      "p95": 0.007855,
+      "max": 0.02579
+     },
+     "normalAngleDeg": {
+      "mean": 24.500716,
+      "p95": 71.712725,
+      "max": 93.850636
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 3,
+      "max": 6.615773,
+      "samples": 8062
+     },
+     "displacementModel": {
+      "p95": 0.004373,
+      "max": 0.009644
+     },
+     "displacementVoxels": {
+      "p95": 0.480243,
+      "max": 1.05906
+     },
+     "areaChangePct": 0.243944
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 5024
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 2.828427,
+      "max": 4.123106,
+      "samples": 5168
+     },
+     "displacementModel": {
+      "p95": 0.004123,
+      "max": 0.00601
+     },
+     "displacementVoxels": {
+      "p95": 0.495848,
+      "max": 0.722817
+     },
+     "areaChangePct": -0.314924
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 1,
+    "perComponent": [
+     {
+      "vertices": 79544,
+      "triangles": 159088,
+      "euler": 0,
+      "genus": 1
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 93.764,
+    "typedArrayBytes": 4960736,
+    "triangles": 159088
+   },
+   "hashes": {
+    "occupancy": "0ce6e045",
+    "mesh": "544c9b69"
+   }
+  },
+  {
+   "shape": "mug",
+   "group": "organic",
+   "resolution": 128,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 0.985155,
+    "excessPct": 1.29967,
+    "missingPct": 0.204102,
+    "meshVolumeRatio": 1.007461
+   },
+   "volumeExact": {
+    "iou": 0.989073,
+    "excessPct": 1.052327,
+    "missingPct": 0.051835
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.00176,
+      "p95": 0.013449,
+      "max": 0.027561
+     },
+     "normalAngleDeg": {
+      "mean": 5.045065,
+      "p95": 28.155012,
+      "max": 99.167484
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.001266,
+      "p95": 0.009154,
+      "max": 0.027548
+     },
+     "normalAngleDeg": {
+      "mean": 4.872485,
+      "p95": 28.160138,
+      "max": 88.401398
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 0.414214,
+      "max": 6.615773,
+      "samples": 7520
+     },
+     "displacementModel": {
+      "p95": 0.000604,
+      "max": 0.009644
+     },
+     "displacementVoxels": {
+      "p95": 0.066308,
+      "max": 1.05906
+     },
+     "areaChangePct": 0.006244
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 1.414214,
+      "samples": 5016
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.002062
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.288978
+     },
+     "areaChangePct": -0.007136
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0.414214,
+      "max": 2.605551,
+      "samples": 4558
+     },
+     "displacementModel": {
+      "p95": 0.000604,
+      "max": 0.003798
+     },
+     "displacementVoxels": {
+      "p95": 0.072615,
+      "max": 0.456776
+     },
+     "areaChangePct": -0.002738
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 1,
+    "perComponent": [
+     {
+      "vertices": 79544,
+      "triangles": 159088,
+      "euler": 0,
+      "genus": 1
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.374323,
+   "cost": {
+    "wallMs": 972.8346,
+    "typedArrayBytes": 22538292,
+    "triangles": 159088
+   },
+   "hashes": {
+    "occupancy": "dfc44a5d",
+    "mesh": "b087a1f5"
+   }
+  },
+  {
+   "shape": "crate",
+   "group": "mechanical",
+   "resolution": 64,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.788086,
+    "excessPct": 0,
+    "missingPct": 21.191406,
+    "meshVolumeRatio": 0.791454
+   },
+   "volumeExact": {
+    "iou": 0.788086,
+    "excessPct": 0,
+    "missingPct": 21.191406
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.03195,
+      "p95": 0.126838,
+      "max": 0.154374
+     },
+     "normalAngleDeg": {
+      "mean": 18.837055,
+      "p95": 89.896691,
+      "max": 95.176489
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.055077,
+      "p95": 0.18996,
+      "max": 0.218018
+     },
+     "normalAngleDeg": {
+      "mean": 20.742103,
+      "p95": 72.656002,
+      "max": 93.903498
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 2.828427,
+      "samples": 6488
+     },
+     "displacementModel": {
+      "p95": 0.001433,
+      "max": 0.004052
+     },
+     "displacementVoxels": {
+      "p95": 0.079435,
+      "max": 0.224676
+     },
+     "areaChangePct": 0.487414
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 2.236068,
+      "samples": 5252
+     },
+     "displacementModel": {
+      "p95": 0.001433,
+      "max": 0.003204
+     },
+     "displacementVoxels": {
+      "p95": 0.097287,
+      "max": 0.217541
+     },
+     "areaChangePct": 0.294389
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 128.222466,
+      "max": 150.628677,
+      "samples": 5418
+     },
+     "displacementModel": {
+      "p95": 0.1837,
+      "max": 0.2158
+     },
+     "displacementVoxels": {
+      "p95": 10.80704,
+      "max": 12.695515
+     },
+     "areaChangePct": -20.779743
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 22842,
+      "triangles": 45680,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.516786,
+   "cost": {
+    "wallMs": 61.8671,
+    "typedArrayBytes": 3185784,
+    "triangles": 45680
+   },
+   "hashes": {
+    "occupancy": "153d0ac5",
+    "mesh": "9fceaedf"
+   }
+  },
+  {
+   "shape": "crate",
+   "group": "mechanical",
+   "resolution": 64,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0,
+    "meshVolumeRatio": 1.004053
+   },
+   "volumeExact": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.000383,
+      "p95": 0.000651,
+      "max": 0.000651
+     },
+     "normalAngleDeg": {
+      "mean": 0.063,
+      "p95": 0,
+      "max": 90
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.000386,
+      "p95": 0.000651,
+      "max": 0.000767
+     },
+     "normalAngleDeg": {
+      "mean": 0.1035,
+      "p95": 0,
+      "max": 90
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 6504
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 5264
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 6192
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 24578,
+      "triangles": 49152,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 16.1055,
+    "typedArrayBytes": 1146904,
+    "triangles": 49152
+   },
+   "hashes": {
+    "occupancy": "04309dc5",
+    "mesh": "7dc5de3d"
+   }
+  },
+  {
+   "shape": "crate",
+   "group": "mechanical",
+   "resolution": 64,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0,
+    "meshVolumeRatio": 1.003192
+   },
+   "volumeExact": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.000507,
+      "p95": 0.001073,
+      "max": 0.006152
+     },
+     "normalAngleDeg": {
+      "mean": 1.11455,
+      "p95": 4.289215,
+      "max": 80.800561
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.000584,
+      "p95": 0.00171,
+      "max": 0.008784
+     },
+     "normalAngleDeg": {
+      "mean": 1.488702,
+      "p95": 14.716703,
+      "max": 83.968394
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 5,
+      "samples": 6476
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.007163
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.397174
+     },
+     "areaChangePct": -0.027729
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 3.605551,
+      "samples": 5244
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.005166
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.350775
+     },
+     "areaChangePct": -0.024956
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 4.472136,
+      "samples": 6168
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.006407
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.376927
+     },
+     "areaChangePct": -0.02983
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 24578,
+      "triangles": 49152,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.95184,
+   "cost": {
+    "wallMs": 495.9859,
+    "typedArrayBytes": 3447660,
+    "triangles": 49152
+   },
+   "hashes": {
+    "occupancy": "04309dc5",
+    "mesh": "45a5eac1"
+   }
+  },
+  {
+   "shape": "crate",
+   "group": "mechanical",
+   "resolution": 128,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.786865,
+    "excessPct": 0,
+    "missingPct": 21.313477,
+    "meshVolumeRatio": 0.790099
+   },
+   "volumeExact": {
+    "iou": 0.786865,
+    "excessPct": 0,
+    "missingPct": 21.313477
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.032217,
+      "p95": 0.128799,
+      "max": 0.15644
+     },
+     "normalAngleDeg": {
+      "mean": 18.572799,
+      "p95": 89.999571,
+      "max": 94.812153
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.055737,
+      "p95": 0.191061,
+      "max": 0.21996
+     },
+     "normalAngleDeg": {
+      "mean": 22.065038,
+      "p95": 74.778135,
+      "max": 94.423062
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 1.414214,
+      "samples": 6496
+     },
+     "displacementModel": {
+      "p95": 0.001433,
+      "max": 0.002026
+     },
+     "displacementVoxels": {
+      "p95": 0.15887,
+      "max": 0.224676
+     },
+     "areaChangePct": 0.152818
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 1.414214,
+      "samples": 5258
+     },
+     "displacementModel": {
+      "p95": 0.001433,
+      "max": 0.002026
+     },
+     "displacementVoxels": {
+      "p95": 0.194575,
+      "max": 0.27517
+     },
+     "areaChangePct": 0.151123
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 129.46814,
+      "max": 152.161102,
+      "samples": 5390
+     },
+     "displacementModel": {
+      "p95": 0.185484,
+      "max": 0.217996
+     },
+     "displacementVoxels": {
+      "p95": 21.824061,
+      "max": 25.649346
+     },
+     "areaChangePct": -21.108221
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 91322,
+      "triangles": 182640,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.519202,
+   "cost": {
+    "wallMs": 704.6772,
+    "typedArrayBytes": 13786232,
+    "triangles": 182640
+   },
+   "hashes": {
+    "occupancy": "839c57c5",
+    "mesh": "3ff87abb"
+   }
+  },
+  {
+   "shape": "crate",
+   "group": "mechanical",
+   "resolution": 128,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0,
+    "meshVolumeRatio": 1.004053
+   },
+   "volumeExact": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.000387,
+      "p95": 0.000651,
+      "max": 0.000651
+     },
+     "normalAngleDeg": {
+      "mean": 0.0405,
+      "p95": 0,
+      "max": 90
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.000386,
+      "p95": 0.000651,
+      "max": 0.000767
+     },
+     "normalAngleDeg": {
+      "mean": 0.1035,
+      "p95": 0,
+      "max": 90
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 6504
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 5264
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 6192
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 98306,
+      "triangles": 196608,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 293.2029,
+    "typedArrayBytes": 5636120,
+    "triangles": 196608
+   },
+   "hashes": {
+    "occupancy": "99bc9dc5",
+    "mesh": "ef384599"
+   }
+  },
+  {
+   "shape": "crate",
+   "group": "mechanical",
+   "resolution": 128,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0,
+    "meshVolumeRatio": 1.003837
+   },
+   "volumeExact": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.000418,
+      "p95": 0.000651,
+      "max": 0.00321
+     },
+     "normalAngleDeg": {
+      "mean": 0.545208,
+      "p95": 0,
+      "max": 66.052925
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.000438,
+      "p95": 0.000651,
+      "max": 0.004338
+     },
+     "normalAngleDeg": {
+      "mean": 0.811748,
+      "p95": 0,
+      "max": 76.607587
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 2.236068,
+      "samples": 6492
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.003204
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.355243
+     },
+     "areaChangePct": -0.006778
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 1.414214,
+      "samples": 5256
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.002026
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.27517
+     },
+     "areaChangePct": -0.00647
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 2.236068,
+      "samples": 6180
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.003204
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.376927
+     },
+     "areaChangePct": -0.007631
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 98306,
+      "triangles": 196608,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": null,
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.975844,
+   "cost": {
+    "wallMs": 2762.1359,
+    "typedArrayBytes": 23213676,
+    "triangles": 196608
+   },
+   "hashes": {
+    "occupancy": "99bc9dc5",
+    "mesh": "c2ad5125"
+   }
+  },
+  {
+   "shape": "chair",
+   "group": "mechanical",
+   "resolution": 64,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.807228,
+    "excessPct": 0,
+    "missingPct": 19.277241,
+    "meshVolumeRatio": 0.843422
+   },
+   "volumeExact": {
+    "iou": 0.807228,
+    "excessPct": 0,
+    "missingPct": 19.277241
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.004772,
+      "p95": 0.013675,
+      "max": 0.033966
+     },
+     "normalAngleDeg": {
+      "mean": 15.200582,
+      "p95": 85.453815,
+      "max": 163.98509
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.006751,
+      "p95": 0.024356,
+      "max": 0.072957
+     },
+     "normalAngleDeg": {
+      "mean": 18.422448,
+      "p95": 81.998699,
+      "max": 166.699338
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 7,
+      "max": 8,
+      "samples": 6992
+     },
+     "displacementModel": {
+      "p95": 0.007527,
+      "max": 0.008602
+     },
+     "displacementVoxels": {
+      "p95": 0.721999,
+      "max": 0.825141
+     },
+     "areaChangePct": 2.652494
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 7,
+      "max": 8,
+      "samples": 6979
+     },
+     "displacementModel": {
+      "p95": 0.007527,
+      "max": 0.008602
+     },
+     "displacementVoxels": {
+      "p95": 0.721999,
+      "max": 0.825141
+     },
+     "areaChangePct": 8.091319
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 44,
+      "max": 59,
+      "samples": 3482
+     },
+     "displacementModel": {
+      "p95": 0.047312,
+      "max": 0.063441
+     },
+     "displacementVoxels": {
+      "p95": 6.801932,
+      "max": 9.120773
+     },
+     "areaChangePct": -14.290298
+    }
+   },
+   "topology": {
+    "components": 5,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 12394,
+      "triangles": 24784,
+      "euler": 2,
+      "genus": 0
+     },
+     {
+      "vertices": 738,
+      "triangles": 1472,
+      "euler": 2,
+      "genus": 0
+     },
+     {
+      "vertices": 738,
+      "triangles": 1472,
+      "euler": 2,
+      "genus": 0
+     },
+     {
+      "vertices": 738,
+      "triangles": 1472,
+      "euler": 2,
+      "genus": 0
+     },
+     {
+      "vertices": 738,
+      "triangles": 1472,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "chair legs",
+    "heights": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.042929
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.042929
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.042929
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.040039
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.65173,
+   "cost": {
+    "wallMs": 88.2159,
+    "typedArrayBytes": 2225720,
+    "triangles": 30672
+   },
+   "hashes": {
+    "occupancy": "71658c91",
+    "mesh": "edb63089"
+   }
+  },
+  {
+   "shape": "chair",
+   "group": "mechanical",
+   "resolution": 64,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0,
+    "meshVolumeRatio": 1.042044
+   },
+   "volumeExact": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.002408,
+      "p95": 0.00689,
+      "max": 0.00689
+     },
+     "normalAngleDeg": {
+      "mean": 1.305,
+      "p95": 0,
+      "max": 90
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.002339,
+      "p95": 0.00689,
+      "max": 0.007031
+     },
+     "normalAngleDeg": {
+      "mean": 1.9035,
+      "p95": 0,
+      "max": 90
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 6,
+      "max": 6.28011,
+      "samples": 7004
+     },
+     "displacementModel": {
+      "p95": 0.006452,
+      "max": 0.006753
+     },
+     "displacementVoxels": {
+      "p95": 0.618856,
+      "max": 0.647747
+     },
+     "areaChangePct": 1.499591
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 6,
+      "max": 6.28011,
+      "samples": 7002
+     },
+     "displacementModel": {
+      "p95": 0.006452,
+      "max": 0.006753
+     },
+     "displacementVoxels": {
+      "p95": 0.618856,
+      "max": 0.647747
+     },
+     "areaChangePct": 5.545527
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 3304
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 16502,
+      "triangles": 33000,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "chair legs",
+    "heights": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.041734
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.041734
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.041734
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.040039
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 58.5186,
+    "typedArrayBytes": 856168,
+    "triangles": 33000
+   },
+   "hashes": {
+    "occupancy": "64315805",
+    "mesh": "471a5150"
+   }
+  },
+  {
+   "shape": "chair",
+   "group": "mechanical",
+   "resolution": 64,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0,
+    "meshVolumeRatio": 0.972041
+   },
+   "volumeExact": {
+    "iou": 1,
+    "excessPct": 0,
+    "missingPct": 0
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.000428,
+      "p95": 0.001249,
+      "max": 0.005422
+     },
+     "normalAngleDeg": {
+      "mean": 3.099954,
+      "p95": 18.614902,
+      "max": 85.703228
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.000507,
+      "p95": 0.001754,
+      "max": 0.007687
+     },
+     "normalAngleDeg": {
+      "mean": 3.920652,
+      "p95": 22.288884,
+      "max": 86.59585
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 6.071068,
+      "samples": 6962
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.006528
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.626186
+     },
+     "areaChangePct": -0.034342
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 6.211102,
+      "samples": 6947
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.006679
+     },
+     "displacementVoxels": {
+      "p95": 0.103143,
+      "max": 0.64063
+     },
+     "areaChangePct": -0.065038
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 2.236068,
+      "samples": 3292
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.002404
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.345672
+     },
+     "areaChangePct": -0.023338
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 16502,
+      "triangles": 33000,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "chair legs",
+    "heights": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.039785
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.039785
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.039785
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.040039
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.838051,
+   "cost": {
+    "wallMs": 1247.1827,
+    "typedArrayBytes": 3156924,
+    "triangles": 33000
+   },
+   "hashes": {
+    "occupancy": "64315805",
+    "mesh": "d87cb0cc"
+   }
+  },
+  {
+   "shape": "chair",
+   "group": "mechanical",
+   "resolution": 128,
+   "candidate": "s0",
+   "label": "S0 Rounded shapes + Smoothing Medium",
+   "volume": {
+    "iou": 0.734364,
+    "excessPct": 0,
+    "missingPct": 26.563558,
+    "meshVolumeRatio": 0.745157
+   },
+   "volumeExact": {
+    "iou": 0.774589,
+    "excessPct": 0,
+    "missingPct": 22.541081
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.003782,
+      "p95": 0.013275,
+      "max": 0.033411
+     },
+     "normalAngleDeg": {
+      "mean": 14.378973,
+      "p95": 70.771076,
+      "max": 179.907939
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.005987,
+      "p95": 0.024312,
+      "max": 0.065769
+     },
+     "normalAngleDeg": {
+      "mean": 18.508722,
+      "p95": 70.903428,
+      "max": 137.076132
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 2.236068,
+      "samples": 7010
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.002404
+     },
+     "displacementVoxels": {
+      "p95": 0.206285,
+      "max": 0.461268
+     },
+     "areaChangePct": -0.566231
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 2,
+      "max": 2.828427,
+      "samples": 7006
+     },
+     "displacementModel": {
+      "p95": 0.002151,
+      "max": 0.003041
+     },
+     "displacementVoxels": {
+      "p95": 0.412571,
+      "max": 0.583463
+     },
+     "areaChangePct": -2.164853
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 43,
+      "max": 60,
+      "samples": 3394
+     },
+     "displacementModel": {
+      "p95": 0.046237,
+      "max": 0.064516
+     },
+     "displacementVoxels": {
+      "p95": 13.294686,
+      "max": 18.550725
+     },
+     "areaChangePct": -15.361502
+    }
+   },
+   "topology": {
+    "components": 5,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 48952,
+      "triangles": 97900,
+      "euler": 2,
+      "genus": 0
+     },
+     {
+      "vertices": 2704,
+      "triangles": 5404,
+      "euler": 2,
+      "genus": 0
+     },
+     {
+      "vertices": 2704,
+      "triangles": 5404,
+      "euler": 2,
+      "genus": 0
+     },
+     {
+      "vertices": 2704,
+      "triangles": 5404,
+      "euler": 2,
+      "genus": 0
+     },
+     {
+      "vertices": 2704,
+      "triangles": 5404,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "chair legs",
+    "heights": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.038597
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.038597
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.038597
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.040039
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.680889,
+   "cost": {
+    "wallMs": 396.6733,
+    "typedArrayBytes": 9746744,
+    "triangles": 119516
+   },
+   "hashes": {
+    "occupancy": "bafabffd",
+    "mesh": "75488915"
+   }
+  },
+  {
+   "shape": "chair",
+   "group": "mechanical",
+   "resolution": 128,
+   "candidate": "blocks",
+   "label": "Blocks (strict hull)",
+   "volume": {
+    "iou": 0.929569,
+    "excessPct": 0,
+    "missingPct": 7.043068,
+    "meshVolumeRatio": 0.942478
+   },
+   "volumeExact": {
+    "iou": 0.980486,
+    "excessPct": 0,
+    "missingPct": 1.951357
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.000972,
+      "p95": 0.003309,
+      "max": 0.003309
+     },
+     "normalAngleDeg": {
+      "mean": 1.188,
+      "p95": 0,
+      "max": 90
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.000975,
+      "p95": 0.003309,
+      "max": 0.003309
+     },
+     "normalAngleDeg": {
+      "mean": 1.296,
+      "p95": 0,
+      "max": 90
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 1,
+      "max": 1.236068,
+      "samples": 7018
+     },
+     "displacementModel": {
+      "p95": 0.001075,
+      "max": 0.001329
+     },
+     "displacementVoxels": {
+      "p95": 0.206285,
+      "max": 0.254983
+     },
+     "areaChangePct": -0.477514
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 3,
+      "max": 3,
+      "samples": 7016
+     },
+     "displacementModel": {
+      "p95": 0.003226,
+      "max": 0.003226
+     },
+     "displacementVoxels": {
+      "p95": 0.618856,
+      "max": 0.618856
+     },
+     "areaChangePct": -3.03159
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 0,
+      "samples": 3304
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0
+     },
+     "areaChangePct": 0
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 64664,
+      "triangles": 129324,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "chair legs",
+    "heights": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.038256
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.038256
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.038256
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.040039
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 1,
+   "cost": {
+    "wallMs": 146.8045,
+    "typedArrayBytes": 4425008,
+    "triangles": 129324
+   },
+   "hashes": {
+    "occupancy": "4da2d129",
+    "mesh": "5ba2204f"
+   }
+  },
+  {
+   "shape": "chair",
+   "group": "mechanical",
+   "resolution": 128,
+   "candidate": "smooth",
+   "label": "Smooth (distance)",
+   "volume": {
+    "iou": 0.929569,
+    "excessPct": 0,
+    "missingPct": 7.043068,
+    "meshVolumeRatio": 0.975128
+   },
+   "volumeExact": {
+    "iou": 0.980486,
+    "excessPct": 0,
+    "missingPct": 1.951357
+   },
+   "surfaceError": {
+    "candidateToReference": {
+     "distance": {
+      "mean": 0.000343,
+      "p95": 0.000586,
+      "max": 0.002467
+     },
+     "normalAngleDeg": {
+      "mean": 2.210323,
+      "p95": 18.01801,
+      "max": 83.597158
+     },
+     "samples": 20000
+    },
+    "referenceToCandidate": {
+     "distance": {
+      "mean": 0.000378,
+      "p95": 0.000852,
+      "max": 0.004112
+     },
+     "normalAngleDeg": {
+      "mean": 2.823456,
+      "p95": 18.626167,
+      "max": 82.030437
+     },
+     "samples": 20000
+    }
+   },
+   "silhouette": {
+    "front": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 2.236068,
+      "samples": 6994
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.002404
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.461268
+     },
+     "areaChangePct": -0.017171
+    },
+    "side": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 2.828427,
+      "samples": 6987
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.003041
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.583463
+     },
+     "areaChangePct": -0.06902
+    },
+    "top": {
+     "displacementPx": {
+      "p95": 0,
+      "max": 1.414214,
+      "samples": 3296
+     },
+     "displacementModel": {
+      "p95": 0,
+      "max": 0.001521
+     },
+     "displacementVoxels": {
+      "p95": 0,
+      "max": 0.437245
+     },
+     "areaChangePct": -0.007001
+    }
+   },
+   "topology": {
+    "components": 1,
+    "genus": 0,
+    "perComponent": [
+     {
+      "vertices": 64664,
+      "triangles": 129324,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "thinParts": {
+    "part": "chair legs",
+    "heights": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.039785
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.039785
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.039785
+     }
+    ],
+    "reference": [
+     {
+      "heightFraction": 0.101,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.201,
+      "loops": 4,
+      "minWidth": 0.040039
+     },
+     {
+      "heightFraction": 0.301,
+      "loops": 4,
+      "minWidth": 0.040039
+     }
+    ]
+   },
+   "validity": {
+    "finite": true,
+    "validIndices": true,
+    "closed": true,
+    "manifold": true,
+    "consistentWinding": true,
+    "degenerateTriangles": 0,
+    "ok": true
+   },
+   "axisAlignedShareDiagnostic": 0.90695,
+   "cost": {
+    "wallMs": 2424.1925,
+    "typedArrayBytes": 22002564,
+    "triangles": 129324
+   },
+   "hashes": {
+    "occupancy": "4da2d129",
+    "mesh": "ae2fab36"
+   }
+  }
+ ]
+}

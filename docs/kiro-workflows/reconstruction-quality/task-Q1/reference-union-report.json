@@ -1,0 +1,600 @@
+{
+ "blender": "5.2.3 LTS",
+ "steps": [
+  "Read each part of the OBJ into its own mesh, no axis conversion.",
+  "Check each part: every edge in exactly two faces; signed volume positive.",
+  "Measure pairwise overlap with the exact Boolean (Intersect) on every pair whose bounding boxes touch.",
+  "Union the parts one after the other with the Boolean modifier (Union, Exact solver, use_self off).",
+  "Triangulate (beauty), which moves no point of the surface; write the OBJ, 6 decimals."
+ ],
+ "shapes": {
+  "head": {
+   "parts": [
+    {
+     "name": "Skull.001",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0044542772847191115,
+     "area": 0.13216143059594287,
+     "closed": true
+    },
+    {
+     "name": "Jaw.001",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.001553654124386677,
+     "area": 0.06506025386244119,
+     "closed": true
+    },
+    {
+     "name": "Chin.001",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 6.904548132933911e-05,
+     "area": 0.008244605806556393,
+     "closed": true
+    },
+    {
+     "name": "EarL.001",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 9.490625483641335e-05,
+     "area": 0.011089180386189668,
+     "closed": true
+    },
+    {
+     "name": "EarR.001",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 9.490624944187432e-05,
+     "area": 0.011089180387493514,
+     "closed": true
+    },
+    {
+     "name": "Neck.001",
+     "faces": 130,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0004431627817854364,
+     "area": 0.032188434939598665,
+     "closed": true
+    },
+    {
+     "name": "Nose.001",
+     "faces": 66,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 2.4028341631034152e-05,
+     "area": 0.005099167891785328,
+     "closed": true
+    }
+   ],
+   "pairs": [
+    {
+     "a": "Skull.001",
+     "b": "Jaw.001",
+     "overlapVolume": 0.0010285531235974237
+    },
+    {
+     "a": "Skull.001",
+     "b": "Chin.001",
+     "overlapVolume": 3.3746322486167227e-07
+    },
+    {
+     "a": "Skull.001",
+     "b": "EarL.001",
+     "overlapVolume": 4.937635042713514e-05
+    },
+    {
+     "a": "Skull.001",
+     "b": "EarR.001",
+     "overlapVolume": 4.9376077603577654e-05
+    },
+    {
+     "a": "Skull.001",
+     "b": "Neck.001",
+     "overlapVolume": 3.161580250253097e-05
+    },
+    {
+     "a": "Skull.001",
+     "b": "Nose.001",
+     "overlapVolume": 1.907932414645011e-05
+    },
+    {
+     "a": "Jaw.001",
+     "b": "Chin.001",
+     "overlapVolume": 6.018197625761124e-05
+    },
+    {
+     "a": "Jaw.001",
+     "b": "EarL.001",
+     "overlapVolume": 0.0
+    },
+    {
+     "a": "Jaw.001",
+     "b": "EarR.001",
+     "overlapVolume": 0.0
+    },
+    {
+     "a": "Jaw.001",
+     "b": "Neck.001",
+     "overlapVolume": 0.00014553066572924996
+    },
+    {
+     "a": "Jaw.001",
+     "b": "Nose.001",
+     "overlapVolume": 1.0160647286680877e-05
+    }
+   ],
+   "sumPartVolume": 0.006733980518129886,
+   "overlapping": true,
+   "union": {
+    "file": "docs/fixtures/blender-head-model-union.obj",
+    "triangles": 44266,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "volume": 0.0053818809477789165,
+    "area": 0.16721833626780275,
+    "sumPartArea": 0.26493225387000763,
+    "components": [
+     {
+      "vertices": 22135,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "seconds": 3.8
+  },
+  "torso": {
+   "parts": [
+    {
+     "name": "Chest",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0032221279449690075,
+     "area": 0.10889186986611321,
+     "closed": true
+    },
+    {
+     "name": "Belly",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.002203184540190856,
+     "area": 0.08351952719331734,
+     "closed": true
+    },
+    {
+     "name": "Hips",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0020504472438014044,
+     "area": 0.07973366582743324,
+     "closed": true
+    },
+    {
+     "name": "ShoulderL",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0003389506022347024,
+     "area": 0.023572315074559924,
+     "closed": true
+    },
+    {
+     "name": "ShoulderR",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0003389506084905756,
+     "area": 0.02357231539703264,
+     "closed": true
+    },
+    {
+     "name": "Neck.003",
+     "faces": 130,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.00023081360256585882,
+     "area": 0.020887128470349126,
+     "closed": true
+    },
+    {
+     "name": "ArmLRod",
+     "faces": 66,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0005409902895286257,
+     "area": 0.04360691865440458,
+     "closed": true
+    },
+    {
+     "name": "ArmLTop",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 9.186027302867906e-05,
+     "area": 0.00984710754530127,
+     "closed": true
+    },
+    {
+     "name": "ArmLEnd",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 9.186027208284296e-05,
+     "area": 0.009847106417577578,
+     "closed": true
+    },
+    {
+     "name": "ArmRRod",
+     "faces": 66,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0005409902895286254,
+     "area": 0.04360691865440458,
+     "closed": true
+    },
+    {
+     "name": "ArmRTop",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 9.186027803903088e-05,
+     "area": 0.009847107899492613,
+     "closed": true
+    },
+    {
+     "name": "ArmREnd",
+     "faces": 8192,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 9.186027709320455e-05,
+     "area": 0.009847106766482483,
+     "closed": true
+    }
+   ],
+   "pairs": [
+    {
+     "a": "Chest",
+     "b": "Belly",
+     "overlapVolume": 0.0007441644071144874
+    },
+    {
+     "a": "Chest",
+     "b": "ShoulderL",
+     "overlapVolume": 6.350352962294052e-05
+    },
+    {
+     "a": "Chest",
+     "b": "ShoulderR",
+     "overlapVolume": 6.350348947156216e-05
+    },
+    {
+     "a": "Chest",
+     "b": "Neck.003",
+     "overlapVolume": 2.0987025968748725e-05
+    },
+    {
+     "a": "Belly",
+     "b": "Hips",
+     "overlapVolume": 0.0005061908669419246
+    },
+    {
+     "a": "ShoulderL",
+     "b": "ArmLRod",
+     "overlapVolume": 1.5128539995781917e-05
+    },
+    {
+     "a": "ShoulderL",
+     "b": "ArmLTop",
+     "overlapVolume": 3.1101053179168425e-05
+    },
+    {
+     "a": "ShoulderR",
+     "b": "ArmRRod",
+     "overlapVolume": 1.5128517900912634e-05
+    },
+    {
+     "a": "ShoulderR",
+     "b": "ArmRTop",
+     "overlapVolume": 3.110103923528718e-05
+    },
+    {
+     "a": "ArmLRod",
+     "b": "ArmLTop",
+     "overlapVolume": 4.592876105922865e-05
+    },
+    {
+     "a": "ArmLRod",
+     "b": "ArmLEnd",
+     "overlapVolume": 4.592878351081212e-05
+    },
+    {
+     "a": "ArmRRod",
+     "b": "ArmRTop",
+     "overlapVolume": 4.592876350607005e-05
+    },
+    {
+     "a": "ArmRRod",
+     "b": "ArmREnd",
+     "overlapVolume": 4.59287859192426e-05
+    }
+   ],
+   "sumPartVolume": 0.009833896221553413,
+   "overlapping": true,
+   "union": {
+    "file": "docs/fixtures/blender-torso-model-union.obj",
+    "triangles": 79246,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "volume": 0.008183120592937661,
+    "area": 0.32091367755343086,
+    "sumPartArea": 0.4667790877664686,
+    "components": [
+     {
+      "vertices": 39625,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "seconds": 8.8
+  },
+  "bottle": {
+   "parts": [
+    {
+     "name": "Body",
+     "faces": 130,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.001256131060683157,
+     "area": 0.06596204394008964,
+     "closed": true
+    },
+    {
+     "name": "Shoulder",
+     "faces": 130,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0001949096942591365,
+     "area": 0.02154757316748146,
+     "closed": true
+    },
+    {
+     "name": "Neck.002",
+     "faces": 130,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 6.104800632220067e-05,
+     "area": 0.008820091927191243,
+     "closed": true
+    },
+    {
+     "name": "Lip",
+     "faces": 130,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 1.823906432853688e-05,
+     "area": 0.004698440494394163,
+     "closed": true
+    }
+   ],
+   "pairs": [
+    {
+     "a": "Body",
+     "b": "Shoulder",
+     "overlapVolume": 0.0
+    },
+    {
+     "a": "Shoulder",
+     "b": "Neck.002",
+     "overlapVolume": 5.087330069823389e-06
+    },
+    {
+     "a": "Neck.002",
+     "b": "Lip",
+     "overlapVolume": 9.15717593195487e-06
+    }
+   ],
+   "sumPartVolume": 0.0015303278255930312,
+   "overlapping": true,
+   "union": {
+    "file": "docs/fixtures/blender-bottle-model-union.obj",
+    "triangles": 1532,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "volume": 0.001516083605537857,
+    "area": 0.07967344654154118,
+    "sumPartArea": 0.10102814952915651,
+    "components": [
+     {
+      "vertices": 768,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "seconds": 2.0
+  },
+  "mug": {
+   "parts": [
+    {
+     "name": "Cup",
+     "faces": 130,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0009420982955123678,
+     "area": 0.053396941046230495,
+     "closed": true
+    },
+    {
+     "name": "Handle",
+     "faces": 3072,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 5.0799152002956506e-05,
+     "area": 0.011346406412030774,
+     "closed": true
+    }
+   ],
+   "pairs": [
+    {
+     "a": "Cup",
+     "b": "Handle",
+     "overlapVolume": 1.2804173350049799e-05
+    }
+   ],
+   "sumPartVolume": 0.0009928974475153242,
+   "overlapping": true,
+   "union": {
+    "file": "docs/fixtures/blender-mug-model-union.obj",
+    "triangles": 5532,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "volume": 0.0009800932830904068,
+    "area": 0.06120883094326157,
+    "sumPartArea": 0.06474334745826127,
+    "components": [
+     {
+      "vertices": 2766,
+      "euler": 0,
+      "genus": 1
+     }
+    ]
+   },
+   "seconds": 0.3
+  },
+  "crate": {
+   "parts": [
+    {
+     "name": "Crate",
+     "faces": 6,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.006911999965667716,
+     "area": 0.2208000011742115,
+     "closed": true
+    }
+   ],
+   "pairs": [],
+   "sumPartVolume": 0.006911999965667716,
+   "overlapping": false,
+   "union": null,
+   "note": "single closed part: the original is the reference",
+   "seconds": 0.0
+  },
+  "chair": {
+   "parts": [
+    {
+     "name": "Seat",
+     "faces": 6,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0012000000834465042,
+     "area": 0.10400000121444464,
+     "closed": true
+    },
+    {
+     "name": "Back",
+     "faces": 6,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 0.0008800000929832364,
+     "area": 0.10479999426752329,
+     "closed": true
+    },
+    {
+     "name": "LegFL",
+     "faces": 6,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 6.479999538660054e-05,
+     "area": 0.015048002591356635,
+     "closed": true
+    },
+    {
+     "name": "LegFR",
+     "faces": 6,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 6.479999538660054e-05,
+     "area": 0.015048002591356635,
+     "closed": true
+    },
+    {
+     "name": "LegBL",
+     "faces": 6,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 6.479999538660054e-05,
+     "area": 0.015048002591356635,
+     "closed": true
+    },
+    {
+     "name": "LegBR",
+     "faces": 6,
+     "openEdges": 0,
+     "nonManifoldEdges": 0,
+     "volume": 6.479999538660054e-05,
+     "area": 0.015048002591356635,
+     "closed": true
+    }
+   ],
+   "pairs": [
+    {
+     "a": "Seat",
+     "b": "Back",
+     "overlapVolume": 0.0
+    },
+    {
+     "a": "Seat",
+     "b": "LegFL",
+     "overlapVolume": 0.0
+    },
+    {
+     "a": "Seat",
+     "b": "LegFR",
+     "overlapVolume": 0.0
+    },
+    {
+     "a": "Seat",
+     "b": "LegBL",
+     "overlapVolume": 0.0
+    },
+    {
+     "a": "Seat",
+     "b": "LegBR",
+     "overlapVolume": 0.0
+    }
+   ],
+   "sumPartVolume": 0.0023392001579761426,
+   "overlapping": false,
+   "union": {
+    "file": "docs/fixtures/blender-chair-model-union.obj",
+    "triangles": 80,
+    "openEdges": 0,
+    "nonManifoldEdges": 0,
+    "volume": 0.002339200157976142,
+    "area": 0.2584000163478777,
+    "sumPartArea": 0.26899200584739447,
+    "components": [
+     {
+      "vertices": 42,
+      "euler": 2,
+      "genus": 0
+     }
+    ]
+   },
+   "seconds": 0.1
+  }
+ }
+}
