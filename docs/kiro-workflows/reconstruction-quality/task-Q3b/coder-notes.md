@@ -1,10 +1,22 @@
-# Q3b coder notes
-
-Q3b skipped: `task-Q3/s2-result.md` records "Pass on the organic path, with one extractor-related failure that does not justify marching cubes (Q3b) on its own."
-
-- The only extractor-related defect: torso at 128, voxel-relative 0.5 (24 edges shared by four triangles from 12 checkerboard faces). It does not occur on any organic mesh at one voxel or more of smoothing (torso 128 at 1 voxel: 0 checkerboard faces, valid). The result file states: "I do not treat it as a reason to build Q3b."
-- The other failures (mug outline) are already present in S0 and come from the rounding step and the thin handle, not from the extractor. The chair case is a mechanical diagnostic and does not gate.
-- The Q3 review was APPROVED with the same conclusion (tasks.md, Q3 status).
-- Ramsi can overrule at Checkpoint Q (if she picks the 0.5 voxel setting, or wants Rounded shapes on mechanical shapes to be manifold). Q3b can then be run.
-
-Nothing was built or run. No code changed.
+# Coder notes: Spec 6 (reconstruction-quality), task Q3b
+Earlier note ("Q3b skipped") is withdrawn. The review (`review.md`) is right: the task condition is that Q3 records an S2 failure that marching cubes could fix, and `../task-Q3/s2-result.md` records one.
+## Which S2 result justified S1 (R4.1)
+`task-Q3/s2-result.md`: torso at 128, voxel-relative 0.5, has 24 edges shared by four triangles (non-manifold) from 12 checkerboard faces joined by the naive surface nets. Chair at 64 (physical 0.016) and chair at 128 (physical 0.008, voxels 0.5, 1, 1.5) fail the same way. The file states "What marching cubes could fix: a case table with face-ambiguity resolution separates the two sides of a checkerboard face."
+## What was built
+- `src/reconstruction/marchingCubes.ts` (new, pure, not wired, no dependency): `extractMarchingCubes(field, dims, size, limits)`, same padded field layout, sign convention, positions and triangle limit check as `extractSurfaceNets`. `marchingCubesTable()` builds the 256-case table in TypeScript on first use from a face rule instead of a pasted table: on each cube face the crossing edges are paired, and on a checkerboard face the two inside corners stay separate. Segments chain into loops (the build throws if a case does not close). A 3-edge loop is one triangle; a longer loop gets a center vertex and is fanned (first attempt fanned from the first vertex; fast-check found a noise field where a diagonal across a shared checkerboard face was used by two cubes, giving four-triangle edges, so the fan was changed). One vertex per sign-changing lattice edge at the linear zero crossing, parameter clamped to [0.001, 0.999] so a field value of exactly 0 cannot put two vertices at one point.
+- `tools/quality/candidates.ts`: `runS1` (same hull, same smoothed field as `runS2`, then marching cubes). `tools/quality/s1.test.ts` and `package.json` script `quality:s1`: six shapes, 64 and 128, the six S2 settings, S1 beside S2 on the same field, hash check of s0, blocks, smooth. Output `results-s1.json` in this folder.
+- No existing source file changed (`distance.ts` untouched). Existing hashes unchanged.
+## Tests (run)
+- `src/reconstruction/marchingCubes.test.ts`, 9 passed: table has 256 cases and only crossing edges; complement case uses the same edges; random noise fields (fast-check, 80 runs, checkerboard faces occur) are finite, closed, manifold, positive volume, inside the box; a constructed checkerboard face is manifold, gives two components, and the surface nets on the same field are not manifold; balls on anisotropic grids (15 runs) are manifold, vertices within one voxel of the sphere, volume 0.85 to 1.05 of the exact one; nested balls give increasing volume; deterministic and the field is not modified; empty field, wrong field length and triangle limit are handled.
+- `npm run quality:s1`: passed, 472 s. 72 cells (6 shapes x 2 resolutions x 6 settings).
+- `npm run typecheck`: clean. `npm run check:deps`: allowlist OK (13 packages).
+## Results (run, from `results-s1.json`)
+- Existing hashes: `hashCheck.allUnchanged` true (s0, blocks, smooth, 36 runs). S1 occupancy equals S2 occupancy in all 72 cells.
+- Validity: all 72 S1 meshes pass (finite, closed, manifold, consistently wound, no degenerate triangles). S2 fails in 6 cells: torso 128 voxels 0.5 and the five chair cells. The torso 128 voxels 0.5 case is fixed (S1 manifold, valid). Components and genus equal S2 in every cell.
+- Cost: 1.74 to 2.0 times the triangles of S2 (fan around a center vertex, plus ambiguous cubes). Peak typed arrays at most 56.5 MiB (budget 512 MiB). Wall time at 128: S1 0.63 to 2.8 s, S2 0.93 to 3.5 s (one run each, this machine).
+- Accuracy: mesh volume ratio differs from S2 by at most 0.0012. Normal-angle 95th percentile (organic, against the reference) is on average 1.0 degree higher for S1 than S2; in 16 of 48 organic cells it is more than 1 degree higher (worst: bottle 128 voxels 0.5, 26.6 against 21.3; mug 64 physical 0.008, 38.2 against 34.3). Part of this is the extra triangles and center vertices, not a worse field. Not investigated further. S1 does not make the S2 surface better on the organic path; it only repairs the manifold failure.
+- Outline and gates (R7.1) were not recomputed for S1; they use the same field and S1 occupancy equals S2's.
+## Inspected, not run
+- Table build checks in `marchingCubesTable()` (throws when an edge starts two segments or a loop does not close) are exercised by the tests, but the loop orientation was chosen by the sign of the signed volume in the tests, not derived on paper.
+## Not run
+- Full `npm test`, e2e, renders of S1 (Q4 adds them beside S2 and S3).

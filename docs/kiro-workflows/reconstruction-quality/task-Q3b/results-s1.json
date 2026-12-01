@@ -1,0 +1,6357 @@
+{
+ "spec": "reconstruction-quality",
+ "task": "Q3b",
+ "when": "2026-12-01T13:17:03.817Z",
+ "resolutions": [
+  64,
+  128
+ ],
+ "samplesPerDirection": 20000,
+ "notes": [
+  "S1 = reconstructSection (exponent 2) occupancy -> signedDistance3D -> gaussianSmooth (same field as S2) -> extractMarchingCubes. The s2 block of each row is the surface nets run on the same field, run again here.",
+  "Same reference, metrics and settings as results-s2.json (Q3). Gates are not recomputed here; compare validity, topology and surface error per cell."
+ ],
+ "hashCheck": {
+  "allUnchanged": true,
+  "entries": [
+   {
+    "shape": "head",
+    "resolution": 64,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "head",
+    "resolution": 64,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "head",
+    "resolution": 64,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "head",
+    "resolution": 128,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "head",
+    "resolution": 128,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "head",
+    "resolution": 128,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "torso",
+    "resolution": 64,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "torso",
+    "resolution": 64,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "torso",
+    "resolution": 64,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "torso",
+    "resolution": 128,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "torso",
+    "resolution": 128,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "torso",
+    "resolution": 128,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "bottle",
+    "resolution": 64,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "bottle",
+    "resolution": 64,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "bottle",
+    "resolution": 64,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "bottle",
+    "resolution": 128,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "bottle",
+    "resolution": 128,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "bottle",
+    "resolution": 128,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "mug",
+    "resolution": 64,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "mug",
+    "resolution": 64,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "mug",
+    "resolution": 64,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "mug",
+    "resolution": 128,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "mug",
+    "resolution": 128,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "mug",
+    "resolution": 128,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "crate",
+    "resolution": 64,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "crate",
+    "resolution": 64,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "crate",
+    "resolution": 64,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "crate",
+    "resolution": 128,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "crate",
+    "resolution": 128,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "crate",
+    "resolution": 128,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "chair",
+    "resolution": 64,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "chair",
+    "resolution": 64,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "chair",
+    "resolution": 64,
+    "candidate": "smooth",
+    "unchanged": true
+   },
+   {
+    "shape": "chair",
+    "resolution": 128,
+    "candidate": "s0",
+    "unchanged": true
+   },
+   {
+    "shape": "chair",
+    "resolution": 128,
+    "candidate": "blocks",
+    "unchanged": true
+   },
+   {
+    "shape": "chair",
+    "resolution": 128,
+    "candidate": "smooth",
+    "unchanged": true
+   }
+  ]
+ },
+ "rows": [
+  {
+   "shape": "head",
+   "resolution": 64,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 0.733448,
+    "y": 0.512,
+    "z": 0.614663
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 34.876185,
+    "outlineP95": {
+     "front": 0.003717,
+     "side": 0.006424,
+     "top": 0.004283
+    },
+    "volume": {
+     "iou": 0.957704,
+     "excessPct": 3.672606,
+     "missingPct": 0.71235,
+     "meshVolumeRatio": 1.025712
+    },
+    "cost": {
+     "wallMs": 164.4666,
+     "typedArrayBytes": 7925281,
+     "triangles": 60496,
+     "vertices": 30250
+    },
+    "hashes": {
+     "occupancy": "09b0f541",
+     "mesh": "fc9f9ae4"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 34.019814,
+    "outlineP95": {
+     "front": 0.003386,
+     "side": 0.006424,
+     "top": 0.004283
+    },
+    "volume": {
+     "iou": 0.957704,
+     "excessPct": 3.672606,
+     "missingPct": 0.71235,
+     "meshVolumeRatio": 1.025007
+    },
+    "cost": {
+     "wallMs": 172.1418,
+     "typedArrayBytes": 4812916,
+     "triangles": 33480,
+     "vertices": 16742
+    },
+    "hashes": {
+     "occupancy": "09b0f541",
+     "mesh": "4f5aa181"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 64,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 1.466896,
+    "y": 1.024,
+    "z": 1.229326
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.446757,
+    "outlineP95": {
+     "front": 0.005172,
+     "side": 0.008077,
+     "top": 0.0065
+    },
+    "volume": {
+     "iou": 0.960563,
+     "excessPct": 3.329775,
+     "missingPct": 0.745196,
+     "meshVolumeRatio": 1.02163
+    },
+    "cost": {
+     "wallMs": 175.9056,
+     "typedArrayBytes": 7880425,
+     "triangles": 58004,
+     "vertices": 29004
+    },
+    "hashes": {
+     "occupancy": "ac0cf7e7",
+     "mesh": "80268768"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.760477,
+    "outlineP95": {
+     "front": 0.004788,
+     "side": 0.008506,
+     "top": 0.006856
+    },
+    "volume": {
+     "iou": 0.960563,
+     "excessPct": 3.329775,
+     "missingPct": 0.745196,
+     "meshVolumeRatio": 1.02091
+    },
+    "cost": {
+     "wallMs": 153.3188,
+     "typedArrayBytes": 4803052,
+     "triangles": 32932,
+     "vertices": 16468
+    },
+    "hashes": {
+     "occupancy": "ac0cf7e7",
+     "mesh": "a09f60ff"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 64,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 2.200344,
+    "y": 1.536,
+    "z": 1.84399
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.81676,
+    "outlineP95": {
+     "front": 0.007495,
+     "side": 0.012532,
+     "top": 0.009085
+    },
+    "volume": {
+     "iou": 0.962145,
+     "excessPct": 2.82066,
+     "missingPct": 1.071605,
+     "meshVolumeRatio": 1.015713
+    },
+    "cost": {
+     "wallMs": 169.6119,
+     "typedArrayBytes": 7864945,
+     "triangles": 57144,
+     "vertices": 28574
+    },
+    "hashes": {
+     "occupancy": "1dc74015",
+     "mesh": "0fd1b9e6"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.540685,
+    "outlineP95": {
+     "front": 0.007495,
+     "side": 0.012848,
+     "top": 0.009474
+    },
+    "volume": {
+     "iou": 0.962145,
+     "excessPct": 2.82066,
+     "missingPct": 1.071605,
+     "meshVolumeRatio": 1.014968
+    },
+    "cost": {
+     "wallMs": 185.0056,
+     "typedArrayBytes": 4800748,
+     "triangles": 32804,
+     "vertices": 16404
+    },
+    "hashes": {
+     "occupancy": "1dc74015",
+     "mesh": "6ff52f50"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 64,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 36.188039,
+    "outlineP95": {
+     "front": 0.003472,
+     "side": 0.006424,
+     "top": 0.004283
+    },
+    "volume": {
+     "iou": 0.957685,
+     "excessPct": 3.674659,
+     "missingPct": 0.71235,
+     "meshVolumeRatio": 1.026402
+    },
+    "cost": {
+     "wallMs": 93.7873,
+     "typedArrayBytes": 7925641,
+     "triangles": 60516,
+     "vertices": 30260
+    },
+    "hashes": {
+     "occupancy": "16c8c2af",
+     "mesh": "7ad35a14"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 35.819533,
+    "outlineP95": {
+     "front": 0.003386,
+     "side": 0.006424,
+     "top": 0.004283
+    },
+    "volume": {
+     "iou": 0.957685,
+     "excessPct": 3.674659,
+     "missingPct": 0.71235,
+     "meshVolumeRatio": 1.02568
+    },
+    "cost": {
+     "wallMs": 130.6536,
+     "typedArrayBytes": 4813132,
+     "triangles": 33492,
+     "vertices": 16748
+    },
+    "hashes": {
+     "occupancy": "16c8c2af",
+     "mesh": "ea3b680a"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 64,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 29.353393,
+    "outlineP95": {
+     "front": 0.004695,
+     "side": 0.006856,
+     "top": 0.005353
+    },
+    "volume": {
+     "iou": 0.960095,
+     "excessPct": 3.403679,
+     "missingPct": 0.722615,
+     "meshVolumeRatio": 1.023574
+    },
+    "cost": {
+     "wallMs": 100.5316,
+     "typedArrayBytes": 7884241,
+     "triangles": 58216,
+     "vertices": 29110
+    },
+    "hashes": {
+     "occupancy": "35494429",
+     "mesh": "6a9cdca5"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 29.73635,
+    "outlineP95": {
+     "front": 0.004695,
+     "side": 0.007495,
+     "top": 0.005785
+    },
+    "volume": {
+     "iou": 0.960095,
+     "excessPct": 3.403679,
+     "missingPct": 0.722615,
+     "meshVolumeRatio": 1.02286
+    },
+    "cost": {
+     "wallMs": 130.3172,
+     "typedArrayBytes": 4803412,
+     "triangles": 32952,
+     "vertices": 16478
+    },
+    "hashes": {
+     "occupancy": "35494429",
+     "mesh": "7b6d52b3"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 64,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 27.909979,
+    "outlineP95": {
+     "front": 0.0065,
+     "side": 0.011415,
+     "top": 0.007561
+    },
+    "volume": {
+     "iou": 0.962079,
+     "excessPct": 3.075218,
+     "missingPct": 0.83347,
+     "meshVolumeRatio": 1.019776
+    },
+    "cost": {
+     "wallMs": 109.3713,
+     "typedArrayBytes": 7869625,
+     "triangles": 57404,
+     "vertices": 28704
+    },
+    "hashes": {
+     "occupancy": "939159ad",
+     "mesh": "7bb7fa02"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.122861,
+    "outlineP95": {
+     "front": 0.006424,
+     "side": 0.011581,
+     "top": 0.007561
+    },
+    "volume": {
+     "iou": 0.962079,
+     "excessPct": 3.075218,
+     "missingPct": 0.83347,
+     "meshVolumeRatio": 1.019036
+    },
+    "cost": {
+     "wallMs": 142.8718,
+     "typedArrayBytes": 4801468,
+     "triangles": 32844,
+     "vertices": 16424
+    },
+    "hashes": {
+     "occupancy": "939159ad",
+     "mesh": "e74a86bb"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 128,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 1.466896,
+    "y": 1.024,
+    "z": 1.229326
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 30.43128,
+    "outlineP95": {
+     "front": 0.002141,
+     "side": 0.003212,
+     "top": 0.003212
+    },
+    "volume": {
+     "iou": 0.964828,
+     "excessPct": 2.842263,
+     "missingPct": 0.774895,
+     "meshVolumeRatio": 1.020362
+    },
+    "cost": {
+     "wallMs": 708.9628,
+     "typedArrayBytes": 56700817,
+     "triangles": 234600,
+     "vertices": 117302
+    },
+    "hashes": {
+     "occupancy": "74544051",
+     "mesh": "6d04f17f"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 29.629488,
+    "outlineP95": {
+     "front": 0.002141,
+     "side": 0.003212,
+     "top": 0.003212
+    },
+    "volume": {
+     "iou": 0.964828,
+     "excessPct": 2.842263,
+     "missingPct": 0.774895,
+     "meshVolumeRatio": 1.020176
+    },
+    "cost": {
+     "wallMs": 1002.0507,
+     "typedArrayBytes": 34932460,
+     "triangles": 132132,
+     "vertices": 66068
+    },
+    "hashes": {
+     "occupancy": "74544051",
+     "mesh": "c36cd372"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 128,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 2.933791,
+    "y": 2.048,
+    "z": 2.458653
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.092253,
+    "outlineP95": {
+     "front": 0.004283,
+     "side": 0.007495,
+     "top": 0.005353
+    },
+    "volume": {
+     "iou": 0.965054,
+     "excessPct": 2.62081,
+     "missingPct": 0.965353,
+     "meshVolumeRatio": 1.017075
+    },
+    "cost": {
+     "wallMs": 805.0896,
+     "typedArrayBytes": 56629969,
+     "triangles": 230664,
+     "vertices": 115334
+    },
+    "hashes": {
+     "occupancy": "c30f71f1",
+     "mesh": "b2fefd6d"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.173955,
+    "outlineP95": {
+     "front": 0.004283,
+     "side": 0.007495,
+     "top": 0.005459
+    },
+    "volume": {
+     "iou": 0.965054,
+     "excessPct": 2.62081,
+     "missingPct": 0.965353,
+     "meshVolumeRatio": 1.016884
+    },
+    "cost": {
+     "wallMs": 1104.1537,
+     "typedArrayBytes": 34917268,
+     "triangles": 131288,
+     "vertices": 65646
+    },
+    "hashes": {
+     "occupancy": "c30f71f1",
+     "mesh": "b67fb98d"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 128,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 4.400687,
+    "y": 3.072,
+    "z": 3.687979
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 27.44131,
+    "outlineP95": {
+     "front": 0.0065,
+     "side": 0.012173,
+     "top": 0.008014
+    },
+    "volume": {
+     "iou": 0.963038,
+     "excessPct": 2.400253,
+     "missingPct": 1.384692,
+     "meshVolumeRatio": 1.011162
+    },
+    "cost": {
+     "wallMs": 881.7344,
+     "typedArrayBytes": 56581513,
+     "triangles": 227972,
+     "vertices": 113988
+    },
+    "hashes": {
+     "occupancy": "3fa9c195",
+     "mesh": "f42711ce"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 27.636064,
+    "outlineP95": {
+     "front": 0.0065,
+     "side": 0.012173,
+     "top": 0.008154
+    },
+    "volume": {
+     "iou": 0.963038,
+     "excessPct": 2.400253,
+     "missingPct": 1.384692,
+     "meshVolumeRatio": 1.01097
+    },
+    "cost": {
+     "wallMs": 1153.0199,
+     "typedArrayBytes": 34904092,
+     "triangles": 130556,
+     "vertices": 65280
+    },
+    "hashes": {
+     "occupancy": "3fa9c195",
+     "mesh": "51a23f93"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 128,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 40.167762,
+    "outlineP95": {
+     "front": 0.002141,
+     "side": 0.002141,
+     "top": 0.002141
+    },
+    "volume": {
+     "iou": 0.963584,
+     "excessPct": 2.950877,
+     "missingPct": 0.798206,
+     "meshVolumeRatio": 1.021367
+    },
+    "cost": {
+     "wallMs": 668.2698,
+     "typedArrayBytes": 56842657,
+     "triangles": 242480,
+     "vertices": 121242
+    },
+    "hashes": {
+     "occupancy": "2ad0089f",
+     "mesh": "be26d4fb"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 37.927107,
+    "outlineP95": {
+     "front": 0.002141,
+     "side": 0.002141,
+     "top": 0.002141
+    },
+    "volume": {
+     "iou": 0.963584,
+     "excessPct": 2.950877,
+     "missingPct": 0.798206,
+     "meshVolumeRatio": 1.021176
+    },
+    "cost": {
+     "wallMs": 927.0695,
+     "typedArrayBytes": 34970692,
+     "triangles": 134256,
+     "vertices": 67130
+    },
+    "hashes": {
+     "occupancy": "2ad0089f",
+     "mesh": "f9c0fa28"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 128,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 31.598491,
+    "outlineP95": {
+     "front": 0.002141,
+     "side": 0.00279,
+     "top": 0.003028
+    },
+    "volume": {
+     "iou": 0.964673,
+     "excessPct": 2.870698,
+     "missingPct": 0.763368,
+     "meshVolumeRatio": 1.020863
+    },
+    "cost": {
+     "wallMs": 709.2788,
+     "typedArrayBytes": 56714281,
+     "triangles": 235348,
+     "vertices": 117676
+    },
+    "hashes": {
+     "occupancy": "25965d41",
+     "mesh": "42f2fd1d"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 30.529846,
+    "outlineP95": {
+     "front": 0.002141,
+     "side": 0.002394,
+     "top": 0.003028
+    },
+    "volume": {
+     "iou": 0.964673,
+     "excessPct": 2.870698,
+     "missingPct": 0.763368,
+     "meshVolumeRatio": 1.020681
+    },
+    "cost": {
+     "wallMs": 953.9535,
+     "typedArrayBytes": 34935556,
+     "triangles": 132304,
+     "vertices": 66154
+    },
+    "hashes": {
+     "occupancy": "25965d41",
+     "mesh": "2a0e8cb3"
+    }
+   }
+  },
+  {
+   "shape": "head",
+   "resolution": 128,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.142163,
+    "outlineP95": {
+     "front": 0.003212,
+     "side": 0.004283,
+     "top": 0.003472
+    },
+    "volume": {
+     "iou": 0.965304,
+     "excessPct": 2.784883,
+     "missingPct": 0.781299,
+     "meshVolumeRatio": 1.020175
+    },
+    "cost": {
+     "wallMs": 700.6316,
+     "typedArrayBytes": 56670217,
+     "triangles": 232900,
+     "vertices": 116452
+    },
+    "hashes": {
+     "occupancy": "0f610d9b",
+     "mesh": "c0800553"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.78466,
+    "outlineP95": {
+     "front": 0.003212,
+     "side": 0.004283,
+     "top": 0.003717
+    },
+    "volume": {
+     "iou": 0.965304,
+     "excessPct": 2.784883,
+     "missingPct": 0.781299,
+     "meshVolumeRatio": 1.019982
+    },
+    "cost": {
+     "wallMs": 1013.9221,
+     "typedArrayBytes": 34924828,
+     "triangles": 131708,
+     "vertices": 65856
+    },
+    "hashes": {
+     "occupancy": "0f610d9b",
+     "mesh": "c2b4282a"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 64,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 0.589307,
+    "y": 0.512,
+    "z": 1.442909
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 45.732604,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.003226,
+     "top": 0.003226
+    },
+    "volume": {
+     "iou": 0.939643,
+     "excessPct": 5.495264,
+     "missingPct": 0.872139,
+     "meshVolumeRatio": 1.042339
+    },
+    "cost": {
+     "wallMs": 100.8256,
+     "typedArrayBytes": 8451601,
+     "triangles": 89736,
+     "vertices": 44870
+    },
+    "hashes": {
+     "occupancy": "419249c7",
+     "mesh": "d53f0438"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 42.731635,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.003226,
+     "top": 0.003226
+    },
+    "volume": {
+     "iou": 0.939643,
+     "excessPct": 5.495264,
+     "missingPct": 0.872139,
+     "meshVolumeRatio": 1.041223
+    },
+    "cost": {
+     "wallMs": 130.9303,
+     "typedArrayBytes": 5084428,
+     "triangles": 48564,
+     "vertices": 24284
+    },
+    "hashes": {
+     "occupancy": "419249c7",
+     "mesh": "7f811f38"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 64,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 1.178614,
+    "y": 1.024,
+    "z": 2.885818
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 32.378725,
+    "outlineP95": {
+     "front": 0.007594,
+     "side": 0.005376,
+     "top": 0.004301
+    },
+    "volume": {
+     "iou": 0.939564,
+     "excessPct": 4.836227,
+     "missingPct": 1.499605,
+     "meshVolumeRatio": 1.031673
+    },
+    "cost": {
+     "wallMs": 109.2425,
+     "typedArrayBytes": 8350585,
+     "triangles": 84124,
+     "vertices": 42064
+    },
+    "hashes": {
+     "occupancy": "a350694f",
+     "mesh": "7e8266e5"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 31.331189,
+    "outlineP95": {
+     "front": 0.007527,
+     "side": 0.005376,
+     "top": 0.004301
+    },
+    "volume": {
+     "iou": 0.939564,
+     "excessPct": 4.836227,
+     "missingPct": 1.499605,
+     "meshVolumeRatio": 1.030559
+    },
+    "cost": {
+     "wallMs": 141.644,
+     "typedArrayBytes": 5046628,
+     "triangles": 46464,
+     "vertices": 23234
+    },
+    "hashes": {
+     "occupancy": "a350694f",
+     "mesh": "4d2d8d34"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 64,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 1.767921,
+    "y": 1.536,
+    "z": 4.328727
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 29.717811,
+    "outlineP95": {
+     "front": 0.015755,
+     "side": 0.007828,
+     "top": 0.00579
+    },
+    "volume": {
+     "iou": 0.933005,
+     "excessPct": 4.437648,
+     "missingPct": 2.559195,
+     "meshVolumeRatio": 1.018144
+    },
+    "cost": {
+     "wallMs": 115.9251,
+     "typedArrayBytes": 8278945,
+     "triangles": 80144,
+     "vertices": 40074
+    },
+    "hashes": {
+     "occupancy": "757f4685",
+     "mesh": "a8da6ad0"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 29.259529,
+    "outlineP95": {
+     "front": 0.015876,
+     "side": 0.008398,
+     "top": 0.005465
+    },
+    "volume": {
+     "iou": 0.933005,
+     "excessPct": 4.437648,
+     "missingPct": 2.559195,
+     "meshVolumeRatio": 1.016975
+    },
+    "cost": {
+     "wallMs": 152.0393,
+     "typedArrayBytes": 5013076,
+     "triangles": 44600,
+     "vertices": 22302
+    },
+    "hashes": {
+     "occupancy": "757f4685",
+     "mesh": "704ea50c"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 64,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 49.313545,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.003226,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.937879,
+     "excessPct": 5.676796,
+     "missingPct": 0.887924,
+     "meshVolumeRatio": 1.044682
+    },
+    "cost": {
+     "wallMs": 111.0829,
+     "typedArrayBytes": 8483857,
+     "triangles": 91528,
+     "vertices": 45766
+    },
+    "hashes": {
+     "occupancy": "da33a32b",
+     "mesh": "9799b082"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 46.585395,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.003226,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.937879,
+     "excessPct": 5.676796,
+     "missingPct": 0.887924,
+     "meshVolumeRatio": 1.043659
+    },
+    "cost": {
+     "wallMs": 133.4639,
+     "typedArrayBytes": 5099908,
+     "triangles": 49424,
+     "vertices": 24714
+    },
+    "hashes": {
+     "occupancy": "da33a32b",
+     "mesh": "137ed8e0"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 64,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 36.379545,
+    "outlineP95": {
+     "front": 0.006452,
+     "side": 0.004809,
+     "top": 0.003226
+    },
+    "volume": {
+     "iou": 0.941042,
+     "excessPct": 5.288082,
+     "missingPct": 0.919495,
+     "meshVolumeRatio": 1.038972
+    },
+    "cost": {
+     "wallMs": 105.1472,
+     "typedArrayBytes": 8370673,
+     "triangles": 85240,
+     "vertices": 42622
+    },
+    "hashes": {
+     "occupancy": "d3f31b79",
+     "mesh": "381f4b33"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 35.829466,
+    "outlineP95": {
+     "front": 0.006452,
+     "side": 0.004809,
+     "top": 0.003041
+    },
+    "volume": {
+     "iou": 0.941042,
+     "excessPct": 5.288082,
+     "missingPct": 0.919495,
+     "meshVolumeRatio": 1.03796
+    },
+    "cost": {
+     "wallMs": 134.6474,
+     "typedArrayBytes": 5056060,
+     "triangles": 46988,
+     "vertices": 23496
+    },
+    "hashes": {
+     "occupancy": "d3f31b79",
+     "mesh": "a3f08753"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 64,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 31.637435,
+    "outlineP95": {
+     "front": 0.011581,
+     "side": 0.007114,
+     "top": 0.005376
+    },
+    "volume": {
+     "iou": 0.935935,
+     "excessPct": 5.025651,
+     "missingPct": 1.702841,
+     "meshVolumeRatio": 1.033702
+    },
+    "cost": {
+     "wallMs": 108.6531,
+     "typedArrayBytes": 8303065,
+     "triangles": 81484,
+     "vertices": 40744
+    },
+    "hashes": {
+     "occupancy": "d20b89c9",
+     "mesh": "ed3edb70"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 31.162849,
+    "outlineP95": {
+     "front": 0.011828,
+     "side": 0.007213,
+     "top": 0.005376
+    },
+    "volume": {
+     "iou": 0.935935,
+     "excessPct": 5.025651,
+     "missingPct": 1.702841,
+     "meshVolumeRatio": 1.032575
+    },
+    "cost": {
+     "wallMs": 139.7658,
+     "typedArrayBytes": 5022580,
+     "triangles": 45128,
+     "vertices": 22566
+    },
+    "hashes": {
+     "occupancy": "d20b89c9",
+     "mesh": "4de972ea"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 128,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 1.178614,
+    "y": 1.024,
+    "z": 2.885818
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 42.384788,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.002151,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.941215,
+     "excessPct": 5.514045,
+     "missingPct": 0.688607,
+     "meshVolumeRatio": 1.045132
+    },
+    "cost": {
+     "wallMs": 794.5979,
+     "typedArrayBytes": 58840729,
+     "triangles": 353484,
+     "vertices": 176744
+    },
+    "hashes": {
+     "occupancy": "a72976a9",
+     "mesh": "e5fe0e66"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 42.266015,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.002151,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.941215,
+     "excessPct": 5.514045,
+     "missingPct": 0.688607,
+     "meshVolumeRatio": 1.044863
+    },
+    "cost": {
+     "wallMs": 1077.3671,
+     "typedArrayBytes": 36022108,
+     "triangles": 192668,
+     "vertices": 96336
+    },
+    "hashes": {
+     "occupancy": "a72976a9",
+     "mesh": "73890c13"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 128,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 2.357228,
+    "y": 2.048,
+    "z": 5.771636
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 33.55478,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.004301,
+     "top": 0.004301
+    },
+    "volume": {
+     "iou": 0.940735,
+     "excessPct": 4.864244,
+     "missingPct": 1.35052,
+     "meshVolumeRatio": 1.035346
+    },
+    "cost": {
+     "wallMs": 863.5487,
+     "typedArrayBytes": 58549201,
+     "triangles": 337288,
+     "vertices": 168646
+    },
+    "hashes": {
+     "occupancy": "14b04def",
+     "mesh": "da10f773"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 31.850856,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.004301,
+     "top": 0.004301
+    },
+    "volume": {
+     "iou": 0.940735,
+     "excessPct": 4.864244,
+     "missingPct": 1.35052,
+     "meshVolumeRatio": 1.035056
+    },
+    "cost": {
+     "wallMs": 1225.864,
+     "typedArrayBytes": 35891572,
+     "triangles": 185416,
+     "vertices": 92710
+    },
+    "hashes": {
+     "occupancy": "14b04def",
+     "mesh": "41a37f3f"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 128,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 3.535842,
+    "y": 3.072,
+    "z": 8.657455
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.168216,
+    "outlineP95": {
+     "front": 0.011828,
+     "side": 0.006801,
+     "top": 0.00579
+    },
+    "volume": {
+     "iou": 0.93201,
+     "excessPct": 4.683812,
+     "missingPct": 2.433605,
+     "meshVolumeRatio": 1.022877
+    },
+    "cost": {
+     "wallMs": 1049.9133,
+     "typedArrayBytes": 58277185,
+     "triangles": 322176,
+     "vertices": 161090
+    },
+    "hashes": {
+     "occupancy": "e853fd77",
+     "mesh": "d90106de"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 28.428118,
+    "outlineP95": {
+     "front": 0.011828,
+     "side": 0.006801,
+     "top": 0.00579
+    },
+    "volume": {
+     "iou": 0.93201,
+     "excessPct": 4.683812,
+     "missingPct": 2.433605,
+     "meshVolumeRatio": 1.022578
+    },
+    "cost": {
+     "wallMs": 1309.5206,
+     "typedArrayBytes": 35773492,
+     "triangles": 178856,
+     "vertices": 89430
+    },
+    "hashes": {
+     "occupancy": "e853fd77",
+     "mesh": "8cae8508"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 128,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 56.724799,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.001075,
+     "top": 0.001075
+    },
+    "volume": {
+     "iou": 0.938319,
+     "excessPct": 5.805455,
+     "missingPct": 0.720739,
+     "meshVolumeRatio": 1.048665
+    },
+    "cost": {
+     "wallMs": 687.9317,
+     "typedArrayBytes": 59263657,
+     "triangles": 376980,
+     "vertices": 188492
+    },
+    "hashes": {
+     "occupancy": "e70c6a33",
+     "mesh": "9959fd4d"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": false,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": false
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 57.91572,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.001075,
+     "top": 0.001075
+    },
+    "volume": {
+     "iou": 0.938319,
+     "excessPct": 5.805455,
+     "missingPct": 0.720739,
+     "meshVolumeRatio": 1.048363
+    },
+    "cost": {
+     "wallMs": 955.4191,
+     "typedArrayBytes": 36194764,
+     "triangles": 202268,
+     "vertices": 101124
+    },
+    "hashes": {
+     "occupancy": "e70c6a33",
+     "mesh": "965364ce"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 128,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 46.733758,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.001521,
+     "top": 0.001521
+    },
+    "volume": {
+     "iou": 0.940349,
+     "excessPct": 5.651717,
+     "missingPct": 0.650543,
+     "meshVolumeRatio": 1.047331
+    },
+    "cost": {
+     "wallMs": 709.4254,
+     "typedArrayBytes": 58894369,
+     "triangles": 356464,
+     "vertices": 178234
+    },
+    "hashes": {
+     "occupancy": "c173f3b7",
+     "mesh": "b37a517b"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 46.122015,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.001521,
+     "top": 0.001329
+    },
+    "volume": {
+     "iou": 0.940349,
+     "excessPct": 5.651717,
+     "missingPct": 0.650543,
+     "meshVolumeRatio": 1.04707
+    },
+    "cost": {
+     "wallMs": 1038.2847,
+     "typedArrayBytes": 36043708,
+     "triangles": 193868,
+     "vertices": 96936
+    },
+    "hashes": {
+     "occupancy": "c173f3b7",
+     "mesh": "73b29400"
+    }
+   }
+  },
+  {
+   "shape": "torso",
+   "resolution": 128,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 41.651386,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.003226,
+     "top": 0.003226
+    },
+    "volume": {
+     "iou": 0.94173,
+     "excessPct": 5.424818,
+     "missingPct": 0.718267,
+     "meshVolumeRatio": 1.045305
+    },
+    "cost": {
+     "wallMs": 729.9337,
+     "typedArrayBytes": 58756849,
+     "triangles": 348824,
+     "vertices": 174414
+    },
+    "hashes": {
+     "occupancy": "0985ce0b",
+     "mesh": "2a7d4a87"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 40.982193,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.003226,
+     "top": 0.003226
+    },
+    "volume": {
+     "iou": 0.94173,
+     "excessPct": 5.424818,
+     "missingPct": 0.718267,
+     "meshVolumeRatio": 1.045026
+    },
+    "cost": {
+     "wallMs": 1048.1303,
+     "typedArrayBytes": 35983804,
+     "triangles": 190540,
+     "vertices": 95272
+    },
+    "hashes": {
+     "occupancy": "0985ce0b",
+     "mesh": "5779a794"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 64,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 1.368276,
+    "y": 0.512,
+    "z": 1.368276
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 15.21123,
+    "outlineP95": {
+     "front": 0.002325,
+     "side": 0.002325,
+     "top": 0.003226
+    },
+    "volume": {
+     "iou": 0.985172,
+     "excessPct": 0.817691,
+     "missingPct": 0.677245,
+     "meshVolumeRatio": 1.006966
+    },
+    "cost": {
+     "wallMs": 148.6395,
+     "typedArrayBytes": 8211121,
+     "triangles": 76376,
+     "vertices": 38190
+    },
+    "hashes": {
+     "occupancy": "66f33951",
+     "mesh": "ff7bec4e"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 13.966482,
+    "outlineP95": {
+     "front": 0.002404,
+     "side": 0.002404,
+     "top": 0.003041
+    },
+    "volume": {
+     "iou": 0.985172,
+     "excessPct": 0.817691,
+     "missingPct": 0.677245,
+     "meshVolumeRatio": 1.006419
+    },
+    "cost": {
+     "wallMs": 128.2397,
+     "typedArrayBytes": 4929988,
+     "triangles": 39984,
+     "vertices": 19994
+    },
+    "hashes": {
+     "occupancy": "66f33951",
+     "mesh": "76e03ec9"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 64,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 2.736552,
+    "y": 1.024,
+    "z": 2.736552
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 21.964367,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.004301,
+     "top": 0.004408
+    },
+    "volume": {
+     "iou": 0.978747,
+     "excessPct": 0.902093,
+     "missingPct": 1.242404,
+     "meshVolumeRatio": 1.009881
+    },
+    "cost": {
+     "wallMs": 113.8524,
+     "typedArrayBytes": 8190673,
+     "triangles": 75240,
+     "vertices": 37622
+    },
+    "hashes": {
+     "occupancy": "bd4a6ad9",
+     "mesh": "08f4a97f"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 20.745374,
+    "outlineP95": {
+     "front": 0.004408,
+     "side": 0.004408,
+     "top": 0.004301
+    },
+    "volume": {
+     "iou": 0.978747,
+     "excessPct": 0.902093,
+     "missingPct": 1.242404,
+     "meshVolumeRatio": 1.009295
+    },
+    "cost": {
+     "wallMs": 149.3464,
+     "typedArrayBytes": 4924804,
+     "triangles": 39696,
+     "vertices": 19850
+    },
+    "hashes": {
+     "occupancy": "bd4a6ad9",
+     "mesh": "45afed39"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 64,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 4.104828,
+    "y": 1.536,
+    "z": 4.104828
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 25.337726,
+    "outlineP95": {
+     "front": 0.007527,
+     "side": 0.007527,
+     "top": 0.006452
+    },
+    "volume": {
+     "iou": 0.97039,
+     "excessPct": 1.158677,
+     "missingPct": 1.836597,
+     "meshVolumeRatio": 1.009919
+    },
+    "cost": {
+     "wallMs": 118.4549,
+     "typedArrayBytes": 8168209,
+     "triangles": 73992,
+     "vertices": 36998
+    },
+    "hashes": {
+     "occupancy": "3c2b84ad",
+     "mesh": "aadf094a"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 25.035285,
+    "outlineP95": {
+     "front": 0.007527,
+     "side": 0.007527,
+     "top": 0.006452
+    },
+    "volume": {
+     "iou": 0.97039,
+     "excessPct": 1.158677,
+     "missingPct": 1.836597,
+     "meshVolumeRatio": 1.009311
+    },
+    "cost": {
+     "wallMs": 152.5382,
+     "typedArrayBytes": 4919332,
+     "triangles": 39392,
+     "vertices": 19698
+    },
+    "hashes": {
+     "occupancy": "3c2b84ad",
+     "mesh": "a1502a6c"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 64,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 30.673088,
+    "outlineP95": {
+     "front": 0.002404,
+     "side": 0.002404,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.98567,
+     "excessPct": 0.834571,
+     "missingPct": 0.610398,
+     "meshVolumeRatio": 1.005971
+    },
+    "cost": {
+     "wallMs": 96.5117,
+     "typedArrayBytes": 8220769,
+     "triangles": 76912,
+     "vertices": 38458
+    },
+    "hashes": {
+     "occupancy": "b67af3b5",
+     "mesh": "bf889ceb"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 22.326688,
+    "outlineP95": {
+     "front": 0.003041,
+     "side": 0.003041,
+     "top": 0.001521
+    },
+    "volume": {
+     "iou": 0.98567,
+     "excessPct": 0.834571,
+     "missingPct": 0.610398,
+     "meshVolumeRatio": 1.005504
+    },
+    "cost": {
+     "wallMs": 130.9865,
+     "typedArrayBytes": 4929988,
+     "triangles": 39984,
+     "vertices": 19994
+    },
+    "hashes": {
+     "occupancy": "b67af3b5",
+     "mesh": "4a987789"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 64,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 18.322117,
+    "outlineP95": {
+     "front": 0.003877,
+     "side": 0.003877,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.983948,
+     "excessPct": 0.785955,
+     "missingPct": 0.83187,
+     "meshVolumeRatio": 1.00725
+    },
+    "cost": {
+     "wallMs": 106.4033,
+     "typedArrayBytes": 8200321,
+     "triangles": 75776,
+     "vertices": 37890
+    },
+    "hashes": {
+     "occupancy": "a86ebbb5",
+     "mesh": "c3af9bc8"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 17.124677,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.004301,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.983948,
+     "excessPct": 0.785955,
+     "missingPct": 0.83187,
+     "meshVolumeRatio": 1.006703
+    },
+    "cost": {
+     "wallMs": 133.7988,
+     "typedArrayBytes": 4927684,
+     "triangles": 39856,
+     "vertices": 19930
+    },
+    "hashes": {
+     "occupancy": "a86ebbb5",
+     "mesh": "4d84fd95"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 64,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 18.491138,
+    "outlineP95": {
+     "front": 0.006452,
+     "side": 0.006452,
+     "top": 0.003226
+    },
+    "volume": {
+     "iou": 0.980936,
+     "excessPct": 0.869683,
+     "missingPct": 1.053342,
+     "meshVolumeRatio": 1.010165
+    },
+    "cost": {
+     "wallMs": 118.4825,
+     "typedArrayBytes": 8182753,
+     "triangles": 74800,
+     "vertices": 37402
+    },
+    "hashes": {
+     "occupancy": "d9ab7801",
+     "mesh": "2e6f49b8"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 18.768602,
+    "outlineP95": {
+     "front": 0.006452,
+     "side": 0.006452,
+     "top": 0.003226
+    },
+    "volume": {
+     "iou": 0.980936,
+     "excessPct": 0.869683,
+     "missingPct": 1.053342,
+     "meshVolumeRatio": 1.009584
+    },
+    "cost": {
+     "wallMs": 160.0207,
+     "typedArrayBytes": 4924228,
+     "triangles": 39664,
+     "vertices": 19834
+    },
+    "hashes": {
+     "occupancy": "d9ab7801",
+     "mesh": "e403cd2b"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 128,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 2.736552,
+    "y": 1.024,
+    "z": 2.736552
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 9.853688,
+    "outlineP95": {
+     "front": 0.001075,
+     "side": 0.001075,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.986431,
+     "excessPct": 0.863403,
+     "missingPct": 0.505175,
+     "meshVolumeRatio": 1.00785
+    },
+    "cost": {
+     "wallMs": 786.3859,
+     "typedArrayBytes": 57996673,
+     "triangles": 306592,
+     "vertices": 153298
+    },
+    "hashes": {
+     "occupancy": "52a01d51",
+     "mesh": "4fbd8e97"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 12.169617,
+    "outlineP95": {
+     "front": 0.001075,
+     "side": 0.001075,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.986431,
+     "excessPct": 0.863403,
+     "missingPct": 0.505175,
+     "meshVolumeRatio": 1.007705
+    },
+    "cost": {
+     "wallMs": 1155.0434,
+     "typedArrayBytes": 35438116,
+     "triangles": 160224,
+     "vertices": 80114
+    },
+    "hashes": {
+     "occupancy": "52a01d51",
+     "mesh": "6c915ea5"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 128,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 5.473103,
+    "y": 2.048,
+    "z": 5.473103
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 17.74621,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.004301,
+     "top": 0.004301
+    },
+    "volume": {
+     "iou": 0.9777,
+     "excessPct": 1.197929,
+     "missingPct": 1.058769,
+     "meshVolumeRatio": 1.011119
+    },
+    "cost": {
+     "wallMs": 895.7018,
+     "typedArrayBytes": 57912577,
+     "triangles": 301920,
+     "vertices": 150962
+    },
+    "hashes": {
+     "occupancy": "462389bd",
+     "mesh": "850c3728"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 18.496505,
+    "outlineP95": {
+     "front": 0.004301,
+     "side": 0.004301,
+     "top": 0.004301
+    },
+    "volume": {
+     "iou": 0.9777,
+     "excessPct": 1.197929,
+     "missingPct": 1.058769,
+     "meshVolumeRatio": 1.010971
+    },
+    "cost": {
+     "wallMs": 1222.9886,
+     "typedArrayBytes": 35420836,
+     "triangles": 159264,
+     "vertices": 79634
+    },
+    "hashes": {
+     "occupancy": "462389bd",
+     "mesh": "c39449a9"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 128,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 8.209655,
+    "y": 3.072,
+    "z": 8.209655
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 19.289171,
+    "outlineP95": {
+     "front": 0.005376,
+     "side": 0.005376,
+     "top": 0.006452
+    },
+    "volume": {
+     "iou": 0.964273,
+     "excessPct": 1.698703,
+     "missingPct": 1.9347,
+     "meshVolumeRatio": 1.008118
+    },
+    "cost": {
+     "wallMs": 1039.1718,
+     "typedArrayBytes": 57824737,
+     "triangles": 297040,
+     "vertices": 148522
+    },
+    "hashes": {
+     "occupancy": "b644cb9d",
+     "mesh": "c00c12aa"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 20.03982,
+    "outlineP95": {
+     "front": 0.005376,
+     "side": 0.005376,
+     "top": 0.006452
+    },
+    "volume": {
+     "iou": 0.964273,
+     "excessPct": 1.698703,
+     "missingPct": 1.9347,
+     "meshVolumeRatio": 1.007968
+    },
+    "cost": {
+     "wallMs": 1393.0549,
+     "typedArrayBytes": 35395492,
+     "triangles": 157856,
+     "vertices": 78930
+    },
+    "hashes": {
+     "occupancy": "b644cb9d",
+     "mesh": "ccfdbcf4"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 128,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 26.646144,
+    "outlineP95": {
+     "front": 0.001075,
+     "side": 0.001075,
+     "top": 0.001075
+    },
+    "volume": {
+     "iou": 0.98922,
+     "excessPct": 0.669391,
+     "missingPct": 0.415788,
+     "meshVolumeRatio": 1.004335
+    },
+    "cost": {
+     "wallMs": 684.241,
+     "typedArrayBytes": 58054705,
+     "triangles": 309816,
+     "vertices": 154910
+    },
+    "hashes": {
+     "occupancy": "a8613a95",
+     "mesh": "a7ee8f1b"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 21.302642,
+    "outlineP95": {
+     "front": 0.001075,
+     "side": 0.001075,
+     "top": 0.001075
+    },
+    "volume": {
+     "iou": 0.98922,
+     "excessPct": 0.669391,
+     "missingPct": 0.415788,
+     "meshVolumeRatio": 1.004218
+    },
+    "cost": {
+     "wallMs": 1150.7322,
+     "typedArrayBytes": 35436388,
+     "triangles": 160128,
+     "vertices": 80066
+    },
+    "hashes": {
+     "occupancy": "a8613a95",
+     "mesh": "29e5c4f1"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 128,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 15.308781,
+    "outlineP95": {
+     "front": 0.001075,
+     "side": 0.001075,
+     "top": 0.001075
+    },
+    "volume": {
+     "iou": 0.988815,
+     "excessPct": 0.657541,
+     "missingPct": 0.468269,
+     "meshVolumeRatio": 1.005876
+    },
+    "cost": {
+     "wallMs": 708.8873,
+     "typedArrayBytes": 58015249,
+     "triangles": 307624,
+     "vertices": 153814
+    },
+    "hashes": {
+     "occupancy": "b979e65d",
+     "mesh": "2301e473"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 14.36224,
+    "outlineP95": {
+     "front": 0.001075,
+     "side": 0.001075,
+     "top": 0.001075
+    },
+    "volume": {
+     "iou": 0.988815,
+     "excessPct": 0.657541,
+     "missingPct": 0.468269,
+     "meshVolumeRatio": 1.005734
+    },
+    "cost": {
+     "wallMs": 938.2673,
+     "typedArrayBytes": 35435812,
+     "triangles": 160096,
+     "vertices": 80050
+    },
+    "hashes": {
+     "occupancy": "b979e65d",
+     "mesh": "22a3b3fd"
+    }
+   }
+  },
+  {
+   "shape": "bottle",
+   "resolution": 128,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 13.992276,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.003226,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.98753,
+     "excessPct": 0.704266,
+     "missingPct": 0.551562,
+     "meshVolumeRatio": 1.008526
+    },
+    "cost": {
+     "wallMs": 708.009,
+     "typedArrayBytes": 57975649,
+     "triangles": 305424,
+     "vertices": 152714
+    },
+    "hashes": {
+     "occupancy": "4fb73eed",
+     "mesh": "49cf80e1"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 14.44514,
+    "outlineP95": {
+     "front": 0.003226,
+     "side": 0.003226,
+     "top": 0.002151
+    },
+    "volume": {
+     "iou": 0.98753,
+     "excessPct": 0.704266,
+     "missingPct": 0.551562,
+     "meshVolumeRatio": 1.008372
+    },
+    "cost": {
+     "wallMs": 1102.2482,
+     "typedArrayBytes": 35433508,
+     "triangles": 159968,
+     "vertices": 79986
+    },
+    "hashes": {
+     "occupancy": "4fb73eed",
+     "mesh": "1c4dc53d"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 64,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 0.376858,
+    "y": 0.512,
+    "z": 0.614042
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 38.233841,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.01312,
+     "top": 0.00461
+    },
+    "volume": {
+     "iou": 0.967463,
+     "excessPct": 1.37434,
+     "missingPct": 1.924075,
+     "meshVolumeRatio": 0.990119
+    },
+    "cost": {
+     "wallMs": 104.7512,
+     "typedArrayBytes": 8283817,
+     "triangles": 80416,
+     "vertices": 40208
+    },
+    "hashes": {
+     "occupancy": "aab591cd",
+     "mesh": "b592d3b8"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 34.334047,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.01312,
+     "top": 0.004373
+    },
+    "volume": {
+     "iou": 0.967463,
+     "excessPct": 1.37434,
+     "missingPct": 1.924075,
+     "meshVolumeRatio": 0.989448
+    },
+    "cost": {
+     "wallMs": 131.901,
+     "typedArrayBytes": 4950124,
+     "triangles": 41104,
+     "vertices": 20552
+    },
+    "hashes": {
+     "occupancy": "aab591cd",
+     "mesh": "c2638313"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 64,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 0.753717,
+    "y": 1.024,
+    "z": 1.228084
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 29.31422,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.011662,
+     "top": 0.005831
+    },
+    "volume": {
+     "iou": 0.967662,
+     "excessPct": 1.243014,
+     "missingPct": 2.030968,
+     "meshVolumeRatio": 0.992109
+    },
+    "cost": {
+     "wallMs": 108.005,
+     "typedArrayBytes": 8252713,
+     "triangles": 78688,
+     "vertices": 39344
+    },
+    "hashes": {
+     "occupancy": "1d83200d",
+     "mesh": "52185a24"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 29.259186,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.011662,
+     "top": 0.005831
+    },
+    "volume": {
+     "iou": 0.967662,
+     "excessPct": 1.243014,
+     "missingPct": 2.030968,
+     "meshVolumeRatio": 0.991329
+    },
+    "cost": {
+     "wallMs": 135.9055,
+     "typedArrayBytes": 4950124,
+     "triangles": 41104,
+     "vertices": 20552
+    },
+    "hashes": {
+     "occupancy": "1d83200d",
+     "mesh": "954ed9ff"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 64,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 1.130575,
+    "y": 1.536,
+    "z": 1.842126
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 30.923589,
+    "outlineP95": {
+     "front": 0.007289,
+     "side": 0.010204,
+     "top": 0.007289
+    },
+    "volume": {
+     "iou": 0.967894,
+     "excessPct": 1.023119,
+     "missingPct": 2.220322,
+     "meshVolumeRatio": 0.995571
+    },
+    "cost": {
+     "wallMs": 113.6132,
+     "typedArrayBytes": 8234425,
+     "triangles": 77672,
+     "vertices": 38836
+    },
+    "hashes": {
+     "occupancy": "d89ecdcd",
+     "mesh": "8596c488"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 28.757133,
+    "outlineP95": {
+     "front": 0.007289,
+     "side": 0.010204,
+     "top": 0.007289
+    },
+    "volume": {
+     "iou": 0.967894,
+     "excessPct": 1.023119,
+     "missingPct": 2.220322,
+     "meshVolumeRatio": 0.994739
+    },
+    "cost": {
+     "wallMs": 143.4955,
+     "typedArrayBytes": 4948540,
+     "triangles": 41016,
+     "vertices": 20508
+    },
+    "hashes": {
+     "occupancy": "d89ecdcd",
+     "mesh": "8717f7c6"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 64,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 37.96015,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.01312,
+     "top": 0.00461
+    },
+    "volume": {
+     "iou": 0.967463,
+     "excessPct": 1.37434,
+     "missingPct": 1.924075,
+     "meshVolumeRatio": 0.989937
+    },
+    "cost": {
+     "wallMs": 101.0926,
+     "typedArrayBytes": 8283817,
+     "triangles": 80416,
+     "vertices": 40208
+    },
+    "hashes": {
+     "occupancy": "aab591cd",
+     "mesh": "69707dc3"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 34.185507,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.01312,
+     "top": 0.004373
+    },
+    "volume": {
+     "iou": 0.967463,
+     "excessPct": 1.37434,
+     "missingPct": 1.924075,
+     "meshVolumeRatio": 0.989271
+    },
+    "cost": {
+     "wallMs": 129.2932,
+     "typedArrayBytes": 4950124,
+     "triangles": 41104,
+     "vertices": 20552
+    },
+    "hashes": {
+     "occupancy": "aab591cd",
+     "mesh": "48be3310"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 64,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 30.353098,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.01312,
+     "top": 0.005831
+    },
+    "volume": {
+     "iou": 0.967035,
+     "excessPct": 1.261338,
+     "missingPct": 2.07678,
+     "meshVolumeRatio": 0.99165
+    },
+    "cost": {
+     "wallMs": 147.8756,
+     "typedArrayBytes": 8253577,
+     "triangles": 78736,
+     "vertices": 39368
+    },
+    "hashes": {
+     "occupancy": "91e3f135",
+     "mesh": "59635b46"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 29.410559,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.01312,
+     "top": 0.00601
+    },
+    "volume": {
+     "iou": 0.967035,
+     "excessPct": 1.261338,
+     "missingPct": 2.07678,
+     "meshVolumeRatio": 0.990883
+    },
+    "cost": {
+     "wallMs": 142.9556,
+     "typedArrayBytes": 4949692,
+     "triangles": 41080,
+     "vertices": 20540
+    },
+    "hashes": {
+     "occupancy": "91e3f135",
+     "mesh": "dce4a0a6"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 64,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 30.376081,
+    "outlineP95": {
+     "front": 0.008746,
+     "side": 0.011662,
+     "top": 0.010204
+    },
+    "volume": {
+     "iou": 0.966086,
+     "excessPct": 1.130013,
+     "missingPct": 2.299728,
+     "meshVolumeRatio": 0.994846
+    },
+    "cost": {
+     "wallMs": 147.9379,
+     "typedArrayBytes": 8233273,
+     "triangles": 77608,
+     "vertices": 38804
+    },
+    "hashes": {
+     "occupancy": "63689ab5",
+     "mesh": "eccea71f"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 29.644117,
+    "outlineP95": {
+     "front": 0.008746,
+     "side": 0.011662,
+     "top": 0.010204
+    },
+    "volume": {
+     "iou": 0.966086,
+     "excessPct": 1.130013,
+     "missingPct": 2.299728,
+     "meshVolumeRatio": 0.994044
+    },
+    "cost": {
+     "wallMs": 164.5515,
+     "typedArrayBytes": 4947532,
+     "triangles": 40960,
+     "vertices": 20480
+    },
+    "hashes": {
+     "occupancy": "63689ab5",
+     "mesh": "9c3aaaeb"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 128,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 0.753717,
+    "y": 1.024,
+    "z": 1.228084
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 32.239581,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.011662,
+     "top": 0.002915
+    },
+    "volume": {
+     "iou": 0.971853,
+     "excessPct": 1.136389,
+     "missingPct": 1.710258,
+     "meshVolumeRatio": 0.99386
+    },
+    "cost": {
+     "wallMs": 671.987,
+     "typedArrayBytes": 58209481,
+     "triangles": 318416,
+     "vertices": 159208
+    },
+    "hashes": {
+     "occupancy": "e43822d5",
+     "mesh": "6788b05f"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 31.253717,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.011662,
+     "top": 0.002915
+    },
+    "volume": {
+     "iou": 0.971853,
+     "excessPct": 1.136389,
+     "missingPct": 1.710258,
+     "meshVolumeRatio": 0.993662
+    },
+    "cost": {
+     "wallMs": 988.2344,
+     "typedArrayBytes": 35490940,
+     "triangles": 163160,
+     "vertices": 81580
+    },
+    "hashes": {
+     "occupancy": "e43822d5",
+     "mesh": "33a81138"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 128,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 1.507433,
+    "y": 2.048,
+    "z": 2.456168
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 30.588193,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.010204,
+     "top": 0.004373
+    },
+    "volume": {
+     "iou": 0.972324,
+     "excessPct": 1.038343,
+     "missingPct": 1.757945,
+     "meshVolumeRatio": 0.997003
+    },
+    "cost": {
+     "wallMs": 757.7802,
+     "typedArrayBytes": 58120489,
+     "triangles": 313472,
+     "vertices": 156736
+    },
+    "hashes": {
+     "occupancy": "4453e29d",
+     "mesh": "eb8ddfa8"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 29.859823,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.010204,
+     "top": 0.004373
+    },
+    "volume": {
+     "iou": 0.972324,
+     "excessPct": 1.038343,
+     "missingPct": 1.757945,
+     "meshVolumeRatio": 0.996794
+    },
+    "cost": {
+     "wallMs": 1058.6175,
+     "typedArrayBytes": 35488204,
+     "triangles": 163008,
+     "vertices": 81504
+    },
+    "hashes": {
+     "occupancy": "4453e29d",
+     "mesh": "faaf5c8a"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 128,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 2.26115,
+    "y": 3.072,
+    "z": 3.684252
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 28.535713,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.0085,
+     "top": 0.006519
+    },
+    "volume": {
+     "iou": 0.972176,
+     "excessPct": 0.92933,
+     "missingPct": 1.878975,
+     "meshVolumeRatio": 0.995221
+    },
+    "cost": {
+     "wallMs": 887.7787,
+     "typedArrayBytes": 58059001,
+     "triangles": 310056,
+     "vertices": 155028
+    },
+    "hashes": {
+     "occupancy": "39b915ad",
+     "mesh": "c6aac4a0"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 28.946705,
+    "outlineP95": {
+     "front": 0.005831,
+     "side": 0.008746,
+     "top": 0.006392
+    },
+    "volume": {
+     "iou": 0.972176,
+     "excessPct": 0.92933,
+     "missingPct": 1.878975,
+     "meshVolumeRatio": 0.995007
+    },
+    "cost": {
+     "wallMs": 1085.2924,
+     "typedArrayBytes": 35488348,
+     "triangles": 163016,
+     "vertices": 81508
+    },
+    "hashes": {
+     "occupancy": "39b915ad",
+     "mesh": "cc1e53a6"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 128,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 39.041093,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.011662,
+     "top": 0.002915
+    },
+    "volume": {
+     "iou": 0.971816,
+     "excessPct": 1.165764,
+     "missingPct": 1.68546,
+     "meshVolumeRatio": 0.99184
+    },
+    "cost": {
+     "wallMs": 628.9433,
+     "typedArrayBytes": 58273417,
+     "triangles": 321968,
+     "vertices": 160984
+    },
+    "hashes": {
+     "occupancy": "2a1520d5",
+     "mesh": "d5322260"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 36.566513,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.011662,
+     "top": 0.002915
+    },
+    "volume": {
+     "iou": 0.971816,
+     "excessPct": 1.165764,
+     "missingPct": 1.68546,
+     "meshVolumeRatio": 0.991669
+    },
+    "cost": {
+     "wallMs": 1007.1396,
+     "typedArrayBytes": 35492668,
+     "triangles": 163256,
+     "vertices": 81628
+    },
+    "hashes": {
+     "occupancy": "2a1520d5",
+     "mesh": "bad6820a"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 128,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 32.943199,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.011662,
+     "top": 0.002915
+    },
+    "volume": {
+     "iou": 0.971734,
+     "excessPct": 1.140585,
+     "missingPct": 1.718269,
+     "meshVolumeRatio": 0.993683
+    },
+    "cost": {
+     "wallMs": 710.4361,
+     "typedArrayBytes": 58208473,
+     "triangles": 318360,
+     "vertices": 159180
+    },
+    "hashes": {
+     "occupancy": "89923745",
+     "mesh": "c647f621"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 31.99422,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.011662,
+     "top": 0.002915
+    },
+    "volume": {
+     "iou": 0.971734,
+     "excessPct": 1.140585,
+     "missingPct": 1.718269,
+     "meshVolumeRatio": 0.993489
+    },
+    "cost": {
+     "wallMs": 986.8613,
+     "typedArrayBytes": 35489788,
+     "triangles": 163096,
+     "vertices": 81548
+    },
+    "hashes": {
+     "occupancy": "89923745",
+     "mesh": "31c039db"
+    }
+   }
+  },
+  {
+   "shape": "mug",
+   "resolution": 128,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 32.72071,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.011662,
+     "top": 0.004373
+    },
+    "volume": {
+     "iou": 0.971631,
+     "excessPct": 1.108921,
+     "missingPct": 1.759471,
+     "meshVolumeRatio": 0.996651
+    },
+    "cost": {
+     "wallMs": 709.7047,
+     "typedArrayBytes": 58154617,
+     "triangles": 315368,
+     "vertices": 157684
+    },
+    "hashes": {
+     "occupancy": "4861c9bd",
+     "mesh": "34c40790"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 1
+    },
+    "surfaceNormalP95": 30.492148,
+    "outlineP95": {
+     "front": 0.004373,
+     "side": 0.011662,
+     "top": 0.004373
+    },
+    "volume": {
+     "iou": 0.971631,
+     "excessPct": 1.108921,
+     "missingPct": 1.759471,
+     "meshVolumeRatio": 0.996442
+    },
+    "cost": {
+     "wallMs": 1022.2501,
+     "typedArrayBytes": 35487628,
+     "triangles": 162976,
+     "vertices": 81488
+    },
+    "hashes": {
+     "occupancy": "4861c9bd",
+     "mesh": "c9a99818"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 64,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 0.384275,
+    "y": 0.512,
+    "z": 0.576413
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 83.898535,
+    "outlineP95": {
+     "front": 0,
+     "side": 0,
+     "top": 0.185717
+    },
+    "volume": {
+     "iou": 0.788086,
+     "excessPct": 0,
+     "missingPct": 21.191406,
+     "meshVolumeRatio": 0.79163
+    },
+    "cost": {
+     "wallMs": 99.0828,
+     "typedArrayBytes": 8475361,
+     "triangles": 91056,
+     "vertices": 45530
+    },
+    "hashes": {
+     "occupancy": "153d0ac5",
+     "mesh": "04ec36fa"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 86.532397,
+    "outlineP95": {
+     "front": 0,
+     "side": 0,
+     "top": 0.186186
+    },
+    "volume": {
+     "iou": 0.788086,
+     "excessPct": 0,
+     "missingPct": 21.191406,
+     "meshVolumeRatio": 0.791329
+    },
+    "cost": {
+     "wallMs": 134.151,
+     "typedArrayBytes": 5032516,
+     "triangles": 45680,
+     "vertices": 22842
+    },
+    "hashes": {
+     "occupancy": "153d0ac5",
+     "mesh": "c23ddd85"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 64,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 0.768551,
+    "y": 1.024,
+    "z": 1.152826
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 67.969414,
+    "outlineP95": {
+     "front": 0.002865,
+     "side": 0.004298,
+     "top": 0.18729
+    },
+    "volume": {
+     "iou": 0.787201,
+     "excessPct": 0,
+     "missingPct": 21.279907,
+     "meshVolumeRatio": 0.79554
+    },
+    "cost": {
+     "wallMs": 105.446,
+     "typedArrayBytes": 8464129,
+     "triangles": 90432,
+     "vertices": 45218
+    },
+    "hashes": {
+     "occupancy": "4cb1c9cd",
+     "mesh": "89c3a553"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 74.718032,
+    "outlineP95": {
+     "front": 0.002865,
+     "side": 0.004298,
+     "top": 0.18729
+    },
+    "volume": {
+     "iou": 0.787201,
+     "excessPct": 0,
+     "missingPct": 21.279907,
+     "meshVolumeRatio": 0.795187
+    },
+    "cost": {
+     "wallMs": 141.9499,
+     "typedArrayBytes": 5032228,
+     "triangles": 45664,
+     "vertices": 22834
+    },
+    "hashes": {
+     "occupancy": "4cb1c9cd",
+     "mesh": "42da327d"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 64,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 1.152826,
+    "y": 1.536,
+    "z": 1.729239
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 63.131557,
+    "outlineP95": {
+     "front": 0.007163,
+     "side": 0.007163,
+     "top": 0.187635
+    },
+    "volume": {
+     "iou": 0.786987,
+     "excessPct": 0,
+     "missingPct": 21.30127,
+     "meshVolumeRatio": 0.801659
+    },
+    "cost": {
+     "wallMs": 108.6731,
+     "typedArrayBytes": 8457217,
+     "triangles": 90048,
+     "vertices": 45026
+    },
+    "hashes": {
+     "occupancy": "b0651545",
+     "mesh": "5c935842"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 71.483679,
+    "outlineP95": {
+     "front": 0.007163,
+     "side": 0.007163,
+     "top": 0.187635
+    },
+    "volume": {
+     "iou": 0.786987,
+     "excessPct": 0,
+     "missingPct": 21.30127,
+     "meshVolumeRatio": 0.801272
+    },
+    "cost": {
+     "wallMs": 147.3665,
+     "typedArrayBytes": 5032228,
+     "triangles": 45664,
+     "vertices": 22834
+    },
+    "hashes": {
+     "occupancy": "b0651545",
+     "mesh": "ba764e31"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 64,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 84.189635,
+    "outlineP95": {
+     "front": 0,
+     "side": 0,
+     "top": 0.185971
+    },
+    "volume": {
+     "iou": 0.788086,
+     "excessPct": 0,
+     "missingPct": 21.191406,
+     "meshVolumeRatio": 0.791503
+    },
+    "cost": {
+     "wallMs": 100.2394,
+     "typedArrayBytes": 8475361,
+     "triangles": 91056,
+     "vertices": 45530
+    },
+    "hashes": {
+     "occupancy": "153d0ac5",
+     "mesh": "ef854346"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 86.794342,
+    "outlineP95": {
+     "front": 0,
+     "side": 0,
+     "top": 0.186186
+    },
+    "volume": {
+     "iou": 0.788086,
+     "excessPct": 0,
+     "missingPct": 21.191406,
+     "meshVolumeRatio": 0.791205
+    },
+    "cost": {
+     "wallMs": 135.9579,
+     "typedArrayBytes": 5032516,
+     "triangles": 45680,
+     "vertices": 22842
+    },
+    "hashes": {
+     "occupancy": "153d0ac5",
+     "mesh": "810fecf9"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 64,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 69.808795,
+    "outlineP95": {
+     "front": 0.004298,
+     "side": 0.002865,
+     "top": 0.18729
+    },
+    "volume": {
+     "iou": 0.78714,
+     "excessPct": 0,
+     "missingPct": 21.286011,
+     "meshVolumeRatio": 0.795177
+    },
+    "cost": {
+     "wallMs": 99.6838,
+     "typedArrayBytes": 8464129,
+     "triangles": 90432,
+     "vertices": 45218
+    },
+    "hashes": {
+     "occupancy": "c05f54bd",
+     "mesh": "f0c13153"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 73.938087,
+    "outlineP95": {
+     "front": 0.004298,
+     "side": 0.002865,
+     "top": 0.187395
+    },
+    "volume": {
+     "iou": 0.78714,
+     "excessPct": 0,
+     "missingPct": 21.286011,
+     "meshVolumeRatio": 0.794828
+    },
+    "cost": {
+     "wallMs": 130.136,
+     "typedArrayBytes": 5032228,
+     "triangles": 45664,
+     "vertices": 22834
+    },
+    "hashes": {
+     "occupancy": "c05f54bd",
+     "mesh": "a983cb11"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 64,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 73.525938,
+    "outlineP95": {
+     "front": 0.008596,
+     "side": 0.007163,
+     "top": 0.187635
+    },
+    "volume": {
+     "iou": 0.787628,
+     "excessPct": 0,
+     "missingPct": 21.237183,
+     "meshVolumeRatio": 0.801222
+    },
+    "cost": {
+     "wallMs": 108.9917,
+     "typedArrayBytes": 8456065,
+     "triangles": 89984,
+     "vertices": 44994
+    },
+    "hashes": {
+     "occupancy": "0fc3093d",
+     "mesh": "0f11972a"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 68.762838,
+    "outlineP95": {
+     "front": 0.008596,
+     "side": 0.007163,
+     "top": 0.187635
+    },
+    "volume": {
+     "iou": 0.787628,
+     "excessPct": 0,
+     "missingPct": 21.237183,
+     "meshVolumeRatio": 0.800838
+    },
+    "cost": {
+     "wallMs": 159.7536,
+     "typedArrayBytes": 5032516,
+     "triangles": 45680,
+     "vertices": 22842
+    },
+    "hashes": {
+     "occupancy": "0fc3093d",
+     "mesh": "def67aa5"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 128,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 0.768551,
+    "y": 1.024,
+    "z": 1.152826
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 88.83891,
+    "outlineP95": {
+     "front": 0.001433,
+     "side": 0.001433,
+     "top": 0.187203
+    },
+    "volume": {
+     "iou": 0.786652,
+     "excessPct": 0,
+     "missingPct": 21.334839,
+     "meshVolumeRatio": 0.792591
+    },
+    "cost": {
+     "wallMs": 699.7181,
+     "typedArrayBytes": 59019937,
+     "triangles": 363440,
+     "vertices": 181722
+    },
+    "hashes": {
+     "occupancy": "4a5c7ee5",
+     "mesh": "620c4eeb"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 86.345215,
+    "outlineP95": {
+     "front": 0.001433,
+     "side": 0.001433,
+     "top": 0.187203
+    },
+    "volume": {
+     "iou": 0.786652,
+     "excessPct": 0,
+     "missingPct": 21.334839,
+     "meshVolumeRatio": 0.792501
+    },
+    "cost": {
+     "wallMs": 1037.7162,
+     "typedArrayBytes": 35841316,
+     "triangles": 182624,
+     "vertices": 91314
+    },
+    "hashes": {
+     "occupancy": "4a5c7ee5",
+     "mesh": "c53a1d91"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 128,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 1.537101,
+    "y": 2.048,
+    "z": 2.305652
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 71.208016,
+    "outlineP95": {
+     "front": 0.004298,
+     "side": 0.004298,
+     "top": 0.187701
+    },
+    "volume": {
+     "iou": 0.786957,
+     "excessPct": 0,
+     "missingPct": 21.304321,
+     "meshVolumeRatio": 0.796937
+    },
+    "cost": {
+     "wallMs": 778.6877,
+     "typedArrayBytes": 58989121,
+     "triangles": 361728,
+     "vertices": 180866
+    },
+    "hashes": {
+     "occupancy": "6483c9c5",
+     "mesh": "e4e923f6"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 75.039357,
+    "outlineP95": {
+     "front": 0.004298,
+     "side": 0.004298,
+     "top": 0.187701
+    },
+    "volume": {
+     "iou": 0.786957,
+     "excessPct": 0,
+     "missingPct": 21.304321,
+     "meshVolumeRatio": 0.796845
+    },
+    "cost": {
+     "wallMs": 1046.7909,
+     "typedArrayBytes": 35842180,
+     "triangles": 182672,
+     "vertices": 91338
+    },
+    "hashes": {
+     "occupancy": "6483c9c5",
+     "mesh": "d990558d"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 128,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 2.305652,
+    "y": 3.072,
+    "z": 3.458477
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 67.191907,
+    "outlineP95": {
+     "front": 0.005731,
+     "side": 0.004298,
+     "top": 0.188252
+    },
+    "volume": {
+     "iou": 0.78791,
+     "excessPct": 0,
+     "missingPct": 21.208954,
+     "meshVolumeRatio": 0.797883
+    },
+    "cost": {
+     "wallMs": 799.0814,
+     "typedArrayBytes": 58964641,
+     "triangles": 360368,
+     "vertices": 180186
+    },
+    "hashes": {
+     "occupancy": "018c2875",
+     "mesh": "79ec0105"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 70.201983,
+    "outlineP95": {
+     "front": 0.005731,
+     "side": 0.004298,
+     "top": 0.188252
+    },
+    "volume": {
+     "iou": 0.78791,
+     "excessPct": 0,
+     "missingPct": 21.208954,
+     "meshVolumeRatio": 0.797791
+    },
+    "cost": {
+     "wallMs": 1147.2661,
+     "typedArrayBytes": 35844484,
+     "triangles": 182800,
+     "vertices": 91402
+    },
+    "hashes": {
+     "occupancy": "018c2875",
+     "mesh": "65379d79"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 128,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 89.961855,
+    "outlineP95": {
+     "front": 0,
+     "side": 0,
+     "top": 0.186368
+    },
+    "volume": {
+     "iou": 0.786865,
+     "excessPct": 0,
+     "missingPct": 21.313477,
+     "meshVolumeRatio": 0.790338
+    },
+    "cost": {
+     "wallMs": 645.2394,
+     "typedArrayBytes": 59042113,
+     "triangles": 364672,
+     "vertices": 182338
+    },
+    "hashes": {
+     "occupancy": "839c57c5",
+     "mesh": "d8074f07"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 89.878943,
+    "outlineP95": {
+     "front": 0,
+     "side": 0,
+     "top": 0.187104
+    },
+    "volume": {
+     "iou": 0.786865,
+     "excessPct": 0,
+     "missingPct": 21.313477,
+     "meshVolumeRatio": 0.790264
+    },
+    "cost": {
+     "wallMs": 995.9419,
+     "typedArrayBytes": 35841604,
+     "triangles": 182640,
+     "vertices": 91322
+    },
+    "hashes": {
+     "occupancy": "839c57c5",
+     "mesh": "e5919ba5"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 128,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 84.7488,
+    "outlineP95": {
+     "front": 0.001433,
+     "side": 0.001433,
+     "top": 0.187203
+    },
+    "volume": {
+     "iou": 0.786629,
+     "excessPct": 0,
+     "missingPct": 21.337128,
+     "meshVolumeRatio": 0.792446
+    },
+    "cost": {
+     "wallMs": 736.5483,
+     "typedArrayBytes": 59019937,
+     "triangles": 363440,
+     "vertices": 181722
+    },
+    "hashes": {
+     "occupancy": "2f7e7a35",
+     "mesh": "92cc9eb8"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 86.490172,
+    "outlineP95": {
+     "front": 0.001433,
+     "side": 0.001433,
+     "top": 0.187203
+    },
+    "volume": {
+     "iou": 0.786629,
+     "excessPct": 0,
+     "missingPct": 21.337128,
+     "meshVolumeRatio": 0.792357
+    },
+    "cost": {
+     "wallMs": 967.0277,
+     "typedArrayBytes": 35841316,
+     "triangles": 182624,
+     "vertices": 91314
+    },
+    "hashes": {
+     "occupancy": "2f7e7a35",
+     "mesh": "8ee95365"
+    }
+   }
+  },
+  {
+   "shape": "crate",
+   "resolution": 128,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 82.636677,
+    "outlineP95": {
+     "front": 0.004298,
+     "side": 0.002865,
+     "top": 0.187564
+    },
+    "volume": {
+     "iou": 0.786804,
+     "excessPct": 0,
+     "missingPct": 21.31958,
+     "meshVolumeRatio": 0.795804
+    },
+    "cost": {
+     "wallMs": 718.6217,
+     "typedArrayBytes": 59003233,
+     "triangles": 362512,
+     "vertices": 181258
+    },
+    "hashes": {
+     "occupancy": "db6f1c65",
+     "mesh": "2c7fcc8a"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 80.938716,
+    "outlineP95": {
+     "front": 0.004298,
+     "side": 0.002865,
+     "top": 0.187701
+    },
+    "volume": {
+     "iou": 0.786804,
+     "excessPct": 0,
+     "missingPct": 21.31958,
+     "meshVolumeRatio": 0.795706
+    },
+    "cost": {
+     "wallMs": 1050.444,
+     "typedArrayBytes": 35841604,
+     "triangles": 182640,
+     "vertices": 91322
+    },
+    "hashes": {
+     "occupancy": "db6f1c65",
+     "mesh": "fe0cb825"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 64,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 1.150145,
+    "y": 0.512,
+    "z": 1.150145
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 76.547311,
+    "outlineP95": {
+     "front": 0.016129,
+     "side": 0.006452,
+     "top": 0.046237
+    },
+    "volume": {
+     "iou": 0.795749,
+     "excessPct": 0,
+     "missingPct": 20.425088,
+     "meshVolumeRatio": 0.81329
+    },
+    "cost": {
+     "wallMs": 102.7712,
+     "typedArrayBytes": 7899169,
+     "triangles": 59040,
+     "vertices": 29530
+    },
+    "hashes": {
+     "occupancy": "c51fd5ab",
+     "mesh": "18c0a8a8"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 72.175149,
+    "outlineP95": {
+     "front": 0.016129,
+     "side": 0.006452,
+     "top": 0.046237
+    },
+    "volume": {
+     "iou": 0.795749,
+     "excessPct": 0,
+     "missingPct": 20.425088,
+     "meshVolumeRatio": 0.809526
+    },
+    "cost": {
+     "wallMs": 162.0124,
+     "typedArrayBytes": 4752676,
+     "triangles": 30128,
+     "vertices": 15074
+    },
+    "hashes": {
+     "occupancy": "c51fd5ab",
+     "mesh": "7d471f19"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 64,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 2.30029,
+    "y": 1.024,
+    "z": 2.30029
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 61.121505,
+    "outlineP95": {
+     "front": 0.039785,
+     "side": 0.010753,
+     "top": 0.046237
+    },
+    "volume": {
+     "iou": 0.678995,
+     "excessPct": 0.087873,
+     "missingPct": 32.040861,
+     "meshVolumeRatio": 0.7028
+    },
+    "cost": {
+     "wallMs": 99.0054,
+     "typedArrayBytes": 7759201,
+     "triangles": 51264,
+     "vertices": 25642
+    },
+    "hashes": {
+     "occupancy": "cda584f1",
+     "mesh": "67749e1c"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": false,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": false
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 59.358897,
+    "outlineP95": {
+     "front": 0.041366,
+     "side": 0.010966,
+     "top": 0.047312
+    },
+    "volume": {
+     "iou": 0.678995,
+     "excessPct": 0.087873,
+     "missingPct": 32.040861,
+     "meshVolumeRatio": 0.699112
+    },
+    "cost": {
+     "wallMs": 131.4606,
+     "typedArrayBytes": 4685332,
+     "triangles": 26388,
+     "vertices": 13202
+    },
+    "hashes": {
+     "occupancy": "cda584f1",
+     "mesh": "fc28a7ad"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 64,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 3.450435,
+    "y": 1.536,
+    "z": 3.450435
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 77.527354,
+    "outlineP95": {
+     "front": 0.389627,
+     "side": 0.389627,
+     "top": 0.081444
+    },
+    "volume": {
+     "iou": 0.540043,
+     "excessPct": 0.192223,
+     "missingPct": 45.891916,
+     "meshVolumeRatio": 0.557627
+    },
+    "cost": {
+     "wallMs": 109.8247,
+     "typedArrayBytes": 7542457,
+     "triangles": 39228,
+     "vertices": 19616
+    },
+    "hashes": {
+     "occupancy": "277d7f5f",
+     "mesh": "937b18ac"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 75.299406,
+    "outlineP95": {
+     "front": 0.389627,
+     "side": 0.389627,
+     "top": 0.081784
+    },
+    "volume": {
+     "iou": 0.540043,
+     "excessPct": 0.192223,
+     "missingPct": 45.891916,
+     "meshVolumeRatio": 0.555862
+    },
+    "cost": {
+     "wallMs": 139.8698,
+     "typedArrayBytes": 4578124,
+     "triangles": 20436,
+     "vertices": 10220
+    },
+    "hashes": {
+     "occupancy": "277d7f5f",
+     "mesh": "0e11e4b7"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 64,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 85.638027,
+    "outlineP95": {
+     "front": 0.007527,
+     "side": 0.006452,
+     "top": 0.047312
+    },
+    "volume": {
+     "iou": 0.807228,
+     "excessPct": 0,
+     "missingPct": 19.277241,
+     "meshVolumeRatio": 0.827944
+    },
+    "cost": {
+     "wallMs": 136.6127,
+     "typedArrayBytes": 7932145,
+     "triangles": 60872,
+     "vertices": 30446
+    },
+    "hashes": {
+     "occupancy": "71658c91",
+     "mesh": "f897fb5e"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 79.696859,
+    "outlineP95": {
+     "front": 0.008602,
+     "side": 0.006452,
+     "top": 0.047312
+    },
+    "volume": {
+     "iou": 0.807228,
+     "excessPct": 0,
+     "missingPct": 19.277241,
+     "meshVolumeRatio": 0.824172
+    },
+    "cost": {
+     "wallMs": 185.8602,
+     "typedArrayBytes": 4762468,
+     "triangles": 30672,
+     "vertices": 15346
+    },
+    "hashes": {
+     "occupancy": "71658c91",
+     "mesh": "5c5d5305"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 64,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 69.200505,
+    "outlineP95": {
+     "front": 0.017504,
+     "side": 0.006452,
+     "top": 0.046237
+    },
+    "volume": {
+     "iou": 0.785119,
+     "excessPct": 0.087873,
+     "missingPct": 21.419156,
+     "meshVolumeRatio": 0.801717
+    },
+    "cost": {
+     "wallMs": 215.0417,
+     "typedArrayBytes": 7900249,
+     "triangles": 59100,
+     "vertices": 29560
+    },
+    "hashes": {
+     "occupancy": "dbc9f2a5",
+     "mesh": "9824f416"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 68.572874,
+    "outlineP95": {
+     "front": 0.017636,
+     "side": 0.006452,
+     "top": 0.046237
+    },
+    "volume": {
+     "iou": 0.785119,
+     "excessPct": 0.087873,
+     "missingPct": 21.419156,
+     "meshVolumeRatio": 0.797963
+    },
+    "cost": {
+     "wallMs": 392.3327,
+     "typedArrayBytes": 4753396,
+     "triangles": 30168,
+     "vertices": 15094
+    },
+    "hashes": {
+     "occupancy": "dbc9f2a5",
+     "mesh": "86568407"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 64,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 53.750732,
+    "outlineP95": {
+     "front": 0.027957,
+     "side": 0.008542,
+     "top": 0.047312
+    },
+    "volume": {
+     "iou": 0.735457,
+     "excessPct": 0.170255,
+     "missingPct": 26.329086,
+     "meshVolumeRatio": 0.754084
+    },
+    "cost": {
+     "wallMs": 96.3706,
+     "typedArrayBytes": 7846393,
+     "triangles": 56108,
+     "vertices": 28064
+    },
+    "hashes": {
+     "occupancy": "1569e783",
+     "mesh": "dde4ae2a"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 55.979396,
+    "outlineP95": {
+     "front": 0.027957,
+     "side": 0.008602,
+     "top": 0.048387
+    },
+    "volume": {
+     "iou": 0.735457,
+     "excessPct": 0.170255,
+     "missingPct": 26.329086,
+     "meshVolumeRatio": 0.750235
+    },
+    "cost": {
+     "wallMs": 129.8817,
+     "typedArrayBytes": 4731940,
+     "triangles": 28976,
+     "vertices": 14498
+    },
+    "hashes": {
+     "occupancy": "1569e783",
+     "mesh": "15cb620d"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 128,
+   "setting": "physical 0.008",
+   "sigmaVoxels": {
+    "x": 2.30029,
+    "y": 1.024,
+    "z": 2.30029
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 56.192258,
+    "outlineP95": {
+     "front": 0.012022,
+     "side": 0.003226,
+     "top": 0.045161
+    },
+    "volume": {
+     "iou": 0.71374,
+     "excessPct": 0,
+     "missingPct": 28.62596,
+     "meshVolumeRatio": 0.727527
+    },
+    "cost": {
+     "wallMs": 1800.8533,
+     "typedArrayBytes": 56573041,
+     "triangles": 227496,
+     "vertices": 113758
+    },
+    "hashes": {
+     "occupancy": "ac5c206b",
+     "mesh": "4b9e792e"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": false,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": false
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 55.588875,
+    "outlineP95": {
+     "front": 0.012022,
+     "side": 0.003226,
+     "top": 0.045161
+    },
+    "volume": {
+     "iou": 0.71374,
+     "excessPct": 0,
+     "missingPct": 28.62596,
+     "meshVolumeRatio": 0.72639
+    },
+    "cost": {
+     "wallMs": 2469.864,
+     "typedArrayBytes": 34636972,
+     "triangles": 115712,
+     "vertices": 57864
+    },
+    "hashes": {
+     "occupancy": "ac5c206b",
+     "mesh": "fac23c3c"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 128,
+   "setting": "physical 0.016",
+   "sigmaVoxels": {
+    "x": 4.60058,
+    "y": 2.048,
+    "z": 4.60058
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 61.605569,
+    "outlineP95": {
+     "front": 0.03765,
+     "side": 0.017204,
+     "top": 0.04891
+    },
+    "volume": {
+     "iou": 0.605632,
+     "excessPct": 0.04304,
+     "missingPct": 39.410702,
+     "meshVolumeRatio": 0.614297
+    },
+    "cost": {
+     "wallMs": 2301.2664,
+     "typedArrayBytes": 55891777,
+     "triangles": 189648,
+     "vertices": 94834
+    },
+    "hashes": {
+     "occupancy": "8228a0b3",
+     "mesh": "1e68dfa4"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 63.785788,
+    "outlineP95": {
+     "front": 0.038183,
+     "side": 0.017204,
+     "top": 0.048387
+    },
+    "volume": {
+     "iou": 0.605632,
+     "excessPct": 0.04304,
+     "missingPct": 39.410702,
+     "meshVolumeRatio": 0.613389
+    },
+    "cost": {
+     "wallMs": 2883.6378,
+     "typedArrayBytes": 34307668,
+     "triangles": 97416,
+     "vertices": 48718
+    },
+    "hashes": {
+     "occupancy": "8228a0b3",
+     "mesh": "46704365"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 128,
+   "setting": "physical 0.024",
+   "sigmaVoxels": {
+    "x": 6.90087,
+    "y": 3.072,
+    "z": 6.90087
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 60.91571,
+    "outlineP95": {
+     "front": 0.398391,
+     "side": 0.398391,
+     "top": 0.077255
+    },
+    "volume": {
+     "iou": 0.485294,
+     "excessPct": 0.061385,
+     "missingPct": 51.440788,
+     "meshVolumeRatio": 0.48189
+    },
+    "cost": {
+     "wallMs": 2778.6024,
+     "typedArrayBytes": 55298329,
+     "triangles": 156684,
+     "vertices": 78344
+    },
+    "hashes": {
+     "occupancy": "b759310b",
+     "mesh": "b166f282"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 1,
+     "genus": 0
+    },
+    "surfaceNormalP95": 60.845089,
+    "outlineP95": {
+     "front": 0.398391,
+     "side": 0.398391,
+     "top": 0.077427
+    },
+    "volume": {
+     "iou": 0.485294,
+     "excessPct": 0.061385,
+     "missingPct": 51.440788,
+     "meshVolumeRatio": 0.481407
+    },
+    "cost": {
+     "wallMs": 3471.6417,
+     "typedArrayBytes": 34012660,
+     "triangles": 81032,
+     "vertices": 40518
+    },
+    "hashes": {
+     "occupancy": "b759310b",
+     "mesh": "a2b134a1"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 128,
+   "setting": "voxels 0.5",
+   "sigmaVoxels": {
+    "x": 0.5,
+    "y": 0.5,
+    "z": 0.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 64.98449,
+    "outlineP95": {
+     "front": 0.001075,
+     "side": 0.003226,
+     "top": 0.045161
+    },
+    "volume": {
+     "iou": 0.734364,
+     "excessPct": 0,
+     "missingPct": 26.563558,
+     "meshVolumeRatio": 0.741572
+    },
+    "cost": {
+     "wallMs": 1978.4242,
+     "typedArrayBytes": 56763193,
+     "triangles": 238060,
+     "vertices": 119040
+    },
+    "hashes": {
+     "occupancy": "bafabffd",
+     "mesh": "f74a3a69"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": false,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": false
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 71.6349,
+    "outlineP95": {
+     "front": 0.001075,
+     "side": 0.003226,
+     "top": 0.045161
+    },
+    "volume": {
+     "iou": 0.734364,
+     "excessPct": 0,
+     "missingPct": 26.563558,
+     "meshVolumeRatio": 0.740634
+    },
+    "cost": {
+     "wallMs": 2582.7805,
+     "typedArrayBytes": 34705444,
+     "triangles": 119516,
+     "vertices": 59766
+    },
+    "hashes": {
+     "occupancy": "bafabffd",
+     "mesh": "8ab99f8c"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 128,
+   "setting": "voxels 1",
+   "sigmaVoxels": {
+    "x": 1,
+    "y": 1,
+    "z": 1
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 63.18351,
+    "outlineP95": {
+     "front": 0.005725,
+     "side": 0.003226,
+     "top": 0.045161
+    },
+    "volume": {
+     "iou": 0.729835,
+     "excessPct": 0,
+     "missingPct": 27.016539,
+     "meshVolumeRatio": 0.737271
+    },
+    "cost": {
+     "wallMs": 1866.6272,
+     "typedArrayBytes": 56707681,
+     "triangles": 234976,
+     "vertices": 117498
+    },
+    "hashes": {
+     "occupancy": "56d40479",
+     "mesh": "a663767f"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": false,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": false
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 63.716629,
+    "outlineP95": {
+     "front": 0.006452,
+     "side": 0.003226,
+     "top": 0.045161
+    },
+    "volume": {
+     "iou": 0.729835,
+     "excessPct": 0,
+     "missingPct": 27.016539,
+     "meshVolumeRatio": 0.736192
+    },
+    "cost": {
+     "wallMs": 2590.468,
+     "typedArrayBytes": 34693060,
+     "triangles": 118828,
+     "vertices": 59422
+    },
+    "hashes": {
+     "occupancy": "56d40479",
+     "mesh": "fd1571d7"
+    }
+   }
+  },
+  {
+   "shape": "chair",
+   "resolution": 128,
+   "setting": "voxels 1.5",
+   "sigmaVoxels": {
+    "x": 1.5,
+    "y": 1.5,
+    "z": 1.5
+   },
+   "sameOccupancyAsS2": true,
+   "s1": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": true,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": true
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 55.89679,
+    "outlineP95": {
+     "front": 0.010645,
+     "side": 0.003226,
+     "top": 0.045161
+    },
+    "volume": {
+     "iou": 0.720147,
+     "excessPct": 0,
+     "missingPct": 27.985296,
+     "meshVolumeRatio": 0.731112
+    },
+    "cost": {
+     "wallMs": 2283.8224,
+     "typedArrayBytes": 56661097,
+     "triangles": 232388,
+     "vertices": 116204
+    },
+    "hashes": {
+     "occupancy": "c8fb562b",
+     "mesh": "927a6aa5"
+    }
+   },
+   "s2": {
+    "validity": {
+     "finite": true,
+     "validIndices": true,
+     "closed": true,
+     "manifold": false,
+     "consistentWinding": true,
+     "degenerateTriangles": 0,
+     "ok": false
+    },
+    "topology": {
+     "components": 5,
+     "genus": 0
+    },
+    "surfaceNormalP95": 56.142802,
+    "outlineP95": {
+     "front": 0.010753,
+     "side": 0.003226,
+     "top": 0.045161
+    },
+    "volume": {
+     "iou": 0.720147,
+     "excessPct": 0,
+     "missingPct": 27.985296,
+     "meshVolumeRatio": 0.730028
+    },
+    "cost": {
+     "wallMs": 3152.3625,
+     "typedArrayBytes": 34687876,
+     "triangles": 118540,
+     "vertices": 59278
+    },
+    "hashes": {
+     "occupancy": "c8fb562b",
+     "mesh": "2a677e2a"
+    }
+   }
+  }
+ ]
+}
