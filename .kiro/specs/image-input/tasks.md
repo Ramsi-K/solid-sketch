@@ -157,8 +157,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - **Status 2026-12-01:** Done and reviewed. Pointer drag (move and eight handles, pointer capture, Escape cancels) on the frame canvas, a Lock aspect ratio checkbox per view (`resizeFrame`), `matchHeight` and a "Match height to front" button on the side view (`src/alignment/frames.ts`, `matchHeight.test.ts`) in `fccc8b2`. Review pass 1 found a leaked Escape listener; fixed in `084712c`. Pass 2 APPROVED, no findings. Recorded checks at `084712c`: vitest src/alignment src/ui 56 passed, typecheck clean, `check:deps` OK, `npm run e2e` 12 passed and 1 failed (the known mask controls width assertion, line 151). No tests re-run at close.
   - Eight handles with pointer capture, Escape cancels a drag, aspect lock in `resizeFrame` (`|w' * h0 - h' * w0| <= max(w0, h0)`), `matchHeight` and its button. If drag proves unreliable, ship move-only drag and record it.
   - _Requirements: R8.4, R9.6, R12.4 (Stretch parts)_
-- [ ] 16. Bands, percentages, almost-full and pixel counts
-  - **Status 2026-11-27:** Not done.
+- [x] 16. Bands, percentages, almost-full and pixel counts
+  - **Status 2026-12-01:** Done and reviewed in `f7b820a`: hatched labelled bands at disagreeing lines (`bandsForView` in `src/alignment/consistency.ts`, `src/alignment/bands.test.ts`), the almost-full warning at a share of 0.95 or more, and the per-slot inside count and share. The cropped percentage (R8.6) was already in `Studio.tsx`. Review APPROVED, no findings. Recorded checks at `f7b820a`: vitest src/alignment src/input 86 passed, typecheck clean, `check:deps` OK, `npm run e2e` 13 passed and 1 failed (the known mask controls width assertion, line 151). No tests re-run at close. Built-in example slots have no mask controls, so they do not show the inside count or the almost-full warning.
   - Hatched labelled bands on the canvases at the disagreeing lines, the cropped percentage, the almost-full warning (R6.5), the inside count and share (R6.6).
   - _Requirements: R6.5, R6.6, R8.6 (percentage), R10.3 (bands)_
 
