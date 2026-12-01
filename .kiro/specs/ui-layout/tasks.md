@@ -4,7 +4,8 @@ Each task is one implement step plus one separate review. Records go in `docs/ki
 
 Sizes stay 17 px text and 34 px icons (R7, decided).
 
-- [ ] 1. Theme and page shell
+- [x] 1. Theme and page shell
+  - Status: done, commit 1551ffe, review APPROVED (3 minor findings carried to tasks 3 and 4). Records: `docs/kiro-workflows/ui-layout/task-1/`.
   - Colour and size tokens in `src/ui/styles.css` (light grey, white panels, blue accent, 17 px text, 34 px icons). Page grid with the six regions of R3.1. Move the existing sections into the regions as they are, no control changes yet.
   - _Requirements: R1, R3, R5, R7_
 - [ ] 2. Top bar and tool row
