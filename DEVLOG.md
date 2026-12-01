@@ -1,4 +1,6 @@
 # DevLog
+## 2026-12-01: Spec 2 Task 12, review verdict
+- Kiro's code reviewer subagent reviewed commit `10d1789` against Task 12 and checkpoint D: APPROVED, no findings (`docs/kiro-workflows/image-input/task-12/review.md`, `review.json`). It did not re-run the suites; the results it cites are the ones in the coder notes (`npm test` 288 passed, `npm run e2e` 16 passed). Task 12 is ticked in `.kiro/specs/image-input/tasks.md`. This step ran no tests. Credit use is not known.
 
 ## 2026-12-01: Spec 2 Task 12, browser runs, full suite, wrap-up
 

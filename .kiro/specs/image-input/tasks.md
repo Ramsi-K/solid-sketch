@@ -136,8 +136,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npm run e2e`: all examples show "Views agree"; a deliberately shifted side frame shows a height warning and the line list; a set with no shared volume builds to an empty result and the message points to the warnings (R10.6); the top-aspect warning appears once and matches the core's text; the warning does not disable Build; screenshots.
   - Records: `docs/kiro-workflows/image-input/task-11/`.
   - _Requirements: R9.3, R9.4, R10.1 to R10.8, R11.3, R12.3_
-- [ ] 12. Browser runs, full suite and wrap-up
-  - **Status 2026-11-27:** Not done as specified. Ramsi's record of the checks she ran: `docs/kiro-workflows/studio-integration/implementation.md`.
+- [x] 12. Browser runs, full suite and wrap-up
+  - **Status 2026-12-01:** Done in `10d1789`: `npm test` 288 passed (28 files), typecheck, build, `check:deps` and `check:kiro` passed, `npm run e2e` 16 passed. Review APPROVED, no findings (`docs/kiro-workflows/image-input/task-12/review.md`). Earlier record of Ramsi's own checks: `docs/kiro-workflows/studio-integration/implementation.md`.
   - A few purposeful Playwright runs on the production build (`vite preview`): example in one click; upload PNG and JPEG for three views; invalid file; keyboard-only alignment; request log shows zero network requests; compatibility warning case.
   - Full test suite once, `npm run typecheck`, `npm run build`, `check:deps`, `check:kiro`. One final review, fix real findings only. Update `docs/devpost/README.md` evidence table and `DEVLOG.md` with concrete Kiro usage for this spec (specs, hooks that fired, MCPs used, property tests, failures).
   - Records: `docs/kiro-workflows/image-input/task-12/`.
