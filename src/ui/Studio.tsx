@@ -338,10 +338,10 @@ export function Studio() {
     <CompatPanel slots={NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))?{}:slots} twoView={twoView} dims={dims} emptyResult={!!result&&!stale&&result.output.count===0}/>
     <h2>2. Build your model</h2><section className="side"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
-      <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." disabled={surface==='smooth'} on={rounded} onChange={v=>{invalidate();setRounded(v);}}/>
+      <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." disabled={surface==='smooth'} on={surface==='smooth'?false:rounded} onChange={v=>{invalidate();setRounded(v);}}/>
       <label>Resolution <select aria-label="Resolution" value={resolution} onChange={e=>{invalidate();setResolution(Number(e.target.value));}}>{[8,64,96,128].map(n=><option key={n} value={n}>{n}³</option>)}</select></label>
       <label>Surface <select aria-label="Surface" title="Surface: blocks keep the grid, smooth follows edges." value={surface} onChange={e=>{invalidate();setSurface(e.target.value as 'voxel'|'smooth');}}><option value="voxel">Blocks (voxel faces)</option><option value="smooth">Smooth (distance)</option></select></label>
-      <label>Smoothing <select aria-label="Smoothing" disabled={surface==='smooth'} value={smoothing} onChange={e=>{invalidate();setSmoothing(Number(e.target.value));}}><option value="0">Off</option><option value="3">Light</option><option value="8">Medium</option></select></label>
+      <label>Smoothing <select aria-label="Smoothing" disabled={surface==='smooth'} value={surface==='smooth'?0:smoothing} onChange={e=>{invalidate();setSmoothing(Number(e.target.value));}}><option value="0">Off</option><option value="3">Light</option><option value="8">Medium</option></select></label>
       <label>Depth (blank = from side)<input aria-label="Depth" type="text" inputMode="decimal" value={depth} onChange={e=>{invalidate();setDepth(e.target.value);}}/></label>
     </div>{!depthValid&&<p className="warn">Depth must be a positive number up to 100.</p>}
       {twoView&&<p className="warn">Without a top view, narrow features may extend through the object's depth.</p>}

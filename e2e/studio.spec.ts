@@ -436,3 +436,18 @@ test('an all-white image in Front keeps the editor visible and shows the empty s
   await expect(page.getByLabel('Front image', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
+test('Smooth surface shows Rounded and Smoothing off, and Blocks restores the earlier values (task 11)', async ({ page }) => {
+  const rounded = page.getByRole('switch', { name: /Rounded shapes/ });
+  const smoothing = page.getByLabel('Smoothing', { exact: true });
+  await rounded.click();
+  await smoothing.selectOption('8');
+  await expect(rounded).toHaveText(/Rounded shapes: on/);
+  await page.getByLabel('Surface', { exact: true }).selectOption('smooth');
+  await expect(rounded).toBeDisabled();
+  await expect(rounded).toHaveText(/Rounded shapes: off/);
+  await expect(smoothing).toBeDisabled();
+  await expect(smoothing).toHaveValue('0');
+  await page.getByLabel('Surface', { exact: true }).selectOption('voxel');
+  await expect(rounded).toHaveText(/Rounded shapes: on/);
+  await expect(smoothing).toHaveValue('8');
+});
