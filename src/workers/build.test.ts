@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
-import { build } from './build';
+import { build, validateBuildInput } from './build';
+import fc from 'fast-check';
 import { steppedMasks } from '../reconstruction/fixtures';
 import { objText } from '../export/obj';
 it('runs user-mask reconstruction through the same exact baseline and exports Y-up metadata',()=>{
@@ -38,4 +39,20 @@ it('runs the rounded field path only for smooth surface with rounded on, labelle
  expect(build({...input,rounded:false}).path).toBe('smooth');
  expect(build({...input,rounded:false,surface:'voxel'}).path).toBe('blocks');
  expect(build({...input,smoothing:0}).mesh.positions).toEqual(field.mesh.positions); // smoothing levels do not apply to the field path
+});
+const BAD = 'The build request was not valid.';
+it('validates build requests: valid input passes through unchanged and malformed input throws a named error',()=>{
+ const masks=steppedMasks(),input={masks,frames:{},resolution:8,twoView:false,rounded:false,smoothing:0};
+ expect(validateBuildInput(input)).toBe(input);
+ expect(build(validateBuildInput(input)).count).toBe(218);
+ expect(build(validateBuildInput({...input,limits:{max:1}})).mesh.positions).toEqual(build(input).mesh.positions);
+ const bad: unknown[] = [null,'x',undefined,[],{...input,masks:undefined},{...input,frames:null},{...input,masks:{front:{width:2,height:2,data:new Uint8Array(3)}}},{...input,masks:{front:null}},
+  {...input,resolution:64.5},{...input,resolution:'64'},{...input,smoothing:1.5},{...input,rounded:'yes'},{...input,twoView:1},{...input,depth:-1},{...input,depth:0},{...input,depth:NaN},{...input,depth:'1'},{...input,surface:'x'}];
+ for (const b of bad) expect(()=>validateBuildInput(b)).toThrow(BAD);
+ expect(validateBuildInput({...input,depth:0.5,surface:'smooth'})).toBeTruthy();
+});
+it('property: random JSON either throws the named error or is a valid request',()=>{
+ fc.assert(fc.property(fc.jsonValue(),(v)=>{
+  try { const r=validateBuildInput(v); return typeof r.resolution==='number'&&typeof r.rounded==='boolean'; } catch(e){ return (e as Error).message===BAD; }
+ }),{numRuns:300});
 });

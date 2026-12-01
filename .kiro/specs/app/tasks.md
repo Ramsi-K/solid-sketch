@@ -56,6 +56,7 @@ Spec 2 Must is about 4.0 days from 28 Nov, so tasks 5 to 8c finish on 3 Dec at t
 
 - [ ] 1. Request validation, error-path and equivalence tests (pure `build()` and the worker entry)
   - **Status 2026-12-01:** Partly done: `src/workers/build.ts` is a pure `build(input)` with 4 tests in `src/workers/build.test.ts` (run 2026-12-01 with `src/export` and `src/ui`: 36 passed). The planned `protocol.ts`, `pipeline.ts`, `job.ts`, `ERROR_CODES` and job numbers are Not planned (Ramsi, 2026-12-01). Remaining: request validation, the named error, the `console.error` in the worker's catch, and the error-path, equivalence and determinism tests.
+  - **Status 2026-12-02 (finish task 2 of 9):** Request validation built; task stays `[ ]` because the limit-error, worker-equals-build, determinism, empty-intersection and network-stub tests below are not written. Built: exported `validateBuildInput` in `src/workers/build.ts` (throws "The build request was not valid."; ignores extra fields such as `limits`); `src/workers/reconstruct.worker.ts` validates before `build()` and calls `console.error(e)` in its catch; `Studio.tsx` `onerror` also calls `console.error`. Tests in `src/workers/build.test.ts`: valid input gives the same mesh, 18 malformed requests throw the exact message, extra `limits` ignored, and a fast-check property over `fc.jsonValue()` (300 runs). Ran `npx vitest run src/workers`: 6 passed (4 existing unchanged); `npm run typecheck` clean. Not run: e2e. Not checked: mask data values and `frames` entries. Review verdict APPROVED (`docs/kiro-workflows/app/task-2/review.md`, `review.json`).
   - Add validation to `build()` and the worker entry so a malformed request gives the error "The build request was not valid." (R6.3) and the worker catch logs the cause with `console.error`; `Studio.tsx` `onerror` logs with `console.error` and shows "The build stopped unexpectedly. Try a lower resolution." (R6.4).
   - Tests: limit errors (voxel cap, triangle cap) name the limit and the requested number (R6.2); the worker's output equals the direct `build()` output byte for byte on every path (blocks, smooth, rounded field); repeated runs and runs after other runs give identical bytes (R13.1); an empty intersection gives zero triangles (R10.1); a request carrying extra fields (for example `limits`) gives the same result as without them (R2.6); network names stubbed to throw are never called (R1.3); generated invalid inputs give an error and never an uncaught exception.
   - Validate: `npx vitest run src/workers`, `npm run typecheck`.
@@ -127,26 +128,26 @@ Spec 2 Must is about 4.0 days from 28 Nov, so tasks 5 to 8c finish on 3 Dec at t
 
 ## Requirement coverage
 
-| Requirement                                       | Tier                                                        | Tasks                                      |
-| ------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------ |
-| R1 No AI, no dev tools, nothing leaves the device | Must                                                        | 1 (stubs), 8b, every task (guard)          |
-| R2 Build in a worker                              | Must                                                        | 1, 5                                       |
-| R3 Progress                                       | Must (R3.1 as built, R3.3); R3.1 step count, R3.2, R3.4, R3.5 not planned | 5                            |
-| R4 Cancel                                         | Must                                                        | 5, 8b                                      |
-| R5 Latest result wins                             | Must (R5.4 as built)                                        | 5, 8b                                      |
-| R6 Errors                                         | Must; R6.6 not planned                                      | 1, 8b                                      |
-| R7 Depth (text field, build input)                | Must; R7.6 not planned                                      | 8b, 12                                     |
-| R8 Export                                         | Must                                                        | 4, 5, 8a                                   |
-| R9 Stale blocks export                            | Must; R9.2 not planned                                      | 5, 8b                                      |
-| R10 Empty result                                  | Must                                                        | 1, 8b                                      |
-| R11 Memory and limits                             | Must (R11.1, R11.2); R11.3 to R11.5 not planned             | 1 (Spec 1 limits), 5                       |
-| R12 Interface rules                               | Must                                                        | 5, 8a                                      |
-| R13 Deterministic                                 | Must                                                        | 1                                          |
-| R14 End-to-end runs                               | Must; R14.7 not planned                                     | 8a, 8b, 8c                                 |
-| R15 The result says what it is made of            | Must                                                        | 4, 5                                       |
-| R16 Presets: Blocky and Rounded                   | Must                                                        | 4, 5, 8a, 12                               |
-| R17 The result label                              | Must                                                        | 4, 5, 8a, 12                               |
-| R18 File name and Preparing the file              | Must                                                        | 4, 5, 8a, 12                               |
+| Requirement                                       | Tier                                                                      | Tasks                             |
+| ------------------------------------------------- | ------------------------------------------------------------------------- | --------------------------------- |
+| R1 No AI, no dev tools, nothing leaves the device | Must                                                                      | 1 (stubs), 8b, every task (guard) |
+| R2 Build in a worker                              | Must                                                                      | 1, 5                              |
+| R3 Progress                                       | Must (R3.1 as built, R3.3); R3.1 step count, R3.2, R3.4, R3.5 not planned | 5                                 |
+| R4 Cancel                                         | Must                                                                      | 5, 8b                             |
+| R5 Latest result wins                             | Must (R5.4 as built)                                                      | 5, 8b                             |
+| R6 Errors                                         | Must; R6.6 not planned                                                    | 1, 8b                             |
+| R7 Depth (text field, build input)                | Must; R7.6 not planned                                                    | 8b, 12                            |
+| R8 Export                                         | Must                                                                      | 4, 5, 8a                          |
+| R9 Stale blocks export                            | Must; R9.2 not planned                                                    | 5, 8b                             |
+| R10 Empty result                                  | Must                                                                      | 1, 8b                             |
+| R11 Memory and limits                             | Must (R11.1, R11.2); R11.3 to R11.5 not planned                           | 1 (Spec 1 limits), 5              |
+| R12 Interface rules                               | Must                                                                      | 5, 8a                             |
+| R13 Deterministic                                 | Must                                                                      | 1                                 |
+| R14 End-to-end runs                               | Must; R14.7 not planned                                                   | 8a, 8b, 8c                        |
+| R15 The result says what it is made of            | Must                                                                      | 4, 5                              |
+| R16 Presets: Blocky and Rounded                   | Must                                                                      | 4, 5, 8a, 12                      |
+| R17 The result label                              | Must                                                                      | 4, 5, 8a, 12                      |
+| R18 File name and Preparing the file              | Must                                                                      | 4, 5, 8a, 12                      |
 
 ## Notes
 

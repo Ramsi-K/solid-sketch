@@ -37,3 +37,23 @@ export function build(input: BuildInput): BuildOutput {
   return { mesh: input.smoothing ? smoothMesh(raw, input.smoothing, hull.size, input.resolution) : raw, size: hull.size, views: hull.viewsUsed, warnings: hull.warnings, count: hull.count, path: 'blocks', notes: [] };
 }
 
+const INVALID_REQUEST = 'The build request was not valid.';
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isMaskShape = (v: unknown): boolean => {
+  if (!isObject(v)) return false;
+  const { width, height, data } = v;
+  return Number.isInteger(width) && Number.isInteger(height) && (width as number) > 0 && (height as number) > 0
+    && (Array.isArray(data) || ArrayBuffer.isView(data)) && (data as ArrayLike<unknown>).length === (width as number) * (height as number);
+};
+/** Check an untrusted build request (from the worker message). Throws a named error; unknown extra fields are ignored. */
+export function validateBuildInput(data: unknown): BuildInput {
+  if (!isObject(data)) throw new Error(INVALID_REQUEST);
+  const { masks, frames, resolution, smoothing, rounded, twoView, depth, surface } = data;
+  if (!isObject(masks) || !isObject(frames)) throw new Error(INVALID_REQUEST);
+  if (Object.values(masks).some((m) => m !== undefined && !isMaskShape(m))) throw new Error(INVALID_REQUEST);
+  if (!Number.isInteger(resolution) || !Number.isInteger(smoothing)) throw new Error(INVALID_REQUEST);
+  if (typeof rounded !== 'boolean' || typeof twoView !== 'boolean') throw new Error(INVALID_REQUEST);
+  if (depth !== undefined && (typeof depth !== 'number' || !Number.isFinite(depth) || depth <= 0)) throw new Error(INVALID_REQUEST);
+  if (surface !== undefined && surface !== 'voxel' && surface !== 'smooth') throw new Error(INVALID_REQUEST);
+  return data as unknown as BuildInput;
+}

@@ -277,7 +277,7 @@ export function Studio() {
     catch{setBusy(false);setMessage('Cannot start the background worker. Reload and try again.');return;}
     worker.current=w;
     const fail=(text:string)=>{if(worker.current!==w)return;w.terminate();worker.current=null;setBusy(false);setMessage(text);};
-    w.onerror=()=>fail('Build failed. Try a lower resolution.');
+    w.onerror=(e)=>{console.error(e);fail('Build failed. Try a lower resolution.');};
     w.onmessage=(event:MessageEvent<{stage?:string;error?:string;output?:BuildOutput}>)=>{
       if(worker.current!==w||version!==rev.current)return;
       if(event.data.error){fail(event.data.error);return;}
