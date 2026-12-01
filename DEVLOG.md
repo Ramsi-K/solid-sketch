@@ -1,4 +1,8 @@
 # DevLog
+## 2026-12-01: Spec 2 Task 11, compatibility panel
+- Kiro's coder subagent added `src/ui/CompatPanel.tsx`, which compares the views with `compareViews` in `src/alignment/consistency.ts` (64 lines, a pair warns above 3 disagreeing lines). It shows W : H : D, frame pixel sizes, per-pair line counts and the 1-based list of disagreeing lines, a "Views agree" state, and an empty-result message after Build that points to the warnings. The top-aspect warning is shown once (`Studio.tsx` filters the duplicate build warning). Build stays enabled while a warning shows. Commit `aa601d9`: typecheck clean, `check:deps` OK, `npm run e2e` 10 passed and 1 failed. No vitest run.
+- Failure: the e2e test "mask controls" (line 151, width assertion) fails; the task 14 record shows the same failure without this change. It is not fixed here.
+- Review (`docs/kiro-workflows/image-input/task-11/review.md`, `review.json`): APPROVED, no findings. The reviewer did not re-run the suites. Screenshots: `views-agree.png`, `height-warning.png`, `no-shared-volume.png` in the same folder. Credit use is not known.
 ## 2026-12-01: Spec 2 Task 13, fill outline and speck removal
 - Kiro's coder subagent added enclosed-outline fill (`fillEnclosed`) and speck removal (`removeSpecks`) in `src/input/cleanup.ts`. `extractMask` in `src/input/image.ts` runs extract, invert, fill, then specks, then flip and turns. The Speck size slider (0 to 2000, default 0) is in `src/ui/Studio.tsx`, and Reset mask clears it. Tests are in `src/input/cleanup.test.ts`. Commit `11ab0b0`: vitest src/input src/ui 53 passed, typecheck clean, `check:deps` OK.
 - Review (`docs/kiro-workflows/image-input/task-13/review.md`, `review.json`): APPROVED, no findings. The reviewer did not re-run the suites.

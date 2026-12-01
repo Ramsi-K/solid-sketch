@@ -130,8 +130,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npm run e2e`: change a frame with the fields and with the keyboard and see the mesh differ after Build (for a generated set with a known offset, the built bounds change as the design predicts); a right-side drawing with a non-default frame, camera switched, keeps the same alignment (same occupancy count); the cropped text appears; a frame over empty area shows the "contains nothing" warning; Reset frame restores the tight frame; screenshots.
   - Records: `docs/kiro-workflows/image-input/task-10/`.
   - _Requirements: R8.1 to R8.3, R8.5 to R8.9, R9.1, R9.2, R9.5, R12.4_
-- [ ] 11. Compatibility panel and linked dimensions
-  - **Status 2026-11-27:** Not done.
+- [x] 11. Compatibility panel and linked dimensions
+  - **Status 2026-12-01:** Done in `aa601d9`: `src/ui/CompatPanel.tsx` (W : H : D, frame sizes, three pair results with line counts, disagreeing line list, "Views agree", empty-result message, top-aspect warning shown once). Review APPROVED, no findings (`docs/kiro-workflows/image-input/task-11/review.md`). Recorded checks: typecheck clean, `check:deps` OK, `npm run e2e` 10 passed and 1 failed (mask controls width assertion, line 151, also failing in the task 14 record). No vitest run.
   - `CompatPanel.tsx`: W : H : D, frame pixel sizes per dimension, the top-aspect warning shown once (build warning de-duplicated), the three pair results with the line counts and the list of disagreeing lines, "Views agree" state, the empty-intersection message after Build with a pointer to the warnings.
   - Validate: `npm run e2e`: all examples show "Views agree"; a deliberately shifted side frame shows a height warning and the line list; a set with no shared volume builds to an empty result and the message points to the warnings (R10.6); the top-aspect warning appears once and matches the core's text; the warning does not disable Build; screenshots.
   - Records: `docs/kiro-workflows/image-input/task-11/`.
