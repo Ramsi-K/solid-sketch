@@ -1,4 +1,11 @@
 # DevLog
+## 2026-12-02: Spec 3 task 4, result label
+- Kiro's coder subagent added the result label. `src/workers/build.ts`: `BuildOutput` gained optional `shape` ("strict" or "rounded"), `smoothing` (blocks path) and `localDepth` (rounded-field path); mesh, occupancy and hashes are untouched. New `src/ui/resultLabel.ts` (`resultLabel`, `resultViews`): "Blocks, strict hull", "Blocks, rounded shapes" (plus ", smoothing N passes" when above 0), "Smooth (distance)", "Rounded field (assumption)" (plus ", local depth"), and "Views used: ..." from `output.views`. `src/ui/Studio.tsx` shows them as `result-label` and `result-views` from `result.output` only, so changing a control after a build does not change them. Three "Surface:" assertions in `e2e/studio.spec.ts` now check `result-label`. Diff: 3 files changed, 11 insertions, 7 deletions, plus the new helper and its test.
+- Tests in `src/ui/resultLabel.test.ts`: every combination, a two-view output listing Front and Side only, and a fast-check property over path, shape, smoothing and localDepth.
+- Ran: `npx vitest run src/workers src/ui` 7 files, 41 tests passed; `npm run typecheck` clean; `npm run build` then `npx playwright test -g "smooth distance surface builds|rounded field path"` 5 passed.
+- Failure and correction: the first Playwright run failed 4 tests because the `-g` regex had unescaped parentheses; it was changed to plain strings. The shell guard reached 28 of 32 shells; the guard pause and `npm run reap-shells` were run.
+- Limits: the OBJ header (`result.description`) is built at build start and was left as is; it does not contradict the label. Spec task 4 stays `[ ]` because `exportName.ts` and `presets.ts` are not written. Records: `docs/kiro-workflows/app/task-4/implementation.md`, `review.md`, `review.json`.
+- Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Review: APPROVED, no blocker or major findings. Credit use is not known.
 
 ## 2026-12-02: Spec 3 task 3, worker, limit and determinism tests
 - Kiro's coder subagent added `src/workers/worker.test.ts` (12 tests). Tests only; no source file changed. Records: `docs/kiro-workflows/app/task-3/implementation.md`, `review.md`, `review.json`.
