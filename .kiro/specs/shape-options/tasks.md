@@ -5,6 +5,7 @@
 Requirements: `requirements.md` (tiers in its Priority table). Design: `design.md`.
 
 Rules for every task (from `.kiro/steering/specs.md` and `tech.md`):
+
 - Small, and the app still builds and runs when the task ends.
 - Run affected tests during the task. Run the full suite once before the review. Bound every command with a timeout. Never launch a bare `python`.
 - One review per task. Save coder notes, review and verdict to `docs/kiro-workflows/shape-options/task-N/` with repo-relative paths.
@@ -27,19 +28,19 @@ Rules for every task (from `.kiro/steering/specs.md` and `tech.md`):
 
 Deadline: 4 Dec 2026, 2 PM PST. Spec 3 ends about 3 Dec noon (its own schedule), so Spec 4 must mostly run in parallel with it, in a worktree, or it does not fit. Budget in focused working days including the review. Dates are proposed and move with Specs 2 and 3.
 
-| Task | Tier | Budget (days) | Proposed dates |
-|---|---|---|---|
-| 1 Smoothing filter (pure), measurements and level gate | Must | 0.25 | 29 Nov (worktree) |
-| 2 Normals, smooth shading, OBJ header | Must | 0.1 | 30 Nov (worktree) |
-| 3 Smoothing in the build request and job | Must | 0.1 | 30 Nov or 1 Dec, after Spec 3 tasks 1 and 2 |
-| 4a Smoothing state, surface line, strings | Must | 0.1 | 2 Dec, after Spec 3 task 7 |
-| 4b Smoothing control, App wiring, Playwright smoke | Must | 0.15 | 2 Dec |
-| 5 End-to-end run, rounded-shapes tests, wrap-up | Must (time measurement Should) | 0.15 | 2 to 3 Dec |
-| Checkpoint F | | | 3 Dec |
-| 6 Compare page: smoothed beside voxel faces | Stretch | 0.1 | not scheduled |
-| 7 GLB writer (pure) | Stretch | 0.2 | not scheduled |
-| 8 GLB export button and run | Stretch | 0.1 | not scheduled |
-| C1 revolve, C2 hollow | Not scheduled | about 0.4 to 0.5 each | only if Ramsi chooses (ask now) |
+| Task                                                   | Tier                           | Budget (days)         | Proposed dates                              |
+| ------------------------------------------------------ | ------------------------------ | --------------------- | ------------------------------------------- |
+| 1 Smoothing filter (pure), measurements and level gate | Must                           | 0.25                  | 29 Nov (worktree)                           |
+| 2 Normals, smooth shading, OBJ header                  | Must                           | 0.1                   | 30 Nov (worktree)                           |
+| 3 Smoothing in the build request and job               | Must                           | 0.1                   | 30 Nov or 1 Dec, after Spec 3 tasks 1 and 2 |
+| 4a Smoothing state, surface line, strings              | Must                           | 0.1                   | 2 Dec, after Spec 3 task 7                  |
+| 4b Smoothing control, App wiring, Playwright smoke     | Must                           | 0.15                  | 2 Dec                                       |
+| 5 End-to-end run, rounded-shapes tests, wrap-up        | Must (time measurement Should) | 0.15                  | 2 to 3 Dec                                  |
+| Checkpoint F                                           |                                |                       | 3 Dec                                       |
+| 6 Compare page: smoothed beside voxel faces            | Stretch                        | 0.1                   | not scheduled                               |
+| 7 GLB writer (pure)                                    | Stretch                        | 0.2                   | not scheduled                               |
+| 8 GLB export button and run                            | Stretch                        | 0.1                   | not scheduled                               |
+| C1 revolve, C2 hollow                                  | Not scheduled                  | about 0.4 to 0.5 each | only if Ramsi chooses (ask now)             |
 
 Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only if Ramsi says to continue at Checkpoint F **and** Spec 5's tasks are not at risk.
 
@@ -118,13 +119,20 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - Validate: `npx vitest run src/input`, `npm run typecheck`, `npm run build`.
   - Records: `docs/kiro-workflows/shape-options/task-9/`.
   - _Requirements: R12, R1_
+- [ ] 9b. Upscale toggle
+  - **Status:** Not done. Runs after task 10, as its own code and review step.
+  - Add an "Upscale" toggle, **off by default** (Ramsi), next to the mask controls. Off: threshold at original size, no interpolation (pixel art keeps hard edges). On: the task 9 enlargement. Tooltip: "Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." Changing it rebuilds the masks and marks the result Out of date.
+  - Tests: the R12.6 and R12.7 property ideas.
+  - Validate: `npx vitest run src/input src/ui`, `npm run typecheck`, `npm run build`, one Playwright check with Ramsi's `front-1.png` on and off.
+  - Records: `docs/kiro-workflows/shape-options/task-9b/`.
+  - _Requirements: R12.6, R12.7, R1_
 - [ ] 10. Distance-based smooth surface
   - **Status:** Not done.
   - Pure code in `src/reconstruction/`: per-view signed distance, maximum, zero-level surface with interpolated vertices; triangle cap checked before allocating mesh buffers. Selectable next to the voxel-face surface, built in the existing worker. OBJ export and the voxel-face path unchanged.
   - Tests: the R13 property ideas (finite, closed and oriented, deterministic, voxel-face hashes unchanged, over-cap error before allocation).
   - Validate: `npx vitest run src/reconstruction src/workers`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
   - **Decision (Ramsi):** when Surface = Smooth, the Smoothing and Rounded shapes controls are disabled (greyed out, with a tooltip saying they apply to Blocks only); they stay active for Blocks.
-  - **Open:** the default surface (Blocks or Smooth) is still undecided. Keep it an explicit, single-constant choice and report it in the coder notes.
+  - **Decision (Ramsi):** the default surface is Blocks (voxel faces).
   - Records: `docs/kiro-workflows/shape-options/task-10/`.
   - _Requirements: R13, R1_
 - [ ] **Review checkpoint F.** Show Ramsi the result (see Schedule). Stop. Record her decisions in the DevLog.
@@ -162,21 +170,21 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
 
 ## Requirement coverage
 
-| Requirement | Tasks |
-|---|---|
-| R1 No AI, no dev tools, no network | 1, 2, 3, 4a, 4b, 5, 7, 9, 10 |
-| R2 Rounded shapes switch (existing) | 3, 5 |
-| R3 Optional, off by default, separate | 1, 3, 4a |
-| R4 Smoothing filter | 1 |
-| R5 Normals and shading | 2 |
-| R6 Build path | 3, 4a |
-| R7 Control and labels | 4a, 4b, 6 |
-| R8 OBJ export | 2, 4b, 5 |
-| R9 GLB export (stretch) | 7, 8 |
-| R10 Time and memory | 1, 5 |
-| R11 Interface, states, keyboard | 4b, 5, 6, 8 |
-| R12 Mask edges follow blended colours | 9 |
-| R13 Distance-based smooth surface | 10 |
+| Requirement                           | Tasks                        |
+| ------------------------------------- | ---------------------------- |
+| R1 No AI, no dev tools, no network    | 1, 2, 3, 4a, 4b, 5, 7, 9, 10 |
+| R2 Rounded shapes switch (existing)   | 3, 5                         |
+| R3 Optional, off by default, separate | 1, 3, 4a                     |
+| R4 Smoothing filter                   | 1                            |
+| R5 Normals and shading                | 2                            |
+| R6 Build path                         | 3, 4a                        |
+| R7 Control and labels                 | 4a, 4b, 6                    |
+| R8 OBJ export                         | 2, 4b, 5                     |
+| R9 GLB export (stretch)               | 7, 8                         |
+| R10 Time and memory                   | 1, 5                         |
+| R11 Interface, states, keyboard       | 4b, 5, 6, 8                  |
+| R12 Mask edges follow blended colours | 9                            |
+| R13 Distance-based smooth surface     | 10                           |
 
 ## Notes
 

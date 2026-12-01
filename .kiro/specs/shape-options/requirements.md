@@ -32,12 +32,12 @@ Give the artist a few clearly labelled ways to shape the result beyond the stric
 
 Deadline: 4 Dec 2026, 2 PM PST. Specs 2 and 3 run first and leave Spec 4 and Spec 5 very little time (see `tasks.md` Schedule). Only **Must** items are planned to ship.
 
-| Tier | Requirements |
-|---|---|
-| Must | R1; R2; R3; R4; R5; R6; R7.1 to R7.4 and R7.6; R8 (OBJ part); R10.1; R11.1, R11.2 and R11.4 |
-| Should | R10.2 (time measurement and the 3 s limit) |
-| Stretch | R7.5 and R11.3 (Compare page); R9 (GLB) |
-| Not scheduled | Candidates C1 (revolve) and C2 (hollow): Ramsi chooses |
+| Tier          | Requirements                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------- |
+| Must          | R1; R2; R3; R4; R5; R6; R7.1 to R7.4 and R7.6; R8 (OBJ part); R10.1; R11.1, R11.2 and R11.4 |
+| Should        | R10.2 (time measurement and the 3 s limit)                                                  |
+| Stretch       | R7.5 and R11.3 (Compare page); R9 (GLB)                                                     |
+| Not scheduled | Candidates C1 (revolve) and C2 (hollow): Ramsi chooses                                      |
 
 The one cut order lives in `tasks.md` (Schedule). Choosing C1 or C2 drops GLB, the Compare page and the measurements (see Candidates).
 
@@ -199,16 +199,23 @@ _Note (task items, not requirements):_ task 1 records the measured peak heap at 
 _Property-test ideas:_ a table over three levels (Off, Medium, Strong, or the level set fixed by R4.13) and two examples (head, crate): the downloaded OBJ parses, is closed (or has no more non-manifold edges than the input mesh), counts equal the page's `data-triangles` and `data-vertices`, and the surface line matches the level. A source-text test finds no user-text interpolation in the new components.
 
 ### R12. Mask edges follow blended colours (task 9)
+
 **User story:** As an artist with a small, low-resolution drawing, I want the silhouette edge to follow the blended edge colours, so that slanted lines do not show pixel stair steps in the mask or the result.
+
 1. WHEN an imported image is smaller than the working size, THE SYSTEM SHALL enlarge it with smooth (bilinear or better) interpolation, before thresholding, so that its longest side is about 1024 px, and SHALL threshold the enlarged image to make the mask.
 2. THE SYSTEM SHALL keep the existing 2048 px cap and respect every limit in `src/input/limits.ts`; an image already at or above the working size is not enlarged, and an enlargement never produces a side above the cap.
 3. THE SYSTEM SHALL show the enlarged mask in the existing mask preview, so that the preview, the mask used for the build and the exported result come from the same pixels.
 4. THE SYSTEM SHALL keep a mask with no true pixels rejected, and SHALL keep the same input producing the same mask (deterministic).
 5. THE SYSTEM SHALL use no AI at runtime, no network calls and no new dependency for this step (R1).
-_Property-test ideas:_ over generated grayscale images (random sizes from 8 to 3000 px, random diagonal and curved edges): the output longest side is at most 2048 and equals the input side when the input is at least 1024; the aspect ratio is kept within one pixel; the same input twice gives identical masks; a straight diagonal edge has fewer direction changes (stair steps) in the enlarged mask than in the nearest-neighbour mask; a solid or empty image keeps its in/out result; a source-text test finds no network names and no new entry in `package.json` dependencies.
+6. THE SYSTEM SHALL offer an "Upscale" toggle, off by default, with the tooltip "Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." WHEN Upscale is off, THE SYSTEM SHALL threshold the image at its original size with no interpolation, so pixel-art edges stay sharp. WHEN Upscale is on, R12.1 to R12.3 apply. (Added by Ramsi after task 9; built in task 9b.)
+7. WHEN the user changes Upscale, THE SYSTEM SHALL rebuild the masks from the source images and increment the input revision, so the displayed result becomes "Out of date".
+   _Property-test ideas (R12.6, R12.7):_ over generated images, Upscale off gives a mask identical to the pre-task-9 mask (same size, same pixels); Upscale on gives the R12.1 mask; toggling to a different value changes revision and setting the same value does not.
+   _Property-test ideas:_ over generated grayscale images (random sizes from 8 to 3000 px, random diagonal and curved edges): the output longest side is at most 2048 and equals the input side when the input is at least 1024; the aspect ratio is kept within one pixel; the same input twice gives identical masks; a straight diagonal edge has fewer direction changes (stair steps) in the enlarged mask than in the nearest-neighbour mask; a solid or empty image keeps its in/out result; a source-text test finds no network names and no new entry in `package.json` dependencies.
 
 ### R13. Distance-based smooth surface (task 10)
+
 **User story:** As an artist, I want a smooth surface option that follows the silhouettes' edges directly, so that the base mesh has no voxel stair steps.
+
 1. THE SYSTEM SHALL offer a user-selectable surface type, "Voxel faces" (the existing surface, default) and "Smooth (distance)", next to the existing controls, and SHALL label the displayed result with the surface type used.
 2. WHEN "Smooth (distance)" is built, THE SYSTEM SHALL compute for each view a signed distance to the silhouette edge (negative inside), combine the views by taking the maximum, and extract the surface at distance zero with vertices placed by linear interpolation along grid edges.
 3. THE SYSTEM SHALL produce a closed, consistently oriented mesh (every edge shared by two triangles in opposite directions) with only finite coordinates.
@@ -216,7 +223,7 @@ _Property-test ideas:_ over generated grayscale images (random sizes from 8 to 3
 5. THE SYSTEM SHALL run this build in the existing worker, keep the OBJ export format unchanged, and leave the voxel-face path (occupancy, mesher, hashes) byte-for-byte unchanged.
 6. THE SYSTEM SHALL use no AI at runtime, no network calls and no new dependency (R1).
 7. THE SYSTEM SHALL label this surface as an approximation from the silhouettes (the strict hull is not changed), and SHALL not claim it recovers hidden concavities.
-_Property-test ideas:_ over generated masks, frames and grids: every output coordinate is finite; every edge appears exactly twice with opposite directions (closed, oriented); signed volume is positive; the same input gives identical bytes; every vertex lies within one voxel of the strict hull's boundary; the strict hull path output equals the output from before this task (hash); an over-cap request fails with the named error and allocates nothing (the buffer-allocation spy is not called); the downloaded OBJ parses with `parseObj` and its counts equal the page's counts.
+   _Property-test ideas:_ over generated masks, frames and grids: every output coordinate is finite; every edge appears exactly twice with opposite directions (closed, oriented); signed volume is positive; the same input gives identical bytes; every vertex lies within one voxel of the strict hull's boundary; the strict hull path output equals the output from before this task (hash); an over-cap request fails with the named error and allocates nothing (the buffer-allocation spy is not called); the downloaded OBJ parses with `parseObj` and its counts equal the page's counts.
 
 ## Candidates for later shape options (not requirements, not scheduled)
 
