@@ -12,8 +12,9 @@ Sizes stay 17 px text and 34 px icons (R7, decided).
   - Example picker, presets (rename Blocky to Angular: label, tooltip, help text, e2e locator; same behaviour), Build model, Cancel build, Download OBJ and the comparison link in the top bar; Swap, Overlay grid, Upscale in the tool row. SVG icons from squares, lines and circles.
   - _Requirements: R2, R3.1, R5_
   - Status: done in commit `2fafd80`, review APPROVED (`docs/kiro-workflows/ui-layout/task-2/review.json`). Follow-ups: top bar wraps at 1440 px and the Build messages need a place (task 4); blue accent contrast is measured in task 5.
-- [ ] 3. Drawing panels and the selected view
+- [x] 3. Drawing panels and the selected view
   - Front and Side side by side, Top below. Header with name, choose file, Clear. Panel messages inside the panel. Click or focus selects; blue outline. Per-view controls move to the properties panel's Selected view section.
+  - Status: done, commits `ed7a9d6` and `5c1dae1`, review APPROVED (`docs/kiro-workflows/ui-layout/task-3/review.json`, 3 minor findings carried to tasks 4 and 5). Records: `docs/kiro-workflows/ui-layout/task-3/`.
   - _Requirements: R2, R4_
 - [ ] 4. Properties panel, viewport toolbar and status bar
   - Collapsible Build, selected view (headed Front, Side or Top), Views and Result sections with internal scrolling. Camera and Solid / Wireframe buttons over the viewport. Status bar with status text, resolution, counts, W/H/D. Out-of-date warning over the viewport.
