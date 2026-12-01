@@ -9,7 +9,7 @@ import { SMALL_DRAWING_PX } from '../input/limits';
 import { buildMask } from '../input/pipeline';
 import { tightFrame, type Mask } from '../reconstruction/mask';
 import type { Frame, ViewName } from '../reconstruction/convention';
-import { clampFrame, croppedShare } from '../alignment/frames';
+import { clampFrame, croppedShare, matchHeight, moveFrame, resizeFrame, type Handle } from '../alignment/frames';
 import { mirrorFrameForTurns } from '../alignment/mirror';
 import { gridLines, pairedFraction, type Dimension } from '../alignment/grid';
 import { linkedDimensions } from '../alignment/dimensions';
@@ -32,8 +32,14 @@ function tightSmall(mask:Mask,source?:Pixels){let n=0;for(const v of mask.data)n
 const GUIDE: Record<Dimension, string[]> = { height: ['#dc2626','#ea580c','#ca8a04'], width: ['#16a34a','#0d9488','#0891b2'], depth: ['#7c3aed','#c026d3','#db2777'] };
 const GRID_DIVISIONS = 4;
 const guide = (dimension: Dimension, view: ViewName, index: number) => GUIDE[dimension][(dimension === 'depth' && view === 'top' ? Math.round(pairedFraction(dimension, view, index, GRID_DIVISIONS) * GRID_DIVISIONS) : index) - 1]!;
-function MaskCanvas({ slot, view, grid, onPick }: { slot: Slot; view: ViewName; grid: boolean; onPick?: (x: number, y: number) => void }) {
-  const ref = useRef<HTMLCanvasElement>(null), geo = useRef({ ox: 0, oy: 0, scale: 1 });
+const HANDLE_AT: Record<Handle, readonly [number, number]> = { nw: [0, 0], ne: [1, 0], sw: [0, 1], se: [1, 1], n: [0.5, 0], s: [0.5, 1], w: [0, 0.5], e: [1, 0.5] };
+const HANDLE_CURSOR: Record<Handle | 'move', string> = { n: 'ns-resize', s: 'ns-resize', e: 'ew-resize', w: 'ew-resize', ne: 'nesw-resize', sw: 'nesw-resize', nw: 'nwse-resize', se: 'nwse-resize', move: 'move' };
+interface Geo { ox: number; oy: number; scale: number }
+interface Drag { handle: Handle | 'move'; startX: number; startY: number; start: Frame; geo: Geo; id: number }
+function MaskCanvas({ slot, view, grid, onPick, lockAspect, onFrame }: { slot: Slot; view: ViewName; grid: boolean; onPick?: (x: number, y: number) => void; lockAspect?: boolean; onFrame?: (f: Frame) => void }) {
+  const ref = useRef<HTMLCanvasElement>(null), geo = useRef<Geo>({ ox: 0, oy: 0, scale: 1 }), drag = useRef<Drag | null>(null), stop = useRef<() => void>(() => {});
+  const [tick, setTick] = useState(0);
+  useEffect(() => () => stop.current(), []);
   const picking = !!onPick, [cursor, setCursor] = useState({ x: Math.floor(slot.mask.width / 2), y: Math.floor(slot.mask.height / 2) });
   useEffect(() => { if (picking) ref.current!.focus(); }, [picking]);
   useEffect(() => {
@@ -43,7 +49,7 @@ function MaskCanvas({ slot, view, grid, onPick }: { slot: Slot; view: ViewName; 
     ctx.fillStyle = '#e5e7eb'; ctx.fillRect(0,0,280,220);
     const left = Math.min(0,frame.x), top = Math.min(0,frame.y);
     const w = Math.max(mask.width,frame.x+frame.w)-left, h = Math.max(mask.height,frame.y+frame.h)-top;
-    const scale = Math.min(260/w,200/h), ox = 10-left*scale, oy = 10-top*scale;
+    const fs = Math.min(260/w,200/h), { scale, ox, oy } = drag.current?.geo ?? { scale: fs, ox: 10-left*fs, oy: 10-top*fs };
     geo.current = { ox, oy, scale };
     const source = document.createElement('canvas'); source.width=mask.width;source.height=mask.height;
     const sc = source.getContext('2d')!, image = sc.createImageData(mask.width,mask.height);
@@ -58,8 +64,33 @@ function MaskCanvas({ slot, view, grid, onPick }: { slot: Slot; view: ViewName; 
       for(const r of g.rows){const y=oy+r.at*scale;ctx.strokeStyle=guide(rowDim,view,r.index);
         ctx.beginPath();ctx.moveTo(ox+frame.x*scale,y);ctx.lineTo(ox+(frame.x+frame.w)*scale,y);ctx.stroke();}
     }
+    if(!picking&&onFrame){ctx.fillStyle='#fff';ctx.strokeStyle='#2563eb';ctx.lineWidth=2;
+      for(const [fx,fy] of Object.values(HANDLE_AT)){const x=ox+(frame.x+fx*frame.w)*scale,y=oy+(frame.y+fy*frame.h)*scale;ctx.fillRect(x-6,y-6,12,12);ctx.strokeRect(x-6,y-6,12,12);}}
     if(picking){const x=ox+(cursor.x+0.5)*scale,y=oy+(cursor.y+0.5)*scale;ctx.lineWidth=2;ctx.strokeStyle='#dc2626';ctx.beginPath();ctx.moveTo(x-14,y);ctx.lineTo(x+14,y);ctx.moveTo(x,y-14);ctx.lineTo(x,y+14);ctx.stroke();ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.stroke();}
-  },[slot,view,grid,picking,cursor]);
+  },[slot,view,grid,picking,cursor,tick,!!onFrame]);
+  const toCanvas = (e: React.PointerEvent<HTMLCanvasElement>) => { const r = ref.current!.getBoundingClientRect(); return { x: (e.clientX - r.left) * 280 / r.width, y: (e.clientY - r.top) * 220 / r.height }; };
+  const hit = (cx: number, cy: number): Handle | 'move' | null => {
+    const { ox, oy, scale } = geo.current, f = slot.frame;
+    for (const [h, [fx, fy]] of Object.entries(HANDLE_AT) as [Handle, readonly [number, number]][]) if (Math.abs(cx - (ox + (f.x + fx * f.w) * scale)) <= 10 && Math.abs(cy - (oy + (f.y + fy * f.h) * scale)) <= 10) return h;
+    const ix = (cx - ox) / scale, iy = (cy - oy) / scale;
+    return ix >= f.x && ix < f.x + f.w && iy >= f.y && iy < f.y + f.h ? 'move' : null;
+  };
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && drag.current) { e.preventDefault(); const start = drag.current.start; endDrag(); onFrame?.(start); } };
+  function endDrag() { const d = drag.current; drag.current = null; stop.current = () => {}; document.removeEventListener('keydown', onKey, true); setTick(t => t + 1); if (d && ref.current?.hasPointerCapture(d.id)) ref.current.releasePointerCapture(d.id); }
+  const down = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!onFrame || e.button !== 0 || drag.current) return;
+    const p = toCanvas(e), handle = hit(p.x, p.y); if (!handle) return;
+    e.preventDefault(); ref.current!.setPointerCapture(e.pointerId);
+    drag.current = { handle, startX: p.x, startY: p.y, start: slot.frame, geo: { ...geo.current }, id: e.pointerId };
+    stop.current = endDrag; document.addEventListener('keydown', onKey, true);
+  };
+  const moveDrag = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const p = toCanvas(e), d = drag.current;
+    if (!d) { const h = hit(p.x, p.y); ref.current!.style.cursor = h ? HANDLE_CURSOR[h] : ''; return; }
+    const dx = Math.round((p.x - d.startX) / d.geo.scale), dy = Math.round((p.y - d.startY) / d.geo.scale);
+    onFrame!(d.handle === 'move' ? moveFrame(d.start, dx, dy, slot.mask) : resizeFrame(d.start, d.handle, dx, dy, !!lockAspect, slot.mask));
+  };
+  const cancel = () => { const d = drag.current; if (d) { endDrag(); onFrame?.(d.start); } };
   const pick = (e: React.MouseEvent<HTMLCanvasElement> | React.KeyboardEvent<HTMLCanvasElement>) => {
     if (!onPick) return;
     const r = ref.current!.getBoundingClientRect(), g = geo.current;
@@ -71,7 +102,7 @@ function MaskCanvas({ slot, view, grid, onPick }: { slot: Slot; view: ViewName; 
       setCursor({ x: Math.max(0, Math.min(slot.mask.width - 1, cursor.x + dx)), y: Math.max(0, Math.min(slot.mask.height - 1, cursor.y + dy)) });
     }
   };
-  return <canvas ref={ref} className={'mask-editor' + (onPick ? ' picking' : '')} aria-label={slot.name + ' mask and blue alignment frame'} {...(onPick ? { tabIndex: 0, title: 'Pick background: click, or use the arrow keys (Shift for 10) and Enter.', onClick: pick, onKeyDown: pick } : {})} />;
+  return <canvas ref={ref} className={'mask-editor' + (onPick ? ' picking' : '')} aria-label={slot.name + ' mask and blue alignment frame'} {...(onPick ? { tabIndex: 0, title: 'Pick background: click, or use the arrow keys (Shift for 10) and Enter.', onClick: pick, onKeyDown: pick } : onFrame ? { title: 'Frame: drag the blue frame to move it, or a square handle to resize. Escape cancels.', style: { touchAction: 'none' }, onPointerDown: down, onPointerMove: moveDrag, onPointerUp: endDrag, onPointerCancel: cancel } : {})} />;
 }
 const hasAlpha = (p: Pixels) => { for (let i = 3; i < p.data.length; i += 4) if (p.data[i]! < 255) return true; return false; };
 function NumberField({ label, value, onValid }: { label: string; value: number; onValid: (v: number) => void }) {
@@ -182,6 +213,7 @@ export function Studio() {
     }return q;});
     setMessage(next.upscale?'Upscale on: masks rebuilt from enlarged images. Build to update the model.':'Upscale off: masks rebuilt at the original image size. Build to update the model.');
   }
+  const [lockAspect,setLockAspect]=useState<Partial<Record<ViewName,boolean>>>({});
   function frame(n:ViewName,patch:Partial<Frame>) {
     const slot=slots[n];if(!slot)return;
     invalidate();setSlots(p=>({...p,[n]:{...slot,frame:clampFrame({...slot.frame,...patch},slot.mask)}}));
@@ -236,7 +268,7 @@ export function Studio() {
       {notes[n]&&<p role="status">{notes[n]}</p>}
       {pending[n]&&<p role="status">{pending[n]==='waiting'?'Waiting for an earlier image…':'Reading the image…'}</p>}
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
-      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined}/>
+      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined} lockAspect={lockAspect[n]} onFrame={f=>frame(n,f)}/>
         {slots[n]!.settings&&<div className="mask-controls">
           <p className="note">For best results, remove the background first.</p>
           <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha" disabled={!hasAlpha(slots[n]!.pixels!)}>Transparency</option><option value="background">Difference from corner background</option></select></label>
@@ -260,6 +292,8 @@ export function Studio() {
         </div>}
         {(()=>{const share=croppedShare(slots[n]!.mask,slots[n]!.frame);return share>=1?<p className="warn" role="status">Frame contains nothing: this view adds no volume and the build will be empty.</p>:share>0?<p className="warn" role="status">Part of the silhouette is outside the frame ({Math.round(share*100)}%).</p>:null;})()}
         <fieldset><legend>Alignment frame (pixels)</legend><div className="frame-fields">{(['x','y','w','h'] as const).map(key=><label key={key}>{({x:'Left',y:'Top',w:'Width',h:'Height'})[key]}<input aria-label={LABELS[n]+' frame '+key} type="number" min={key==='w'||key==='h'?1:-8192} max="8192" value={slots[n]!.frame[key]} onChange={e=>{const value=Number(e.target.value);if(Number.isInteger(value)&&Math.abs(value)<=8192&&(!(key==='w'||key==='h')||value>=1))frame(n,{[key]:value});}}/></label>)}</div>
+        <label><input type="checkbox" title="Lock aspect: keep the frame's shape when you resize it." checked={!!lockAspect[n]} onChange={e=>setLockAspect(p=>({...p,[n]:e.target.checked}))}/> Lock aspect ratio</label>
+        {n==='side'&&<button className="btn" title="Match height: set the side frame so the drawing's top and bottom sit where the front's do." disabled={!slots.front} onClick={()=>frame('side',matchHeight(slots.front!.mask,slots.front!.frame,slots.side!.mask,slots.side!.frame))}>Match height to front</button>}
         <button className="btn" onClick={()=>{try{frame(n,tightFrame(slots[n]!.mask));}catch{setMessage('Cannot fit an empty mask.');}}}>Fit silhouette</button>
         <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
       </>}

@@ -69,6 +69,30 @@ export function resizeFrame(
   return clampFrame({ x: left, y: top, w: right - left, h: bottom - top }, image);
 }
 /**
+ * Set the side frame's y and h so the side silhouette's top and bottom rows sit at the same
+ * fractions of the side frame as the front silhouette's do of the front frame (R9.6).
+ * x and w are kept. A mask with no inside pixel, or a front silhouette that spans no height
+ * within its frame, leaves the side frame unchanged.
+ */
+export function matchHeight(frontMask: Mask, frontFrame: Frame, sideMask: Mask, sideFrame: Frame): Frame {
+  const rows = (m: Mask): [number, number] | null => {
+    let top = -1;
+    let bottom = -1;
+    for (let r = 0; r < m.height && top < 0; r++) for (let c = 0; c < m.width; c++) if (m.data[r * m.width + c]) { top = r; break; }
+    if (top < 0) return null;
+    for (let r = m.height - 1; r >= top && bottom < 0; r--) for (let c = 0; c < m.width; c++) if (m.data[r * m.width + c]) { bottom = r + 1; break; }
+    return [top, bottom];
+  };
+  const f = rows(frontMask);
+  const s = rows(sideMask);
+  if (!f || !s) return sideFrame;
+  const a = (f[0] - frontFrame.y) / frontFrame.h;
+  const b = (f[1] - frontFrame.y) / frontFrame.h;
+  if (!(b > a)) return sideFrame;
+  const h = (s[1] - s[0]) / (b - a);
+  return clampFrame({ x: sideFrame.x, y: s[0] - a * h, w: sideFrame.w, h }, sideMask);
+}
+/**
  * Inside pixels outside the frame divided by all inside pixels (0..1).
  * Exactly 1 means the frame holds no inside pixel, so the view adds no volume.
  * A mask with no inside pixel returns 1.

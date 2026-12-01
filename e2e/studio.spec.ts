@@ -305,3 +305,19 @@ test('compatibility panel: no shared volume builds empty and points to the warni
   await expect(page.getByText(/% off\)/)).toHaveCount(1);
   await expect(page.getByText('The top view is stretched to fit.')).toHaveCount(1);
 });
+test('frame drag moves the frame and Escape cancels it', async ({ page }) => {
+  await page.getByLabel('Example', { exact: true }).selectOption('head');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  const left = page.getByLabel('Front frame x', { exact: true }), top = page.getByLabel('Front frame y', { exact: true });
+  const x0 = Number(await left.inputValue());
+  const canvas = page.locator('canvas.mask-editor').first();
+  const box = (await canvas.boundingBox())!;
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx + 40, cy + 30, { steps: 5 });
+  expect(Number(await left.inputValue())).toBeGreaterThan(x0);
+  await page.keyboard.press('Escape'); await page.mouse.up();
+  expect(Number(await left.inputValue())).toBe(x0);
+  await page.mouse.move(cx, cy); await page.mouse.down(); await page.mouse.move(cx + 40, cy + 30, { steps: 5 }); await page.mouse.up();
+  expect(Number(await left.inputValue())).toBeGreaterThan(x0);
+  expect(Number(await top.inputValue())).toBeGreaterThanOrEqual(0);
+});
