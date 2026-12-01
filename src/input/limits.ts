@@ -13,3 +13,5 @@ export function checkSize(width: number, height: number): void {
   if (Math.max(width, height) > MAX_LONG_SIDE_PX) throw new InputError('image-too-large', `The long side must be at most ${MAX_LONG_SIDE_PX} pixels.`);
   if (Math.min(width, height) < MIN_SHORT_SIDE_PX) throw new InputError('image-too-small', `The short side must be at least ${MIN_SHORT_SIDE_PX} pixels.`);
 }
+/** Images with a shorter long side are enlarged (smooth interpolation) to this before thresholding. */
+export const ENLARGE_TO_PX = 1024;

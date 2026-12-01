@@ -2,7 +2,7 @@ import type { Mask } from '../reconstruction/mask';
 import { InputError } from './errors';
 import { readImageSize, readJpegOrientation, sniffFormat } from './imageHeader';
 import { checkFile, checkSize } from './limits';
-import { downscaleSize } from './rgba';
+import { downscaleSize, enlargeBilinear, enlargeSize } from './rgba';
 export interface Pixels { width: number; height: number; data: Uint8ClampedArray }
 export interface MaskSettings { mode: 'alpha' | 'background'; threshold: number; invert: boolean; mirror: boolean; fill?: boolean; background?: [number, number, number] }
 export function defaultSettings(p: Pixels): MaskSettings {
@@ -60,7 +60,10 @@ export async function decodeImage(file: File): Promise<Pixels> {
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       if (!ctx) throw new Error('No 2D canvas.');
       ctx.drawImage(bitmap, 0, 0);
-      return { width: canvas.width, height: canvas.height, data: ctx.getImageData(0, 0, canvas.width, canvas.height).data };
+      const native = { width: canvas.width, height: canvas.height, data: ctx.getImageData(0, 0, canvas.width, canvas.height).data };
+      // Small drawings are enlarged smoothly so the threshold sees the blended edge colours (R12).
+      const [ew, eh] = enlargeSize(native.width, native.height);
+      return ew === native.width && eh === native.height ? native : { width: ew, height: eh, data: enlargeBilinear(native, ew, eh) };
     } finally { bitmap.close(); }
   } catch (cause) {
     console.error(cause);

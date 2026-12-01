@@ -123,6 +123,8 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - Pure code in `src/reconstruction/`: per-view signed distance, maximum, zero-level surface with interpolated vertices; triangle cap checked before allocating mesh buffers. Selectable next to the voxel-face surface, built in the existing worker. OBJ export and the voxel-face path unchanged.
   - Tests: the R13 property ideas (finite, closed and oriented, deterministic, voxel-face hashes unchanged, over-cap error before allocation).
   - Validate: `npx vitest run src/reconstruction src/workers`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
+  - **Decision (Ramsi):** when Surface = Smooth, the Smoothing and Rounded shapes controls are disabled (greyed out, with a tooltip saying they apply to Blocks only); they stay active for Blocks.
+  - **Open:** the default surface (Blocks or Smooth) is still undecided. Keep it an explicit, single-constant choice and report it in the coder notes.
   - Records: `docs/kiro-workflows/shape-options/task-10/`.
   - _Requirements: R13, R1_
 - [ ] **Review checkpoint F.** Show Ramsi the result (see Schedule). Stop. Record her decisions in the DevLog.
