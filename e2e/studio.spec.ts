@@ -303,8 +303,8 @@ test('compatibility panel: no shared volume builds empty and points to the warni
   await panel.screenshot({ path: `${dir}/no-shared-volume.png` });
   // A top frame far from W : D gives the top-aspect warning once on the page.
   await page.getByRole('region', { name: 'Top drawing' }).getByLabel('Top frame w').fill('20');
-  await expect(page.getByText(/% off\)/)).toHaveCount(1);
-  await expect(page.getByText('The top view is stretched to fit.')).toHaveCount(1);
+  await expect(page.getByText(/by \d+%\./)).toHaveCount(1);
+  await expect(page.getByText(/The top view is stretched to fit\./)).toHaveCount(1);
 });
 test('frame drag moves the frame and Escape cancels it', async ({ page }) => {
   await page.getByLabel('Example', { exact: true }).selectOption('head');
