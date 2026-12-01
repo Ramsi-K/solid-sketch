@@ -1,22 +1,39 @@
 # DevLog
+
+## 2026-12-01: Image input checkpoint D decisions
+
+- Ramsi answered the open questions in `.kiro/specs/image-input/design.md` section 14. Recorded under checkpoint D in `.kiro/specs/image-input/tasks.md`.
+- Kept: image limits, fill off by default, speck removal (task 13), Auto and Pick background plus a "remove the background first" hint, mismatch warning (task 11), wrap-up (task 12), mouse dragging (task 15), bands and readouts (task 16).
+- Added: Flip vertically and Rotate 90° buttons (task 14), as a small task. Ramsi's correction: the plan had estimated this at about 2 hours and framed it as needing a new requirement; it reuses existing transforms.
+- Not planned: keyboard nudging, Show image, opposite-side slot, file-name auto-assign, save session.
+- Isometric view as an extra input: feasibility check only (`docs/ideas.md`).
+
 ## 2026-12-01: Shape options Task 9b, Upscale toggle
+
 - Kiro's coder subagent added an "Upscale" switch, off by default, beside Overlay grid in `src/ui/Studio.tsx`. Off keeps the source pixels with no interpolation (pixel art keeps hard edges). On applies the task 9 enlargement through the new `workingPixels` in `src/input/image.ts`. Toggling rebuilds every loaded slot's mask from the source, scales the frames by the size ratio and marks the result Out of date (`src/ui/state/upscale.ts`, `changeUpscale`). The tooltip text is the one in the task.
 - Tests: `src/input/upscaleToggle.test.ts` (off equals the pre-task-9 pixels and mask; on equals the enlarged mask), `src/ui/state/upscale.test.ts` (revision moves only on a real change), and the Playwright test "Upscale off shows a stepped mask, on a smooth one" with Ramsi's `front-1.png`. Screenshots: `docs/kiro-workflows/shape-options/task-9b/upscale-off.png` and `upscale-on.png`. Full `npm test`: 25 files, 273 tests passed; typecheck, build and `check:deps` passed.
 - Failure: the first run of the on-test timed out comparing a 4M-element array; it was changed to a Buffer compare with 5 runs.
 - Also fixed two minor findings from earlier reviews: the "Small drawing" warning measures source pixels, and the Surface tooltip is now "Surface: blocks keep the grid, smooth follows edges."
 - Review (`docs/kiro-workflows/shape-options/task-9b/review.md`): approved, no findings. The reviewer did not re-run the suites.
 - Limitations: frames can shift by one pixel from rounding when toggling, and the empty-silhouette message is not refreshed on toggle. Credit use is not known.
+
 ## 2026-12-01: Shape options Task 10, smooth distance surface
+
 - Kiro's coder subagent added a Surface choice (Blocks or Smooth). Smooth is built from per-view signed distance in `src/reconstruction/distance.ts` and runs in the existing worker (`src/workers/build.ts`). Blocks is the default and its voxel path is unchanged. With Smooth, Rounded shapes and Smoothing are disabled and a note says so (UI in `src/ui/Studio.tsx`). Triangle cap is checked before mesh buffers are allocated (`distance.test.ts` covers the over-cap case).
 - Recorded checks in commit `b991fe7`: `npm test` 270 passed, typecheck clean, `check:deps` OK, `npm run e2e` 8 passed. Fixture experiment (`docs/kiro-workflows/shape-options/task-10/smooth-fixtures.json`, 24 of 24 rows closed): Smooth is within 0.004 IoU of the hull, and up to 0.006 better on the 128 px images. On the head at 1024 px, 64 grid, the voxel hull scored IoU 0.869.
 - Review (`docs/kiro-workflows/shape-options/task-10/review.md`): approved. Browser check with Ramsi's front-1, side-1 and top-1 drawings at the 128 grid: Blocks 177,096 triangles with a stepped slanted edge, Smooth 177,088 triangles with a clean slope; no external requests. Screenshots: `before-voxel-faces.png`, `after-smooth-distance.png`. The reviewer did not re-run the suites.
 - Limitations: two minor findings left open. The Surface tooltip is longer than the "Name: short plain action." form, and Rounded shapes stays switched on (but ignored) while disabled under Smooth. The Windows shell guard blocked at 28 shells; `npm run reap-shells` closed 30. Credit use is not known.
+
 ## 2026-11-27: Shape options Task 9, mask edge enlargement
+
 - Kiro's coder subagent added enlargement in `src/input/` (`decodeImage`, bilinear, pixel-centre aligned) so small drawings are scaled to about 1024 px before thresholding; no enlargement at or above 1024, `src/input/limits.ts` changed only by one new constant. Preview, build and export share the same pixels. Test: `src/input/enlarge.test.ts`. Commit `ba36d8c`: 22 files / 262 tests, typecheck, build and `check:deps` passed.
 - Review (`docs/kiro-workflows/shape-options/task-9/review.md`): approved. In Chrome with the `scratch/topfrontsideviewexampels` drawings (front 120x116), the alignment frame went from about 97 px to about 824 px and the slanted edge in the mask preview lost its staircase. The reviewer did not re-run the suites.
 - Limitations: the edge test bound is 0.15 source px (about 6 working px) plus a 2 px per-row step limit, not one working pixel. The "Small drawing" warning now measures the enlarged mask, so a tiny silhouette on a canvas under 1024 px no longer warns (minor finding, left for a later task). Credit use is not known.
+
 ## 2026-11-27: Spec 2 Task 8, mask controls
+
 ## 2026-11-27: Spec 2 Task 9, side camera, swap and two-view mode
+
 - Kiro's coder subagent added to `src/ui/Studio.tsx`: a Side camera choice (Left or Right, with a note of which way the face points; it reuses the mirror setting so mask and frame mirror together), Swap front and side, Clear per slot (cancels a queued import), missing-view messages, Top marked "(not used)" in two-view mode, and an "Occupied voxels: N" line. Example slots have no Side camera choice because they have no source pixels.
 - `e2e/studio.spec.ts` "views: side camera, swap, clear, two-view mode": a right-facing drawing marked Right gives the same occupied-voxel count as its mirrored copy marked Left. `npm run e2e` 7 passed, typecheck clean.
 - Failure: the full `npm test` run had 1 failure, the R3.9 property test in `src/alignment/views.test.ts` (counterexample: width 7, frame x 5, w 2, nz 3). Mirroring turns `floor(t)` into `ceil(t) - 1`, so voxel centres on an exact pixel boundary differ by one column. Fix (`be89e63`): test and `design.md` state the tie rule; the core's rounding is unchanged. `vitest run src/alignment src/reconstruction` 206 passed; full suite not rerun after the fix.
@@ -27,29 +44,40 @@
 - Checks run: `npm run e2e` (6 passed), `npm run typecheck`, `npx vitest run src/input src/ui` (39 passed). Not done: the border-median default background (R5.2, R5.3); fill outline and speck size are task 13. Credit use is not known.
 
 ## 2026-11-27: Spec 2 Task 7d, Playwright setup and first runs
+
 - Kiro's coder subagent added `playwright.config.ts`, `e2e/studio.spec.ts` (5 tests), `e2e/png.ts` (PNG encoder with `node:zlib`, EXIF splicer) and `npm run e2e`. Tests: head example builds, transparent PNGs in three slots build, a text file named `.png` is refused and the old file stays, a tag-6 JPEG is upright, the 17 px / 34 px sweep, no external request.
 - The orientation test failed first: `decodeImage` squashed JPEGs with orientation 5 to 8 (48 x 16 shape came out 32 x 24). Fixed with `readJpegOrientation` in `src/input/imageHeader.ts`, 2 new tests. Also fixed: port 4175 was in use, moved to 4189.
 - Checks run: `npm run e2e` (5 passed), `npx vitest run` (259 passed), `npm run typecheck`, `npm run check:deps`. Uses installed Chrome, not a Chromium download. Credit use is not known.
-Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
+  Newest entry first. Every claim about Kiro links to evidence in this repo, and failures are recorded too.
+
 ## 2026-11-27: Spec 2 Task 7c, drag and drop and import queue
+
 - Kiro's coder subagent added `src/ui/state/importQueue.ts` (pure serial queue; the latest request per slot wins; a superseded queued import is never decoded) and wired it into `src/ui/Studio.tsx`: drop zones on the three slots with the text "Drop to use as the front view", "Used the first file only." when several files are dropped, "Waiting for an earlier image…" and "Reading the image…" states, and invalid-file messages that start with the slot name.
 - `src/ui/state/importQueue.test.ts`: 4 tests, one property test (100 runs). Checks run: `npx vitest run src/ui src/input` (37 passed), `npm run typecheck`, `npm run build`, `npm run check:deps`. First test run failed on a mistake in my own cancel test (cancel called before enqueue); fixed.
 - Not done: the manual run with screenshots for each state. Credit use is not known.
+
 ## 2026-11-27: Spec 2 Task 4, frames, mirror, overlay grid and linked dimensions
+
 - Kiro's coder subagent added pure modules in `src/alignment/`: `frames.ts` (`clampFrame`, `moveFrame`, `resizeFrame` with eight handles and optional aspect lock, `croppedShare`), `mirror.ts` (`mirrorFrame`), `grid.ts` (`gridLines`, `pairedFraction`) and `dimensions.ts` (`linkedDimensions`, which calls the core's `sizeFromFrames` and `topAspectWarning`). The tight frames, number fields and mirror from `7c6c363` were kept.
 - Fix iteration: the Depth field now ignores invalid values (`Infinity`, `1e999`) when computing linked dimensions, so the page no longer blanks.
 - `src/ui/Studio.tsx` now clamps every frame edit, shows "Part of the silhouette is outside the frame" with a percentage, shows a warning when the frame holds no inside pixel, draws the overlay grid with paired guide colours (depth pairs side column f with top row 1 - f), has an Overlay grid switch, and shows a Linked dimensions panel (W : H : D, pixel sizes, top aspect warning once).
 - Tests: `src/alignment/frames.test.ts` and `views.test.ts` (20 tests, most of them property tests), including a source-text purity test over `src/alignment`. Checks run: `npx vitest run src/alignment src/ui src/input` (72 passed), `npm run typecheck`, `npm run build`, `npm run check:kiro`, `npm run check:deps`. No browser run. Credit use is not known.
+
 ## 2026-11-27: Spec 2 Task 3, mask pipeline and Reset mask
+
 - Kiro's coder subagent added `src/input/pipeline.ts` (`buildMask`: `mask` is `null` when no pixel is inside, plus `inside`, `share`, `tight`, `small`) and, in `src/ui/Studio.tsx`, a Reset mask button, an empty-silhouette message that names the view, and a small-drawing warning (tight side under 64 px). Invert, threshold and the editor from `7c6c363` were kept.
 - `src/input/pipeline.test.ts`: 9 tests, 4 of them property tests (invert twice, counts add to the total, reset equals a fresh import, `small` iff under 64), plus a source-text purity test over `src/input`. It failed on a deliberate bad import in `rgba.ts` (removed afterwards).
 - Not done: no `cleanup.ts` (invert stays inside `extractMask`), no browser run. Checks run: `npx vitest run src/input` (25 passed), `npm run typecheck`. Credit use is not known.
+
 ## 2026-11-27: Spec 2 Task 1, typed input errors and header limits
+
 - Kiro's coder subagent added `src/input/errors.ts` (`InputError`), `imageHeader.ts` (`sniffFormat`, `readImageSize`), `limits.ts` and `rgba.ts`, and made `decodeImage` in `src/input/image.ts` throw `InputError`. The parts Ramsi built in `7c6c363` (signature and header checks, 20 MiB and 8192 px limits, 2048 px working image) were kept, not rebuilt.
 - `src/input/inputErrors.test.ts`: 9 tests, including property tests over generated PNG and JPEG headers, random and truncated bytes, and `downscaleSize`. A dependency test compares `package.json` with `docs/kiro-workflows/image-input/task-1/package-baseline.json`.
 - Behaviour change: images with a short side under 16 px are now refused.
 - Checks run: `npx vitest run src/input` (16 passed), full `npx vitest run`, `npm run typecheck`, `npm run build`. Two of the new tests failed on the first run because of test bugs, fixed. Two stray bare `python3` commands did nothing. Credit use is not known.
+
 ## 2026-11-27: Spec 2 Task 5, compatibility check for the three views
+
 - Kiro's coder subagent added `src/alignment/consistency.ts` (`lineProfiles`, `compareViews`, `PROFILE_LINES` = 64, `MAX_DISAGREEING_LINES` = 3) in `fc522e7`. It compares height (front and side), width (front and top) and depth (side and top) over 64 lines each. Two-view mode checks height only.
 - `src/alignment/consistency.test.ts`: 19 tests, 8 of them property tests. A random voxel solid rendered by an independent copy of the convention gives 0 disagreeing lines in every pair. All eight examples with tight frames have at most 3 in every pair, the head and the chair included.
 - Checks run: `npx vitest run src/alignment` (19 passed), `npm run typecheck`, `npm run build`, `npm run check:deps` (13 packages). No failures. The coder removed two assertions that could not fail.
@@ -72,7 +100,6 @@ Newest entry first. Every claim about Kiro links to evidence in this repo, and f
 - The actual browser-downloaded head OBJ imported into a separate background Blender 5.2.3 process: 16,636 vertices, 33,268 triangles, expected axis mapping within 4.47e-8. An initial exact rounded-decimal comparison failed; the check now measures geometric error against a documented 2e-6 tolerance. No export coordinates were changed for that fix.
 - Final checks: 195 tests passed, production build passed, dependency and .kiro checks passed. The existing large Three.js chunk warning remains. Details: docs/kiro-workflows/studio-integration/implementation.md. Evidence scripts: tools/studio-smoke.mjs and tools/studio-blender-check.py.
 - This implements the main artist path across the drafts, not every requirement in Specs 2–5. No independent reviewer agent was run. Real reference artwork still needs user evaluation; project persistence, texture transfer, GLB and publishing are not delivered by this change.
-
 
 ## 2026-11-27: Task 14, the app's OBJ lands in Blender the right way round
 

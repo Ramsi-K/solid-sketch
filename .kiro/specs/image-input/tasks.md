@@ -122,9 +122,10 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: tests from 6b pass; `npm run e2e`: a right-side drawing marked right builds the same mesh as its mirrored copy marked left (compare the occupancy count shown on the page); two-view mode shows the warning; a missing top view disables Build and offers two-view mode.
   - Records: `docs/kiro-workflows/image-input/task-9/`.
   - _Requirements: R3.2, R3.3, R3.5 to R3.9, R12.3_
-- [ ] **Review checkpoint D.** Show Ramsi: a real drawing from file to mesh, the mask controls, the view controls. Stop. Record in the DevLog what she decided about the remaining alignment work and about the open questions in `design.md` section 14.
-- [ ] 10. Alignment: frame fields, keys, overlay grid, guides
-  - **Status 2026-11-27:** Partly done: numeric frame fields, Fit silhouette, Use full image, quarter-grid guide. Not done: keyboard nudging.
+- [x] **Review checkpoint D.** Show Ramsi: a real drawing from file to mesh, the mask controls, the view controls. Stop. Record in the DevLog what she decided about the remaining alignment work and about the open questions in `design.md` section 14.
+  - **Decisions (Ramsi, 2026-12-01):** Q1 limits kept (64 px warning only). Q2 fill default off. Q3 speck removal kept (task 13). Q4 opposite-side slot out; isometric view instead of it: feasibility check only, nothing built. Q5 flip upside down and rotate 90° wanted, as a small task (task 14). Q6 Auto and Pick background kept, plus a hint "For best results, remove the background first." Q7 file-name auto-assign: no. Q8 mismatch warning kept (task 11). Q9 dropped (build runs in the worker). Q10 save session: no (download covers it). Q11 Show image: not planned. Tasks: 10 keyboard nudging not planned; 11, 12, 13, 15, 16 kept.
+- [-] 10. Alignment: frame fields, keys, overlay grid, guides
+  - **Status 2026-12-01:** Done parts: numeric frame fields, Fit silhouette, Use full image, quarter-grid guide. Keyboard nudging and Show image: not planned (Ramsi, checkpoint D).
   - `SlotCanvas.tsx`: image at 40% with "Show image" toggle, mask tint, frame outline, overlay grid (quarters, on and off), paired guide colours (depth pairing 1 − f), numeric x, y, w, h fields, Reset frame, arrow-key move and resize (1 and 10 pixels), the words "part of the silhouette is outside the frame", the "frame contains nothing" warning, the note that resizing changes W or D. Build uses the frames. No pointer drag, no aspect lock (task 15).
   - Validate: `npm run e2e`: change a frame with the fields and with the keyboard and see the mesh differ after Build (for a generated set with a known offset, the built bounds change as the design predicts); a right-side drawing with a non-default frame, camera switched, keeps the same alignment (same occupancy count); the cropped text appears; a frame over empty area shows the "contains nothing" warning; Reset frame restores the tight frame; screenshots.
   - Records: `docs/kiro-workflows/image-input/task-10/`.
@@ -151,8 +152,7 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - _Requirements: R7_
 - [ ] 14. Flip and rotate per view (optional; only if Ramsi answers yes to open question 5)
   - **Status 2026-11-27:** Not done (optional).
-  - Pure transforms over the working image (`mirrorHorizontal`, `flipVertical`, 90° rotate) with buttons per slot; frame override reset on use. About 2 hours.
-  - _Requirements: new, to be written if approved_
+  - **Approved (Ramsi, 2026-12-01), small task.** Two buttons per view next to Mirror horizontally: "Flip vertically" (existing `flipVertical`) and "Rotate 90°". Frame resets on use. One unit test per transform, no new requirement document.
 - [ ] 15. Pointer drag, Escape, aspect lock, match height
   - **Status 2026-11-27:** Not done (stretch).
   - Eight handles with pointer capture, Escape cancels a drag, aspect lock in `resizeFrame` (`|w' * h0 - h' * w0| <= max(w0, h0)`), `matchHeight` and its button. If drag proves unreliable, ship move-only drag and record it.
