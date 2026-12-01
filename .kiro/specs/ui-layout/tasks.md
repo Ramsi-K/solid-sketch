@@ -1,0 +1,26 @@
+# Tasks: Workspace layout (Spec 7, draft for Ramsi's approval)
+
+Each task is one implement step plus one separate review. Records go in `docs/kiro-workflows/ui-layout/task-<n>/`. Every task leaves the app working and the full e2e suite passing. Only `src/ui/`, `index.html`, `e2e/` (size test only, after R7) and docs change. Each task attaches a screenshot at 1440 × 900.
+
+Waits for Ramsi's answer to R7 (sizes).
+
+- [ ] 1. Theme and page shell
+  - Colour and size tokens in `src/ui/styles.css` (light grey, white panels, blue accent, the R7 sizes). Page grid with the six regions of R3.1. Move the existing sections into the regions as they are, no control changes yet.
+  - _Requirements: R1, R3, R5, R7_
+- [ ] 2. Top bar and tool row
+  - Example picker, presets, Build model, Cancel build, Download OBJ and the comparison link in the top bar; Swap, Overlay grid, Upscale in the tool row. SVG icons from squares, lines and circles.
+  - _Requirements: R2, R3.1, R5_
+- [ ] 3. Drawing panels and the selected view
+  - Front and Side side by side, Top below. Header with name, choose file, Clear. Panel messages inside the panel. Click or focus selects; blue outline. Per-view controls move to the properties panel's Selected view section.
+  - _Requirements: R2, R4_
+- [ ] 4. Properties panel, viewport toolbar and status bar
+  - Build, Selected view, Views and Result sections. Camera and Solid / Wireframe buttons over the viewport. Status bar with status text, resolution, counts, W/H/D. Out-of-date warning over the viewport.
+  - _Requirements: R2, R3, R6_
+- [ ] **Review checkpoint U.** Ramsi tries the page. Stop. Record her changes.
+- [ ] 5. Final pass
+  - Fixes from checkpoint U. `docs/controls.md` locations (R8). Contrast check. Full `npm test`, typecheck, build, check:deps, check:kiro, `npm run e2e`. DevLog entry.
+  - _Requirements: R1 to R8_
+
+## Estimate
+
+About 5 small to medium tasks with reviews: roughly 125 to 250 credits. An estimate, not a cap.
