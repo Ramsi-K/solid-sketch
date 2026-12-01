@@ -1,0 +1,52 @@
+// Spec 6, Q2: writes the meshes the dev render page draws. Evaluation only: nothing here feeds the reconstruction.
+// Output (git-ignored): scratch/quality-renders/<shape>-<resolution>.json (manifest) and *.bin (one mesh each).
+// Not part of `npm test`; run with `npm run quality:render-data`, then `npm run quality:sheets`.
+import { expect, it } from 'vitest';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { BLENDER_SHAPES, BLENDER_SHAPE_NAMES, blenderMasks } from '../../src/reconstruction/blenderFixtures';
+import { tightFrame } from '../../src/reconstruction/mask';
+import type { Mesh } from '../../src/reconstruction/mesh';
+import { CANDIDATE_LABEL, runCandidate, validatedViews, type CandidateName } from './candidates';
+import { REPO_ROOT, alignment, readObj, referenceFile, referenceToModel } from './reference';
+
+const OUT = resolve(REPO_ROOT, 'scratch/quality-renders');
+const RESOLUTIONS = [64, 128] as const;
+const CANDIDATES: readonly CandidateName[] = ['s0', 'blocks', 'smooth'];
+
+/** [u32 vertexCount][u32 indexCount][f32 positions][u32 indices], little endian (the platform's order on every supported machine). */
+function pack(mesh: Mesh): Uint8Array {
+  const out = new Uint8Array(8 + mesh.positions.byteLength + mesh.indices.byteLength);
+  const head = new Uint32Array(out.buffer, 0, 2);
+  head[0] = mesh.vertexCount; head[1] = mesh.indices.length;
+  out.set(new Uint8Array(mesh.positions.buffer, mesh.positions.byteOffset, mesh.positions.byteLength), 8);
+  out.set(new Uint8Array(mesh.indices.buffer, mesh.indices.byteOffset, mesh.indices.byteLength), 8 + mesh.positions.byteLength);
+  return out;
+}
+
+it('writes render data for every shape, resolution and candidate', () => {
+  mkdirSync(OUT, { recursive: true });
+  let sheets = 0;
+  for (const name of BLENDER_SHAPE_NAMES) {
+    const data = BLENDER_SHAPES[name];
+    const masks = blenderMasks(name);
+    const views = validatedViews(masks);
+    const frames = { front: tightFrame(masks.front), side: tightFrame(masks.side) };
+    const refFile = referenceFile(name, existsSync);
+    const refBlender = readObj(refFile)[0]!.mesh;
+    for (const resolution of RESOLUTIONS) {
+      const results = CANDIDATES.map((c) => runCandidate(c, views, resolution));
+      const size = results[0]!.size;
+      const reference = referenceToModel(refBlender, alignment(data.window, data.imageSize, frames.front, frames.side, size));
+      const tiles = [{ key: 'reference', label: 'Reference surface', note: refFile.replace(/^docs\/fixtures\//, ''), mesh: reference },
+        ...results.map((r) => ({ key: r.name, label: CANDIDATE_LABEL[r.name], note: '', mesh: r.mesh }))];
+      for (const t of tiles) writeFileSync(resolve(OUT, `${name}-${resolution}-${t.key}.bin`), pack(t.mesh));
+      writeFileSync(resolve(OUT, `${name}-${resolution}.json`), JSON.stringify({
+        shape: name, resolution, size,
+        tiles: tiles.map((t) => ({ key: t.key, label: t.label, note: t.note, file: `${name}-${resolution}-${t.key}.bin`, triangles: t.mesh.triangleCount })),
+      }, null, 1));
+      sheets++;
+    }
+  }
+  expect(sheets).toBe(BLENDER_SHAPE_NAMES.length * RESOLUTIONS.length);
+}, 1_800_000);
