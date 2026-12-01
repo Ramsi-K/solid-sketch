@@ -8,9 +8,10 @@ Sizes stay 17 px text and 34 px icons (R7, decided).
   - Status: done, commit 1551ffe, review APPROVED (3 minor findings carried to tasks 3 and 4). Records: `docs/kiro-workflows/ui-layout/task-1/`.
   - Colour and size tokens in `src/ui/styles.css` (light grey, white panels, blue accent, 17 px text, 34 px icons). Page grid with the six regions of R3.1. Move the existing sections into the regions as they are, no control changes yet.
   - _Requirements: R1, R3, R5, R7_
-- [ ] 2. Top bar and tool row
+- [x] 2. Top bar and tool row
   - Example picker, presets (rename Blocky to Angular: label, tooltip, help text, e2e locator; same behaviour), Build model, Cancel build, Download OBJ and the comparison link in the top bar; Swap, Overlay grid, Upscale in the tool row. SVG icons from squares, lines and circles.
   - _Requirements: R2, R3.1, R5_
+  - Status: done in commit `2fafd80`, review APPROVED (`docs/kiro-workflows/ui-layout/task-2/review.json`). Follow-ups: top bar wraps at 1440 px and the Build messages need a place (task 4); blue accent contrast is measured in task 5.
 - [ ] 3. Drawing panels and the selected view
   - Front and Side side by side, Top below. Header with name, choose file, Clear. Panel messages inside the panel. Click or focus selects; blue outline. Per-view controls move to the properties panel's Selected view section.
   - _Requirements: R2, R4_
