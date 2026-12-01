@@ -54,7 +54,7 @@ The submission is due 2026-12-04 14:00 PST, and Spec 3 and Spec 5 remain. If che
   - _Requirements: R4, R5, R7.4_
 - [ ] Q6. App integration
   - Run the combined pipeline in the existing worker for the rounded path, behind the existing Surface and Rounded shapes controls; add a Local depth switch (off by default, labelled as an assumption); rounded path defaults to 128 with lower resolutions selectable; other paths keep their defaults; existing OBJ writer; the page labels the path and its assumptions (R8). Strict Blocks and Smooth (distance) unchanged.
-  - Verify in the browser: preview of the built-in torso and Ramsi's `scratch/topfrontsideviewexampels/` drawings, OBJ export bounds match the mesh, e2e passes.
+  - Verify in the browser with the built-in torso, head and bottle fixtures (Ramsi, 2026-12-01): preview, OBJ export bounds match the mesh, e2e passes. `scratch/topfrontsideviewexampels/` is optional. No custom drawing set exists yet and none blocks this task; a simple matching front/side/top set is tested afterwards.
   - _Requirements: R2, R8_
 - [ ] Q7. Final check: full suite, typecheck, build, check:deps, check:kiro, e2e; Blender import of one exported OBJ for export verification; DevLog.
 - [ ] **Final acceptance (R7.3).** Ramsi accepts in the app. Her organic drawings are an extra check when she supplies them.
