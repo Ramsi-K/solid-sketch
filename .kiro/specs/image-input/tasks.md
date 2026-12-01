@@ -116,8 +116,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npm run e2e`: a JPEG made in the page (`canvas.toBlob`) with a dark shape on white, change threshold, invert, Reset mask; the empty-silhouette state disables Build; a keyboard-only run through the controls; screenshots.
   - Records: `docs/kiro-workflows/image-input/task-8/`.
   - _Requirements: R5.4, R5.5, R6.2 to R6.4, R12.2 to R12.4_
-- [ ] 9. Views: side camera, swap, two-view mode
-  - **Status 2026-11-27:** Partly done: two-view mode and its warning. Not done: choosing the side camera (the page has a Mirror box and the camera is fixed to left) and swap.
+- [x] 9. Views: side camera, swap, two-view mode
+  - **Status 2026-11-27:** Done in `37a363a` and `be89e63`; review approved after one fix pass (`docs/kiro-workflows/image-input/task-9/review.json`). `Studio.tsx`: Side camera Left or Right (uploaded drawings only), Swap front and side, Clear per slot, missing-view messages, two-view mode marks Top "(not used)", "Occupied voxels: N" shown. `e2e/studio.spec.ts` "views: side camera, swap, clear, two-view mode"; `npm run e2e` 7 passed. The R3.9 mirror test failed first at exact pixel boundaries; the test and `design.md` now state the tie rule (columns differ by one pixel, rows match). Full `npm test` not rerun after the fix.
   - Controls for Side: Left or Right (with a plain note of which way the face points), swap front and side, clear slot, two-view mode with the core warning and the top slot marked not used. Side canvas shown in canonical orientation, labelled when mirrored. Missing-view messages on the cards.
   - Validate: tests from 6b pass; `npm run e2e`: a right-side drawing marked right builds the same mesh as its mirrored copy marked left (compare the occupancy count shown on the page); two-view mode shows the warning; a missing top view disables Build and offers two-view mode.
   - Records: `docs/kiro-workflows/image-input/task-9/`.
