@@ -9,6 +9,7 @@ import { reconstructHull } from '../../src/reconstruction/hull';
 import { reconstructSection } from '../../src/reconstruction/section';
 import { extractSurfaceNets, reconstructSmooth } from '../../src/reconstruction/distance';
 import { extractMarchingCubes } from '../../src/reconstruction/marchingCubes';
+import { reconstructRound } from '../../src/reconstruction/roundField';
 import { smoothedField, type FieldSmoothing } from '../../src/reconstruction/field';
 import { buildMesh, type Mesh } from '../../src/reconstruction/mesh';
 import { smoothMesh } from '../../src/reconstruction/smooth';
@@ -114,4 +115,28 @@ export function runS1(views: ValidatedViews, resolution: number, smoothing: Fiel
   const bytes = hull.occupancy.byteLength + field.byteLength + 4 * padded /* toOutside, transient */ + padded /* inside flags, transient */
     + (resolution + 1) ** 3 /* case bytes */ + 12 * padded /* edge vertex table */ + mesh.positions.byteLength + mesh.indices.byteLength + occupancy.byteLength;
   return { name: 's1', mesh, size: hull.size, occupancy, wallMs, typedArrayBytes: bytes, smoothing, sigmas };
+}
+/**
+ * S3 (spec 6, Q4): the continuous rounded field (roundField.ts) intersected with the strict hull field, optional light
+ * field smoothing, then the existing surface nets. Occupancy is where the field is negative. Typed-array accounting:
+ * the padded field and the three small per-view tables (counted as the table sizes), the working array of the
+ * smoothing (none: the kernel pass is in place), and the surface nets cell index.
+ */
+export interface S3Result extends Omit<S2Result, 'name' | 'smoothing' | 'sigmas'> {
+  readonly name: 's3';
+  readonly smoothing: FieldSmoothing | null;
+  readonly sigmas: { readonly x: number; readonly y: number; readonly z: number } | null;
+}
+export function runS3(views: ValidatedViews, resolution: number, smoothing: FieldSmoothing | null): S3Result {
+  const dims: Dims = { nx: resolution, ny: resolution, nz: resolution };
+  const t0 = performance.now();
+  const r = reconstructRound(views, { dims, exponent: 2, ...(smoothing ? { smoothing } : {}) });
+  const wallMs = performance.now() - t0;
+  const sx = resolution + 2;
+  const occupancy = new Uint8Array(resolution ** 3);
+  for (let j = 0; j < resolution; j++) for (let k = 0; k < resolution; k++) for (let i = 0; i < resolution; i++) {
+    occupancy[(j * resolution + k) * resolution + i] = r.field[((k + 1) * sx + (j + 1)) * sx + (i + 1)]! < 0 ? 1 : 0;
+  }
+  const bytes = r.field.byteLength + 3 * 4 * sx * sx + 4 * (resolution + 1) ** 3 + r.mesh.positions.byteLength + r.mesh.indices.byteLength + occupancy.byteLength;
+  return { name: 's3', mesh: r.mesh, size: r.size, occupancy, wallMs, typedArrayBytes: bytes, smoothing, sigmas: r.sigmas };
 }

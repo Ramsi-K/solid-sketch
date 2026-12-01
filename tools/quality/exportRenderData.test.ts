@@ -1,4 +1,4 @@
-// Spec 6, Q2: writes the meshes the dev render page draws. Evaluation only: nothing here feeds the reconstruction.
+// Spec 6, Q2 (S1, S2, S3 added in Q4): writes the meshes the dev render page draws. Evaluation only: nothing here feeds the reconstruction.
 // Output (git-ignored): scratch/quality-renders/<shape>-<resolution>.json (manifest) and *.bin (one mesh each).
 // Not part of `npm test`; run with `npm run quality:render-data`, then `npm run quality:sheets`.
 import { expect, it } from 'vitest';
@@ -7,12 +7,16 @@ import { resolve } from 'node:path';
 import { BLENDER_SHAPES, BLENDER_SHAPE_NAMES, blenderMasks } from '../../src/reconstruction/blenderFixtures';
 import { tightFrame } from '../../src/reconstruction/mask';
 import type { Mesh } from '../../src/reconstruction/mesh';
-import { CANDIDATE_LABEL, runCandidate, validatedViews, type CandidateName } from './candidates';
+import type { FieldSmoothing } from '../../src/reconstruction/field';
+import { CANDIDATE_LABEL, runCandidate, runS1, runS2, runS3, validatedViews, type CandidateName } from './candidates';
 import { REPO_ROOT, alignment, readObj, referenceFile, referenceToModel } from './reference';
 
 const OUT = resolve(REPO_ROOT, 'scratch/quality-renders');
 const RESOLUTIONS = [64, 128] as const;
 const CANDIDATES: readonly CandidateName[] = ['s0', 'blocks', 'smooth'];
+/** The field smoothing shown for S1, S2 and the smoothed S3: physical radius 0.016 at height 1 (the Q3 middle setting). */
+const SHOWN: FieldSmoothing = { kind: 'physical', radius: 0.016 };
+const SHOWN_NOTE = 'physical 0.016';
 
 /** [u32 vertexCount][u32 indexCount][f32 positions][u32 indices], little endian (the platform's order on every supported machine). */
 function pack(mesh: Mesh): Uint8Array {
@@ -36,10 +40,17 @@ it('writes render data for every shape, resolution and candidate', () => {
     const refBlender = readObj(refFile)[0]!.mesh;
     for (const resolution of RESOLUTIONS) {
       const results = CANDIDATES.map((c) => runCandidate(c, views, resolution));
+      const extra = [
+        { key: 's1', label: `S1 marching cubes, ${SHOWN_NOTE}`, mesh: runS1(views, resolution, SHOWN).mesh },
+        { key: 's2', label: `S2 distance field, ${SHOWN_NOTE}`, mesh: runS2(views, resolution, SHOWN).mesh },
+        { key: 's3', label: 'S3 continuous round field, no smoothing', mesh: runS3(views, resolution, null).mesh },
+        { key: 's3smooth', label: `S3 continuous round field, ${SHOWN_NOTE}`, mesh: runS3(views, resolution, SHOWN).mesh },
+      ];
       const size = results[0]!.size;
       const reference = referenceToModel(refBlender, alignment(data.window, data.imageSize, frames.front, frames.side, size));
       const tiles = [{ key: 'reference', label: 'Reference surface', note: refFile.replace(/^docs\/fixtures\//, ''), mesh: reference },
-        ...results.map((r) => ({ key: r.name, label: CANDIDATE_LABEL[r.name], note: '', mesh: r.mesh }))];
+        ...results.map((r) => ({ key: r.name, label: CANDIDATE_LABEL[r.name], note: '', mesh: r.mesh })),
+        ...extra.map((e) => ({ ...e, note: '' }))];
       for (const t of tiles) writeFileSync(resolve(OUT, `${name}-${resolution}-${t.key}.bin`), pack(t.mesh));
       writeFileSync(resolve(OUT, `${name}-${resolution}.json`), JSON.stringify({
         shape: name, resolution, size,

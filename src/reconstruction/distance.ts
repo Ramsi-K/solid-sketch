@@ -82,7 +82,7 @@ export function signedDistance(mask: Mask): DistanceField {
 }
 
 /** Distance at a point given in mask pixel-edge coordinates (pixel (c, r) covers [c, c+1) x [r, r+1)), bilinear. */
-function sampleField(field: DistanceField, u: number, v: number): number {
+export function sampleField(field: DistanceField, u: number, v: number): number {
   // Pixel centers sit at index + 0.5; the padded array is shifted by one.
   const fx = u - 0.5 + 1, fy = v - 0.5 + 1;
   const cx = Math.min(Math.max(fx, 0), field.width - 1), cy = Math.min(Math.max(fy, 0), field.height - 1);
