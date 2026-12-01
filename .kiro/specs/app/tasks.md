@@ -117,7 +117,8 @@ Spec 2 Must is about 4.0 days from 28 Nov, so tasks 5 to 8c finish on 3 Dec at t
   - Run once: `npm test`, `npm run typecheck`, `npm run build`, `npm run check:deps`, `npm run check:kiro`, `npm run e2e`. One final review, fix real findings only. Add the DevLog entry. Do not tick Review checkpoint E.
   - Records: `docs/kiro-workflows/app/task-8c/`.
   - _Requirements: R1 to R18 (final check)_
-- [ ] 12. Controls guide (`docs/controls.md`)
+- [x] 12. Controls guide (`docs/controls.md`)
+  - **Status 2026-12-02 (finish task 9 of 9):** Task 12 complete. Built (docs only, no source change): `docs/controls.md` now covers the Blocky and Rounded presets (values, build straight away with drawings loaded, set-only message without), examples that only load, the result label and "Views used", the file name `solid-sketch-<example id or drawing>-<resolution>.obj` (head-128 example), "Preparing the file…", Cancel build (any setting change also cancels), Depth as a build input, and the new messages; the fixed name `solid-sketch.obj` appears 0 times. Quoted strings were checked against `src/ui/Studio.tsx`, `resultLabel.ts`, `exportName.ts`, `presets.ts` by the reviewer. Ran `npm run check:kiro`: passed (36 paths). No tests were run (docs only). Review verdict APPROVED (`docs/kiro-workflows/app/task-9/review.md`, `review.json`); its one minor finding (repeated "occupied voxels" in the Facts sentence) was fixed. Review checkpoint E stays `[ ]`.
   - **Status 2026-12-01:** Added. `docs/controls.md` exists (commit 00e3cba) and does not yet cover the presets, the label, the file name, the Preparing state, Cancel or Depth.
   - Explain the Blocky and Rounded presets (what each sets), the result label and "Views used", the file name, "Preparing the file…", Cancel, and Depth (blank = from side; what it does; a change marks the result out of date). Every quoted string matches the code.
   - Validate: `npm run check:kiro`; the quoted strings are found in `src/`.

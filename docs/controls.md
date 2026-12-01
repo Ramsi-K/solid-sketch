@@ -15,7 +15,14 @@ Note: the Surface menu may get a dedicated rounded entry later (for example Roun
 ## Examples
 
 **Start with an example** (menu, "Choose an example…")
-Loads ready-made front, side and top masks: Head, Torso, Bottle, Mug, Crate, Chair, Steps, Cube. Disabled while an example is loading. Picking one replaces all three views and clears errors. Resolution is set to 8 for Steps and Cube, otherwise to 128 if the rounded field is on, otherwise 64. Use it to try the page in one click.
+Loads ready-made front, side and top masks: Head, Torso, Bottle, Mug, Crate, Chair, Steps, Cube. An example only loads. It does not build: the status line reads *Example ready. Build model to preview.* Press Build model, or press a preset. Disabled while an example is loading. Picking one replaces all three views and clears errors. Resolution is set to 8 for Steps and Cube, otherwise to 128 if the rounded field is on, otherwise 64.
+
+**Blocky** and **Rounded** (preset buttons)
+Each button sets the controls below to fixed values. Every control stays editable afterwards.
+- *Blocky* ("Blocky: set Blocks, strict hull, no smoothing, 64³ and build."): Surface Blocks (voxel faces), Rounded shapes off, Smoothing Off, Resolution 64³, Local depth off.
+- *Rounded* ("Rounded: set Smooth with Rounded shapes, no local depth, 128³ and build."): Surface Smooth (distance), Rounded shapes on, Smoothing Off, Resolution 128³, Local depth off.
+
+When all required drawings are loaded and valid, a preset builds straight away with those values. Otherwise it only sets the controls and the status line reads *Preset set. Add the missing drawings, then Build.* A preset does not change Two-view mode or Depth. Any setting change, including a preset, cancels a running build.
 
 **Open the reconstruction comparison**
 A link to `compare.html` (see the last section).
@@ -163,19 +170,24 @@ The voxel count along each axis. Default 64³. The rounded field uses 128³ by d
 Default Off. Light is 3 passes and Medium is 8. It applies to Blocks only and is disabled for Smooth (distance), where it shows Off. It moves the surface slightly, so check thin features and silhouette edges.
 
 **Depth (blank = from side)**
-A number in units of the model height. 1 means as deep as tall. Blank (default) takes the depth from the side drawing. Typing a value stretches the side view and the top view's front-to-back direction together. Nothing is discarded. It reshapes the model; it does not set a real-world size. Set the real size in Blender. Must be a positive number up to 100, otherwise *Depth must be a positive number up to 100.* appears and Build is disabled.
+A build input: it is passed to the build, so changing it makes the shown model out of date until you build again. It is a number in units of the model height. 1 means as deep as tall. Blank (default) takes the depth from the side drawing. Typing a value stretches the side view and the top view's front-to-back direction together. Nothing is discarded. It reshapes the model; it does not set a real-world size. Set the real size in Blender. Must be a positive number up to 100, otherwise *Depth must be a positive number up to 100.* appears and Build is disabled.
 
 **Build model**
 Builds in a background worker. Disabled while loading, while a required view is missing or has an error, when Depth is invalid, and while a build runs. Shows progress in the status line.
 
 **Cancel build**
-Appears during a build. Stops it and keeps the previous result.
+Appears during a build. Stops it and keeps the previous result; the status line reads *Build cancelled. Previous result retained.* Changing any setting (including pressing a preset) also cancels a running build, and the status line then reads *Inputs changed. Build to update the model.*
 
 **Download OBJ**
-Saves `solid-sketch.obj`. Disabled when there is no result, the result is out of date, a build is running, or the model has no triangles. It always saves the result on screen. In Blender, import with Forward −Z and Up Y.
+Saves `solid-sketch-<example id or drawing>-<resolution>.obj`. The first part is the id of the example that was built (for example `head`), or `drawing` for your own images. The number is the resolution of the result on screen. A Head example built at 128³ saves `solid-sketch-head-128.obj`. The name is lowercase and uses only letters, digits and hyphens. While the file is prepared the status line reads *Preparing the file…*, then *OBJ downloaded. In Blender import with Forward -Z, Up Y.* Disabled when there is no result, the result is out of date, a build is running, or the model has no triangles. It always saves the result on screen. In Blender, import with Forward −Z and Up Y.
 
 Messages:
 - *Load an example or add your drawings.* Starting text.
+- *Example ready. Build model to preview.* An example finished loading. It has not been built.
+- *Preset set. Add the missing drawings, then Build.* A preset set the controls but a required drawing is missing, so nothing was built.
+- *Starting build…* A build began. The worker then reports *Building volume and surface*.
+- *Build cancelled. Previous result retained.* Cancel build was pressed.
+- *Preparing the file…*, *OBJ downloaded. In Blender import with Forward -Z, Up Y.* and *Export failed.* followed by the reason: the OBJ download.
 - *Add Front and Side to build.* Lists the missing views.
 - *Inputs changed. Build to update the model.* A running build was dropped because inputs changed.
 - *Inputs changed. The model below is the previous result. Build again before exporting.* The result is out of date.
@@ -200,7 +212,9 @@ Solid shows the surface. Wireframe shows the triangle edges. Default Solid.
 
 **Axis legend.** Red is +X (right), green is +Y (up), blue is +Z (toward the front camera).
 
-**Facts under the viewer.** The surface used, occupied voxels, vertex and triangle counts, and the width, height and depth of the mesh. Warnings from the build are listed here, except the top-aspect warning already shown in the panel. For the rounded field, its notes are listed too.
+**Result label and views.** Two lines under the viewer describe the result on screen, not the current controls. The first names what was built: *Blocks, strict hull*, *Blocks, rounded shapes* (each with *, smoothing N passes* when smoothing was used), *Smooth (distance)*, or *Rounded field (assumption)* (with *, local depth* when it was on). The second reads *Views used: Front, Side, Top* (or *Front, Side* in two-view mode) and lists the views the build used. If you change a setting afterwards, both lines keep describing the old result until you build again.
+
+**Facts under the viewer.** The occupied voxel count, vertex and triangle counts, and the width, height and depth of the mesh. Warnings from the build are listed here, except the top-aspect warning already shown in the panel. For the rounded field, its notes are listed too.
 
 Closing note: this is an exterior base from silhouettes. Hidden cavities and internal details need more modeling in Blender.
 

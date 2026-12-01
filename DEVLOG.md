@@ -1,4 +1,10 @@
 # DevLog
+## 2026-12-02: Spec 3 task 9, controls.md
+- Kiro's coder subagent edited `docs/controls.md` only; no source, test or dependency file changed. Added: the Blocky preset (voxel, Rounded shapes off, Smoothing Off, resolution 64, local depth off) and the Rounded preset (smooth, rounded on, Smoothing Off, resolution 128, local depth off); presets build straight away when drawings are loaded and otherwise only set the controls ("Preset set. Add the missing drawings, then Build."); examples load only and do not build; the result label and the "Views used" line; the file name `solid-sketch-<example id or drawing>-<resolution>.obj` with the head-128 example; "Preparing the file…"; Cancel build, which any setting change also triggers; Depth as a build input; new entries in the Messages list. The fixed name `solid-sketch.obj` appears 0 times (`grep -c`).
+- Ran: `npm run check:kiro` passed (36 paths). No unit or e2e tests ran (docs only).
+- Review: the reviewer subagent compared the quoted strings with `src/ui/Studio.tsx`, `src/ui/resultLabel.ts`, `src/ui/exportName.ts` and `src/ui/presets.ts`. Verdict APPROVED. One minor finding (the Facts sentence repeated "occupied voxels") was corrected afterwards in `docs/controls.md`; that one-line fix was not re-reviewed.
+- Limits: the note near the top of `docs/controls.md` about a possible future Surface menu entry was left as it was. Spec task 12 is ticked `[x]` in `.kiro/specs/app/tasks.md`; Review checkpoint E stays `[ ]`. Records: `docs/kiro-workflows/app/task-9/implementation.md`, `review.md`, `review.json`.
+- Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
 ## 2026-12-02: Spec 3 task 8, browser tests for cancel, out of date, empty result and size cap
 
