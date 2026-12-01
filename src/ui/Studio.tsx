@@ -151,7 +151,7 @@ export function Studio() {
   const [exampleBusy,setExampleBusy]=useState(false), [picking,setPicking]=useState<ViewName|null>(null);
   const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
   const [surface,setSurface]=useState<'voxel'|'smooth'>('voxel'),[smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
-  const [localDepth,setLocalDepth]=useState(false);
+  const [localDepth,setLocalDepth]=useState(false), [selected,setSelected]=useState<ViewName>('front');
   const current={resolution,rounded,smoothing,surface,localDepth};
   const [revision,setRevision]=useState(0), [upscale,setUpscale]=useState(false), upscaleRef=useRef(false);
   const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
@@ -223,6 +223,7 @@ export function Studio() {
     const i=(sy*px.width+sx)*4,a=px.data[i+3]!/255,c=[0,1,2].map(k=>px.data[i+k]!*a+255*(1-a)) as [number,number,number];
     settings(n,{background:c});
   }
+  function select(n:ViewName){if(n===selected)return;setSelected(n);if(picking&&picking!==n)setPicking(null);}
   function clearSlot(n:ViewName){
     tickets.current[n]++;queue.current.cancel(n);invalidate();
     if(picking===n)setPicking(null);
@@ -309,6 +310,40 @@ export function Studio() {
     catch(e){console.error(e);setMessage('Export failed. '+(e instanceof Error?e.message:String(e)));}
     finally{setExporting(false);}
   }
+  const selectedView=(n:ViewName)=>{
+    const slot=slots[n];
+    return <section className="side selected-view" aria-label={LABELS[n]+' controls'}><h2>{LABELS[n]}</h2>
+      {!slot?<p className="note">{pending[n]?'Reading the '+LABELS[n].toLowerCase()+' drawing…':'Add the '+LABELS[n].toLowerCase()+' drawing to use its mask and frame controls.'}</p>:<>
+        {slots[n]!.settings&&<div className="mask-controls">
+          <p className="note">For best results, remove the background first.</p>
+          <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha" disabled={!hasAlpha(slots[n]!.pixels!)}>Transparency</option><option value="background">Difference from corner background</option></select></label>
+          {!hasAlpha(slots[n]!.pixels!)&&<p className="note">This image has no transparency, so Transparency is off.</p>}
+          <label>Threshold <input aria-label={LABELS[n]+' threshold'} type="range" min="0" max="255" title="Threshold: how different a pixel must be to count as the drawing." value={slots[n]!.settings!.threshold} onChange={e=>settings(n,{threshold:Number(e.target.value)})}/></label>
+          <NumberField label={LABELS[n]+' threshold value'} value={slots[n]!.settings!.threshold} onValid={v=>settings(n,{threshold:v})}/>
+          {slots[n]!.settings!.mode==='background'&&<div className="row"><button className={'btn'+(picking===n?' on':'')} title="Pick background: click the drawing to choose the background colour." aria-pressed={picking===n} onClick={()=>setPicking(picking===n?null:n)}>Pick background</button>
+            <button className="btn" title="Auto background: use the colour from the image corners." disabled={!slots[n]!.settings!.background} onClick={()=>settings(n,{background:undefined})}>Auto background</button></div>}
+          {picking===n&&<p className="note" role="status">Click the background colour in the drawing, or use the arrow keys (Shift moves 10 pixels) and press Enter. The picture has focus.</p>}
+          <label><input type="checkbox" title="Invert: swap inside and outside." checked={slots[n]!.settings!.invert} onChange={e=>settings(n,{invert:e.target.checked})}/> Invert</label>
+          {n==='side'?<fieldset><legend>Side camera</legend><label><input type="radio" name="side-camera" title="Left: the face points to the left of the image." checked={!slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:false})}/> Left (face points left)</label>
+            <label><input type="radio" name="side-camera" title="Right: the face points to the right of the image; the picture is mirrored." checked={slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:true})}/> Right (face points right)</label></fieldset>
+          :<label><input type="checkbox" checked={slots[n]!.settings!.mirror} onChange={e=>settings(n,{mirror:e.target.checked})}/> Mirror horizontally</label>}
+          <div className="row"><button className="btn" title="Flip vertically: turn this drawing upside down. The frame resets." aria-pressed={!!slots[n]!.settings!.flip} onClick={()=>settings(n,{flip:!slots[n]!.settings!.flip})}>Flip vertically</button>
+            <button className="btn" title="Rotate 90°: turn this drawing a quarter turn clockwise. The frame resets." onClick={()=>settings(n,{turns:((slots[n]!.settings!.turns??0)+1)%4})}>Rotate 90°</button></div>
+          <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
+          <label>Speck removal: {slots[n]!.settings!.speckSize??0} px <input aria-label={LABELS[n]+' speck size'} type="range" min="0" max="2000" title="Speck removal: delete drawn regions smaller than this many pixels." value={slots[n]!.settings!.speckSize??0} onChange={e=>settings(n,{speckSize:Number(e.target.value)})}/></label>
+          <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,fill:undefined,speckSize:undefined,flip:undefined,turns:undefined});}}>Reset mask</button>
+          {(()=>{const st=maskStats(slots[n]!.mask);return <><p className="note" data-testid={'inside-'+n}>Inside: {st.inside.toLocaleString('en-US')} of {st.total.toLocaleString('en-US')} pixels ({(st.share*100).toFixed(1)}% of the image).</p>{st.almostFull&&<p className="warn" role="status">Almost the whole image is inside the silhouette. Try Invert or a different threshold.</p>}</>;})()}
+          {tightSmall(slots[n]!.mask,slots[n]!.source)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask,slots[n]!.source)} pixels at its longest, so the result will be coarse.</p>}
+          {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
+        </div>}
+        <fieldset><legend>Alignment frame (pixels)</legend><div className="frame-fields">{(['x','y','w','h'] as const).map(key=><label key={key}>{({x:'Left',y:'Top',w:'Width',h:'Height'})[key]}<input aria-label={LABELS[n]+' frame '+key} type="number" min={key==='w'||key==='h'?1:-8192} max="8192" value={slots[n]!.frame[key]} onChange={e=>{const value=Number(e.target.value);if(Number.isInteger(value)&&Math.abs(value)<=8192&&(!(key==='w'||key==='h')||value>=1))frame(n,key==='w'||key==='h'?setFrameSize(slots[n]!.frame,key,value,!!lockAspect[n]):{[key]:value});}}/></label>)}</div>
+        <label><input type="checkbox" title="Lock aspect: keep the frame's shape when you resize it." checked={!!lockAspect[n]} onChange={e=>setLockAspect(p=>({...p,[n]:e.target.checked}))}/> Lock aspect ratio</label>
+        {n==='side'&&<button className="btn" title="Match height: set the side frame so the drawing's top and bottom sit where the front's do." disabled={!slots.front} onClick={()=>frame('side',matchHeight(slots.front!.mask,slots.front!.frame,slots.side!.mask,slots.side!.frame))}>Match height to front</button>}
+        <button className="btn" onClick={()=>{try{frame(n,tightFrame(slots[n]!.mask));}catch{setMessage('Cannot fit an empty mask.');}}}>Fit silhouette</button>
+        <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
+      </>}
+    </section>;
+  };
   return <main className="studio">
     <header className="topbar"><h1>Solid Sketch</h1>
     <section className="topbar-tools" aria-label="Examples"><label><Icon name="example"/>Start with an example <select aria-label="Example" defaultValue="" disabled={exampleBusy} onChange={e=>{if(e.target.value)void example(e.target.value as ExampleId);e.target.value='';}}>
@@ -323,45 +358,20 @@ export function Studio() {
     <section className="drawings" aria-label="Drawings">
     <p className="lead">Your drawings, shaped into a 3D base you can finish in Blender. Everything is processed in your browser. No account or AI conversion.</p>
     <h2>1. Add and align your views</h2><p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
-    <div className="input-grid">{NAMES.map(n=><section className="side input-slot" key={n} aria-label={LABELS[n]+' drawing'} onDragOver={e=>{e.preventDefault();setDragOver(n);}} onDragLeave={()=>setDragOver(d=>d===n?null:d)} onDrop={e=>drop(n,e)} style={dragOver===n?{outline:'4px dashed #1f5fbf'}:undefined}>
-      <h3>{LABELS[n]} {n==='top'&&twoView?'(not used)':''}</h3><p>{DIRECTIONS[n]}</p>
+    <div className="input-grid">{NAMES.map(n=><section className={'side input-slot'+(selected===n?' selected':'')} key={n} aria-label={LABELS[n]+' drawing'} onClick={()=>select(n)} onFocus={()=>select(n)} onDragOver={e=>{e.preventDefault();setDragOver(n);}} onDragLeave={()=>setDragOver(d=>d===n?null:d)} onDrop={e=>drop(n,e)} style={dragOver===n?{outline:'4px dashed #1f5fbf'}:undefined}>
+      <header className="slot-head"><h3>{LABELS[n]}{n==='top'&&twoView?' (not used)':''}</h3><span className="sel-tag" style={selected===n?undefined:{visibility:"hidden"}}>Selected</span>
+        <label className="btn file-btn">Choose PNG or JPEG<input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)upload(n,f);e.target.value='';}}/></label>
+        {slots[n]&&<button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>}</header>
+      <div className="slot-body"><p>{DIRECTIONS[n]}</p>
       {n==='top'&&twoView&&<p className="note">Not used in two-view mode. Kept if you add one.</p>}
       {!slots[n]&&!pending[n]&&required.includes(n)&&<p className="warn" role="status">{LABELS[n]} view missing.{n==='top'?' Add it, or turn on two-view mode.':''}</p>}
-      <label className="file-label">Choose PNG or JPEG<input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)upload(n,f);e.target.value='';}}/></label>
       <p className="drop-hint">{dragOver===n?'Drop to use as the '+LABELS[n].toLowerCase()+' view':'Or drop a PNG or JPEG here.'}</p>
       {notes[n]&&<p role="status">{notes[n]}</p>}
       {pending[n]&&<p role="status">{pending[n]==='waiting'?'Waiting for an earlier image…':'Reading the image…'}</p>}
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
-      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} bands={bandsByView[n]} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined} lockAspect={lockAspect[n]} onFrame={f=>frame(n,f)}/>
-        {slots[n]!.settings&&<div className="mask-controls">
-          <p className="note">For best results, remove the background first.</p>
-          <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha" disabled={!hasAlpha(slots[n]!.pixels!)}>Transparency</option><option value="background">Difference from corner background</option></select></label>
-          {!hasAlpha(slots[n]!.pixels!)&&<p className="note">This image has no transparency, so Transparency is off.</p>}
-          <label>Threshold <input aria-label={LABELS[n]+' threshold'} type="range" min="0" max="255" title="Threshold: how different a pixel must be to count as the drawing." value={slots[n]!.settings!.threshold} onChange={e=>settings(n,{threshold:Number(e.target.value)})}/></label>
-          <NumberField label={LABELS[n]+' threshold value'} value={slots[n]!.settings!.threshold} onValid={v=>settings(n,{threshold:v})}/>
-          {slots[n]!.settings!.mode==='background'&&<div className="row"><button className={'btn'+(picking===n?' on':'')} title="Pick background: click the drawing to choose the background colour." aria-pressed={picking===n} onClick={()=>setPicking(picking===n?null:n)}>Pick background</button>
-            <button className="btn" title="Auto background: use the colour from the image corners." disabled={!slots[n]!.settings!.background} onClick={()=>settings(n,{background:undefined})}>Auto background</button></div>}
-          {picking===n&&<p className="note" role="status">Click the background colour in the picture above, or use the arrow keys (Shift moves 10 pixels) and press Enter. The picture has focus.</p>}
-          <label><input type="checkbox" title="Invert: swap inside and outside." checked={slots[n]!.settings!.invert} onChange={e=>settings(n,{invert:e.target.checked})}/> Invert</label>
-          {n==='side'?<fieldset><legend>Side camera</legend><label><input type="radio" name="side-camera" title="Left: the face points to the left of the image." checked={!slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:false})}/> Left (face points left)</label>
-            <label><input type="radio" name="side-camera" title="Right: the face points to the right of the image; the picture is mirrored." checked={slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:true})}/> Right (face points right)</label></fieldset>
-          :<label><input type="checkbox" checked={slots[n]!.settings!.mirror} onChange={e=>settings(n,{mirror:e.target.checked})}/> Mirror horizontally</label>}
-          <div className="row"><button className="btn" title="Flip vertically: turn this drawing upside down. The frame resets." aria-pressed={!!slots[n]!.settings!.flip} onClick={()=>settings(n,{flip:!slots[n]!.settings!.flip})}>Flip vertically</button>
-            <button className="btn" title="Rotate 90°: turn this drawing a quarter turn clockwise. The frame resets." onClick={()=>settings(n,{turns:((slots[n]!.settings!.turns??0)+1)%4})}>Rotate 90°</button></div>
-          <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
-          <label>Speck removal: {slots[n]!.settings!.speckSize??0} px <input aria-label={LABELS[n]+' speck size'} type="range" min="0" max="2000" title="Speck removal: delete drawn regions smaller than this many pixels." value={slots[n]!.settings!.speckSize??0} onChange={e=>settings(n,{speckSize:Number(e.target.value)})}/></label>
-          <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,fill:undefined,speckSize:undefined,flip:undefined,turns:undefined});}}>Reset mask</button>
-          {(()=>{const st=maskStats(slots[n]!.mask);return <><p className="note" data-testid={'inside-'+n}>Inside: {st.inside.toLocaleString('en-US')} of {st.total.toLocaleString('en-US')} pixels ({(st.share*100).toFixed(1)}% of the image).</p>{st.almostFull&&<p className="warn" role="status">Almost the whole image is inside the silhouette. Try Invert or a different threshold.</p>}</>;})()}
-          {tightSmall(slots[n]!.mask,slots[n]!.source)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask,slots[n]!.source)} pixels at its longest, so the result will be coarse.</p>}
-          {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
-        </div>}
+      {slots[n]&&<><p className="filename">{slots[n]!.name}</p>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} bands={bandsByView[n]} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined} lockAspect={lockAspect[n]} onFrame={f=>frame(n,f)}/>
         {(()=>{const share=croppedShare(slots[n]!.mask,slots[n]!.frame);return share>=1?<p className="warn" role="status">Frame contains nothing: this view adds no volume and the build will be empty.</p>:share>0?<p className="warn" role="status">Part of the silhouette is outside the frame ({Math.round(share*100)}%).</p>:null;})()}
-        <fieldset><legend>Alignment frame (pixels)</legend><div className="frame-fields">{(['x','y','w','h'] as const).map(key=><label key={key}>{({x:'Left',y:'Top',w:'Width',h:'Height'})[key]}<input aria-label={LABELS[n]+' frame '+key} type="number" min={key==='w'||key==='h'?1:-8192} max="8192" value={slots[n]!.frame[key]} onChange={e=>{const value=Number(e.target.value);if(Number.isInteger(value)&&Math.abs(value)<=8192&&(!(key==='w'||key==='h')||value>=1))frame(n,key==='w'||key==='h'?setFrameSize(slots[n]!.frame,key,value,!!lockAspect[n]):{[key]:value});}}/></label>)}</div>
-        <label><input type="checkbox" title="Lock aspect: keep the frame's shape when you resize it." checked={!!lockAspect[n]} onChange={e=>setLockAspect(p=>({...p,[n]:e.target.checked}))}/> Lock aspect ratio</label>
-        {n==='side'&&<button className="btn" title="Match height: set the side frame so the drawing's top and bottom sit where the front's do." disabled={!slots.front} onClick={()=>frame('side',matchHeight(slots.front!.mask,slots.front!.frame,slots.side!.mask,slots.side!.frame))}>Match height to front</button>}
-        <button className="btn" onClick={()=>{try{frame(n,tightFrame(slots[n]!.mask));}catch{setMessage('Cannot fit an empty mask.');}}}>Fit silhouette</button>
-        <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
-      </>}
+      </>}</div>
     </section>)}</div>
     </section>
     <section className="viewport" aria-label="Viewport">
@@ -370,7 +380,6 @@ export function Studio() {
     :<div className="voxel-host placeholder">Your model will appear here after building.</div>}
     </section>
     <aside className="properties" aria-label="Properties">
-    <CompatPanel slots={NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))?{}:slots} twoView={twoView} dims={dims} depthTyped={depth!==''&&depthValid} emptyResult={!!result&&!stale&&result.output.count===0}/>
     <h2>2. Build your model</h2><section className="side"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
       <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." on={rounded} onChange={v=>{invalidate();setRounded(v);if(v&&surface==='smooth')setResolution(fieldResolution);}}/>
@@ -390,6 +399,8 @@ export function Studio() {
       {!!missing.length&&<p>Add {missing.map(n=>LABELS[n]).join(' and ')} to build.</p>}
       {stale&&<p className="warn">Inputs changed. The model below is the previous result. Build again before exporting.</p>}
     </section>
+    {selectedView(selected)}
+    <CompatPanel slots={NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))?{}:slots} twoView={twoView} dims={dims} depthTyped={depth!==''&&depthValid} emptyResult={!!result&&!stale&&result.output.count===0}/>
     {result&&<>
       <p data-testid="result-label">{resultLabel(result.output)}</p>
       <p data-testid="result-views">{resultViews(result.output)}</p>

@@ -57,7 +57,8 @@ test('empty result: drawings with no shared volume disable Download OBJ and show
   await load('Side image', { x: 20, y: 8, w: 24, h: 48 });
   await load('Top image', { x: 48, y: 20, w: 16, h: 24 });
   for (const v of ['Front', 'Side', 'Top']) {
-    await page.getByRole('region', { name: v + ' drawing' }).getByRole('button', { name: 'Use full image' }).click();
+    await page.getByRole('region', { name: v + ' drawing' }).getByRole('heading').click();
+    await page.getByRole('button', { name: 'Use full image' }).click();
   }
   await build(page).click();
   await expect(page.getByText('The silhouettes have no shared volume. Adjust their frames.')).toBeVisible();
@@ -75,7 +76,8 @@ test('size cap: a drawing set over the triangle cap at 128 shows the limit, keep
   await load('Side image', stripes);
   await load('Top image', full);
   for (const v of ['Front', 'Side', 'Top']) {
-    await page.getByRole('region', { name: v + ' drawing' }).getByRole('button', { name: 'Use full image' }).click();
+    await page.getByRole('region', { name: v + ' drawing' }).getByRole('heading').click();
+    await page.getByRole('button', { name: 'Use full image' }).click();
   }
   await page.getByLabel('Resolution', { exact: true }).selectOption('128');
   await build(page).click();

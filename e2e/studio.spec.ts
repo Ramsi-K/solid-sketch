@@ -225,6 +225,7 @@ test('views: side camera, swap, clear, two-view mode', async ({ page }) => {
   // A right-facing drawing marked Right builds the same as its mirror marked Left.
   await load('Side image', 'right.png', { x: 4, y: 8, w: 20, h: 48 });
   await expect(page.getByText('right.png', { exact: true })).toBeVisible();
+  await page.getByRole('region', { name: 'Side drawing' }).getByRole('heading').click();
   await page.getByLabel('Right (face points right)').check();
   await expect(page.getByText('Shown mirrored so the face points left.')).toBeVisible();
   const marked = await voxels();
@@ -276,6 +277,7 @@ test('compatibility panel: examples agree, a shifted side frame warns, no shared
   await expect(page.getByText('Views agree.', { exact: true })).toBeVisible();
   await page.getByRole('region', { name: 'Compatibility' }).screenshot({ path: `${dir}/views-agree.png` });
   // Shift the side frame down by half its height: the height pair warns, with the line list; Build stays on.
+  await page.getByRole('region', { name: 'Side drawing' }).getByRole('heading').click();
   const h = Number(await page.getByLabel('Side frame h').inputValue());
   await page.getByLabel('Side frame y').fill(String(Math.round(h / 2)));
   const panel = page.getByRole('region', { name: 'Compatibility' });
@@ -293,7 +295,8 @@ test('compatibility panel: no shared volume builds empty and points to the warni
   await load('Side image', { x: 20, y: 8, w: 24, h: 48 });
   await load('Top image', { x: 48, y: 20, w: 16, h: 24 });
   for (const v of ['Front', 'Side', 'Top']) {
-    await page.getByRole('region', { name: v + ' drawing' }).getByRole('button', { name: 'Use full image' }).click();
+    await page.getByRole('region', { name: v + ' drawing' }).getByRole('heading').click();
+    await page.getByRole('button', { name: 'Use full image' }).click();
   }
   const panel = page.getByRole('region', { name: 'Compatibility' });
   await expect(panel.getByTestId('compat-width')).toContainText('Warning');
@@ -303,7 +306,8 @@ test('compatibility panel: no shared volume builds empty and points to the warni
   await expect(panel.getByText(/^The drawings share no volume, so the model is empty\. See the warnings above\./)).toBeVisible();
   await panel.screenshot({ path: `${dir}/no-shared-volume.png` });
   // A top frame far from W : D gives the top-aspect warning once on the page.
-  await page.getByRole('region', { name: 'Top drawing' }).getByLabel('Top frame w').fill('20');
+  await page.getByRole('region', { name: 'Top drawing' }).getByRole('heading').click();
+  await page.getByLabel('Top frame w').fill('20');
   await expect(page.getByText(/by \d+%\./)).toHaveCount(1);
   await expect(page.getByText(/The top view is stretched to fit\./)).toHaveCount(1);
 });
@@ -361,6 +365,7 @@ test('inside count and share, almost-full warning, hatched band screenshots', as
   // Bands: a shifted side frame draws labelled hatched strips on the front and side canvases.
   await page.getByLabel('Example', { exact: true }).selectOption('crate');
   await expect(page.getByText('Views agree.', { exact: true })).toBeVisible();
+  await page.getByRole('region', { name: 'Side drawing' }).getByRole('heading').click();
   const h = Number(await page.getByLabel('Side frame h').inputValue());
   await page.getByLabel('Side frame y').fill(String(Math.round(h / 2)));
   await expect(page.getByRole('region', { name: 'Compatibility' }).getByTestId('compat-height')).toContainText('Warning');
@@ -408,6 +413,7 @@ test('keyboard only: frame fields, Build and Download', async ({ page }) => {
   await expect(ready(page)).toBeVisible();
   const before = await voxels();
   // Type a new side frame top and height through the number fields, moving between them with Tab.
+  await page.getByRole('region', { name: 'Side drawing' }).getByRole('heading').click();
   const y = page.getByLabel('Side frame y', { exact: true });
   const h0 = Number(await page.getByLabel('Side frame h', { exact: true }).inputValue());
   await y.focus();
@@ -535,9 +541,10 @@ test('rounded field path (Q6): the drawn front, side and top set builds with Fil
     await page.getByLabel(`${label} image`, { exact: true }).setInputFiles(`scratch/topfrontsideviewexampels/${file}`);
     await expect(page.getByText(file, { exact: true })).toBeVisible();
   }
-  await page.getByLabel('Fill enclosed outlines').first().check();
-  await page.getByLabel('Fill enclosed outlines').nth(1).check();
-  await page.getByLabel('Fill enclosed outlines').nth(2).check();
+  for (const label of ['Front', 'Side', 'Top']) {
+    await page.getByRole('region', { name: `${label} drawing` }).getByRole('heading').click();
+    await page.getByLabel('Fill enclosed outlines').check();
+  }
   await page.getByLabel('Surface', { exact: true }).selectOption('smooth');
   await page.getByRole('switch', { name: /Rounded shapes/ }).click();
   await page.getByLabel('Resolution', { exact: true }).selectOption('96');
