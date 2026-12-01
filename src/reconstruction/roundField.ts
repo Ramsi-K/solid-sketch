@@ -8,8 +8,9 @@
  *   - the test value f = |xn|^n + |zn|^n - 1 becomes a signed distance estimate f / |grad f| in model units;
  *   - the field is the maximum of that value and the strict hull field (the same per-view tables as the
  *     Smooth (distance) path), so the result is always inside the strict hull.
- * Light Gaussian smoothing of the field (field.ts) is optional. The surface comes from extractSurfaceNets,
- * the extractor recorded for S2 in task Q3.
+ * Light Gaussian smoothing of the field (field.ts) is optional. The surface comes from extractSurfaceNets
+ * by default or from marching cubes (extractor 'mc'). The combined pipeline of task Q5 is this field with
+ * COMBINED_SMOOTHING, extractor 'mc' and, as an assumption, localDepth.
  *
  * This is an artist-chosen assumption, not a recovered shape (ASSUMED_ROUND_LABEL). Continuous sampling may
  * reduce the one-voxel jumps of the radius; it does not change the assumption, and three silhouettes do not
@@ -17,6 +18,7 @@
  */
 import type { Dims, Frame, Size, ViewName } from './convention';
 import { ASSUMED_ROUND_LABEL } from './section';
+import { extractMarchingCubes } from './marchingCubes';
 import { extractSurfaceNets, sampleField, signedDistance, type DistanceField } from './distance';
 import { BORDER_OUTSIDE, gaussianSmooth, sigmasFor, spacingOf, type FieldSmoothing, type Sigmas } from './field';
 import { assertPositiveFinite, ReconstructionError } from './errors';
@@ -31,6 +33,13 @@ import type { ValidatedViews } from './views';
 export { ASSUMED_ROUND_LABEL };
 
 export interface RoundFieldOptions extends HullOptions {
+  /**
+   * Artist assumption, off by default: in a height row where the front view has two or more separated runs, cap the
+   * depth of each separated run at its own width. The main body run (the widest run of the row) keeps its depth (R5.2).
+   */
+  readonly localDepth?: boolean;
+  /** Surface extractor. Default 'nets' (surface nets); 'mc' is marching cubes. */
+  readonly extractor?: 'nets' | 'mc';
   /** Superellipse exponent, at least 1. Default 2 (ellipse). */
   readonly exponent?: number;
   /** Light field smoothing after the field is built. Default none. */
@@ -58,6 +67,13 @@ export interface RoundSurfaceResult extends RoundFieldResult {
   readonly mesh: Mesh;
 }
 
+/** Physical Gaussian smoothing radius (model units at height 1) of the combined rounded pipeline. */
+export const COMBINED_SMOOTHING: FieldSmoothing = { kind: 'physical', radius: 0.016 };
+/** Default resolution of the rounded path; lower resolutions are valid, faster previews. */
+export const ROUNDED_DEFAULT_RESOLUTION = 128;
+export const LOCAL_DEPTH_NOTE =
+  'Local depth (assumption): where parts such as arms or legs are separated from the body in the front view, their depth is limited to their width. ' +
+  'The main body keeps the depth the side view gives it. The drawings do not show this; turn it off for the strict rounded shape.';
 export const ROUND_FIELD_NOTE =
   'Assumed round section: each slice is rounded to an ellipse-like shape chosen by you, evaluated as a continuous ' +
   'field. This is an assumption, not something the drawings show. The strict hull is the same input without it.';
@@ -100,16 +116,25 @@ interface Axis {
   readonly half: Float64Array;
 }
 
-/** For each voxel position (pixel-edge coordinate), the run that strictly contains it. */
-function assign(positions: Float64Array, runs: readonly RunExtent[], unit: number, out: Axis): void {
+/**
+ * For each voxel position (pixel-edge coordinate), the run that strictly contains it. When `cap` is given and the row
+ * has two or more runs, `cap[n]` is the half width of the run if it is separated (not the widest run of the row), else
+ * Infinity; with one run it is Infinity everywhere. Runs as wide as the widest within 1e-9 all count as main body, so
+ * equal parts (a pair of legs) are treated alike.
+ */
+function assign(positions: Float64Array, runs: readonly RunExtent[], unit: number, out: Axis, cap?: Float64Array): void {
+  let widest = 0;
+  for (const r of runs) widest = Math.max(widest, r.end - r.start);
   for (let n = 0; n < positions.length; n++) {
     const u = positions[n]!;
     out.half[n] = 0;
     out.offset[n] = 0;
+    if (cap) cap[n] = Number.POSITIVE_INFINITY;
     for (const r of runs) {
       if (u > r.start && u < r.end) {
         out.offset[n] = (u - (r.start + r.end) / 2) * unit;
         out.half[n] = ((r.end - r.start) / 2) * unit;
+        if (cap && runs.length > 1 && r.end - r.start < widest * (1 - 1e-9)) cap[n] = out.half[n]!;
         break;
       }
     }
@@ -172,11 +197,11 @@ export function roundField(views: ValidatedViews, options: RoundFieldOptions): R
   for (let c = 0; c < nz; c++) su[c] = sideU(c + 1);
   const fx: Axis = { offset: new Float64Array(nx), half: new Float64Array(nx) };
   const sz3: Axis = { offset: new Float64Array(nz), half: new Float64Array(nz) };
-
+  const fcap = options.localDepth ? new Float64Array(nx) : undefined;
   for (let b = 0; b < sy; b++) {
     const interior = b >= 1 && b <= ny;
     if (interior) {
-      assign(fu, rowRunExtents(frontD, frontV(b)), unitFrontX, fx);
+      assign(fu, rowRunExtents(frontD, frontV(b)), unitFrontX, fx, fcap);
       assign(su, rowRunExtents(sideD, sideV(b)), unitSideZ, sz3);
     }
     for (let c = 0; c < sz; c++) {
@@ -186,7 +211,8 @@ export function roundField(views: ValidatedViews, options: RoundFieldOptions): R
         const border = a === 0 || b === 0 || c === 0 || a === sx - 1 || b === sy - 1 || c === sz - 1;
         if (border) d = Math.max(d, BORDER_OUTSIDE);
         else {
-          const aHalf = fx.half[a - 1]!, bHalf = sz3.half[c - 1]!;
+          const aHalf = fx.half[a - 1]!;
+          const bHalf = fcap ? Math.min(sz3.half[c - 1]!, fcap[a - 1]!) : sz3.half[c - 1]!;
           if (aHalf > 0 && bHalf > 0) {
             const xn = Math.abs(fx.offset[a - 1]! / aHalf), zn = Math.abs(sz3.offset[c - 1]! / bHalf);
             const f = xn ** n + zn ** n - 1;
@@ -217,15 +243,15 @@ export function roundField(views: ValidatedViews, options: RoundFieldOptions): R
     field, dims, size, sigmas, count, exponent: n, assumption: ASSUMED_ROUND_LABEL,
     viewsUsed: views.top ? ['front', 'side', 'top'] : ['front', 'side'],
     constraint: views.top ? 'three-view' : 'two-view',
-    warnings, notes: [ROUND_FIELD_NOTE],
+    warnings, notes: options.localDepth ? [ROUND_FIELD_NOTE, LOCAL_DEPTH_NOTE] : [ROUND_FIELD_NOTE],
     status: count === 0 ? 'empty intersection' : 'ok',
   };
 }
 
-/** The field and its surface (surface nets). An empty intersection gives the empty mesh. */
+/** The field and its surface (surface nets by default, marching cubes with extractor 'mc'). An empty intersection gives the empty mesh. */
 export function reconstructRound(views: ValidatedViews, options: RoundFieldOptions): RoundSurfaceResult {
   const r = roundField(views, options);
   if (r.count === 0) return { ...r, mesh: EMPTY_MESH };
-  return { ...r, mesh: extractSurfaceNets(r.field, r.dims, r.size, options.limits ?? LIMITS) };
+  return { ...r, mesh: (options.extractor === 'mc' ? extractMarchingCubes : extractSurfaceNets)(r.field, r.dims, r.size, options.limits ?? LIMITS) };
 }
 

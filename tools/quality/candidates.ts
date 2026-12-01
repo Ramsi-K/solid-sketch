@@ -9,7 +9,7 @@ import { reconstructHull } from '../../src/reconstruction/hull';
 import { reconstructSection } from '../../src/reconstruction/section';
 import { extractSurfaceNets, reconstructSmooth } from '../../src/reconstruction/distance';
 import { extractMarchingCubes } from '../../src/reconstruction/marchingCubes';
-import { reconstructRound } from '../../src/reconstruction/roundField';
+import { COMBINED_SMOOTHING, reconstructRound } from '../../src/reconstruction/roundField';
 import { smoothedField, type FieldSmoothing } from '../../src/reconstruction/field';
 import { buildMesh, type Mesh } from '../../src/reconstruction/mesh';
 import { smoothMesh } from '../../src/reconstruction/smooth';
@@ -139,4 +139,29 @@ export function runS3(views: ValidatedViews, resolution: number, smoothing: Fiel
   }
   const bytes = r.field.byteLength + 3 * 4 * sx * sx + 4 * (resolution + 1) ** 3 + r.mesh.positions.byteLength + r.mesh.indices.byteLength + occupancy.byteLength;
   return { name: 's3', mesh: r.mesh, size: r.size, occupancy, wallMs, typedArrayBytes: bytes, smoothing, sigmas: r.sigmas };
+}
+/**
+ * S4 (spec 6, Q5): the combined rounded pipeline as the app runs it: roundField (S3 continuous rounded field, strict hull
+ * intersection), physical Gaussian smoothing 0.016, marching cubes, and optionally local depth (separated runs only).
+ * Typed-array accounting: the padded field, the three small per-view tables, the marching cubes case bytes and its
+ * edge vertex table (Int32, three per padded sample), and the mesh. The occupancy array is for scoring only and is
+ * not counted in `appTypedArrayBytes`; `typedArrayBytes` adds it.
+ */
+export interface S4Result extends Omit<S3Result, 'name'> {
+  readonly name: 's4';
+  readonly localDepth: boolean;
+  readonly appTypedArrayBytes: number;
+}
+export function runS4(views: ValidatedViews, resolution: number, localDepth: boolean): S4Result {
+  const dims: Dims = { nx: resolution, ny: resolution, nz: resolution };
+  const t0 = performance.now();
+  const r = reconstructRound(views, { dims, exponent: 2, smoothing: COMBINED_SMOOTHING, extractor: 'mc', localDepth });
+  const wallMs = performance.now() - t0;
+  const sx = resolution + 2;
+  const occupancy = new Uint8Array(resolution ** 3);
+  for (let j = 0; j < resolution; j++) for (let k = 0; k < resolution; k++) for (let i = 0; i < resolution; i++) {
+    occupancy[(j * resolution + k) * resolution + i] = r.field[((k + 1) * sx + (j + 1)) * sx + (i + 1)]! < 0 ? 1 : 0;
+  }
+  const app = r.field.byteLength + 3 * 4 * sx * sx + (resolution + 1) ** 3 + 12 * sx ** 3 + r.mesh.positions.byteLength + r.mesh.indices.byteLength;
+  return { name: 's4', mesh: r.mesh, size: r.size, occupancy, wallMs, typedArrayBytes: app + occupancy.byteLength, appTypedArrayBytes: app, smoothing: COMBINED_SMOOTHING, sigmas: r.sigmas, localDepth };
 }

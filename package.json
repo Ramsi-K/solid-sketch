@@ -26,6 +26,7 @@
     "quality:s1": "vitest run --config tools/quality/vitest.config.ts tools/quality/s1.test.ts",
     "e2e": "npm run build && playwright test",
     "quality:s3": "vitest run --config tools/quality/vitest.config.ts tools/quality/s3.test.ts",
+    "quality:s4": "vitest run --config tools/quality/vitest.config.ts tools/quality/s4.test.ts",
     "quality:render-data": "vitest run --config tools/quality/vitest.config.ts tools/quality/exportRenderData.test.ts",
     "quality:sheets": "node tools/quality/render/capture.mjs"
   },

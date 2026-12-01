@@ -3,7 +3,7 @@ import fc from 'fast-check';
 import { reconstructRound, roundField, rowRunExtents, ASSUMED_ROUND_LABEL } from './roundField';
 import { reconstructSmooth, signedDistance } from './distance';
 import { allFiniteAndInRange, edgeReport, signedVolume } from './meshCheck';
-import { ellipse, mirrorHorizontal, polygon, rect, renderShapes, validateMask, type Mask, type Shape } from './mask';
+import { ellipse, mirrorHorizontal, polygon, rect, renderShapes, tightFrame, validateMask, type Mask, type Shape } from './mask';
 import { validateViews } from './views';
 import { ReconstructionError } from './errors';
 import { LimitError } from './limits';
@@ -208,5 +208,85 @@ describe('labels, limits and errors', () => {
     const r = reconstructRound(views(full(10, 10), full(10, 10), full(10, 10)), { dims: { nx: 8, ny: 6, nz: 8 }, frames: { top: { x: 20, y: 0, w: 10, h: 10 } } });
     expect(r.status).toBe('empty intersection');
     expect(r.mesh.triangleCount).toBe(0);
+  });
+});
+describe('local depth (assumption, off by default) and marching cubes extractor (task Q5)', () => {
+  // Figure: body 40 wide and 80 deep (deeper than wide), shoulder bar joining two arms 30 wide, arms separated from
+  // the body in the front view at heights 30..70. Front 120 x 100 px, side 80 x 100 px, top 120 x 80 px.
+  const figure = () => {
+    const front = renderShapes(120, 100, [rect(40, 0, 80, 100), rect(0, 20, 120, 30), rect(0, 30, 30, 70), rect(90, 30, 120, 70)]);
+    return views(front, full(80, 100), full(120, 80));
+  };
+  const dims: Dims = { nx: 48, ny: 40, nz: 32 };
+  const depthAt = (field: Float32Array, i: number, j: number) => {
+    let n = 0;
+    for (let k = 0; k < dims.nz; k++) if (field[padIndex(i + 1, j + 1, k + 1, dims)]! < 0) n++;
+    return n;
+  };
+  it('off by default: the option absent and false give identical fields', () => {
+    const a = roundField(figure(), { dims }), b = roundField(figure(), { dims, localDepth: false });
+    expect(Buffer.from(a.field.buffer).equals(Buffer.from(b.field.buffer))).toBe(true);
+    expect(a.notes.join(' ')).not.toMatch(/Local depth/);
+  });
+  it('caps the separated arms at their width and leaves the body, deeper than it is wide, at its depth', () => {
+    const off = roundField(figure(), { dims }), on = roundField(figure(), { dims, localDepth: true });
+    const sp = spacingOf(dims, on.size);
+    const j = Math.floor(dims.ny * 0.5); // height 0.5 is inside the arm rows (heights 0.3 to 0.7 from the top)
+    const armI = Math.floor(dims.nx * 0.125), bodyI = Math.floor(dims.nx * 0.5); // arm center x = 15 px, body center x = 60 px
+    const armWidth = 0.3 * on.size.W / 1.2, bodyDepth = on.size.D;
+    expect(depthAt(off.field, armI, j) * sp.z).toBeGreaterThan(0.6 * bodyDepth); // full depth without the option
+    expect(depthAt(on.field, armI, j) * sp.z).toBeLessThanOrEqual(armWidth + 2 * sp.z);
+    expect(depthAt(on.field, armI, j) * sp.z).toBeGreaterThan(armWidth - 2 * sp.z);
+    // body columns: identical samples with and without the option, in every row
+    for (let b = 1; b <= dims.ny; b++) for (let c = 1; c <= dims.nz; c++) for (let a = 1 + Math.ceil(dims.nx * 0.34); a <= Math.floor(dims.nx * 0.66); a++) {
+      expect(on.field[padIndex(a, b, c, dims)]).toBe(off.field[padIndex(a, b, c, dims)]);
+    }
+    expect(on.notes.join(' ')).toMatch(/assumption|drawings do not show/i);
+  });
+  it('a body that is the only run in every row is unchanged, byte for byte (single-run rows)', () => {
+    const m = ellipsoidMasks(0.3, 0.5, 0.25, 60);
+    const v = views(m.front, m.side, m.top);
+    const a = roundField(v, { dims: { nx: 16, ny: 16, nz: 16 } }), b = roundField(v, { dims: { nx: 16, ny: 16, nz: 16 }, localDepth: true });
+    expect(Buffer.from(a.field.buffer).equals(Buffer.from(b.field.buffer))).toBe(true);
+  });
+  it('never adds a voxel and changes only rows whose front view has two or more runs (property)', () => {
+    const arbMask = (w: number, h: number) =>
+      fc.array(fc.record({ x: fc.integer({ min: 1, max: w - 2 }), y: fc.integer({ min: 1, max: h - 2 }), rx: fc.integer({ min: 2, max: 6 }), ry: fc.integer({ min: 2, max: 6 }), box: fc.boolean() }), { minLength: 1, maxLength: 4 })
+        .map((parts): Mask => renderShapes(w, h, parts.map((p): Shape => (p.box ? rect(p.x - p.rx, p.y - p.ry, p.x + p.rx, p.y + p.ry) : ellipse(p.x, p.y, p.rx, p.ry)))));
+    const d: Dims = { nx: 14, ny: 12, nz: 10 };
+    fc.assert(fc.property(fc.tuple(arbMask(30, 20), arbMask(18, 20), arbMask(30, 18)), ([f, s, t]) => {
+      const v = views(f, s, t);
+      const off = roundField(v, { dims: d }), on = roundField(v, { dims: d, localDepth: true });
+      const frame = tightFrame(v.front);
+      const fd = signedDistance(v.front);
+      for (let b = 1; b <= d.ny; b++) {
+        const runs = rowRunExtents(fd, frame.y + ((d.ny - 1 - (b - 1) + 0.5) / d.ny) * frame.h).length;
+        for (let c = 1; c <= d.nz; c++) for (let a = 1; a <= d.nx; a++) {
+          const x = off.field[padIndex(a, b, c, d)]!, y = on.field[padIndex(a, b, c, d)]!;
+          if (y < 0 && !(x < 0)) return false; // adds a voxel
+          if (runs <= 1 && x !== y) return false; // changes a single-run row
+        }
+      }
+      return true;
+    }), { numRuns: 25 });
+  });
+  it("extractor 'mc' uses the same field as surface nets and gives a closed, consistently wound mesh, with local depth too", () => {
+    for (const localDepth of [false, true]) {
+      const smoothing = { kind: 'physical', radius: 0.016 } as const;
+      const nets = reconstructRound(figure(), { dims, localDepth, smoothing });
+      const mc = reconstructRound(figure(), { dims, localDepth, smoothing, extractor: 'mc' });
+      expect(Buffer.from(mc.field.buffer).equals(Buffer.from(nets.field.buffer))).toBe(true);
+      expect(allFiniteAndInRange(mc.mesh)).toBe(true);
+      const e = edgeReport(mc.mesh);
+      expect(e.watertight).toBe(true);
+      expect(e.duplicateDirected).toBe(0);
+      expect(signedVolume(mc.mesh)).toBeGreaterThan(0);
+    }
+  });
+  it('is deterministic: the same inputs give identical mesh bytes', () => {
+    const o = { dims, localDepth: true, extractor: 'mc', smoothing: { kind: 'physical', radius: 0.016 } } as const;
+    const a = reconstructRound(figure(), o).mesh, b = reconstructRound(figure(), o).mesh;
+    expect(Buffer.from(a.positions.buffer).equals(Buffer.from(b.positions.buffer))).toBe(true);
+    expect(Buffer.from(a.indices.buffer).equals(Buffer.from(b.indices.buffer))).toBe(true);
   });
 });
