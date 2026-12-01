@@ -1,5 +1,13 @@
 # DevLog
 
+## 2026-12-02: Spec 3 task 3, worker, limit and determinism tests
+- Kiro's coder subagent added `src/workers/worker.test.ts` (12 tests). Tests only; no source file changed. Records: `docs/kiro-workflows/app/task-3/implementation.md`, `review.md`, `review.json`.
+- Limit test: odd-parity 128x128 checkerboard masks on front, side and top at resolution 128 (blocks, strict) need 6,291,456 triangles against the 1,200,000 cap. `build()` throws `LimitError` whose message contains both numbers and "Lower the resolution". The worker posts `{stage}` then `{error}` and calls `console.error` once (spy).
+- Worker vs direct: `self` stubbed with `vi.stubGlobal`, worker imported after `vi.resetModules()`, `self.onmessage` called. For blocks strict, blocks rounded + smoothing 3, smooth, rounded-field and rounded-field + localDepth at resolution 8, posted positions and indices equal `build()` byte for byte; counts, path, views, warnings and notes also match.
+- Determinism on the same five paths: a repeat `build()`, reordered `masks` keys and reordered `frames` keys give identical bytes.
+- Ran: `npx vitest run src/workers` 2 files, 18 tests passed (about 0.5 s); `npm run typecheck` clean. Not run: e2e, full suite.
+- Limits: the limit test covers the blocks path only and depends on how resolution 128 maps pixels to voxels (parities 001, 010, 100 and 111 hit the cap in the probe, the others give an empty hull). Messages pass through `structuredClone`, so transfer-list behaviour is untested. Spec task 1 stays `[ ]`: the empty-intersection and network-stub tests are still not written.
+- Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Review: APPROVED, no findings. Credit use is not known.
 ## 2026-12-02: Spec 3 task 2, request validation
 
 - Kiro's coder subagent added request validation to the build worker. `src/workers/build.ts` exports `validateBuildInput(data: unknown): BuildInput`, which throws `Error("The build request was not valid.")` for a non-object, `masks` or `frames` that are not objects, a mask that is not `{width, height, data}` with `data` length width\*height, non-integer `resolution` or `smoothing`, non-boolean `rounded` or `twoView`, `depth` present but not a finite number above 0, and an unknown `surface`. Extra fields such as `limits` are ignored. `build()` is unchanged. `src/workers/reconstruct.worker.ts` validates before `build()` and calls `console.error(e)` before posting `{error}`. `src/ui/Studio.tsx` `onerror` also calls `console.error`; its text is unchanged.
