@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { defaultSettings, extractMask, imageSize, type Pixels } from './image';
+import { defaultSettings, extractMask, imageSize, sourcePoint, type Pixels } from './image';
 const pixels = (rows: number[][]): Pixels => ({ width: rows.length, height: 1, data: new Uint8ClampedArray(rows.flat()) });
 describe('drawing extraction',()=>{
  it('fills closed outlines but leaves border-connected background outside',()=>{
@@ -36,3 +36,20 @@ describe('drawing extraction',()=>{
  });
 });
 
+describe('flip and rotate',()=>{
+ // 3 wide, 2 tall; inside (alpha 255) at (0,0), (2,0) and (2,1).
+ const a=[255,0,255,0,0,255],p:Pixels={width:3,height:2,data:new Uint8ClampedArray(a.flatMap(v=>[0,0,0,v]))};
+ const s={mode:'alpha' as const,threshold:128,invert:false,mirror:false};
+ it('flips vertically',()=>{
+  const m=extractMask(p,{...s,flip:true});
+  expect([m.width,m.height,...m.data]).toEqual([3,2,0,0,1,1,0,1]);
+ });
+ it('rotates 90 degrees clockwise and maps a picked point back',()=>{
+  const m=extractMask(p,{...s,turns:1});
+  expect([m.width,m.height,...m.data]).toEqual([2,3,0,1,0,0,1,1]);
+  for(const t of [{turns:1},{turns:2,flip:true},{turns:3,mirror:true}]){
+   const set={...s,...t},r=extractMask(p,set);
+   for(let y=0;y<r.height;y++)for(let x=0;x<r.width;x++){const [sx,sy]=sourcePoint(3,2,set,x,y);expect(r.data[y*r.width+x]).toBe(extractMask(p,{...s,mirror:false})!.data[sy*3+sx]);}
+  }
+ });
+});

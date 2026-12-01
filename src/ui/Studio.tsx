@@ -4,7 +4,7 @@ import { EXAMPLES, loadExample, type ExampleId } from './examples';
 import { AxisLegend, CameraButtons, ShadeButtons, Switch } from './viewControls';
 import { createImportQueue } from './state/importQueue';
 import { changeUpscale } from './state/upscale';
-import { decodeImage, defaultSettings, extractMask, workingPixels, type Pixels, type MaskSettings } from '../input/image';
+import { decodeImage, defaultSettings, extractMask, sourcePoint, workingPixels, type Pixels, type MaskSettings } from '../input/image';
 import { SMALL_DRAWING_PX } from '../input/limits';
 import { buildMask } from '../input/pipeline';
 import { tightFrame, type Mask } from '../reconstruction/mask';
@@ -139,15 +139,19 @@ export function Studio() {
     const slot=slots[n];if(!slot?.pixels||!slot.settings)return;
     invalidate();
     const updated={...slot.settings,...patch},mask=extractMask(slot.pixels,updated);
-    const alignedFrame = clampFrame(updated.mirror !== slot.settings.mirror ? mirrorFrame(slot.frame,mask.width) : slot.frame,mask);
+    const reshaped=updated.flip!==slot.settings.flip||updated.turns!==slot.settings.turns;
+    let alignedFrame:Frame;
+    if(reshaped){try{alignedFrame=tightFrame(mask);}catch{alignedFrame={x:0,y:0,w:mask.width,h:mask.height};}}
+    else alignedFrame=clampFrame(updated.mirror !== slot.settings.mirror ? mirrorFrame(slot.frame,mask.width) : slot.frame,mask);
     setSlots(p=>({...p,[n]:{...slot,settings:updated,mask,frame:alignedFrame}}));
     setErrors(p=>({...p,[n]:buildMask(slot.pixels!,updated).status==='empty'?'Empty silhouette in the '+LABELS[n].toLowerCase()+' view. Change the threshold or press Invert.':undefined}));
   }
   function pickBackground(n:ViewName,x:number,y:number) {
     const slot=slots[n];if(!slot?.pixels||!slot.settings)return;
-    const px=slot.pixels,sx=slot.settings.mirror?px.width-1-x:x;
-    setPicking(null);if(sx<0||sx>=px.width||y<0||y>=px.height)return;
-    const i=(y*px.width+sx)*4,a=px.data[i+3]!/255,c=[0,1,2].map(k=>px.data[i+k]!*a+255*(1-a)) as [number,number,number];
+    const px=slot.pixels,m=slot.mask;
+    setPicking(null);if(x<0||x>=m.width||y<0||y>=m.height)return;
+    const [sx,sy]=sourcePoint(px.width,px.height,slot.settings,x,y);
+    const i=(sy*px.width+sx)*4,a=px.data[i+3]!/255,c=[0,1,2].map(k=>px.data[i+k]!*a+255*(1-a)) as [number,number,number];
     settings(n,{background:c});
   }
   function clearSlot(n:ViewName){
@@ -233,6 +237,7 @@ export function Studio() {
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
       {slots[n]&&<><p className="filename">{slots[n]!.name}</p><button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined}/>
         {slots[n]!.settings&&<div className="mask-controls">
+          <p className="note">For best results, remove the background first.</p>
           <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha" disabled={!hasAlpha(slots[n]!.pixels!)}>Transparency</option><option value="background">Difference from corner background</option></select></label>
           {!hasAlpha(slots[n]!.pixels!)&&<p className="note">This image has no transparency, so Transparency is off.</p>}
           <label>Threshold <input aria-label={LABELS[n]+' threshold'} type="range" min="0" max="255" title="Threshold: how different a pixel must be to count as the drawing." value={slots[n]!.settings!.threshold} onChange={e=>settings(n,{threshold:Number(e.target.value)})}/></label>
@@ -244,8 +249,10 @@ export function Studio() {
           {n==='side'?<fieldset><legend>Side camera</legend><label><input type="radio" name="side-camera" title="Left: the face points to the left of the image." checked={!slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:false})}/> Left (face points left)</label>
             <label><input type="radio" name="side-camera" title="Right: the face points to the right of the image; the picture is mirrored." checked={slots[n]!.settings!.mirror} onChange={()=>settings(n,{mirror:true})}/> Right (face points right)</label></fieldset>
           :<label><input type="checkbox" checked={slots[n]!.settings!.mirror} onChange={e=>settings(n,{mirror:e.target.checked})}/> Mirror horizontally</label>}
+          <div className="row"><button className="btn" title="Flip vertically: turn this drawing upside down. The frame resets." aria-pressed={!!slots[n]!.settings!.flip} onClick={()=>settings(n,{flip:!slots[n]!.settings!.flip})}>Flip vertically</button>
+            <button className="btn" title="Rotate 90°: turn this drawing a quarter turn clockwise. The frame resets." onClick={()=>settings(n,{turns:((slots[n]!.settings!.turns??0)+1)%4})}>Rotate 90°</button></div>
           <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
-          <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,fill:undefined});}}>Reset mask</button>
+          <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,fill:undefined,flip:undefined,turns:undefined});}}>Reset mask</button>
           {tightSmall(slots[n]!.mask,slots[n]!.source)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask,slots[n]!.source)} pixels at its longest, so the result will be coarse.</p>}
           {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
         </div>}

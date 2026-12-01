@@ -97,6 +97,16 @@ export function flipVertical(mask: Mask): Mask {
   return { width: mask.width, height: mask.height, data };
 }
 
+/** Turn a mask 90 degrees clockwise; width and height swap. */
+export function rotateClockwise(mask: Mask): Mask {
+  const data = new Uint8Array(mask.data.length);
+  for (let r = 0; r < mask.height; r++) {
+    for (let c = 0; c < mask.width; c++) {
+      data[c * mask.height + (mask.height - 1 - r)] = mask.data[r * mask.width + c]!;
+    }
+  }
+  return { width: mask.height, height: mask.width, data };
+}
 export function masksEqual(a: Mask, b: Mask): boolean {
   if (a.width !== b.width || a.height !== b.height) return false;
   for (let i = 0; i < a.data.length; i++) if (a.data[i] !== b.data[i]) return false;

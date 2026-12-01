@@ -1,10 +1,10 @@
-import type { Mask } from '../reconstruction/mask';
+import { flipVertical, rotateClockwise, type Mask } from '../reconstruction/mask';
 import { InputError } from './errors';
 import { readImageSize, readJpegOrientation, sniffFormat } from './imageHeader';
 import { checkFile, checkSize } from './limits';
 import { downscaleSize, enlargeBilinear, enlargeSize } from './rgba';
 export interface Pixels { width: number; height: number; data: Uint8ClampedArray }
-export interface MaskSettings { mode: 'alpha' | 'background'; threshold: number; invert: boolean; mirror: boolean; fill?: boolean; background?: [number, number, number] }
+export interface MaskSettings { mode: 'alpha' | 'background'; threshold: number; invert: boolean; mirror: boolean; /** Flip upside down, applied after mirror. */ flip?: boolean; /** Clockwise quarter turns 0 to 3, applied last. */ turns?: number; fill?: boolean; background?: [number, number, number] }
 export function defaultSettings(p: Pixels): MaskSettings {
   let transparent = 0;
   for (let i = 3; i < p.data.length; i += 4) if (p.data[i]! < 128) transparent++;
@@ -31,7 +31,18 @@ export function extractMask(p: Pixels, s: MaskSettings): Mask {
     data[y * p.width + (s.mirror ? p.width - 1 - x : x)] = Number(s.invert ? !on : on);
   }
   if (s.fill) fillEnclosed(data, p.width, p.height);
-  return { width: p.width, height: p.height, data };
+  let out: Mask = { width: p.width, height: p.height, data };
+  if (s.flip) out = flipVertical(out);
+  for (let k = 0; k < (s.turns ?? 0) % 4; k++) out = rotateClockwise(out);
+  return out;
+}
+/** Map a point of the transformed mask back to the pixel it came from (inverse of mirror, flip and turns). */
+export function sourcePoint(w: number, h: number, s: MaskSettings, x: number, y: number): [number, number] {
+  const turns = (s.turns ?? 0) % 4, heights = [h];
+  for (let k = 0; k < turns; k++) heights.push(k % 2 === 0 ? w : h);
+  for (let k = turns; k > 0; k--) [x, y] = [y, heights[k - 1]! - 1 - x];
+  if (s.flip) y = h - 1 - y;
+  return [s.mirror ? w - 1 - x : x, y];
 }
 
 /** Flood border-connected background; enclosed areas become foreground only on request. */
