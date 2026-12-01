@@ -135,8 +135,8 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
   - **Decision (Ramsi):** the default surface is Blocks (voxel faces).
   - Records: `docs/kiro-workflows/shape-options/task-10/`.
   - _Requirements: R13, R1_
-- [ ] 11. Fix: Smooth surface controls contradict their note
-  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. With Rounded shapes on and Smoothing Medium, switching Surface to Smooth (distance) disables the controls but they still show on and Medium, while the note says they are "switched off".
+- [x] 11. Fix: Smooth surface controls contradict their note
+  - **Status 2026-12-01:** Done in commit `b726f98` (`src/ui/Studio.tsx`: the Rounded shapes switch shows off and Smoothing shows 0 while Surface is Smooth; the stored values and the build input are unchanged, so Blocks restores them). Regression test: e2e "Smooth surface shows Rounded and Smoothing off, and Blocks restores the earlier values (task 11)" in `e2e/studio.spec.ts`; before the fix it failed at `toHaveText(/Rounded shapes: off/)` (received "Rounded shapes: on"). Ran: `npm run typecheck` pass; `npm run build` then `npx playwright test` 18 passed; `npx vitest run src/ui src/workers` 5 files, 20 tests passed. Not run: `npm run check:deps`, the property idea. Review: APPROVED, no findings (`docs/kiro-workflows/shape-options/task-11/review.md`). Reported by Ramsi from manual testing.
   - Reproduce first. **Decision (Ramsi):** while Smooth is selected, the disabled controls display off. The user's earlier values are kept and restored when switching back to Blocks. Worker behaviour is already correct; do not change it.
   - Regression test that fails without the fix: set Rounded on and Medium, switch to Smooth, expect both controls to display off and disabled; switch to Blocks, expect on and Medium again. Property idea: for any sequence of surface switches and control changes, the stored values equal the last values set while Blocks was selected, and the build request is unchanged.
   - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
