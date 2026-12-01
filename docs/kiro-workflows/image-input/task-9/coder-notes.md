@@ -13,3 +13,7 @@
 ## Notes
 - Example slots have no source pixels, so the Side camera choice appears only for uploaded drawings.
 - e2e rewrites `docs/kiro-workflows/image-input/task-8/mask-controls.png`; I restored it and did not commit it.
+
+## Review fix pass
+- Finding: R3.9 property test failed at exact pixel boundaries. Mirroring turns `floor(t)` into `ceil(t) - 1`, so with an integer `t` (voxel centre on a boundary) no single rule makes the two directions agree (for example the exact middle with even width and odd cells). I kept the core's floor rule and changed the test and `design.md` (Side frame space) to state it: exact match everywhere except ties, where the columns differ by exactly one pixel; rows always match.
+- Ran: `vitest run src/alignment src/reconstruction` 14 files, 206 passed. Full `npm test` not rerun in the fix pass (as instructed).

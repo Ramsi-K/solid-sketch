@@ -18,14 +18,19 @@ describe('mirrorFrame', () => {
       assertFrame(mirrorFrame(f, width), 'mirrored');
     }));
   });
-  it('(right, mask, F) samples the same pixels as (left, mirrored mask, mirrored F) for every voxel', () => {
+  it('(right, mask, F) samples the same pixels as (left, mirrored mask, mirrored F) for every voxel, except at exact pixel boundaries', () => {
     fc.assert(fc.property(maskArb, frameArb, fc.integer({ min: 1, max: 12 }), fc.integer({ min: 1, max: 12 }), (m, f, ny, nz) => {
       const mm = mirrorHorizontal(m), mf = mirrorFrame(f, m.width), dims = { nx: 1, ny, nz };
       for (let j = 0; j < ny; j++) for (let k = 0; k < nz; k++) {
         // Right-side view (camera at -X): u -> +Z, v -> -Y, written out independently.
-        const right = pixelAt(m, f.x + fwdIndex(k, nz, f.w), f.y + revIndex(j, ny, f.h));
+        const col = f.x + fwdIndex(k, nz, f.w), row = f.y + revIndex(j, ny, f.h);
         const p = sidePixel(j, k, dims, mf);
-        expect(pixelAt(mm, p.col, p.row)).toBe(right);
+        const mirroredCol = m.width - 1 - p.col;
+        expect(p.row).toBe(row);
+        // A voxel centre exactly on a pixel boundary (tie) is rounded one pixel apart by the two directions; no rule can be exact there.
+        const tie = ((2 * k + 1) * f.w) % (2 * nz) === 0;
+        if (tie) expect(col - mirroredCol).toBe(1); else expect(mirroredCol).toBe(col);
+        if (!tie) expect(pixelAt(mm, p.col, p.row)).toBe(pixelAt(m, col, row));
       }
     }));
   });
