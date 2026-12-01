@@ -1,4 +1,8 @@
 # DevLog
+## 2026-12-01: Spec 2 Task 13, fill outline and speck removal
+- Kiro's coder subagent added enclosed-outline fill (`fillEnclosed`) and speck removal (`removeSpecks`) in `src/input/cleanup.ts`. `extractMask` in `src/input/image.ts` runs extract, invert, fill, then specks, then flip and turns. The Speck size slider (0 to 2000, default 0) is in `src/ui/Studio.tsx`, and Reset mask clears it. Tests are in `src/input/cleanup.test.ts`. Commit `11ab0b0`: vitest src/input src/ui 53 passed, typecheck clean, `check:deps` OK.
+- Review (`docs/kiro-workflows/image-input/task-13/review.md`, `review.json`): APPROVED, no findings. The reviewer did not re-run the suites.
+- Limitations: no browser or e2e run exercised the slider, and `buildMask` timing under slider drag was not measured. Credit use is not known.
 
 ## 2026-12-01: Spec 2 Task 14, flip and rotate per view
 
