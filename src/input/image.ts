@@ -4,7 +4,7 @@ import { readImageSize, readJpegOrientation, sniffFormat } from './imageHeader';
 import { checkFile, checkSize } from './limits';
 import { downscaleSize } from './rgba';
 export interface Pixels { width: number; height: number; data: Uint8ClampedArray }
-export interface MaskSettings { mode: 'alpha' | 'background'; threshold: number; invert: boolean; mirror: boolean; fill?: boolean }
+export interface MaskSettings { mode: 'alpha' | 'background'; threshold: number; invert: boolean; mirror: boolean; fill?: boolean; background?: [number, number, number] }
 export function defaultSettings(p: Pixels): MaskSettings {
   let transparent = 0;
   for (let i = 3; i < p.data.length; i += 4) if (p.data[i]! < 128) transparent++;
@@ -15,7 +15,7 @@ export function extractMask(p: Pixels, s: MaskSettings): Mask {
       p.width * p.height > 2048 ** 2 || p.data.length !== p.width * p.height * 4) throw new Error('Invalid image pixels.');
   if (!Number.isFinite(s.threshold) || s.threshold < 0 || s.threshold > 255) throw new Error('Invalid threshold.');
   const corners = [0, p.width - 1, (p.height - 1) * p.width, p.width * p.height - 1];
-  const bg = [0, 1, 2].map(c => corners.reduce((v, i) => v + p.data[i * 4 + c]!, 0) / 4);
+  const bg = s.background ?? [0, 1, 2].map(c => corners.reduce((v, i) => v + p.data[i * 4 + c]!, 0) / 4);
   const data = new Uint8Array(p.width * p.height);
   for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) {
     const i = (y * p.width + x) * 4;

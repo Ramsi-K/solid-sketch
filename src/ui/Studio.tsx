@@ -29,8 +29,8 @@ function tightSmall(mask:Mask){let n=0;for(const v of mask.data)n+=v;if(!n)retur
 const GUIDE: Record<Dimension, string[]> = { height: ['#dc2626','#ea580c','#ca8a04'], width: ['#16a34a','#0d9488','#0891b2'], depth: ['#7c3aed','#c026d3','#db2777'] };
 const GRID_DIVISIONS = 4;
 const guide = (dimension: Dimension, view: ViewName, index: number) => GUIDE[dimension][(dimension === 'depth' && view === 'top' ? Math.round(pairedFraction(dimension, view, index, GRID_DIVISIONS) * GRID_DIVISIONS) : index) - 1]!;
-function MaskCanvas({ slot, view, grid }: { slot: Slot; view: ViewName; grid: boolean }) {
-  const ref = useRef<HTMLCanvasElement>(null);
+function MaskCanvas({ slot, view, grid, onPick }: { slot: Slot; view: ViewName; grid: boolean; onPick?: (x: number, y: number) => void }) {
+  const ref = useRef<HTMLCanvasElement>(null), geo = useRef({ ox: 0, oy: 0, scale: 1 });
   useEffect(() => {
     const canvas = ref.current!, ctx = canvas.getContext('2d')!;
     const { mask, frame } = slot;
@@ -39,6 +39,7 @@ function MaskCanvas({ slot, view, grid }: { slot: Slot; view: ViewName; grid: bo
     const left = Math.min(0,frame.x), top = Math.min(0,frame.y);
     const w = Math.max(mask.width,frame.x+frame.w)-left, h = Math.max(mask.height,frame.y+frame.h)-top;
     const scale = Math.min(260/w,200/h), ox = 10-left*scale, oy = 10-top*scale;
+    geo.current = { ox, oy, scale };
     const source = document.createElement('canvas'); source.width=mask.width;source.height=mask.height;
     const sc = source.getContext('2d')!, image = sc.createImageData(mask.width,mask.height);
     for(let i=0;i<mask.data.length;i++){ const v=mask.data[i]?30:255; image.data.set([v,v,v,255],i*4); }
@@ -53,7 +54,21 @@ function MaskCanvas({ slot, view, grid }: { slot: Slot; view: ViewName; grid: bo
         ctx.beginPath();ctx.moveTo(ox+frame.x*scale,y);ctx.lineTo(ox+(frame.x+frame.w)*scale,y);ctx.stroke();}
     }
   },[slot,view,grid]);
-  return <canvas ref={ref} className="mask-editor" aria-label={slot.name + ' mask and blue alignment frame'} />;
+  const pick = (e: React.MouseEvent<HTMLCanvasElement> | React.KeyboardEvent<HTMLCanvasElement>) => {
+    if (!onPick) return;
+    const r = ref.current!.getBoundingClientRect(), g = geo.current;
+    if ('clientX' in e) onPick(Math.floor(((e.clientX - r.left) * 280 / r.width - g.ox) / g.scale), Math.floor(((e.clientY - r.top) * 220 / r.height - g.oy) / g.scale));
+    else if (e.key === 'Enter') onPick(0, 0);
+  };
+  return <canvas ref={ref} className={'mask-editor' + (onPick ? ' picking' : '')} aria-label={slot.name + ' mask and blue alignment frame'} {...(onPick ? { tabIndex: 0, title: 'Pick background: click the colour that is background.', onClick: pick, onKeyDown: pick } : {})} />;
+}
+const hasAlpha = (p: Pixels) => { for (let i = 3; i < p.data.length; i += 4) if (p.data[i]! < 255) return true; return false; };
+function NumberField({ label, value, onValid }: { label: string; value: number; onValid: (v: number) => void }) {
+  const [text, setText] = useState<string | null>(null);
+  const shown = text ?? String(value), ok = /^\d{1,3}$/.test(shown) && Number(shown) <= 255;
+  return <label>Threshold number (0 to 255)<input aria-label={label} inputMode="numeric" title="Threshold number: type a value from 0 to 255." value={shown} aria-invalid={!ok} onBlur={()=>setText(null)}
+    onChange={e=>{const t=e.target.value;setText(t);if(/^\d{1,3}$/.test(t)&&Number(t)<=255)onValid(Number(t));}}/>
+    {!ok&&<span className="warn" role="alert"> Not valid. Use a whole number from 0 to 255. Kept {value}.</span>}</label>;
 }
 export function Studio() {
   const [slots,setSlots]=useState<Partial<Record<ViewName,Slot>>>({});
@@ -61,7 +76,7 @@ export function Studio() {
   const [pending,setPending]=useState<Partial<Record<ViewName,'waiting'|'loading'>>>({});
   const [dragOver,setDragOver]=useState<ViewName|null>(null), [notes,setNotes]=useState<Partial<Record<ViewName,string>>>({});
   const queue=useRef(createImportQueue<ViewName,File,Pixels>(decodeImage));
-  const [exampleBusy,setExampleBusy]=useState(false);
+  const [exampleBusy,setExampleBusy]=useState(false), [picking,setPicking]=useState<ViewName|null>(null);
   const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
   const [smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
   const [revision,setRevision]=useState(0);
@@ -118,6 +133,13 @@ export function Studio() {
     setSlots(p=>({...p,[n]:{...slot,settings:updated,mask,frame:alignedFrame}}));
     setErrors(p=>({...p,[n]:buildMask(slot.pixels!,updated).status==='empty'?'Empty silhouette in the '+LABELS[n].toLowerCase()+' view. Change the threshold or press Invert.':undefined}));
   }
+  function pickBackground(n:ViewName,x:number,y:number) {
+    const slot=slots[n];if(!slot?.pixels||!slot.settings)return;
+    const px=slot.pixels,sx=slot.settings.mirror?px.width-1-x:x;
+    setPicking(null);if(sx<0||sx>=px.width||y<0||y>=px.height)return;
+    const i=(y*px.width+sx)*4,a=px.data[i+3]!/255,c=[0,1,2].map(k=>px.data[i+k]!*a+255*(1-a)) as [number,number,number];
+    settings(n,{background:c});
+  }
   function frame(n:ViewName,patch:Partial<Frame>) {
     const slot=slots[n];if(!slot)return;
     invalidate();setSlots(p=>({...p,[n]:{...slot,frame:clampFrame({...slot.frame,...patch},slot.mask)}}));
@@ -170,14 +192,19 @@ export function Studio() {
       {notes[n]&&<p role="status">{notes[n]}</p>}
       {pending[n]&&<p role="status">{pending[n]==='waiting'?'Waiting for an earlier image…':'Reading the image…'}</p>}
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
-      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid}/>
+      {slots[n]&&<><p className="filename">{slots[n]!.name}</p><MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined}/>
         {slots[n]!.settings&&<div className="mask-controls">
-          <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha">Transparency</option><option value="background">Difference from corner background</option></select></label>
-          <label>Threshold {slots[n]!.settings!.threshold}<input aria-label={LABELS[n]+' threshold'} type="range" min="0" max="255" value={slots[n]!.settings!.threshold} onChange={e=>settings(n,{threshold:Number(e.target.value)})}/></label>
-          <label><input type="checkbox" checked={slots[n]!.settings!.invert} onChange={e=>settings(n,{invert:e.target.checked})}/> Invert</label>
+          <label>Mask from <select aria-label={LABELS[n]+' mask mode'} value={slots[n]!.settings!.mode} onChange={e=>settings(n,{mode:e.target.value as MaskSettings['mode']})}><option value="alpha" disabled={!hasAlpha(slots[n]!.pixels!)}>Transparency</option><option value="background">Difference from corner background</option></select></label>
+          {!hasAlpha(slots[n]!.pixels!)&&<p className="note">This image has no transparency, so Transparency is off.</p>}
+          <label>Threshold <input aria-label={LABELS[n]+' threshold'} type="range" min="0" max="255" title="Threshold: how different a pixel must be to count as the drawing." value={slots[n]!.settings!.threshold} onChange={e=>settings(n,{threshold:Number(e.target.value)})}/></label>
+          <NumberField label={LABELS[n]+' threshold value'} value={slots[n]!.settings!.threshold} onValid={v=>settings(n,{threshold:v})}/>
+          {slots[n]!.settings!.mode==='background'&&<div className="row"><button className={'btn'+(picking===n?' on':'')} title="Pick background: click the drawing to choose the background colour." aria-pressed={picking===n} onClick={()=>setPicking(picking===n?null:n)}>Pick background</button>
+            <button className="btn" title="Auto background: use the colour from the image corners." disabled={!slots[n]!.settings!.background} onClick={()=>settings(n,{background:undefined})}>Auto background</button></div>}
+          {picking===n&&<p className="note" role="status">Click the background colour in the picture above.</p>}
+          <label><input type="checkbox" title="Invert: swap inside and outside." checked={slots[n]!.settings!.invert} onChange={e=>settings(n,{invert:e.target.checked})}/> Invert</label>
           <label><input type="checkbox" checked={slots[n]!.settings!.mirror} onChange={e=>settings(n,{mirror:e.target.checked})}/> Mirror horizontally</label>
           <label><input type="checkbox" checked={!!slots[n]!.settings!.fill} onChange={e=>settings(n,{fill:e.target.checked})}/> Fill enclosed outlines</label>
-          <button className="btn" title="Reset mask: restore this view's mask settings to the defaults." onClick={()=>settings(n,defaultSettings(slots[n]!.pixels!))}>Reset mask</button>
+          <button className="btn" title="Reset mask: restore mode, threshold, invert and background." onClick={()=>{setPicking(null);settings(n,{...defaultSettings(slots[n]!.pixels!),background:undefined,mirror:slots[n]!.settings!.mirror,fill:slots[n]!.settings!.fill});}}>Reset mask</button>
           {tightSmall(slots[n]!.mask)>0&&<p className="warn" role="status">Small drawing: the silhouette is {tightSmall(slots[n]!.mask)} pixels at its longest, so the result will be coarse.</p>}
           {slots[n]!.settings!.fill&&<p className="note">Fills enclosed areas, including intentional holes. Close open outlines in your drawing first.</p>}
         </div>}

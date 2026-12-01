@@ -109,3 +109,76 @@ test('text and controls meet the size rules', async ({ page }) => {
   expect(report.small).toEqual([]);
   expect(report.smallSvg).toEqual([]);
 });
+test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ page }) => {
+  const base64 = await page.evaluate(async () => {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = 'white'; ctx.fillRect(0, 0, 64, 64);
+    ctx.fillStyle = 'black'; ctx.fillRect(8, 8, 20, 20);
+    ctx.fillStyle = 'rgb(170,170,170)'; ctx.fillRect(36, 8, 20, 20);
+    const blob = await new Promise<Blob>((res) => c.toBlob((b) => res(b!), 'image/jpeg', 1));
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let s = '';
+    for (const b of bytes) s += String.fromCharCode(b);
+    return btoa(s);
+  });
+  await page.getByLabel('Front image', { exact: true }).setInputFiles({ name: 'shape.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(base64, 'base64') });
+  await expect(page.getByText('shape.jpg', { exact: true })).toBeVisible();
+  const fit = page.getByRole('button', { name: 'Fit silhouette' }).first();
+  const width = async () => { await fit.click(); return Number(await page.getByLabel('Front frame w').inputValue()); };
+  // No transparency: the Transparency option is off and a note says why.
+  await expect(page.getByLabel('Front mask mode').locator('option[value="alpha"]')).toBeDisabled();
+  await expect(page.getByText('This image has no transparency')).toBeVisible();
+  const dark = await width();
+  expect(dark).toBeLessThan(30);
+  // Lower the threshold through the number field: the grey block joins the shape.
+  const field = page.getByLabel('Front threshold value');
+  await field.fill('40');
+  await expect(page.getByLabel('Front threshold', { exact: true })).toHaveValue('40');
+  expect(await width()).toBeGreaterThan(40);
+  // A bad value is marked, and the last valid one is kept.
+  await field.fill('300');
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByRole('alert')).toContainText('0 to 255');
+  await expect(page.getByLabel('Front threshold', { exact: true })).toHaveValue('40');
+  await field.fill('abc');
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await field.fill('40');
+  await expect(field).toHaveAttribute('aria-invalid', 'false');
+  // Invert swaps inside and outside: the silhouette now spans the paper.
+  await page.getByLabel('Invert').first().check();
+  expect(await width()).toBeGreaterThan(55);
+  // Reset mask restores the defaults.
+  await page.getByRole('button', { name: 'Reset mask' }).first().click();
+  await expect(page.getByLabel('Front threshold', { exact: true })).toHaveValue('128');
+  await expect(page.getByLabel('Invert').first()).not.toBeChecked();
+  expect(await width()).toBeLessThan(30);
+  // Pick background on the black block: the paper becomes the drawing, Auto background returns.
+  await page.getByRole('button', { name: 'Pick background' }).first().click();
+  await page.getByLabel(/shape.jpg mask/).click({ position: { x: 40, y: 40 } });
+  await expect(page.getByRole('button', { name: 'Auto background' }).first()).toBeEnabled();
+  await page.getByRole('button', { name: 'Auto background' }).first().click();
+  await expect(page.getByRole('button', { name: 'Auto background' }).first()).toBeDisabled();
+  // Empty silhouette: named slot, Build stays off.
+  await page.getByLabel('Front threshold value').fill('255');
+  await expect(page.getByRole('alert').filter({ hasText: 'Empty silhouette in the front view' })).toBeVisible();
+  await expect(build(page)).toBeDisabled();
+  // Keyboard only: focus the number field, type, tab to the slider, tab on to Invert and press Space.
+  await page.getByLabel('Front threshold value').focus();
+  await page.keyboard.press('Control+A');
+  await page.keyboard.type('128');
+  await expect(page.getByLabel('Front threshold', { exact: true })).toHaveValue('128');
+  await page.getByLabel('Front mask mode').focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByLabel('Front threshold', { exact: true })).toBeFocused();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByLabel('Front threshold', { exact: true })).toHaveValue('129');
+  await page.getByLabel('Invert').first().focus();
+  await page.keyboard.press('Space');
+  await expect(page.getByLabel('Invert').first()).toBeChecked();
+  await page.getByRole('button', { name: 'Reset mask' }).first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel('Invert').first()).not.toBeChecked();
+  await page.screenshot({ path: 'docs/kiro-workflows/image-input/task-8/mask-controls.png' });
+});

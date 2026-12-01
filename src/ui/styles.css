@@ -79,3 +79,6 @@ h2 { font-size: 24px; margin: 0 0 6px; }
 .btn:disabled { cursor: default; opacity: .5; }
 .btn.primary { background: var(--accent); color: white; }
 @media (max-width: 1000px) { .input-grid { grid-template-columns: 1fr; } .mask-editor { max-width: 420px; } }
+
+.mask-editor.picking { cursor: crosshair; outline: 4px solid var(--accent); }
+.studio input[aria-invalid='true'] { border: 3px solid #b91c1c; }
