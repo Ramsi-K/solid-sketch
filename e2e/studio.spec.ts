@@ -149,10 +149,14 @@ test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ 
   // Invert swaps inside and outside: the silhouette now spans the paper.
   await page.getByLabel('Invert').first().check();
   expect(await width()).toBeGreaterThan(55);
-  // Reset mask restores the defaults.
+  await page.getByLabel('Mirror horizontally').first().check();
+  await page.getByLabel('Fill enclosed outlines').first().check();
+  // Reset mask restores the defaults, including Mirror and Fill.
   await page.getByRole('button', { name: 'Reset mask' }).first().click();
   await expect(page.getByLabel('Front threshold', { exact: true })).toHaveValue('128');
   await expect(page.getByLabel('Invert').first()).not.toBeChecked();
+  await expect(page.getByLabel('Mirror horizontally').first()).not.toBeChecked();
+  await expect(page.getByLabel('Fill enclosed outlines').first()).not.toBeChecked();
   expect(await width()).toBeLessThan(30);
   // Pick background on the black block: the paper becomes the drawing, Auto background returns.
   await page.getByRole('button', { name: 'Pick background' }).first().click();
@@ -160,6 +164,15 @@ test('mask controls: threshold, invert, reset, empty state, keyboard', async ({ 
   await expect(page.getByRole('button', { name: 'Auto background' }).first()).toBeEnabled();
   await page.getByRole('button', { name: 'Auto background' }).first().click();
   await expect(page.getByRole('button', { name: 'Auto background' }).first()).toBeDisabled();
+  // Keyboard pick: Pick button, the canvas takes focus, Shift+arrows move the crosshair onto the black block, Enter picks.
+  await page.getByRole('button', { name: 'Pick background' }).first().focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByLabel(/shape.jpg mask/)).toBeFocused();
+  for (const k of ['Shift+ArrowLeft', 'Shift+ArrowLeft', 'Shift+ArrowUp', 'Shift+ArrowUp']) await page.keyboard.press(k);
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('button', { name: 'Auto background' }).first()).toBeEnabled();
+  expect(await width()).toBeGreaterThan(55);
+  await page.getByRole('button', { name: 'Auto background' }).first().click();
   // Empty silhouette: named slot, Build stays off.
   await page.getByLabel('Front threshold value').fill('255');
   await expect(page.getByRole('alert').filter({ hasText: 'Empty silhouette in the front view' })).toBeVisible();
