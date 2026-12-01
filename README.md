@@ -4,6 +4,7 @@ Turn aligned 2D orthographic silhouettes (front, side, top) into a 3D mesh you c
 
 Status: early development for the Kiroween 2026 Hackathon (Frankenstein category). Name is provisional.
 
+Controls: every button and message is explained in [docs/controls.md](docs/controls.md).
 ## Use the editor
 
 Run `npm install` and `npm run dev`, then open the local address printed by Vite.
