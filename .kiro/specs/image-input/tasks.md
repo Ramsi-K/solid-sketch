@@ -177,8 +177,8 @@ Deadline: 4 Dec 2026, 2 PM PST. Assumption: work starts 28 Nov, so about 7 worki
   - Validate: `npx vitest run src/alignment src/ui`, `npm run typecheck`, `npm run build`, `npm run check:deps`.
   - Records: `docs/kiro-workflows/image-input/task-18/`.
   - _Requirements: R8, R9_
-- [ ] 19. Fix: "Views agree" shown when a required view is missing
-  - **Status 2026-12-01:** Open. Reported by Ramsi from manual testing. In three-view mode with Top cleared, Build is disabled, but `src/ui/CompatPanel.tsx` (around line 21) still says "Views agree" from Front and Side only.
+- [x] 19. Fix: "Views agree" shown when a required view is missing
+  - **Status 2026-12-01:** Done in `42c08d0`. Regression tests: `CompatPanel missing views (task 19)` in `src/ui/CompatPanel.test.tsx` (three-view mode with Top missing names Top and does not say Views agree; two-view mode still says Views agree; three views loaded say Views agree; property over view subsets); 2 of 4 failed before the fix. Ran: `npx vitest run src/alignment src/ui` 9 files, 66 tests passed; `npm run typecheck` passed. Not run: `npm run build`, `npm run check:deps`, browser check. Review APPROVED, no findings (`docs/kiro-workflows/image-input/task-19/review.md`); the reviewer did not re-run the suites. Reported by Ramsi from manual testing. In three-view mode with Top cleared, Build is disabled, but `src/ui/CompatPanel.tsx` (around line 21) still says "Views agree" from Front and Side only.
   - Reproduce first. Fix: say which required view is missing and do not report agreement until all required views are loaded. In two-view mode keep checking Front and Side.
   - Regression test that fails without the fix: three-view mode with Top empty shows the missing-view message naming Top and no "Views agree"; two-view mode with Front and Side still shows "Views agree". Property idea: for any subset of loaded views and either mode, "Views agree" appears only when every required view is loaded and the check passes.
   - Scope: no runtime AI, no new dependency, UI text at least 17px, tooltips "Name: short plain action.". Keep the fix to its scope.
