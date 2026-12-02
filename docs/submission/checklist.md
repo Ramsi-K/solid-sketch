@@ -1,6 +1,6 @@
 # Submission checklist (Spec 5 task 14, preparation only)
 
-Status as of 2026-12-04. Nothing is uploaded, recorded, published or submitted. Each item has one status:
+Status as of 2026-12-02. Nothing is uploaded, recorded, published or submitted. Each item has one status:
 
 - **done**: finished and recorded in the cited file.
 - **ready for Ramsi**: prepared; only Ramsi can do the last step.
@@ -21,7 +21,7 @@ Checkpoints G and H are not ticked. They are Ramsi's. Items marked "assumed, Ram
 | R7 | README with pictures and judge steps | done | `README.md`; pictures `docs/images/readme-{head,torso}-{angular,rounded}.png`. Blender import not re-run for the README; no hosted URL stated |
 | R8 | README section "What happens without a top view" | done | `README.md`; numbers traced in `docs/kiro-workflows/submission/task-4/coder-notes.md` |
 | R9 | Sample drawings for judges | done | `docs/samples/head-{front,side-left,top}.png` (in `docs/`, not shipped in the zip) |
-| R10 | Licenses and reused work disclosure | ready for Ramsi | `docs/submission/licenses.md` (react, react-dom, three: MIT). Which files were reused from earlier work is Open question 10: waiting on Ramsi |
+| R10 | Licenses and reused work disclosure | done | `docs/submission/licenses.md` (react, react-dom, three: MIT; hooks and two tools scripts adapted from WordArt Revival, decided by Ramsi) |
 | R11 | Devpost text | ready for Ramsi | `docs/devpost/text.md`, `docs/devpost/fields.md` |
 | R12 | Devpost form filled and submitted | waiting on Ramsi | Steps in Part 3 below |
 | R13 | Demo video plan | ready for Ramsi | `docs/submission/video-plan.md`: 9 shots, 170 s (2:50). Not dry-run; the click path is cited from e2e, not run |
@@ -93,11 +93,11 @@ Each part is self-contained. Do them in this order: Part 1, then Part 2, then Pa
 | 6 | Credit numbers per phase: where to read them, and whether to publish | not recorded | Devpost |
 | 7 | Devpost field names and limits | working labels in `docs/devpost/fields.md` | Part 3 |
 | 8 | The review.md word question: one package-name mention remains in `docs/kiro-workflows/reconstruction-core/task-1/review.md` and `review.json`. Edit it in place, or leave it (Open question 18) | left unedited | Repository readiness |
-| 9 | Repository: owner and name, and the switch to public | after the DevLog pass on 3 December (assumed, Ramsi to confirm) | Part 3 |
+| 9 | When the repository switches to public | after the DevLog pass on 3 December (assumed, Ramsi to confirm). Repository: https://github.com/Ramsi-K/solid-sketch (decided) | Part 3 |
 | 10 | Freeze and internal target | code freeze 3 December 6 PM PST, target 4 December 10 AM PST (assumed, Ramsi to confirm) | Part 3 |
 | 11 | Blog: publish or not, platform, who writes "How Kiro helped" | optional, not published | O1 |
 | 12 | Social post: write one or not | optional | O2 |
-| 13 | Reused work from earlier projects, for the disclosure (Open question 10) | not listed | `docs/submission/licenses.md` |
-| 14 | `compare.html` in the zip | left out (assumed, Ramsi to confirm) | Part 1 |
-| 15 | Hosting: itch.io only | itch.io only (assumed, Ramsi to confirm) | Part 1 |
-| 16 | Final product name | provisional "Solid Sketch" | README, page, video, Devpost |
+| 13 | Reused work from earlier projects (Open question 10) | decided: hooks and `tools/reap-shells.mjs`, `tools/check-kiro-not-ignored.mjs` from WordArt Revival | `docs/submission/licenses.md` |
+| 14 | `compare.html` in the zip | left out (decided) | Part 1 |
+| 15 | Hosting: itch.io only | itch.io only (decided) | Part 1 |
+| 16 | Final product name | Solid Sketch (decided) | README, page, video, Devpost |

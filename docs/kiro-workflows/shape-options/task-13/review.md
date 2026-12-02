@@ -1,15 +1,16 @@
-# Review: Spec 4 task 13, check of unticked tasks (FEAT-003 Part B)
+# Review: Spec 4 task 13 (FEAT-003 Part B), pass 2
 
-**Verdict**: NEEDS_CHANGES
+**Verdict**: APPROVED
 
-Docs-only commit `0522895` (3 files: tasks.md, DEVLOG.md, coder-notes.md). The status lines are mostly accurate, but one claim is unverified, one sentence is garbled, and the DevLog entry is out of order.
+Scope: commits `0522895` and `0d0a2f4` since pre-task HEAD `c194449`. Docs only (`.kiro/specs/shape-options/tasks.md`, `DEVLOG.md`, coder notes). `package.json` is untouched, so no new dependency. The suite results (`npx vitest run src/reconstruction src/export`, 17 files, 238 tests) are taken from the coder notes and were not re-run.
 
-## Checked and fine
-- Every previously unticked task has a dated status line and either `[-]` or an explicit left-unticked note (checkpoint F, Ramsi-owned). Blockers are stated as none.
-- Cited commits `7c6c363`, `90225c8`, `8dc4a20`, `996e9b2` exist. Cited tests exist: smooth.test.ts "bounds displacement...", section.test.ts (subset, strict, label), and e2e/studio.spec.ts ("rounded field path (Q6)", "Smooth surface turns Smoothing off...", "smooth distance surface builds..."). `normals.ts` and `ShapeOptions.tsx` are absent, `flatShading: true` is in MeshView.tsx, and obj.ts has no `vn` or `s` lines. The Smoothing select offers Off, Light and Medium (0, 3, 8).
-- Verification (238 tests passed) is recorded and was not re-run. No code, dependency or `.research/` change. No forbidden names or other AI tools in the diff. The `[-]` marks on tasks 1 to 5 are labeled "assumed, Ramsi to confirm".
+Acceptance criteria:
+- Every unticked task has a tick or a dated `[-]` line. Tasks 1, 2, 4a, 4b and 5 are `[-]` with what shipped and what is missing. Tasks 6, 7 and 8 are `[-]` "Deferred (Ramsi, 2026-12-02, time is up)". Checkpoint F stays unticked and says Ramsi owns it. The `[-]` on 1 to 5 is marked "assumed, Ramsi to confirm".
+- Cited evidence exists. Commits `7c6c363`, `90225c8`, `8dc4a20` and `996e9b2` resolve. The test names in `smooth.test.ts`, `section.test.ts` and `e2e/studio.spec.ts` were found by grep. The absence claims hold: no `normals.ts` or `occupancyArb.ts`, `flatShading: true` in `MeshView.tsx`, and no `vn` lines in `obj.ts`.
+- Blockers: explicitly none.
 
-## Findings
-1. Unverified claim (confirmed). The task 2 status line says "the OBJ opens in Blender without normals". The task 5 line says the Blender check of smoothed OBJs was not done, and no evidence is cited. Remove the claim or cite a recorded check.
-2. Garbled sentence (confirmed). The task 2 status line ends with "and the Smooth surface has its own surface". Rewrite it or delete it.
-3. DevLog order (confirmed). The new 2026-12-02 entry is inserted above 2026-12-04 and 2026-12-03. The DevLog rule is newest first, so move it down next to the other 2026-12-02 entries.
+The three findings from pass 1 are fixed. The unverified Blender claim is removed, the garbled sentence is gone, and the DevLog entry now sits after the 2026-12-03 and 2026-12-04 entries.
+
+Constraint checks. No competitor product or AI tool other than Kiro is named in the added lines. The DevLog entry gives paths and counts, records the limits, and says credit use is unknown. It also marks hooks, MCP servers and powers as unused. No runtime code changed and no `.research/` file was committed.
+
+Issues: none blocking. Uncommitted PNG changes in the working tree belong to other workflows and are outside this FEAT.
