@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 9b, README judge steps and screenshots
+- Kiro's coder subagent added README sections "What it is", "Try it in one minute", "Run it locally", "Which settings to use" and "Licenses and reused work", plus four screenshots in `docs/images/` (head and torso, Angular and Rounded) written by `tools/submission/readme-shots.mjs`. Notes: `docs/kiro-workflows/submission/task-5/coder-notes.md`.
+- The script followed the judge steps in the production build: 4 builds, 4 OBJ downloads (head 64: 16,636 vertices; head 128: 116,106; torso 64: 24,658; torso 128: 170,588), 0 browser errors. `npm run check:deps` and `npm run check:kiro` passed.
+- Limits: the Blender import step and the hosted URL are not covered; full `npm test` and `npm run e2e` were not run; the review is pending. Spec 5 task 9b is marked `[-]` (partly done, reduced). Checkpoints G and H are untouched.
+- Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 5 submission task 2 (README numbers) closed after review
 - Kiro's reviewer subagent approved the README sections "What happens without a top view" and "When Rounded shapes helps and when it hurts" (commits `f8777ce`, `1864781`; `docs/kiro-workflows/submission/task-4/review.json` is `APPROVED` on iteration 2). It matched every table cell to `shapes-results.json` (1024 px, grid 64), the head IoU figures to `blender-head-results.json` and the slice facts to `slice.json`. The first iteration's finding, an image-size IoU claim, was fixed: two-view 0.707 to 0.716 and three-view 0.828 to 0.850, recomputed over all 15 rows.
 - Spec 5 task 2 in `.kiro/specs/submission/tasks.md` is marked `[-]` (partly done, reduced) with a dated status line, not ticked: `numbers-source.mjs`, generated blocks, the two SVG pictures, the README stubs and tests are not done.

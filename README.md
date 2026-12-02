@@ -6,6 +6,36 @@ Status: early development for the Kiroween 2026 Hackathon (Frankenstein category
 
 Controls: every button and message is explained in [docs/controls.md](docs/controls.md).
 
+## What it is
+Solid Sketch turns front, side and top silhouettes into an editable 3D base form in the browser. You export it as an OBJ and refine it in Blender. It builds the strict visual hull of the drawings, so it gives an exterior base mesh and cannot recover hidden shape. There is no AI anywhere in the app, no account and no server.
+## Try it in one minute
+Run the app locally (see "Run it locally" below), then:
+1. In the top bar, open **Start with an example** and choose **Head**. It loads the front, side and top drawings. It does not build yet.
+2. Click **Angular** (blocky strict hull, 64 grid) or **Rounded** (assumed round sections, smooth surface, 128 grid). With all three drawings loaded, a preset builds straight away. You can also click **Build model** after changing any setting.
+3. Wait for the status bar to read "Model ready. Inspect it and export." Orbit the model in the viewport, or use the camera icons, **Solid** and **Wireframe**.
+4. Click **Download OBJ**. The head files are named `solid-sketch-head-64.obj` (Angular) and `solid-sketch-head-128.obj` (Rounded).
+5. In Blender, use File > Import > Wavefront (.obj) with Forward **-Z** and Up **Y**.
+
+Steps 1 to 4 were followed in the production build with Playwright (`tools/submission/readme-shots.mjs`). The head downloaded 16,636 vertices and 33,268 faces at Angular, and 116,106 vertices and 232,208 faces at Rounded; the torso downloaded 24,658 vertices and 49,312 faces at Angular, and 170,588 vertices and 341,172 faces at Rounded. The run reported no browser errors. The Blender import step was not re-run for this README.
+
+Built-in examples are Head, Torso, Bottle, Mug, Crate, Chair, Steps and Cube.
+
+| Angular | Rounded |
+| ------- | ------- |
+| ![Solid Sketch with the head example built with the Angular preset: three drawings on the left, the blocky head in the 3D viewport.](docs/images/readme-head-angular.png) | ![Solid Sketch with the head example built with the Rounded preset: three drawings on the left, the smooth head in the 3D viewport.](docs/images/readme-head-rounded.png) |
+| ![Torso example, Angular preset.](docs/images/readme-torso-angular.png) | ![Torso example, Rounded preset.](docs/images/readme-torso-rounded.png) |
+
+The pictures are 1440 by 900 screenshots of the production build, written by `tools/submission/readme-shots.mjs`.
+## Run it locally
+Run `npm install`, then `npm run dev` and open the address Vite prints. For the production build use `npm run build` and `npx vite preview`.
+## Which settings to use
+- Boxy or mechanical objects: **Angular** (Surface Blocks, Rounded shapes off).
+- Characters and organic shapes: **Rounded** (Surface Smooth, Rounded shapes on). This is an assumption about the object, not something the drawings show.
+- Separate arms or legs: also turn on Local depth (an assumption, off by default).
+
+The full list, with defaults and known limits, is in [docs/controls.md](docs/controls.md).
+## Licenses and reused work
+Solid Sketch is MIT licensed (`LICENSE`). Dependencies and reused work are listed in [docs/submission/licenses.md](docs/submission/licenses.md).
 ## Use the editor
 
 Run `npm install` and `npm run dev`, then open the local address printed by Vite.
