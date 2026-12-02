@@ -74,8 +74,8 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Use these measurements to decide which harness variant (A, B or C) must pass, and record that decision.
   - Records: `docs/kiro-workflows/submission/task-0/`.
   - _Requirements: R9.9_
-- [ ] 1. Markdown scanner, data files, the docs check skeleton, and npm scripts
-  - **Status 2026-11-27:** Not done.
+- [-] 1. Markdown scanner, data files, the docs check skeleton, and npm scripts
+  - **Status 2026-12-04:** Skipped (time is up, no stretch goals; the checks were run by hand and recorded in task notes). Assumed, Ramsi to confirm.
   - `tools/submission/markdown.mjs`: line scanner (fences, inline code, headings, tables, links, images, HTML comments, `<!--n:KEY-->`, `<!--f:F-id-->`, `<!-- generated:NAME:start|end -->`), UTF-8 and CRLF safe.
   - `features.mjs` and `docs/submission/features.json` with every feature of R3.4, statuses set from the current repo (Spec 1 features `shipped` with test paths as evidence, the rest `not-shipped`); `links.json` (all `null`); `check-links.mjs` (anonymous GET, no cookies, at most 3 redirects).
   - `check-docs.mjs` with the checks: links and paths, npm script names, section order, feature markers; exit codes 0, 1, 2 as in design section 5; `--write` plumbing for generated blocks (no blocks yet). `tools/vitest.submission.config.ts`.
@@ -93,7 +93,7 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Validate: unit tests, `node tools/submission/check-docs.mjs --write` twice (second run changes nothing), then without `--write` (exit 0 for these sections). Look at the section rendered in the browser (Playwright screenshot of the Markdown preview or the repository view later) and read each picture alt text. Record the cross-check findings for Ramsi.
   - Records: `docs/kiro-workflows/submission/task-2/`.
   - _Requirements: R5, R6.1, R6.2, R6.4 (R6.3 in task 9b)_
-- [ ] 3. Names, comparison phrases and the claim screen
+- [-] 3. Names, comparison phrases and the claim screen
   - **Status 2026-12-04 (scan part only, commit `4f70884`):** a `git grep` name scan of tracked files was run and recorded in `docs/kiro-workflows/submission/task-9/coder-notes.md`. Not done: `names.mjs`, `claims.mjs`, `claims.json`, tests.
   - `names.mjs`, `allowed-names.txt` (list in design section 7), `claims.mjs` with the pattern table, `claims.json` (empty list), the staleness rule with a fake git facts object in tests and the real `git diff --quiet` in the CLI. Wire both into `check-docs.mjs` for the public documents, with the DevLog and Devpost evidence index in report-only mode.
   - Tests: injected unknown capitalised names and banned phrases are found and located; names inside code spans, link targets and URLs are ignored; headings are checked only for brand-shaped tokens; claim phrases (many spellings and cases, in lists and tables) with no record, an unverified record, a stale record and a current record; the claim record check never reports a verified record as missing.
@@ -101,15 +101,15 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Validate: unit tests; `node tools/submission/check-docs.mjs`; the full list of findings in the notes.
   - Records: `docs/kiro-workflows/submission/task-3/`.
   - _Requirements: R7, R2.1, R2.4, R2.5_
-- [ ] 4. (Should) Blog draft: numbers, evidence and the publish copy
-  - **Status 2026-11-27:** Partly done: `docs/blog/drafts/third-drawing.md` exists. Not done: the checks and the publish copy.
+- [-] 4. (Should) Blog draft: numbers, evidence and the publish copy
+  - **Status 2026-12-04 (skipped, assumed, Ramsi to confirm):** Cut order item 2. Drafts exist: `docs/blog/drafts/third-drawing.md`, `docs/blog/drafts/what-went-wrong.md`. Not done: the checks and the publish copy.
   - `docs/blog/drafts/third-drawing.md`: replace the table with the `shapes-table-whole` generated block (confirm first that the old integers equal the generated ones and report any difference), wrap in-prose numbers in markers, check links and images (`slice.png`, `shapes-chart.png`), keep Ramsi's text otherwise. Replace the "How Kiro helped" candidates with a confirmed list: each candidate has a path (Blender MCP and `tools/blender/make-shape-fixtures.py`; the reviewer verdicts in `docs/kiro-workflows/reconstruction-core/task-6/` and `task-11/`, read only; the Playwright MCP claim traced to a DevLog entry or reworded; the steering file). A candidate without proof is removed and listed in the notes. State that the numbers come from one set of six shapes.
   - `blog-publish.mjs` (`absolutize`) and `third-drawing.publish.md` generation; refuses when the repository is not public (exit 2).
   - Tests: only relative targets are rewritten, code spans and fences untouched, idempotent, every rewritten URL minus the base names an existing file.
   - Validate: unit tests; `check-docs.mjs` clean for the blog; Ramsi's voice sections untouched (diff reviewed).
   - Records: `docs/kiro-workflows/submission/task-4/`.
   - _Requirements: R14, R5.2, R7_
-- [ ] 5. Static build checker, zip writer and the itch zip
+- [-] 5. Static build checker, zip writer and the itch zip
   - **Status 2026-12-04 (partly done):** `npm run itch:build` (`tools/itch-build.mjs`, `tools/submission/itch.mjs`, 6 tests in `tools/submission/itch.test.mjs`) writes `scratch/itch/solid-sketch-itch.zip` (263,732 bytes, 11 files, worker included, no compare files) with a hand-written node zip writer instead of `tar -a`. Not done: `--twice`, first-load size, host limits. Notes: `docs/kiro-workflows/submission/task-1/coder-notes.md`.
   - `static-build.mjs`: `checkDist` (with exclude list `compare.html,assets/compare-*.js`, exempt set `examples/samples/*.png`, preload-path resolution against root, worker filename pattern `assets/reconstruct.worker-*.js`), `distHash`, first-load set, chunk sizes. `check-static-build.mjs` (flags `--expect-worker`, `--twice`).
   - `make-itch-zip.mjs`: uses `tar -a -c -f scratch/itch/solid-sketch-<shortSha>.zip` (no hand-written zip writer), verifies entry names with `tar -tf`, compares listing with `dist/` minus the exclude list. No `zip.mjs`.
@@ -204,7 +204,7 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Records: `docs/kiro-workflows/submission/task-13/`.
   - _Requirements: R15, R1.3, R16.2_
 - [ ] 14. Final host run, links, publish and verify as a stranger (after Checkpoint H and open questions 9 and 14)
-  - **Status 2026-11-27:** Not done.
+  - **Status 2026-12-04:** Not done, and Ramsi-owned (Checkpoints G and H are unticked). Preparation is in `docs/submission/checklist.md`: required items, optional extras, Ramsi's numbered steps and her decisions.
   - Build once from the submission commit; compare `buildHash` with the zip; upload to the host; run the real-host project again (judge, privacy, layout) on the final build; update `claims.json` records to the final commit and `host-check.md`. Run `check-docs.mjs --require-dist` last; any claim with an old commit is repeated or removed.
   - Switch the repository to public (Ramsi). Fill `links.json` (app, repo, video once Ramsi has it, blog, social). `node tools/submission/check-links.mjs` expects 200 for each, in a clean context with no cookies. Generate the blog publish copy (task 4) if the blog is published.
   - Final checklist (R16.2) in `docs/devpost/README.md`: video public and under 3:00 (read from the video page, logged out), captions on, the repository public with `.kiro/` visible in a logged-out view, the app URL working logged out, the Devpost fields match the notes, submitted before the internal target. Save a dated screenshot of each check to `docs/kiro-workflows/submission/task-14/` (the pictures show only public pages).
