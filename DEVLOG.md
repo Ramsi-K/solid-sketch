@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 2 (README numbers) closed after review
+- Kiro's reviewer subagent approved the README sections "What happens without a top view" and "When Rounded shapes helps and when it hurts" (commits `f8777ce`, `1864781`; `docs/kiro-workflows/submission/task-4/review.json` is `APPROVED` on iteration 2). It matched every table cell to `shapes-results.json` (1024 px, grid 64), the head IoU figures to `blender-head-results.json` and the slice facts to `slice.json`. The first iteration's finding, an image-size IoU claim, was fixed: two-view 0.707 to 0.716 and three-view 0.828 to 0.850, recomputed over all 15 rows.
+- Spec 5 task 2 in `.kiro/specs/submission/tasks.md` is marked `[-]` (partly done, reduced) with a dated status line, not ticked: `numbers-source.mjs`, generated blocks, the two SVG pictures, the README stubs and tests are not done.
+- Limits: the review did not re-run `check:kiro`; it relied on the coder's recorded pass. Rounded numbers are the exponent-2 experiment, not the shipped field. The commit also reformatted unrelated README parts (layout table, blank lines). Checkpoints G and H, task 8a and task 14 are untouched.
+- Kiro features used: coder and reviewer subagents, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
 ## 2026-12-04: Spec 5 submission task 9a closed after review
 
