@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 9b closed after review
+- Kiro's reviewer subagent approved commit `0b6257e` (`docs/kiro-workflows/submission/task-5/review.json` is `APPROVED`, notes in `review.md`). It checked that the four images in `docs/images/` exist (131,515 / 161,107 / 136,946 / 182,666 bytes) and that the judge-step labels match `src/ui/Studio.tsx` and `src/ui/viewControls.tsx`. The earlier "review is pending" is now resolved.
+- Spec 5 task 9b in `.kiro/specs/submission/tasks.md` stays `[-]` (partly done, reduced) with a dated status line, not ticked: `readme-shots.spec.ts`, the Blender picture, the label checker and the privacy text from `claims.json` are not done.
+- Limits: the review did not re-run suites. The Blender import step was not re-run and no hosted URL is stated. The README "Use the editor" section still overlaps the new judge steps. Checkpoints G and H, task 8a and task 14 are untouched.
+- Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 5 submission task 9b, README judge steps and screenshots
 - Kiro's coder subagent added README sections "What it is", "Try it in one minute", "Run it locally", "Which settings to use" and "Licenses and reused work", plus four screenshots in `docs/images/` (head and torso, Angular and Rounded) written by `tools/submission/readme-shots.mjs`. Notes: `docs/kiro-workflows/submission/task-5/coder-notes.md`.
 - The script followed the judge steps in the production build: 4 builds, 4 OBJ downloads (head 64: 16,636 vertices; head 128: 116,106; torso 64: 24,658; torso 128: 170,588), 0 browser errors. `npm run check:deps` and `npm run check:kiro` passed.
