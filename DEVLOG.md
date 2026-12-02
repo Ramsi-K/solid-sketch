@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 13 (repository scan) closed after review
+- Kiro reviewer subagent approved commit `4f70884` (`docs/kiro-workflows/submission/task-9/review.json` is `APPROVED`, notes in `review.md`). The scan found no tracked `.research/` paths and no competitor names. `LICENSE` is MIT. A clean clone ran `npm ci` (5 s) and `npm run build` (exit 0, 9 s), and 61 export and alignment tests passed. `npm run check:kiro` (38 paths) and `npm run check:deps` (13 packages) passed.
+- Spec 5 task 13 in `.kiro/specs/submission/tasks.md` is marked `[-]` (partly done) with a dated status line; task 3 got a scan-only status line and stays `[ ]`.
+- Limits: the review did not re-run suites. `docs/kiro-workflows/reconstruction-core/task-1/review.md` and `review.json` still contain another AI tool name and are left for Ramsi to decide. `clean-clone.mjs`, the full suite and `check-docs.mjs --require-dist` are not done. Checkpoints G and H, task 8a real-host run and task 14 are untouched.
+- Kiro features used: coder and reviewer subagents, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 5 submission task 11 (demo video plan) closed after review
 - Kiro's reviewer subagent approved commit `6786ed1` (`docs/kiro-workflows/submission/task-8/review.json` is `APPROVED`, notes in `review.md`). `docs/submission/video-plan.md` has 9 shots, 10+20+18+20+22+18+30+24+8 = 170 s = 2:50, under the 3:00 limit. Every clicked label (Start with an example, Head, Torso, Crate, Angular, Rounded, Build model, Two-view mode, Download OBJ, Left side, Top, Isometric, Wireframe, Solid) was found in `src/ui/`. The Blender shot uses Forward -Z, Up Y.
 - Spec 5 task 11 in `.kiro/specs/submission/tasks.md` is marked `[-]` (partly done) with a dated status line, not ticked. `demo.mjs` checks, tests, the dry run and the take log are not done.

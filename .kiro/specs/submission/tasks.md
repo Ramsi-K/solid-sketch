@@ -94,7 +94,7 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Records: `docs/kiro-workflows/submission/task-2/`.
   - _Requirements: R5, R6.1, R6.2, R6.4 (R6.3 in task 9b)_
 - [ ] 3. Names, comparison phrases and the claim screen
-  - **Status 2026-11-27:** Not done.
+  - **Status 2026-12-04 (scan part only, commit `4f70884`):** a `git grep` name scan of tracked files was run and recorded in `docs/kiro-workflows/submission/task-9/coder-notes.md`. Not done: `names.mjs`, `claims.mjs`, `claims.json`, tests.
   - `names.mjs`, `allowed-names.txt` (list in design section 7), `claims.mjs` with the pattern table, `claims.json` (empty list), the staleness rule with a fake git facts object in tests and the real `git diff --quiet` in the CLI. Wire both into `check-docs.mjs` for the public documents, with the DevLog and Devpost evidence index in report-only mode.
   - Tests: injected unknown capitalised names and banned phrases are found and located; names inside code spans, link targets and URLs are ignored; headings are checked only for brand-shaped tokens; claim phrases (many spellings and cases, in lists and tables) with no record, an unverified record, a stale record and a current record; the claim record check never reports a verified record as missing.
   - Run the screen over every public document and the DevLog as they are now. Print the sentence-start list for Ramsi (design section 7). Add names to `allowed-names.txt` only with her approval, noted in the records.
@@ -194,8 +194,8 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Validate: unit tests; `node tools/submission/check-docs.mjs` exit 0 for the DevLog rules; a human read of the report-only lists.
   - Records: `docs/kiro-workflows/submission/task-12/`.
   - _Requirements: R12_
-- [ ] 13. Repository readiness: scripts, clean clone, scan
-  - **Status 2026-11-27:** Not done.
+- [-] 13. Repository readiness: scripts, clean clone, scan
+  - **Status 2026-12-04 (scan and clean-clone part done, reduced; commit `4f70884`, review APPROVED in `docs/kiro-workflows/submission/task-9/review.json`):** tracked-file name scans found no competitor names and no `.research/` paths; other-AI-tool mentions were reworded except `docs/kiro-workflows/reconstruction-core/task-1/review.md` and `review.json`, reported to Ramsi (open question 18). `LICENSE` is MIT. Clean clone: `npm ci` 5 s, `npm run build` exit 0 (9 s), 61 export and alignment tests pass; `npm run check:kiro` and `npm run check:deps` pass. Not done: `clean-clone.mjs`, the full suite, `check-docs.mjs --require-dist`, the third-party block comparison, the DevLog read. Notes: `docs/kiro-workflows/submission/task-9/coder-notes.md`.
   - Scripts `check:docs`, `check:static`, `pack:itch`, `test:submission`, `e2e:host` were added in Task 1; confirm they exist. Assert `git status --porcelain` is empty before cloning (a dirty tree means the clone is missing changes). `clean-clone.mjs` (design section 14) and run it at the freeze commit; every README command works from the clone, including `npx playwright install chromium`.
   - Repository scan result to Ramsi: findings removed or put on `scan-allow.txt` by her decision; `.kiro/` tracked and not ignored (`npm run check:kiro`); MIT `LICENSE`; the third-party block equals the generated one; the DevLog and commit messages read once for other AI tool names (a reviewer's read, as R15.6 says).
   - Full suite once: `npm test`, `npm run test:submission`, `npm run typecheck`, `npm run build`, `npm run check:deps`, `npm run check:kiro`, `node tools/submission/check-docs.mjs --require-dist`.
