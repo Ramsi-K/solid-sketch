@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 1, itch.io zip build
+- Kiro's coder subagent added `npm run itch:build` (`tools/itch-build.mjs`, `tools/submission/itch.mjs`). It copies the files reachable from `dist/index.html` to `scratch/itch/site/` and writes `scratch/itch/solid-sketch-itch.zip`: 263,732 bytes, 11 files, `index.html` at the root, the worker `assets/reconstruct.worker-DSJRek3t.js` and the six example chunks included, `compare.html` and `compare-*.js` left out. Notes: `docs/kiro-workflows/submission/task-1/coder-notes.md`.
+- A checker fails the build on an `http(s)` URL, a root-absolute path, a missing worker, a missing root `index.html` or a compare file. It allows only the `www.w3.org` namespace strings and the `react.dev/errors` message text found in the bundle. Tests: `tools/submission/itch.test.mjs`, 6 passed (including a fast-check zip round trip); `npm run check:deps` OK. Windows `tar.exe` extracted the zip and `diff -r` against `scratch/itch/site/` was identical.
+- Limits: the spec asked for `tar -a`; a small node zip writer was used instead. `--twice`, first-load size and host limits are not done. Nothing was uploaded, so the zip is untested on itch.io (task 0 not done).
+- Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 7 ui-layout task 7, Front and Side previews balanced against Top
 - Kiro's coder subagent made a one-line CSS change in commit `e446957` (`src/ui/styles.css`): the Top preview cap went from 320 px to 240 px. Front and Side are now 84% of the Top height at 1440x900 (158 vs 189 px) and 72% at 1280x800 (137 vs 189 px), up from 63% and 54%. Notes: `docs/kiro-workflows/ui-layout/task-7/coder-notes.md`.
 - Ran: `vitest run src/ui` 29 passed; `npm run e2e` 41 passed. Labels, behaviour, text and icon sizes are unchanged; no dependency added.

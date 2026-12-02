@@ -63,7 +63,7 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
 
 ## Tasks
 - [ ] 0. Host probe
-  - **Status 2026-11-27:** Not done.
+  - **Status 2026-12-04:** Not done. The zip exists (task 5), but nothing has been uploaded to a host.
   - Create a minimal three-file HTML project (a module worker, a blob `<a download>` link and a lazy `import()` chunk) and upload it to the host as a draft page.
   - Record in `docs/submission/host-check.md`: the frame's `sandbox` and `allow` attributes as read from the page, the download result, the launch behaviour, the default embed size, and the host's file and size limits (from the host's documentation, with the date).
   - Use these measurements to decide which harness variant (A, B or C) must pass, and record that decision.
@@ -105,7 +105,7 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Records: `docs/kiro-workflows/submission/task-4/`.
   - _Requirements: R14, R5.2, R7_
 - [ ] 5. Static build checker, zip writer and the itch zip
-  - **Status 2026-11-27:** Not done.
+  - **Status 2026-12-04 (partly done):** `npm run itch:build` (`tools/itch-build.mjs`, `tools/submission/itch.mjs`, 6 tests in `tools/submission/itch.test.mjs`) writes `scratch/itch/solid-sketch-itch.zip` (263,732 bytes, 11 files, worker included, no compare files) with a hand-written node zip writer instead of `tar -a`. Not done: `--twice`, first-load size, host limits. Notes: `docs/kiro-workflows/submission/task-1/coder-notes.md`.
   - `static-build.mjs`: `checkDist` (with exclude list `compare.html,assets/compare-*.js`, exempt set `examples/samples/*.png`, preload-path resolution against root, worker filename pattern `assets/reconstruct.worker-*.js`), `distHash`, first-load set, chunk sizes. `check-static-build.mjs` (flags `--expect-worker`, `--twice`).
   - `make-itch-zip.mjs`: uses `tar -a -c -f scratch/itch/solid-sketch-<shortSha>.zip` (no hand-written zip writer), verifies entry names with `tar -tf`, compares listing with `dist/` minus the exclude list. No `zip.mjs`.
   - Run on the current `dist` (after `npm run build`). Record: total size, file count, largest file, first-load size, chunk sizes, worker chunk present or absent, the example chunks outside the first-load set. Paste the host's current upload limits (read from the host's documentation, with the date) into `docs/submission/host-check.md`.
