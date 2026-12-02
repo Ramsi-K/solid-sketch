@@ -121,8 +121,8 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Validate: `npm run build`; `npx playwright test -c playwright.submission.config.ts --project=A --project=B`; variant C reported; the negative run expected-fails. Save the variant results to `docs/kiro-workflows/submission/task-6a/`.
   - Records: `docs/kiro-workflows/submission/task-6a/`.
   - _Requirements: R9.1, R9.2 (load and worker part), R9.3_
-- [ ] 9a. Licenses block, sample drawings and the repository scan
-  - **Status 2026-11-27:** Not done.
+- [-] 9a. Licenses block, sample drawings and the repository scan
+  - **Status 2026-12-04 (partly done, reduced):** `docs/submission/licenses.md` lists react, react-dom and three (MIT, versions read from `node_modules`) and the reused-work disclosure (4 hooks, 2 tools, WordArt Revival). Head samples are in `docs/samples/` (`tools/submission/make-samples.mjs`), spot-checked by file import. Not done: `licenses.mjs` generator, `repo-scan.mjs`, hash record and tests, samples in `public/`. Notes: `docs/kiro-workflows/submission/task-3/coder-notes.md`.
   - `licenses.mjs` and the generated block `licenses` (runtime packages and their own dependencies from `node_modules`, versions and license fields; a one-line list of build and test tools). A missing license field fails.
   - `repo-scan.mjs` (secrets, `.env` names, home-folder paths, `OneDrive`) over `git ls-files`; run it now to give Ramsi the findings early (do not fix other people's files; list them). `scan-allow.txt` only by her decision.
   - (Should, open question 5) `make-samples.mjs`: renders the head fixture masks via a Playwright canvas (`toBlob`) to `public/examples/samples/head-front.png`, `head-side-left.png`, `head-top.png`; alpha 255 inside, 0 outside; writes `docs/submission/samples.sha256`. No `png.mjs` module. A test checks each file's SHA-256 against the record and decodes the PNG in the browser to compare the alpha mask with the fixture mask.

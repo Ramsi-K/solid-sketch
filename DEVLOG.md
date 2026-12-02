@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 9a, licenses and head samples
+- Kiro's coder subagent added `docs/submission/licenses.md` (react 19.3.1, react-dom 19.3.1, three 0.187.0, all MIT, read from `node_modules`; reused-work disclosure naming the 4 hooks, 2 tools and Ramsi's earlier project WordArt Revival) and `tools/submission/make-samples.mjs`, which writes `docs/samples/head-front.png`, `head-side-left.png` and `head-top.png` (1024x1024; 7,953, 8,041 and 7,191 bytes) with node `zlib`. Notes: `docs/kiro-workflows/submission/task-3/coder-notes.md`.
+- Spot check: the three files loaded through the app's image inputs in Chrome with no page errors; Front reported 415,284 inside pixels, the same as the fixture. `npm run check:deps` and `npm run check:kiro` passed.
+- Limits: the generator, repo scan, hash record and tests from the spec are not done; the samples are not in the build. Side and Top pixel counts were not read. Review is pending.
+- Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 5 submission task 2 closed after review
 - Kiro's reviewer subagent approved the itch embed harness (commit `1a00c99`; `docs/kiro-workflows/submission/task-2/review.json` is `APPROVED`, notes in `review.md`). Spec 5 tasks 6a, 6b and 7 in `.kiro/specs/submission/tasks.md` are marked `[-]` (partly done, reduced) with a dated status line, not ticked: the real-host run (8a), the keyboard run, the request analyser and `claims.json` are not done.
 - Limits: the review did not re-run the harness. Recommended embed 1280x800 with fullscreen fallback is assumed, Ramsi to confirm. Checkpoints G and H, task 8a and task 14 are untouched.
