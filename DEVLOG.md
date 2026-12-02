@@ -1,4 +1,10 @@
 # DevLog
+## 2026-12-02: Spec 4 tasks checked against code (task 13, docs only)
+- Kiro's coder subagent compared every unticked task in `.kiro/specs/shape-options/tasks.md` (1, 2, 4a, 4b, 5, checkpoint F, 6, 7, 8) with the code. Notes and table: `docs/kiro-workflows/shape-options/task-13/coder-notes.md`.
+- Result: no task could honestly be ticked as specified. Tasks 1, 2, 4a, 4b and 5 are marked `[-]` with what shipped and what is missing; 6, 7 and 8 (Compare page, GLB) are marked deferred (Ramsi, 2026-12-02, time is up). Checkpoint F stays unticked because Ramsi owns it. The `[-]` marks on 1 to 5 are assumed, Ramsi to confirm.
+- Ran: `npx vitest run src/reconstruction src/export` 17 files, 238 tests passed.
+- Limits found: the viewer uses flat shading (`src/preview/MeshView.tsx`), the OBJ has no normals, the smoothing measurement gate and smoothing timing were never run, and there is no `e2e/shape-options/`. No submission blocker.
+- Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 7 ui-layout task 7, Front and Side previews balanced against Top
 - Kiro's coder subagent made a one-line CSS change in commit `e446957` (`src/ui/styles.css`): the Top preview cap went from 320 px to 240 px. Front and Side are now 84% of the Top height at 1440x900 (158 vs 189 px) and 72% at 1280x800 (137 vs 189 px), up from 63% and 54%. Notes: `docs/kiro-workflows/ui-layout/task-7/coder-notes.md`.
 - Ran: `vitest run src/ui` 29 passed; `npm run e2e` 41 passed. Labels, behaviour, text and icon sizes are unchanged; no dependency added.
