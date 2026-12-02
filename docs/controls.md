@@ -2,6 +2,12 @@
 
 A guide to every control and message on the main page, and briefly on `compare.html`. Labels are written as they appear on screen. Defaults are the values when the page opens.
 
+## Where things are
+
+One screen, no tabs. Top bar: app name, Start with an example, Angular, Rounded, Build model, Cancel build (while building), Download OBJ. Tool row: a short tagline (*Runs in your browser. No account or AI.*), Swap front and side, Overlay grid, Upscale, and the link to the reconstruction comparison. Left: the Front and Side drawing boxes side by side and the Top box below. Centre: the 3D viewport, with its toolbar (camera icons, Solid, Wireframe) in a bar above the model. Right: the Properties panel with collapsible sections: *Build* (the build settings), *Front*, *Side* or *Top* (the mask and frame controls of the selected drawing), *Views* and *Result*. Bottom: the status bar (status line, resolution, vertices, triangles, width, height, depth). The out-of-date warning is a strip between the tool row and the panels.
+
+Selecting a drawing (click or Tab focus) highlights it (thick blue outline and a "Selected" tag in a blue header), opens its section in the Properties panel and scrolls the panel to it. Front is selected when the page opens. Selecting never marks the model out of date.
+
 Note: the Surface menu may get a dedicated rounded entry later (for example Rounded off, Rounded on, Rounded smooth). Today the rounded field surface is the combination Surface = Smooth (distance) plus Rounded shapes on.
 
 ## Which settings to use
@@ -27,7 +33,7 @@ When all required drawings are loaded and valid, a preset builds straight away w
 **Open the reconstruction comparison** (tool row)
 A link to `compare.html` (see the last section).
 
-## 1. Add and align your views
+## Add and align your views (drawing boxes, tool row and the selected drawing's section)
 
 Use the same pose and the same physical height in every drawing. Black pixels form the object. The blue frame maps each drawing to the model volume.
 
@@ -44,12 +50,12 @@ Enlarges small images before the mask is made, so slanted edges are not stepped.
 
 ### Each view (Front, Side, Top)
 
-Each view has its own box. Front faces you. Side is seen from the character's left, with the face on the image left. Top has the back at the top and the front at the bottom. The Top box reads "(not used)" in two-view mode.
+Each view has its own box. Front faces you. Side is seen from the character's left, with the face on the image left. Top has the back at the top and the front at the bottom. These directions show in the box while it is empty, and as a tooltip on its name afterwards. The file name is shown once, on a single line under the header. The Top box reads "(not used)" in two-view mode.
 
-**Choose PNG or JPEG / drop a file**
+**Choose PNG or JPEG / drop a file** (a folder icon button in the box header; accessible name *Front image*, *Side image* or *Top image*)
 Loads a drawing. You can also drop a file on the box. If you drop several, only the first is used and a note says so. Files are limited to 20 MiB and 8192 pixels on an edge. Reading happens in your browser.
 
-**Clear front / side / top**
+**Clear front / side / top** (an X icon button in the box header; accessible name *Clear front*, etc.)
 Removes that drawing. Shown once a drawing is loaded.
 
 Messages in this box:
@@ -60,7 +66,7 @@ Messages in this box:
 - *Empty silhouette in the … view. Change the threshold or press Invert.* No pixel is inside the mask. Build stays off until it is fixed.
 - *Shown mirrored so the face points left.* Appears on Side when Side camera is Right.
 
-### Mask controls
+### Mask controls (Properties panel, section named after the selected drawing)
 
 These apply to one view. Any change marks the model out of date.
 
@@ -107,7 +113,7 @@ Messages under the mask controls:
 - *Small drawing: the silhouette is N pixels at its longest, so the result will be coarse.* Shown when the silhouette, measured in source pixels, is under 64.
 - *For best results, remove the background first.*
 
-### Alignment frame
+### Alignment frame (Properties panel, same section)
 
 **Drag on the picture**
 Drag inside the blue frame to move it. Drag a white square handle to resize it. Press Escape during a drag to cancel. The frame stays inside the limits set by the mask.
@@ -148,7 +154,7 @@ Shown once Front and Side are loaded (and hidden while any loaded view has an em
 
 **Empty result.** *The drawings share no volume, so the model is empty.* Check the frames.
 
-## 2. Build your model
+## Build your model (Properties panel: Build section; Build model, Cancel build and Download OBJ in the top bar)
 
 **Two-view mode** (switch, default off)
 Builds from Front and Side only. Warning: *Without a top view, narrow features may extend through the object's depth.* Each horizontal slice is the front width times the side depth, so ears, arms or a nose can become strips as deep as the whole object. Use it only when you have no top drawing. A loaded Top view is kept but not used.
@@ -190,7 +196,8 @@ Messages:
 - *Preparing the file…*, *OBJ downloaded. In Blender import with Forward -Z, Up Y.* and *Export failed.* followed by the reason: the OBJ download.
 - *Add Front and Side to build.* Lists the missing views.
 - *Inputs changed. Build to update the model.* A running build was dropped because inputs changed.
-- *Inputs changed. The model below is the previous result. Build again before exporting.* The result is out of date.
+- *Inputs changed. The model below is the previous result. Build again before exporting.* The result is out of date. Shown in a strip above the panels, not over the model.
+- *Model out of date. Build model to update it.* The status bar shows this instead of *Model ready*, the build-result message or *OBJ downloaded* while the shown model is older than the inputs.
 - *Model ready. Inspect it and export.*
 - *The silhouettes have no shared volume. Adjust their frames.* The build produced nothing.
 - *Build failed. Try a lower resolution.* and *Cannot start the background worker. Reload and try again.*
@@ -198,14 +205,14 @@ Messages:
 - *Rounded field surface (assumption)…* Shown for the rounded field.
 - *Local depth (assumption)…* Shown when Local depth is on.
 
-## 3. Inspect and finish in Blender
+## Inspect and finish in Blender (viewport, Result section and status bar)
 
 Shown after a build. Before that, a placeholder says the model appears after building.
 
 **Viewer.** Drag to orbit, scroll to zoom. A new result resets the camera.
 
-**Front, Left side, Top, Isometric, Reset** (camera buttons)
-Front looks from +Z. Left side looks from +X, with the face on the left. Top looks down. Isometric looks along the corner diagonal. Reset returns to the starting angle.
+**Front, Left side, Top, Isometric, Reset** (camera buttons: icons only in the viewport toolbar; the names and tooltips are unchanged)
+The camera starts at an angle that fits the whole model box with a small margin, for every example. Front looks from +Z. Left side looks from +X, with the face on the left. Top looks down. Isometric looks along the corner diagonal. Reset returns to the starting angle.
 
 **Solid / Wireframe**
 Solid shows the surface. Wireframe shows the triangle edges. Default Solid.

@@ -10,10 +10,12 @@ function Mark({ d }: { d: string }) {
  * The body stays in the page when closed (hidden), so settings and typed text are kept. A closed section
  * with a warning inside shows a warning mark and the count, so a warning is never hidden.
  */
-export function Section({ id, title, label, defaultOpen = true, children }: { id: string; title: string; label?: string; defaultOpen?: boolean; children: ReactNode }) {
-  const [open, setOpen] = useState(defaultOpen), [warnings, setWarnings] = useState(0), body = useRef<HTMLDivElement>(null);
+export function Section({ id, title, label, defaultOpen = true, reveal = 0, children }: { id: string; title: string; label?: string; defaultOpen?: boolean; reveal?: number; children: ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen), [warnings, setWarnings] = useState(0), body = useRef<HTMLDivElement>(null), box = useRef<HTMLElement>(null);
+  // A changed `reveal` opens the section and scrolls it into view inside the properties panel.
+  useEffect(() => { if (reveal > 0) { setOpen(true); requestAnimationFrame(() => box.current?.scrollIntoView?.({ block: 'start' })); } }, [reveal]);
   useEffect(() => { setWarnings(body.current?.querySelectorAll('.warn').length ?? 0); });
-  return <section className="prop-section" aria-label={label ?? title}>
+  return <section ref={box} className="prop-section" aria-label={label ?? title}>
     <h2><button type="button" className="sec-toggle" aria-expanded={open} aria-controls={id} onClick={() => setOpen(o => !o)}>
       <Mark d={open ? CHEVRON.open : CHEVRON.closed} />{title}
       {!open && warnings > 0 && <span className="sec-warn"><Mark d={WARNING} />{warnings} {warnings === 1 ? 'warning' : 'warnings'}</span>}

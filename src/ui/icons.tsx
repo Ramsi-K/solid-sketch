@@ -7,6 +7,8 @@ const PATHS = {
   cancel: 'M7 7l20 20M27 7L7 27',
   download: 'M17 5v17M10 15l7 7 7-7M6 29h22',
   compare: 'M4 8h11v18H4zM19 8h11v18H19z',
+  open: 'M4 9h10l3 4h13v15H4zM4 13h26',
+  clear: 'M9 9l16 16M25 9L9 25',
   swap: 'M6 12h22M22 6l6 6-6 6M28 24H6M12 18l-6 6 6 6',
 } as const;
 export type IconName = keyof typeof PATHS;

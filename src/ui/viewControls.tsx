@@ -22,15 +22,15 @@ export function ExampleButtons({ value, onValue }: { value: ExampleId; onValue: 
   );
 }
 
-export function CameraButtons({ request, onRequest }: { request: CameraRequest; onRequest: (r: CameraRequest) => void }) {
+export function CameraButtons({ request, onRequest, iconOnly }: { request: CameraRequest; onRequest: (r: CameraRequest) => void; iconOnly?: boolean }) {
   return (
     <div className="row presets" aria-label="Camera">
       {PRESETS.map((p) => (
-        <button key={p.id} className="btn icon-btn" title={p.tip} onClick={() => onRequest({ preset: p.id, nonce: request.nonce + 1 })}>
+        <button key={p.id} className="btn icon-btn" title={p.tip} {...(iconOnly ? { "aria-label": p.label } : {})} onClick={() => onRequest({ preset: p.id, nonce: request.nonce + 1 })}>
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
             <path d={p.icon} fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
           </svg>
-          {p.label}
+          {!iconOnly && p.label}
         </button>
       ))}
     </div>

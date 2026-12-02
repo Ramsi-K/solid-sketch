@@ -152,7 +152,7 @@ export function Studio() {
   const [exampleBusy,setExampleBusy]=useState(false), [picking,setPicking]=useState<ViewName|null>(null);
   const [resolution,setResolution]=useState(64), [twoView,setTwoView]=useState(false), [rounded,setRounded]=useState(false);
   const [surface,setSurface]=useState<'voxel'|'smooth'>('voxel'),[smoothing,setSmoothing]=useState(0),[depth,setDepth]=useState(''),[overlayGrid,setOverlayGrid]=useState(true);
-  const [localDepth,setLocalDepth]=useState(false), [selected,setSelected]=useState<ViewName>('front');
+  const [localDepth,setLocalDepth]=useState(false), [selected,setSelected]=useState<ViewName>('front'), [reveal,setReveal]=useState(0);
   const current={resolution,rounded,smoothing,surface,localDepth};
   const [revision,setRevision]=useState(0), [upscale,setUpscale]=useState(false), upscaleRef=useRef(false);
   const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
@@ -164,6 +164,9 @@ export function Studio() {
   const [camera,setCamera]=useState<CameraRequest>({preset:'reset',nonce:0});
   const roundedField=surface==='smooth'&&rounded, fieldResolution=(current:number)=>current===8?8:ROUNDED_DEFAULT_RESOLUTION;
   const stale=!!result && result.revision!==revision;
+  // One source of truth: while the shown model is older than the inputs, the status bar says so instead of a stale result message.
+  const resultMessage=/^(Model ready|The silhouettes have no shared volume|OBJ downloaded)/.test(message);
+  const statusText=stale&&!busy&&resultMessage?'Model out of date. Build model to update it.':message;
   function invalidate() {
     rev.current++;setRevision(rev.current);
     if(worker.current){worker.current.terminate();worker.current=null;setBusy(false);setMessage('Inputs changed. Build to update the model.');}
@@ -224,7 +227,7 @@ export function Studio() {
     const i=(sy*px.width+sx)*4,a=px.data[i+3]!/255,c=[0,1,2].map(k=>px.data[i+k]!*a+255*(1-a)) as [number,number,number];
     settings(n,{background:c});
   }
-  function select(n:ViewName){if(n===selected)return;setSelected(n);if(picking&&picking!==n)setPicking(null);}
+  function select(n:ViewName,click=false){if(n!==selected||click)setReveal(r=>r+1);if(n===selected)return;setSelected(n);if(picking&&picking!==n)setPicking(null);}
   function clearSlot(n:ViewName){
     tickets.current[n]++;queue.current.cancel(n);invalidate();
     if(picking===n)setPicking(null);
@@ -353,20 +356,21 @@ export function Studio() {
     <section className="topbar-actions" aria-label="Build and export"><button className="btn primary" disabled={!ready||busy} onClick={()=>start()}><Icon name="build"/>Build model</button>
       {busy&&<button className="btn" onClick={()=>{worker.current?.terminate();worker.current=null;setBusy(false);setMessage('Build cancelled. Previous result retained.');}}><Icon name="cancel"/>Cancel build</button>}
       <button className="btn" disabled={!result||stale||busy||exporting||!result.output.mesh.triangleCount} onClick={exportObj}><Icon name="download"/>Download OBJ</button></section></header>
-    <div className="toolrow" role="group" aria-label="Drawing tools"><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}><Icon name="swap"/>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/><a className="btn link-btn" href="compare.html"><Icon name="compare"/>Open the reconstruction comparison</a></div>
+    <div className="toolrow" role="group" aria-label="Drawing tools"><p className="tagline" title="Your drawings, shaped into a 3D base you can finish in Blender. Everything is processed in your browser. No account or AI conversion.">Runs in your browser. No account or AI.</p><button className="btn" title="Swap views: exchange the front and side drawings." disabled={!!(pending.front||pending.side)||(!slots.front&&!slots.side)} onClick={swapViews}><Icon name="swap"/>Swap front and side</button><Switch label="Overlay grid" tip="Overlay grid: show matching guide lines on each frame." on={overlayGrid} onChange={setOverlayGrid}/><Switch label="Upscale" tip="Upscale: enlarge small images before masking so slanted edges are not stepped. Turn off for pixel art." on={upscale} onChange={toggleUpscale}/><a className="btn link-btn" href="compare.html"><Icon name="compare"/>Open the reconstruction comparison</a></div>
+    <div className="stale-strip">{stale&&<p className="warn">Inputs changed. The model below is the previous result. Build again before exporting.</p>}</div>
     <div className="workspace">
     <section className="drawings" aria-label="Drawings">
-    <h2>1. Add and align your views</h2>
-    <div className="input-grid">{NAMES.map(n=><section className={'side input-slot'+(selected===n?' selected':'')} key={n} aria-label={LABELS[n]+' drawing'} onClick={()=>select(n)} onFocus={()=>select(n)} onDragOver={e=>{e.preventDefault();setDragOver(n);}} onDragLeave={()=>setDragOver(d=>d===n?null:d)} onDrop={e=>drop(n,e)} style={dragOver===n?{outline:'4px dashed #1f5fbf'}:undefined}>
-      <header className="slot-head"><h3>{LABELS[n]}{n==='top'&&twoView?' (not used)':''}</h3><span className="sel-tag" style={selected===n?undefined:{visibility:"hidden"}}>Selected</span>
-        <label className="btn file-btn">Choose PNG or JPEG<input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)upload(n,f);e.target.value='';}}/></label>
-        {slots[n]&&<button className="btn" title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}>Clear {LABELS[n].toLowerCase()}</button>}</header>
+    <h2>Add and align your views</h2>
+    <div className="input-grid">{NAMES.map(n=><section className={'side input-slot'+(selected===n?' selected':'')} key={n} aria-label={LABELS[n]+' drawing'} onClick={()=>select(n,true)} onFocus={()=>select(n)} onDragOver={e=>{e.preventDefault();setDragOver(n);}} onDragLeave={()=>setDragOver(d=>d===n?null:d)} onDrop={e=>drop(n,e)} style={dragOver===n?{outline:'4px dashed #1f5fbf'}:undefined}>
+      <header className="slot-head"><h3 title={DIRECTIONS[n]}>{LABELS[n]}{n==='top'&&twoView?' (not used)':''}</h3>{selected===n&&<span className="sel-tag">Selected</span>}
+        <label className="btn file-btn icon-only" title="Choose PNG or JPEG: pick a drawing file."><Icon name="open"/><input aria-label={LABELS[n]+' image'} type="file" accept="image/png,image/jpeg" onChange={e=>{const f=e.target.files?.[0];if(f)upload(n,f);e.target.value='';}}/></label>
+        {slots[n]&&<button className="btn icon-only" aria-label={'Clear '+LABELS[n].toLowerCase()} title={'Clear '+LABELS[n].toLowerCase()+': remove this drawing.'} onClick={()=>clearSlot(n)}><Icon name="clear"/></button>}</header>
       <div className={'slot-body'+(slots[n]?' has-mask':'')}>
-      {slots[n]&&<><p className="filename">{slots[n]!.name}</p>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} bands={bandsByView[n]} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined} lockAspect={lockAspect[n]} onFrame={f=>frame(n,f)}/></>}
-      <p>{DIRECTIONS[n]}</p>
+      {slots[n]&&<><p className="filename" title={slots[n]!.name}>{slots[n]!.name}</p>{n==='side'&&slots[n]!.settings?.mirror&&<p className="note">Shown mirrored so the face points left.</p>}<MaskCanvas slot={slots[n]!} view={n} grid={overlayGrid} bands={bandsByView[n]} onPick={picking===n?(x,y)=>pickBackground(n,x,y):undefined} lockAspect={lockAspect[n]} onFrame={f=>frame(n,f)}/></>}
+      {!slots[n]&&<p>{DIRECTIONS[n]}</p>}
       {n==='top'&&twoView&&<p className="note">Not used in two-view mode. Kept if you add one.</p>}
       {!slots[n]&&!pending[n]&&required.includes(n)&&<p className="warn" role="status">{LABELS[n]} view missing.{n==='top'?' Add it, or turn on two-view mode.':''}</p>}
-      <p className="drop-hint">{dragOver===n?'Drop to use as the '+LABELS[n].toLowerCase()+' view':'Or drop a PNG or JPEG here.'}</p>
+      {(!slots[n]||dragOver===n)&&<p className="drop-hint">{dragOver===n?'Drop to use as the '+LABELS[n].toLowerCase()+' view':'Or drop a PNG or JPEG here.'}</p>}
       {notes[n]&&<p role="status">{notes[n]}</p>}
       {pending[n]&&<p role="status">{pending[n]==='waiting'?'Waiting for an earlier image…':'Reading the image…'}</p>}
       {errors[n]&&<p className="warn" role="alert">{errors[n]}</p>}
@@ -374,18 +378,16 @@ export function Studio() {
         {(()=>{const share=croppedShare(slots[n]!.mask,slots[n]!.frame);return share>=1?<p className="warn" role="status">Frame contains nothing: this view adds no volume and the build will be empty.</p>:share>0?<p className="warn" role="status">Part of the silhouette is outside the frame ({Math.round(share*100)}%).</p>:null;})()}
       </>}</div>
     </section>)}</div>
-    <p className="lead">Your drawings, shaped into a 3D base you can finish in Blender. Everything is processed in your browser. No account or AI conversion.</p>
-    <p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>
+    {!NAMES.some(n=>slots[n])&&<p>Use the same pose and physical height. Black pixels form the object. The blue frame maps each drawing to the reconstruction volume.</p>}
     </section>
     <section className="viewport" aria-label="Viewport">
-    <h2>3. Inspect and finish in Blender</h2>
-    {result?<><div className="viewport-stage"><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/>
-      <div className="viewport-tools"><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/></div>
-      {stale&&<p className="warn viewport-stale">Inputs changed. The model below is the previous result. Build again before exporting.</p>}</div><AxisLegend/></>
+    <h2>Inspect and finish in Blender</h2>
+    {result?<><div className="viewport-tools"><CameraButtons iconOnly request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/></div><div className="viewport-stage"><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/>
+</div><AxisLegend/></>
     :<div className="voxel-host placeholder">Your model will appear here after building.</div>}
     </section>
     <aside className="properties" aria-label="Properties">
-    <h2>2. Build your model</h2>
+    <h2>Build your model</h2>
     <Section id="sec-build" title="Build" label="Build settings"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
       <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." on={rounded} onChange={v=>{invalidate();setRounded(v);if(v&&surface==='smooth')setResolution(fieldResolution);}}/>
@@ -404,7 +406,7 @@ export function Studio() {
       
       {!!missing.length&&<p>Add {missing.map(n=>LABELS[n]).join(' and ')} to build.</p>}
     </Section>
-    <Section id="sec-selected" title={LABELS[selected]} label={LABELS[selected]+' controls'}>{selectedView(selected)}</Section>
+    <Section id="sec-selected" title={LABELS[selected]} label={LABELS[selected]+' controls'} reveal={reveal}>{selectedView(selected)}</Section>
     {slots.front&&slots.side&&!NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))&&<Section id="sec-views" title="Views" label="Views">
       <CompatPanel slots={slots} twoView={twoView} dims={dims} depthTyped={depth!==''&&depthValid} emptyResult={!!result&&!stale&&result.output.count===0}/></Section>}
     <Section id="sec-result" title="Result" label="Result">
@@ -420,7 +422,7 @@ export function Studio() {
     </Section>
     </aside>
     </div>
-    <footer className="statusbar"><p role="status" aria-live="polite">{message}</p>
+    <footer className="statusbar"><p role="status" aria-live="polite">{statusText}</p>
       {result&&<p className="stats"><span>Resolution {result.resolution}³</span><span>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · {(()=>{const b=meshExtents(result.output.mesh)??result.output.size;return <>Width {b.W.toFixed(3)}, height {b.H.toFixed(3)}, depth {b.D.toFixed(3)}</>;})()}</span></p>}</footer>
   </main>;
 }

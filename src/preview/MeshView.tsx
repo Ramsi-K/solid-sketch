@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { Mesh } from '../reconstruction/mesh';
 import type { Size } from '../reconstruction/convention';
+import { fitBoxDistance } from './cameraFit';
 
 export type CameraPreset = 'front' | 'left' | 'top' | 'iso' | 'reset';
 export type ShadeMode = 'solid' | 'wireframe';
@@ -38,6 +39,7 @@ interface Stage {
   controls: OrbitControls;
   group: THREE.Group;
   radius: number;
+  size: Size;
 }
 
 export function MeshView({
@@ -100,7 +102,8 @@ export function MeshView({
       const stage = stageRef.current;
       if (stage && oldAspect !== camera.aspect) {
         const offset = camera.position.clone().sub(controls.target);
-        offset.multiplyScalar(fitDistance(stage.radius, camera.aspect) / fitDistance(stage.radius, oldAspect));
+        const dir = offset.toArray() as [number, number, number];
+        offset.multiplyScalar(fitBoxDistance(stage.size, dir, camera.aspect) / fitBoxDistance(stage.size, dir, oldAspect));
         camera.position.copy(controls.target).add(offset);
       }
       camera.updateProjectionMatrix();
@@ -114,7 +117,7 @@ export function MeshView({
       raf = requestAnimationFrame(loop);
     };
     loop();
-    stageRef.current = { renderer, camera, controls, group, radius: 1 };
+    stageRef.current = { renderer, camera, controls, group, radius: 1, size: { W: 1, H: 1, D: 1 } };
     return () => {
       cancelAnimationFrame(raf);
       ro.disconnect();
@@ -165,6 +168,7 @@ export function MeshView({
     );
     s.group.add(box);
     s.radius = Math.max(size.W, size.H, size.D) * 0.5 * Math.sqrt(3);
+    s.size = size;
   }, [mesh, size, mode]);
 
   useEffect(() => {
@@ -197,7 +201,7 @@ export function MeshView({
 
 function applyPreset(s: Stage, preset: CameraPreset) {
   const d = new THREE.Vector3(...DIRECTIONS[preset]).normalize();
-  const distance = fitDistance(s.radius, s.camera.aspect);
+  const distance = fitBoxDistance(s.size, DIRECTIONS[preset], s.camera.aspect);
   s.camera.position.copy(d.multiplyScalar(distance));
   s.camera.near = Math.max(0.0001, distance / 10000);
   s.camera.far = Math.max(100, distance + s.radius * 10);
@@ -207,11 +211,6 @@ function applyPreset(s: Stage, preset: CameraPreset) {
   s.controls.update();
 }
 
-function fitDistance(radius: number, aspect: number) {
-  const halfVertical = THREE.MathUtils.degToRad(35 / 2);
-  const halfHorizontal = Math.atan(Math.tan(halfVertical) * Math.max(aspect, 0.01));
-  return radius * 1.1 / Math.sin(Math.min(halfVertical, halfHorizontal));
-}
 
 function clearGroup(group: THREE.Group) {
   while (group.children.length) {

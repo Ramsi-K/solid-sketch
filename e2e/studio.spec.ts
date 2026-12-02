@@ -616,3 +616,26 @@ test('at 1440 x 900 the page does not scroll and the viewport takes at least 40%
   expect(m.view).toBeGreaterThanOrEqual(0.4);
   for (const name of ['Build model', 'Download OBJ']) await expect(page.getByRole('button', { name, exact: true })).toBeInViewport();
 });
+test('after a frame edit the status bar says the model is out of date, not ready', async ({ page }) => {
+  await page.getByLabel('Example', { exact: true }).selectOption('head');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  await build(page).click();
+  const bar = page.locator('footer.statusbar');
+  await expect(bar).toContainText('Model ready. Inspect it and export.');
+  await page.getByLabel('Front frame x', { exact: true }).fill('3');
+  await expect(page.getByRole('button', { name: 'Download OBJ' })).toBeDisabled();
+  await expect(page.getByText('Inputs changed. The model below is the previous result. Build again before exporting.')).toBeVisible();
+  await expect(bar).toContainText('Model out of date');
+  await expect(bar).not.toContainText('Model ready');
+  await build(page).click();
+  await expect(bar).toContainText('Model ready. Inspect it and export.');
+});
+test('selecting a drawing opens its section and brings it into view in the properties panel', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByLabel('Example', { exact: true }).selectOption('head');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  const toggle = page.locator('button.sec-toggle', { hasText: /^Side/ });
+  await page.getByRole('region', { name: 'Side drawing' }).getByRole('heading').click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(toggle).toBeInViewport();
+});
