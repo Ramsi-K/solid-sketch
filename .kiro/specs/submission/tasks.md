@@ -114,7 +114,7 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Records: `docs/kiro-workflows/submission/task-5/` (report JSON).
   - _Requirements: R1.1, R1.4, R8_
 - [ ] 6a. Harness and judge run: load, worker and assets
-  - **Status 2026-11-27:** Not done.
+  - **Status 2026-12-04 (partly done, reduced):** `tools/itch-harness.mjs` (not part of `npm run e2e`) loads the zip contents in a sandboxed iframe (variant B attributes) from a second origin on 127.0.0.1 at `/html/12345/`; worker loads, 5 examples build. Not done: `serve.mjs`, variants A and C, the negative runs, `playwright.submission.config.ts`. Notes: `docs/kiro-workflows/submission/task-2/coder-notes.md`.
   - `serve.mjs` (static server on `127.0.0.1`, nested prefix `/html/12345/`, MIME table, hostile-path rejection, 415 for unknown extensions), embed server, `playwright.submission.config.ts` (two origins, `retries: 0`, variants A, B, C, a `real-host` project that is skipped without `HOST_URL`), `e2e-submission/judge-run.spec.ts` for: page load without failed requests or console errors, example data chunk loads, the worker starts and a build finishes with progress, all requests inside the prefix.
   - The negative run (`.js` served as `text/plain`; `file://`) must fail the worker step; if it passes, the test fails.
   - Tests: `serve.mjs` against generated hostile paths and a temp folder, MIME table coverage of every extension in `dist/`.
@@ -131,14 +131,14 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Records: `docs/kiro-workflows/submission/task-9a/`.
   - _Requirements: R15.2, R15.5, R10.4_
 - [ ] 6b. Judge run: download, layout and keyboard
-  - **Status 2026-11-27:** Not done.
+  - **Status 2026-12-04 (partly done, reduced):** the harness downloads the OBJ in the frame at Rounded 64 and 128 (file name, vertex and face counts checked) and measures layout at 6 frame sizes (no scroll from 1280x720 up). Not done: counts compared with the on-screen summary, 1024x768 one-screen requirement (cut), keyboard run. Notes: `docs/kiro-workflows/submission/task-2/coder-notes.md`.
   - Extend `judge-run.spec.ts`: Export OBJ inside the frame; read the file; `parseObj` from `src/export/`; vertex and triangle counts equal the summary on screen; the file name follows Spec 3 R8.2; no console errors. `layout.spec.ts`: 1280 × 800, 1024 × 768 and the host default size (R9.5); the keyboard run (R17.2).
   - Request analyser skeleton is task 7. Here the run only asserts that all requests are inside the harness origins.
   - Validate: `npx playwright test -c playwright.submission.config.ts` in variants A and B (C informational); record which sizes pass, the failing element for any that fails, and the time per step. A failing variant is reported, not hidden; any app problem goes to the owning spec as a follow-up in the notes.
   - Records: `docs/kiro-workflows/submission/task-6b/`.
   - _Requirements: R9.2 (download), R9.5, R17.2_
 - [ ] 7. Privacy run, request analyser and the first claim records
-  - **Status 2026-11-27:** Not done.
+  - **Status 2026-12-04 (partly done, reduced):** the harness recorded 105 requests with 0 outside the local origins (local run only, not the real host). Not done: `requests.mjs`, the privacy run with imports and cancel, `claims.json`. Notes: `docs/kiro-workflows/submission/task-2/coder-notes.md`.
   - `requests.mjs` (`analyzeRequests`) with the phases and rules of design section 10; `e2e-submission/privacy-run.spec.ts` (import three PNGs: the samples if shipped, otherwise PNGs written to a temp folder by `png.mjs`; mask edit; build; cancel; depth; export); run on the local production build in variant A (frame), writing `docs/kiro-workflows/submission/task-7/privacy-local.json` with `commit`, `buildHash`, browser version, the full request list.
   - `claims.json`: `C-privacy` (verified for the local run only, and the text says so until task 8a adds the real-host run), `C-no-ai` (evidence: `check:deps` output and `checkDist` result saved here), `C-no-login` stays unverified until 8a. Do not write any privacy sentence in the README yet; task 9b writes it from the record.
   - Tests: generated request logs (random methods, origins, phases, URLs inside and outside the build) are accepted exactly when they satisfy the rules; a log with one POST or one third-party request fails; `data:` and `blob:` are counted apart; the real `privacy-local.json` passes.

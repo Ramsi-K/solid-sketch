@@ -1,0 +1,356 @@
+{
+ "sandbox": "allow-scripts allow-same-origin allow-downloads allow-forms allow-popups",
+ "steps": [
+  {
+   "name": "frame sandbox attribute",
+   "ok": true,
+   "detail": "allow-scripts allow-same-origin allow-downloads allow-forms allow-popups"
+  },
+  {
+   "name": "example head loads and builds (worker ran)",
+   "ok": true
+  },
+  {
+   "name": "example torso loads and builds (worker ran)",
+   "ok": true
+  },
+  {
+   "name": "example bottle loads and builds (worker ran)",
+   "ok": true
+  },
+  {
+   "name": "example crate loads and builds (worker ran)",
+   "ok": true
+  },
+  {
+   "name": "example chair loads and builds (worker ran)",
+   "ok": true
+  },
+  {
+   "name": "rounded build 64 and OBJ download",
+   "ok": true,
+   "detail": "solid-sketch-head-64.obj, 28884 vertices, 57764 faces, label \"Rounded field (assumption)\", 980 ms incl. click to ready"
+  },
+  {
+   "name": "rounded build 128 and OBJ download",
+   "ok": true,
+   "detail": "solid-sketch-head-128.obj, 116106 vertices, 232208 faces, label \"Rounded field (assumption)\", 1977 ms incl. click to ready"
+  },
+  {
+   "name": "layout measured",
+   "ok": true,
+   "detail": "6 sizes"
+  },
+  {
+   "name": "zero external requests",
+   "ok": true,
+   "detail": "105 requests, 0 external"
+  },
+  {
+   "name": "every game request under the prefix",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "no console error, page error or failed request",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "requests": [
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-head-DA8xKIXX.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-torso-Db1MXz_5.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-bottle-BwtDwP4s.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-crate-D3xKm2P-.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-chair-D_B2IESB.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-head-DA8xKIXX.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-head-DA8xKIXX.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-head-DA8xKIXX.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-head-DA8xKIXX.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-head-DA8xKIXX.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-head-DA8xKIXX.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60981/embed.html",
+  "http://127.0.0.1:60980/html/12345/",
+  "http://127.0.0.1:60980/html/12345/assets/main-DKv2FBcG.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-CcHBx2p2.js",
+  "http://127.0.0.1:60980/html/12345/assets/styles-BFaA74Va.css",
+  "http://127.0.0.1:60980/html/12345/assets/blender-head-DA8xKIXX.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js",
+  "http://127.0.0.1:60980/html/12345/assets/reconstruct.worker-DSJRek3t.js"
+ ],
+ "errors": [],
+ "layouts": [
+  {
+   "w": 1280,
+   "h": 800,
+   "innerW": 1280,
+   "innerH": 800,
+   "scrollW": 1280,
+   "scrollH": 800,
+   "canvases": [
+    [
+     174,
+     137
+    ],
+    [
+     174,
+     137
+    ],
+    [
+     240,
+     189
+    ],
+    [
+     448,
+     328
+    ]
+   ],
+   "buildButtonTop": 60,
+   "buildButtonInView": true,
+   "hasCanvas": true,
+   "hScroll": false,
+   "vScroll": false
+  },
+  {
+   "w": 640,
+   "h": 480,
+   "innerW": 640,
+   "innerH": 480,
+   "scrollW": 640,
+   "scrollH": 3334,
+   "canvases": [
+    [
+     275,
+     217
+    ],
+    [
+     275,
+     217
+    ],
+    [
+     240,
+     189
+    ],
+    [
+     586,
+     316
+    ]
+   ],
+   "buildButtonTop": 158,
+   "buildButtonInView": true,
+   "hasCanvas": true,
+   "hScroll": false,
+   "vScroll": true
+  },
+  {
+   "w": 960,
+   "h": 600,
+   "innerW": 960,
+   "innerH": 600,
+   "scrollW": 960,
+   "scrollH": 3266,
+   "canvases": [
+    [
+     435,
+     342
+    ],
+    [
+     435,
+     342
+    ],
+    [
+     240,
+     189
+    ],
+    [
+     906,
+     453
+    ]
+   ],
+   "buildButtonTop": 60,
+   "buildButtonInView": true,
+   "hasCanvas": true,
+   "hScroll": false,
+   "vScroll": true
+  },
+  {
+   "w": 1024,
+   "h": 768,
+   "innerW": 1024,
+   "innerH": 768,
+   "scrollW": 1024,
+   "scrollH": 3299,
+   "canvases": [
+    [
+     467,
+     367
+    ],
+    [
+     467,
+     367
+    ],
+    [
+     240,
+     189
+    ],
+    [
+     970,
+     485
+    ]
+   ],
+   "buildButtonTop": 60,
+   "buildButtonInView": true,
+   "hasCanvas": true,
+   "hScroll": false,
+   "vScroll": true
+  },
+  {
+   "w": 1280,
+   "h": 720,
+   "innerW": 1280,
+   "innerH": 720,
+   "scrollW": 1280,
+   "scrollH": 720,
+   "canvases": [
+    [
+     174,
+     137
+    ],
+    [
+     174,
+     137
+    ],
+    [
+     240,
+     189
+    ],
+    [
+     448,
+     316
+    ]
+   ],
+   "buildButtonTop": 60,
+   "buildButtonInView": true,
+   "hasCanvas": true,
+   "hScroll": false,
+   "vScroll": false
+  },
+  {
+   "w": 1440,
+   "h": 900,
+   "innerW": 1440,
+   "innerH": 900,
+   "scrollW": 1440,
+   "scrollH": 900,
+   "canvases": [
+    [
+     201,
+     158
+    ],
+    [
+     201,
+     158
+    ],
+    [
+     240,
+     189
+    ],
+    [
+     555,
+     532
+    ]
+   ],
+   "buildButtonTop": 8,
+   "buildButtonInView": true,
+   "hasCanvas": true,
+   "hScroll": false,
+   "vScroll": false
+  }
+ ]
+}
