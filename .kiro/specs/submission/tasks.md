@@ -176,8 +176,8 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Validate: unit tests; `node tools/submission/check-docs.mjs`.
   - Records: `docs/kiro-workflows/submission/task-10/`.
   - _Requirements: R11, R7, R3.3, R2.5_
-- [ ] 11. Demo video plan and checks (waits for open question 6)
-  - **Status 2026-11-27:** Not done.
+- [-] 11. Demo video plan and checks (waits for open question 6)
+  - **Status 2026-12-04 (partly done, reduced):** Plan written at `docs/submission/video-plan.md` (not `docs/demo/plan.md`): 9 shots, 10+20+18+20+22+18+30+24+8 = 170 s = 2:50, examples Head, Torso and Crate only, Blender import with Forward -Z, Up Y. Commit `6786ed1`, review APPROVED (`docs/kiro-workflows/submission/task-8/review.json`). Not done: `demo.mjs` checks and tests, the dry run (click path cited from e2e, not run), the take log. Open question 6 not answered; recording is Ramsi's.
   - `docs/demo/plan.md`: the shot table from design section 12 adjusted to what shipped and to Ramsi's answers (length, voice or captions, recorder, tool), the preparation list, the verification list after upload, the take log. `demo.mjs` (`parsePlan`, `checkPlan`) wired into `check-docs.mjs`. No SRT generator (cut from Must; if Ramsi wants captions, the plan's caption column is the source text and the file is made in her editing tool).
   - Dry run: Ramsi (or the harness with a Playwright script that times each shot's actions on the production build) walks the plan once and the notes record the real time of each shot. The plan is adjusted so the longest realistic run ends by 2:50.
   - Tests: generated plans (gaps, overlaps, over-length, unknown ids, unshipped ids, long captions, bad times) fail exactly when a rule is broken and name the first bad row.

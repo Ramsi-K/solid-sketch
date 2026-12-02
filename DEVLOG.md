@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 11 (demo video plan) closed after review
+- Kiro's reviewer subagent approved commit `6786ed1` (`docs/kiro-workflows/submission/task-8/review.json` is `APPROVED`, notes in `review.md`). `docs/submission/video-plan.md` has 9 shots, 10+20+18+20+22+18+30+24+8 = 170 s = 2:50, under the 3:00 limit. Every clicked label (Start with an example, Head, Torso, Crate, Angular, Rounded, Build model, Two-view mode, Download OBJ, Left side, Top, Isometric, Wireframe, Solid) was found in `src/ui/`. The Blender shot uses Forward -Z, Up Y.
+- Spec 5 task 11 in `.kiro/specs/submission/tasks.md` is marked `[-]` (partly done) with a dated status line, not ticked. `demo.mjs` checks, tests, the dry run and the take log are not done.
+- Limits: the click path was not run, only cited from e2e tests. The review did not re-run suites. Two caption word counts are off by one. The plan path differs from the spec's `docs/demo/plan.md`. Open question 6 is unanswered. Recording and narration are Ramsi's. Checkpoints G and H, task 8a real-host run and task 14 are untouched.
+- Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 5 submission task 10 closed after review
 - Kiro's reviewer subagent approved commit `683d9dd` (`docs/kiro-workflows/submission/task-7/review.json` is `APPROVED`, notes in `review.md`). It checked that every path cited in `docs/devpost/text.md` exists, that the task counts per spec match the `[x]`, `[-]` and `[ ]` markers (for example submission 0/7/10), that the `fc.assert` count of 95 matches grep, and that `npm run check:deps` passes (13 packages, no new dependency).
 - Spec 5 task 10 in `.kiro/specs/submission/tasks.md` stays `[-]` (partly done) with a dated status line, not ticked. `devpost.mjs` checks, tests and the rules-page re-read are not done.
