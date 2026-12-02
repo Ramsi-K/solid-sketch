@@ -1,4 +1,8 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 8a (text part) closed after review
+- Kiro's reviewer subagent approved commit `9ecaed9` (`docs/kiro-workflows/submission/task-6/review.json` is `APPROVED`, notes in `review.md`). It matched all 5 judge steps in `docs/submission/itch-page.md` to README lines 13 to 17 (`grep -F -x`, 5 of 5), the embed size (1280 x 800, minimum 1280 x 720), the zip (263,732 bytes, 11 files, no `compare.html`) and the local run (105 requests, 0 external) to the task-1 and task-2 notes.
+- Limits: the review did not re-run suites. Nothing was uploaded, there was no real-host run, and the itch.io default embed size is not measured. Open questions 1 to 4 are drafts, assumed, Ramsi to confirm. Spec 5 task 8a stays `[-]`. Checkpoints G and H and task 14 are untouched.
+- Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
 ## 2026-12-04: Spec 5 submission task 8a, itch.io page text
 
