@@ -1,9 +1,10 @@
 # Tasks: Submission (Spec 5)
 
 > **Status audit 2026-11-27.** Ramsi built an editor in commit `7c6c363` (`src/ui/Studio.tsx`, `src/workers/`, `src/reconstruction/smooth.ts`, `tools/studio-smoke.mjs`) outside this task list. Each task below carries a status line from reading that code against the task. `[x]` = done, `[-]` = not planned, `[ ]` = not done or partly done (the status line says which parts). Kiro did not re-run anything for this audit; Ramsi's checks are in `docs/kiro-workflows/studio-integration/implementation.md`.
-Requirements: `requirements.md` (tiers in its Priority section). Design: `design.md`.
+> Requirements: `requirements.md` (tiers in its Priority section). Design: `design.md`.
 
 Rules for every task (from `.kiro/steering/specs.md` and `tech.md`):
+
 - Small, and the app still builds and runs when the task ends. This spec changes no file in `src/`. Tasks with static files under `public/`; run `npm run typecheck` and `npm run build` after them.
 - Run affected tests during the task: `npx vitest run -c tools/vitest.submission.config.ts <files>`. Run the full suite (`npm test`, `npm run test:submission`) once before the review of the last task of each group. Bound every command with a timeout. Never launch a bare `python`; use `node` with an explicit script.
 - One review per task. Save coder notes, review and verdict to `docs/kiro-workflows/submission/task-N/` with repo-relative paths. Run records (`*.json`) go in the same folder.
@@ -17,6 +18,7 @@ Rules for every task (from `.kiro/steering/specs.md` and `tech.md`):
 Spec numbers: Spec 1 `reconstruction-core` (done), Spec 2 `image-input`, Spec 3 `app`, Spec 4 `shape-options`, this spec Spec 5 `submission`.
 
 ## Start conditions and parallel work
+
 - Tasks 1 to 5 and 9a read only Spec 1's files and `package.json`. They start now, in the main tree (they touch none of the files other workflows own, so no worktree), parallel to Specs 2 to 4.
 - Task 5's worker check needs Spec 3 task 2 (Vite worker build). Until it is merged the check runs without `--expect-worker` and says so; task 5 is ticked only after a run with `--expect-worker` (or its notes say why not).
 - Tasks 6a, 6b, 7 and 8a need a production build with the worker (Spec 3 task 2) and, for the download steps, Spec 3 task 7 (export, stale and empty states in the page). Their labels and `data-` attribute names are read from `src/ui/` and `e2e/app/` at the start of each task, not assumed.
@@ -24,44 +26,47 @@ Spec numbers: Spec 1 `reconstruction-core` (done), Spec 2 `image-input`, Spec 3 
 - Tasks 12 to 14 run after the code freeze.
 
 ## Schedule (PST; the deadline is 4 Dec 2026, 2 PM PST = 5 Dec 3:30 AM IST)
+
 Dates are proposed. They assume the sibling schedules: Spec 2 Must ends about 2 Dec, Spec 3 ends about 3 Dec noon, Spec 4 Must ends 3 Dec. If they slip, only tasks 6b to 11 move; Tasks 0 to 5 do not. The freeze and internal target are open question 14. PST/IST conversions: code freeze 3 Dec 6 PM PST = 4 Dec 7:30 AM IST; internal target 4 Dec 10 AM PST = 11:30 PM IST; deadline 4 Dec 2 PM PST = 5 Dec 3:30 AM IST.
 
-| Task | Tier | Budget (days) | Proposed date | Depends on |
-|---|---|---|---|---|
-| 0 Host probe | Must | 0.1 | 28–29 Nov | none |
-| 1 Scanner, data files, docs check skeleton + npm scripts | Must | 0.25 | 28 Nov | none |
-| 2 Numbers, "without a top view" and shape numbers in the README | Must | 0.25 | 29 Nov | 1 |
-| 3 Names, comparison and claim screens | Must | 0.2 | 29 Nov | 1 |
-| 4 Blog draft: numbers, evidence, publish copy | Should | 0.2 | 30 Nov | 1, 2, 3 |
-| 5 Static build checker, zip, itch zip | Must | 0.3 | 30 Nov | 1; Spec 3 task 2 for the worker check |
-| 6a Harness and judge run: load, worker, assets | Must | 0.25 | 1 Dec | 5; Spec 3 task 2 |
-| 9a Licenses block, samples, repo scan | Must (samples Should) | 0.25 | 1 Dec | 1 |
-| 6b Judge run: download, layout, keyboard | Must | 0.2 | 2 Dec | 6a; Spec 3 task 7 |
-| 7 Privacy run, request analyser, first claim records | Must | 0.2 | 2 Dec | 6b; Spec 2 task 7d |
-| 8a Host page text, upload, first real-host run | Must | 0.3 | 2 to 3 Dec | 6b, 7; open questions 1, 2, 3 (and informed by task 0 host probe) |
-| Checkpoint G | | | 3 Dec morning | |
-| 9b README text, pictures, judge steps | Must | 0.35 | 3 Dec | Spec 3 task 8c; 2, 9a |
-| 10 Devpost notes and checks | Must | 0.25 | 3 Dec | 9b; open questions 11, 15 |
-| 11 Demo plan and checks | Must (captions Should) | 0.2 | 3 Dec | 9b; open question 6 |
-| **Code freeze** | | | **3 Dec, 6 PM PST** (IST: 4 Dec 7:30 AM) | |
-| Ramsi: record the video | | | 3 Dec evening | final build, task 11 plan |
-| 12 DevLog pass | Must | 0.15 | 3 Dec evening | freeze |
-| 13 Repo readiness, scripts, clean clone | Must | 0.25 | 3 Dec night | 12 |
-| Checkpoint H | | | 4 Dec early | |
-| 14 Final host run, links, publish, verify as a stranger | Must | 0.25 | 4 Dec morning | 13; open questions 9, 14 |
-| Ramsi: upload video, publish blog, social post, Devpost form | | | 4 Dec morning | 14 |
-| **Internal submission target** | | | **4 Dec, 10 AM PST** (IST: 11:30 PM) | |
-| **Deadline** | | | **4 Dec, 2 PM PST** (IST: 5 Dec 3:30 AM) | |
+| Task                                                            | Tier                   | Budget (days) | Proposed date                            | Depends on                                                        |
+| --------------------------------------------------------------- | ---------------------- | ------------- | ---------------------------------------- | ----------------------------------------------------------------- |
+| 0 Host probe                                                    | Must                   | 0.1           | 28–29 Nov                                | none                                                              |
+| 1 Scanner, data files, docs check skeleton + npm scripts        | Must                   | 0.25          | 28 Nov                                   | none                                                              |
+| 2 Numbers, "without a top view" and shape numbers in the README | Must                   | 0.25          | 29 Nov                                   | 1                                                                 |
+| 3 Names, comparison and claim screens                           | Must                   | 0.2           | 29 Nov                                   | 1                                                                 |
+| 4 Blog draft: numbers, evidence, publish copy                   | Should                 | 0.2           | 30 Nov                                   | 1, 2, 3                                                           |
+| 5 Static build checker, zip, itch zip                           | Must                   | 0.3           | 30 Nov                                   | 1; Spec 3 task 2 for the worker check                             |
+| 6a Harness and judge run: load, worker, assets                  | Must                   | 0.25          | 1 Dec                                    | 5; Spec 3 task 2                                                  |
+| 9a Licenses block, samples, repo scan                           | Must (samples Should)  | 0.25          | 1 Dec                                    | 1                                                                 |
+| 6b Judge run: download, layout, keyboard                        | Must                   | 0.2           | 2 Dec                                    | 6a; Spec 3 task 7                                                 |
+| 7 Privacy run, request analyser, first claim records            | Must                   | 0.2           | 2 Dec                                    | 6b; Spec 2 task 7d                                                |
+| 8a Host page text, upload, first real-host run                  | Must                   | 0.3           | 2 to 3 Dec                               | 6b, 7; open questions 1, 2, 3 (and informed by task 0 host probe) |
+| Checkpoint G                                                    |                        |               | 3 Dec morning                            |                                                                   |
+| 9b README text, pictures, judge steps                           | Must                   | 0.35          | 3 Dec                                    | Spec 3 task 8c; 2, 9a                                             |
+| 10 Devpost notes and checks                                     | Must                   | 0.25          | 3 Dec                                    | 9b; open questions 11, 15                                         |
+| 11 Demo plan and checks                                         | Must (captions Should) | 0.2           | 3 Dec                                    | 9b; open question 6                                               |
+| **Code freeze**                                                 |                        |               | **3 Dec, 6 PM PST** (IST: 4 Dec 7:30 AM) |                                                                   |
+| Ramsi: record the video                                         |                        |               | 3 Dec evening                            | final build, task 11 plan                                         |
+| 12 DevLog pass                                                  | Must                   | 0.15          | 3 Dec evening                            | freeze                                                            |
+| 13 Repo readiness, scripts, clean clone                         | Must                   | 0.25          | 3 Dec night                              | 12                                                                |
+| Checkpoint H                                                    |                        |               | 4 Dec early                              |                                                                   |
+| 14 Final host run, links, publish, verify as a stranger         | Must                   | 0.25          | 4 Dec morning                            | 13; open questions 9, 14                                          |
+| Ramsi: upload video, publish blog, social post, Devpost form    |                        |               | 4 Dec morning                            | 14                                                                |
+| **Internal submission target**                                  |                        |               | **4 Dec, 10 AM PST** (IST: 11:30 PM)     |                                                                   |
+| **Deadline**                                                    |                        |               | **4 Dec, 2 PM PST** (IST: 5 Dec 3:30 AM) |                                                                   |
 
 Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day; Tasks 1 to 14 sum to about 2.45 days), of which about 1.3 days are before 3 December and need no sibling. The critical stretch is 3 December afternoon to 4 December morning: tasks 9b to 14 are about 1.45 days of work, so they are written to be mostly checking and filling in, with drafts ready earlier. YouTube processing of the video can take a long time. The video should be uploaded by the night of 3 December, not the morning of 4 December.
 
 **Cut order if time runs short** (fixed now; cut from the top): (1) captions (task 11), (2) the blog publish copy and the blog polish (task 4; the draft stays as it is, with generated numbers), (3) the second and third README pictures (use one example picture), (4) harness variant C and the 1024 × 768 layout size (6b), (5) the `--twice` reproducibility run and first-load size report (5), (6) the credits table detail (10), (7) the report-only DevLog checks (12.4 and 12.7). **Never cut:** the privacy run or, failing that, deleting every privacy sentence (R2); the generated numbers (R5); the judge run on the real host with the final build (R9.8); the no-AI statement and `check:deps` (R1); the links check; the repository public with `.kiro/` and the MIT license; the clean-clone build. If the real host fails and cannot be fixed, the fallback is the harness result plus the second host (open question 1) and the submission says which was tested.
 
 ## Review checkpoints
+
 - **Checkpoint G (after task 8a):** show Ramsi the host page, the real-host record (frame attributes, download result, requests, embed size) and the privacy record. Stop. She decides open questions 3 (embed or launch), 4 (compare page) and 12 (download in frame). Record the decisions in the DevLog (hook entry).
 - **Checkpoint H (after task 13, before the repository goes public):** show Ramsi the README, the host page text, the Devpost text, the demo plan, the blog draft and the repository scan result. She reads for comparisons, claims and tone. Stop. She approves the switch to public (open question 9).
 
 ## Tasks
+
 - [ ] 0. Host probe
   - **Status 2026-12-04:** Not done. The zip exists (task 5), but nothing has been uploaded to a host.
   - Create a minimal three-file HTML project (a module worker, a blob `<a download>` link and a lazy `import()` chunk) and upload it to the host as a draft page.
@@ -122,7 +127,7 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Records: `docs/kiro-workflows/submission/task-6a/`.
   - _Requirements: R9.1, R9.2 (load and worker part), R9.3_
 - [-] 9a. Licenses block, sample drawings and the repository scan
-  - **Status 2026-12-04 (partly done, reduced):** `docs/submission/licenses.md` lists react, react-dom and three (MIT, versions read from `node_modules`) and the reused-work disclosure (4 hooks, 2 tools, WordArt Revival). Head samples are in `docs/samples/` (`tools/submission/make-samples.mjs`), spot-checked by file import. Not done: `licenses.mjs` generator, `repo-scan.mjs`, hash record and tests, samples in `public/`. Notes: `docs/kiro-workflows/submission/task-3/coder-notes.md`.
+  - **Status 2026-12-04 (partly done, reduced; commit `e6268a0`, review APPROVED in `docs/kiro-workflows/submission/task-3/review.json`):** `docs/submission/licenses.md` lists react, react-dom and three (MIT, versions read from `node_modules`) and the reused-work disclosure (4 hooks, 2 tools, WordArt Revival). Head samples are in `docs/samples/` (`tools/submission/make-samples.mjs`), spot-checked by file import. Not done: `licenses.mjs` generator, `repo-scan.mjs`, hash record and tests, samples in `public/`. Notes: `docs/kiro-workflows/submission/task-3/coder-notes.md`.
   - `licenses.mjs` and the generated block `licenses` (runtime packages and their own dependencies from `node_modules`, versions and license fields; a one-line list of build and test tools). A missing license field fails.
   - `repo-scan.mjs` (secrets, `.env` names, home-folder paths, `OneDrive`) over `git ls-files`; run it now to give Ramsi the findings early (do not fix other people's files; list them). `scan-allow.txt` only by her decision.
   - (Should, open question 5) `make-samples.mjs`: renders the head fixture masks via a Playwright canvas (`toBlob`) to `public/examples/samples/head-front.png`, `head-side-left.png`, `head-top.png`; alpha 255 inside, 0 outside; writes `docs/submission/samples.sha256`. No `png.mjs` module. A test checks each file's SHA-256 against the record and decodes the PNG in the browser to compare the alpha mask with the fixture mask.
@@ -208,33 +213,37 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - _Requirements: R9.8, R2.4, R15.1, R16_
 
 ## Items that belong to Ramsi (this spec prepares them)
+
 Recording and uploading the video (plan in task 11); publishing the blog and the social post (`#KiroweenHackathon26`, draft text in the Devpost notes if she wants it); creating the host page; switching the repository to public; filling in and submitting the Devpost form; answering the open questions.
 
 ## Traceability
-| Requirement | Tier | Tasks |
-|---|---|---|
-| R1 No AI, no dev tools, nothing new | Must | 5, 7, 13 (each task checks `check:deps`) |
-| R2 Claims verified before made | Must | 3, 7, 8a, 14 |
-| R3 Feature record | Must | 1, 9b, 10, 11 |
-| R4 README | Must | 1, 9b |
-| R5 Without a top view | Must | 2 |
-| R6 Rounded shapes switch text | Must (R6.3 only if shipped) | 2, 9b |
-| R7 No other products named | Must | 3, 9b, 10, 11 |
-| R8 Static build | Must | 5 |
-| R9 Host checks | Must | 6a, 6b, 8a, 14 |
-| R10 Judge instructions | Must (R10.4 Should) | 9a, 9b |
-| R11 Devpost notes | Must | 10 |
-| R12 DevLog | Must (R12.7 Should) | 12 |
-| R13 Demo plan | Must (R13.6 Should) | 11 (R13.2 manual check in notes) |
-| R14 Blog draft | Should | 4 |
-| R15 Repository ready | Must | 9a, 13, 14 |
-| R16 Verification and schedule | Must | 1 (links), 13, 14 (R16.3 schedule kept here, manual check) |
-| R17 Interface rules | Must | 6b, 9b |
+
+| Requirement                         | Tier                        | Tasks                                                      |
+| ----------------------------------- | --------------------------- | ---------------------------------------------------------- |
+| R1 No AI, no dev tools, nothing new | Must                        | 5, 7, 13 (each task checks `check:deps`)                   |
+| R2 Claims verified before made      | Must                        | 3, 7, 8a, 14                                               |
+| R3 Feature record                   | Must                        | 1, 9b, 10, 11                                              |
+| R4 README                           | Must                        | 1, 9b                                                      |
+| R5 Without a top view               | Must                        | 2                                                          |
+| R6 Rounded shapes switch text       | Must (R6.3 only if shipped) | 2, 9b                                                      |
+| R7 No other products named          | Must                        | 3, 9b, 10, 11                                              |
+| R8 Static build                     | Must                        | 5                                                          |
+| R9 Host checks                      | Must                        | 6a, 6b, 8a, 14                                             |
+| R10 Judge instructions              | Must (R10.4 Should)         | 9a, 9b                                                     |
+| R11 Devpost notes                   | Must                        | 10                                                         |
+| R12 DevLog                          | Must (R12.7 Should)         | 12                                                         |
+| R13 Demo plan                       | Must (R13.6 Should)         | 11 (R13.2 manual check in notes)                           |
+| R14 Blog draft                      | Should                      | 4                                                          |
+| R15 Repository ready                | Must                        | 9a, 13, 14                                                 |
+| R16 Verification and schedule       | Must                        | 1 (links), 13, 14 (R16.3 schedule kept here, manual check) |
+| R17 Interface rules                 | Must                        | 6b, 9b                                                     |
 
 ## Task folder naming
+
 Task folders use `task-N` with consecutive numbers: `task-0` (host probe), `task-1`, `task-2`, ..., `task-N` in execution order. The earlier draft used `task-6a`, `task-9a`, `task-9b` etc.; those names are corrected here to their consecutive numbers. The implementer assigns numbers based on this order; the schedule table above is the canonical sequence.
 
 ## Notes for later passes
+
 - This spec does not edit `docs/kiro-workflows/reconstruction-core/`, `.kiro/specs/reconstruction-core/` or `tools/blender-check*`. Findings about them (for example a Checkpoint C README table that disagrees with the JSON) go to Ramsi in the task notes.
 - The Spec 3 design leaves the hosting check to this spec (its open question 8) and the `?stageDelayMs=` test aid in the shipped bundle to Ramsi (its open question 9). If the aid ships, task 9b's README and the host page describe it as a demo aid, or leave it out; task 5's report lists it so that it is not forgotten.
 - Open questions are in `requirements.md`. Questions 1 to 3 and 6 block tasks 8a and 11; 5 blocks the sample part of 9a; 9 and 14 block task 14; 11 and 15 shape task 10.

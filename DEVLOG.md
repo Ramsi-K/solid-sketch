@@ -1,85 +1,122 @@
 # DevLog
+
+## 2026-12-04: Spec 5 submission task 9a closed after review
+
+- Kiro's reviewer subagent approved commit `e6268a0` (`docs/kiro-workflows/submission/task-3/review.json` is `APPROVED`, notes in `review.md`). It checked `node_modules/*/package.json` and the LICENSE heads against `docs/submission/licenses.md` (react 19.3.1, react-dom 19.3.1, three 0.187.0, MIT) and confirmed the 4 hooks and 2 tools named in the disclosure exist in `.kiro/hooks` and `tools/`.
+- Spec 5 task 9a in `.kiro/specs/submission/tasks.md` stays `[-]` (partly done, reduced) with a dated status line, not ticked: the `licenses.mjs` generator, `repo-scan.mjs`, hash record, tests and samples in `public/` are not done. The earlier 9a entry's "Review is pending" is now resolved by this approval.
+- Limits: the review did not re-run `check:deps` or `check:kiro` (it relied on the recorded passes). Licenses of transitive and dev dependencies are unchecked. Side and Top sample pixel counts were not read. Checkpoints G and H, task 8a and task 14 are untouched.
+- Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-04: Spec 5 submission task 9a, licenses and head samples
+
 - Kiro's coder subagent added `docs/submission/licenses.md` (react 19.3.1, react-dom 19.3.1, three 0.187.0, all MIT, read from `node_modules`; reused-work disclosure naming the 4 hooks, 2 tools and Ramsi's earlier project WordArt Revival) and `tools/submission/make-samples.mjs`, which writes `docs/samples/head-front.png`, `head-side-left.png` and `head-top.png` (1024x1024; 7,953, 8,041 and 7,191 bytes) with node `zlib`. Notes: `docs/kiro-workflows/submission/task-3/coder-notes.md`.
 - Spot check: the three files loaded through the app's image inputs in Chrome with no page errors; Front reported 415,284 inside pixels, the same as the fixture. `npm run check:deps` and `npm run check:kiro` passed.
 - Limits: the generator, repo scan, hash record and tests from the spec are not done; the samples are not in the build. Side and Top pixel counts were not read. Review is pending.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-04: Spec 5 submission task 2 closed after review
+
 - Kiro's reviewer subagent approved the itch embed harness (commit `1a00c99`; `docs/kiro-workflows/submission/task-2/review.json` is `APPROVED`, notes in `review.md`). Spec 5 tasks 6a, 6b and 7 in `.kiro/specs/submission/tasks.md` are marked `[-]` (partly done, reduced) with a dated status line, not ticked: the real-host run (8a), the keyboard run, the request analyser and `claims.json` are not done.
 - Limits: the review did not re-run the harness. Recommended embed 1280x800 with fullscreen fallback is assumed, Ramsi to confirm. Checkpoints G and H, task 8a and task 14 are untouched.
 - Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-04: Spec 5 submission task 2, itch embed harness
+
 - Kiro's coder subagent added `tools/itch-harness.mjs`. It serves `scratch/itch/site/` at `/html/12345/`, embeds it in an iframe from a second origin with `allow-scripts allow-same-origin allow-downloads allow-forms allow-popups`, and drives the app in Chrome. Run: `npm run itch:build`, then `node tools/itch-harness.mjs`. All steps passed.
 - Measured in the frame: the 5 examples (head, torso, bottle, crate, chair) build through the worker. Rounded head at 64 gives `solid-sketch-head-64.obj` with 28,884 vertices and 57,764 faces (980 ms); at 128, 116,106 vertices and 232,208 faces (1,977 ms). 105 requests recorded, 0 outside the local origins. No console or page errors. Record: `docs/kiro-workflows/submission/task-2/harness-report.json`.
 - Layout: no scrolling at 1280x720, 1280x800 and 1440x900; below 1280 px wide the page is one column about 3,300 px tall and scrolls. Recommended embed 1280x800 with fullscreen as a fallback (assumed, Ramsi to confirm).
 - Limits: this imitates the host and does not replace the real run. The sandbox list is the design's variant B, not measured from itch.io. The itch default embed size was not measured. Variants A and C, the negative runs and the keyboard run are cut. Nothing is uploaded.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-04: Spec 5 submission task 1, itch.io zip build
+
 - Kiro's coder subagent added `npm run itch:build` (`tools/itch-build.mjs`, `tools/submission/itch.mjs`). It copies the files reachable from `dist/index.html` to `scratch/itch/site/` and writes `scratch/itch/solid-sketch-itch.zip`: 263,732 bytes, 11 files, `index.html` at the root, the worker `assets/reconstruct.worker-DSJRek3t.js` and the six example chunks included, `compare.html` and `compare-*.js` left out. Notes: `docs/kiro-workflows/submission/task-1/coder-notes.md`.
 - A checker fails the build on an `http(s)` URL, a root-absolute path, a missing worker, a missing root `index.html` or a compare file. It allows only the `www.w3.org` namespace strings and the `react.dev/errors` message text found in the bundle. Tests: `tools/submission/itch.test.mjs`, 6 passed (including a fast-check zip round trip); `npm run check:deps` OK. Windows `tar.exe` extracted the zip and `diff -r` against `scratch/itch/site/` was identical.
 - Limits: the spec asked for `tar -a`; a small node zip writer was used instead. `--twice`, first-load size and host limits are not done. Nothing was uploaded, so the zip is untested on itch.io (task 0 not done).
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-04: Spec 7 ui-layout task 7, Front and Side previews balanced against Top
+
 - Kiro's coder subagent made a one-line CSS change in commit `e446957` (`src/ui/styles.css`): the Top preview cap went from 320 px to 240 px. Front and Side are now 84% of the Top height at 1440x900 (158 vs 189 px) and 72% at 1280x800 (137 vs 189 px), up from 63% and 54%. Notes: `docs/kiro-workflows/ui-layout/task-7/coder-notes.md`.
 - Ran: `vitest run src/ui` 29 passed; `npm run e2e` 41 passed. Labels, behaviour, text and icon sizes are unchanged; no dependency added.
 - Review: Kiro's reviewer subagent approved (`docs/kiro-workflows/ui-layout/task-7/review.json`, `review.md`) with no blocking findings. The reviewer recomputed the 84% and 72% figures from the recorded canvas sizes and did not re-run the tests.
 - Limits: the Top preview is centered in a full-width row, so blank space remains on both sides. The duplicate `.slot-head h3` and `.sel-tag` blocks stay in the carried CSS cleanup. The e2e run rewrote tracked screenshots under `docs/kiro-workflows/`; those were not committed.
 - Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-03: Spec 7 ui-layout task 6, selected drawing controls show on open
+
 - Kiro's coder subagent made a CSS-only change in commit `fefe155` (`src/ui/styles.css`, one appended block of 4 rules): tighter Build row gap and margins, 44 px switch buttons. At 1440x900 the first Front control moved from 871-940 px to 766-834 px, inside a properties panel that ends at 848 px. Notes: `docs/kiro-workflows/ui-layout/task-6/coder-notes.md`.
 - Ran: `vitest run src/ui` 29 passed; `npx playwright test` 41 passed. Text and icon sizes, labels and behaviour are unchanged; no dependency added.
 - Review: Kiro's reviewer subagent approved (`docs/kiro-workflows/ui-layout/task-6/review.json`, `review.md`) with two non-blocking findings. The first control clears the panel bottom by 14 px and no e2e assertion guards it. Two adjacent `#sec-build .row > label` rules could be merged in the carried CSS cleanup.
 - Limits: the uneven preview sizes and the CSS cleanup stay carried in `.kiro/specs/ui-layout/tasks.md`. The e2e run rewrote tracked screenshots under `docs/kiro-workflows/`; those were not committed.
 - Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-02: Spec 7 ui-layout task 5 closed after review
+
 - Kiro's reviewer subagent approved task 5 (`docs/kiro-workflows/ui-layout/task-5/review.json`, `review.md`) with four non-blocking findings. At 1440x900 the selected Front section shows only its header under the open Build section. The Front and Side previews are small next to the 320 px Top preview, with blank space below. `requirements.md` R6.1 still says the warning appears over the viewport, while the strip now sits above the panels. `.slot-head h3` and `.sel-tag` are still declared in several blocks of `src/ui/styles.css`.
 - The reviewer's earlier round led to a fix commit `75d51e1`: the status bar now derives "Model out of date" from the revision a message was set at instead of matching message prefixes, the Review checkpoint U box in `.kiro/specs/ui-layout/tasks.md` was set back to `[ ]` after the coder had ticked it, and the repeated `.slot-head h3` and icon-button rules were merged. Re-run after the fix: `tsc` clean, `npm test` 376 passed, `npm run e2e` 41 passed, `check:deps` and `check:kiro` OK.
 - Limits: the four findings above are open. The e2e run rewrites tracked screenshots under `docs/kiro-workflows/`; those were not committed. Task 5 is ticked `[x]`; Review checkpoint U stays `[ ]` for Ramsi.
 - Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-02: Spec 7 ui-layout task 5, checkpoint U fixes and final pass
+
 - Kiro's coder subagent applied all eight items of Ramsi's checkpoint U feedback (`docs/kiro-workflows/ui-layout/checkpoint-u-feedback.md`): icon toolbar above the viewport, compact drawing headers with the instructions only while a panel is empty, selecting a drawing scrolls its section into view, status bar shows "Model out of date" instead of "Model ready", warning strip out of the viewport, no section numbers, tagline in the tool row, and a tighter camera fit (`src/preview/cameraFit.ts`, property test in `src/preview/cameraFit.test.ts`). Notes: `docs/kiro-workflows/ui-layout/task-5/coder-notes.md`.
 - Ran: `npm test` 376 passed; `npm run typecheck`, `check:deps`, `check:kiro` clean; `npm run e2e` 41 passed, including two new tests (status bar out of date, selection reveals its section).
 - Correction: the first CSS pass hid the empty warning strip, which shifted the grid rows and pushed the status bar off screen; caught in the screenshot and fixed. The first header layout also clipped the word "Front"; fixed and measured.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-02: Spec 7 ui-layout task 4, properties panel, viewport toolbar and status bar
+
 - Kiro's coder subagent made the change in commit `8e8ccbe`. Files: new `src/ui/Section.tsx`, `src/ui/Studio.tsx`, `src/ui/styles.css`, and two new tests in `e2e/studio.spec.ts`. The properties panel has collapsible sections Build, Front/Side/Top (the selected view), Views and Result. Each header is a button with `aria-expanded` and `aria-controls`; Enter and Space work. Bodies stay mounted and are hidden, so collapsing changes no setting. A collapsed section with warnings shows a mark and "N warnings". The camera buttons and Solid / Wireframe sit over the top-left corner of the 3D view, and the out-of-date warning (same text) moved from the Build section onto the viewport. The status bar shows the status line on the left and Resolution, vertices, triangles and W/H/D on the right. With no model the Result section reads "No model yet. Build model to see the result here."
 - Ran: `tsc --noEmit` clean; `npm run check:deps` OK; `npx playwright test` 37 passed before the two new tests, and the two new tests passed. No `vitest run src/ui` is recorded for this task. Screenshot at 1440x900: `docs/kiro-workflows/ui-layout/task-4/screenshot.png`.
 - Review: the reviewer subagent approved (`docs/kiro-workflows/ui-layout/task-4/review.json`) with five non-blocking findings. Result and Views start below the fold of the properties panel at 1440x900. The out-of-date banner is positioned at `left: 190px` over the model and can cover it. Only the Build collapse, keyboard use and warning count are tested; Views and Result sections, status bar stats and the selected-view warning count are not. Headings read 1, 3, 2, and "2. Build your model" sits above a "Build" section. The intro text under the drawing grid may be clipped by the status bar (possible), and `.selected-view-body` is an unused CSS rule.
 - Decision recorded by the coder: all four sections start open, because collapsing Views and Result would break existing tests that read their text.
 - Limits: section numbers are unchanged. Review checkpoint U stays `[ ]` for Ramsi. Task 4 is ticked `[x]` in `.kiro/specs/ui-layout/tasks.md`.
 - Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-02: Spec 7 ui-layout task 3, drawing panels and the selected view
+
 - Kiro's coder subagent made the change in commit `ed7a9d6` and a second round of review fixes in `5c1dae1`. Files: `src/ui/Studio.tsx`, `src/ui/styles.css`, `e2e/studio.spec.ts`, `docs/controls.md`. Front and Side sit side by side with Top below. Each panel header has the name, a choose-file button and Clear; panel messages stay inside the panel. Click or keyboard focus selects a drawing and gives it a blue outline. The per-view mask and frame controls moved into a Selected view section of the properties panel, headed Front, Side or Top. Side camera and Match height show only for Side; Mirror horizontally only for Front and Top. The comparison link moved from the top bar to the tool row so the top bar fits one row (56 px saved).
 - Review fixes (round 2): the lead sentence and instruction paragraph moved below the panels, the choose button got `white-space: nowrap`, and the Pick background hint kept its original wording. Two new e2e tests: Tab focus selects Side and the section heading follows without a click; selecting Side, Top and Front leaves a built model current (no "Inputs changed", Download OBJ enabled).
 - Ran: `npx tsc` clean; `vitest run src/ui` no failures; `npm run check:deps` OK; `npx playwright test` 37 passed. Measured at 1440x900: Front and Side canvases end at y=471, Top at y=819, viewport 585 px wide (40.6%). Screenshot: `docs/kiro-workflows/ui-layout/task-3/screenshot.png`.
 - Review: the reviewer subagent approved (`docs/kiro-workflows/ui-layout/task-3/review.json`) with three minor findings. The viewport is about 37% of the width at 1280 px, under the 40% minimum (task 4 may lower the side-column minimums, or 1440 is the target). The Pick background hint says "picture above" although the picture is now in the left panel; it was left as is because rewording changes visible text and needs Ramsi's decision. The `nth-child(3)` Top grid and slot-head rules are declared two or three times in `src/ui/styles.css`; merging them is left for the final pass.
 - Limits: section numbers (1 drawings, 3 viewport, 2 properties) are unchanged until task 4. Collapsible sections come in task 4. Task 3 is ticked `[x]` in `.kiro/specs/ui-layout/tasks.md`; Review checkpoint U stays `[ ]`.
 - Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-02: Spec 7 ui-layout task 2, top bar and tool row
+
 - Kiro's coder subagent made the change in commit `2fafd80`. New `src/ui/icons.tsx`: 34 px SVG icons built from squares, lines and circles (example, angular, rounded, build, cancel, download, compare, swap), `aria-hidden` so accessible names are unchanged. `src/ui/Studio.tsx`: Build model, Cancel build and Download OBJ moved into the top bar with the same handlers, disabled rules and labels; the comparison link became a button-styled link; Swap front and side gained an icon in the tool row. The preset label and tooltip "Blocky" are now "Angular"; the internal key stays `blocky`, so `src/ui/presets.ts` is unchanged. `src/ui/styles.css` has the top bar and tool row styles. `e2e/presets.spec.ts` changed only for the rename, `src/ui/presets.test.ts` only in a test title, and `docs/controls.md` has the new name and a note on the moved controls.
 - Ran: `tsc` clean; `npm run build` ok; `vitest src/ui/presets.test.ts` 3 passed; `npx playwright test` 35 passed. Measured at 1440x900 after a head build: page scrollHeight 900, every top bar and tool row icon 34 px. Screenshot: `docs/kiro-workflows/ui-layout/task-2/screenshot.png`.
 - Review: the reviewer subagent approved (`docs/kiro-workflows/ui-layout/task-2/review.json`) with five minor findings. The top bar wraps to two lines at 1440 px (task 4). The "Add ... to build" and out-of-date messages stay in the Build section, away from the moved Build model button (task 4 places them). A blank line is left in the Build section of `Studio.tsx` where the button row was. The viewport is about 41% of the width at 1440 px, near the 40% minimum. The coder did not measure the blue accent contrast; it goes into the task 5 contrast pass.
 - Limits: mask and frame controls stay in each drawing panel until task 3; collapsible sections come in task 4. Task 2 is ticked `[x]` in `.kiro/specs/ui-layout/tasks.md`; Review checkpoint U stays `[ ]`.
 - Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-02: Spec 7 ui-layout task 1, theme and page shell
+
 - Kiro's coder subagent changed `src/ui/Studio.tsx` (31 lines changed) and `src/ui/styles.css` (37 lines added) in commit `1551ffe`. The JSX is regrouped into the six regions of requirement R3.1: top bar, tool row, drawings area, viewport, properties panel, status bar. `.studio` holds the tokens (light grey workspace, white panels, blue accent, 17 px text, 34 px icons) and a 100vh grid; panels scroll inside themselves; below 1280 px wide the regions stack and the page scrolls. No control, label, handler or state changed, and `compare.html` keeps its look.
 - Ran: `npm run build` ok; `npx playwright test` 35 passed (45 s). No unit tests ran (markup and CSS only). Measured at 1440x900 after a head build: page scrollHeight 900, viewport width 599 px (41.6%). Screenshot: `docs/kiro-workflows/ui-layout/task-1/screenshot.png`.
 - Review: the reviewer subagent approved (`docs/kiro-workflows/ui-layout/task-1/review.json`) with three minor findings. The warning "The model below" still says "below" although the model is now in the centre viewport (task 4). The Top drawing panel is below the fold at 1440x900 (task 3, requirement R3.2). The screenshot shows the properties panel scrolled mid-way, so later screenshots are retaken at scroll top.
 - Limits: Build model, Cancel build and Download OBJ stay in the Build section until task 2; mask and frame controls stay in each panel until task 3; collapsible sections come in task 4. The preset is still named Blocky (rename to Angular is task 2). Task 1 is ticked `[x]` in `.kiro/specs/ui-layout/tasks.md`; Review checkpoint U stays `[ ]`.
 - Kiro features used: coder and reviewer subagents, the spec files, steering. MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-02: Spec 4 tasks checked against code (task 13, docs only)
+
 - Kiro's coder subagent compared every unticked task in `.kiro/specs/shape-options/tasks.md` (1, 2, 4a, 4b, 5, checkpoint F, 6, 7, 8) with the code. Notes and table: `docs/kiro-workflows/shape-options/task-13/coder-notes.md`.
 - Result: no task could honestly be ticked as specified. Tasks 1, 2, 4a, 4b and 5 are marked `[-]` with what shipped and what is missing; 6, 7 and 8 (Compare page, GLB) are marked deferred (Ramsi, 2026-12-02, time is up). Checkpoint F stays unticked because Ramsi owns it. The `[-]` marks on 1 to 5 are assumed, Ramsi to confirm.
 - Ran: `npx vitest run src/reconstruction src/export` 17 files, 238 tests passed.
 - Limits found: the viewer uses flat shading (`src/preview/MeshView.tsx`), the OBJ has no normals, the smoothing measurement gate and smoothing timing were never run, and there is no `e2e/shape-options/`. No submission blocker.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-02: Spec 3 final verification
+
 - Kiro's coder subagent ran the full set once on `main` at `e367260`: `npm test` 37 files, 374 tests passed; `npm run typecheck` passed; `npm run build` passed (Vite chunk-size warning for one 804.86 kB chunk); `npm run check:deps` passed (13 packages); `npm run check:kiro` passed (36 paths); `npm run e2e` 35 passed (33.5 s). No source file changed and no fix was needed. Results: `docs/kiro-workflows/app/final-verify.md`.
 - The e2e run rewrote `docs/kiro-workflows/shape-options/task-9b/upscale-off.png` and `upscale-on.png`; both were restored to the committed versions.
 - Shell limit: the session hook reported 27, then 28, of 32 leaked Git Bash shells. Following `.agents/tasks/app-finish/context.json`, `npm run reap-shells` closed 59 processes (31 shells).
 - Review checkpoint E stays `[ ]`.
 - Kiro features used: coder subagent, workspace hooks, steering. MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-02: Spec 3 task 9, controls.md
+
 - Kiro's coder subagent edited `docs/controls.md` only; no source, test or dependency file changed. Added: the Blocky preset (voxel, Rounded shapes off, Smoothing Off, resolution 64, local depth off) and the Rounded preset (smooth, rounded on, Smoothing Off, resolution 128, local depth off); presets build straight away when drawings are loaded and otherwise only set the controls ("Preset set. Add the missing drawings, then Build."); examples load only and do not build; the result label and the "Views used" line; the file name `solid-sketch-<example id or drawing>-<resolution>.obj` with the head-128 example; "Preparing the file…"; Cancel build, which any setting change also triggers; Depth as a build input; new entries in the Messages list. The fixed name `solid-sketch.obj` appears 0 times (`grep -c`).
 - Ran: `npm run check:kiro` passed (36 paths). No unit or e2e tests ran (docs only).
 - Review: the reviewer subagent compared the quoted strings with `src/ui/Studio.tsx`, `src/ui/resultLabel.ts`, `src/ui/exportName.ts` and `src/ui/presets.ts`. Verdict APPROVED. One minor finding (the Facts sentence repeated "occupied voxels") was corrected afterwards in `docs/controls.md`; that one-line fix was not re-reviewed.
