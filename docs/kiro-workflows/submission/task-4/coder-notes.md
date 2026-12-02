@@ -17,3 +17,6 @@ Pre-task HEAD: 3320840899912089fcda326a41c6092525bd48e9
 - The experiment is a round section with exponent 2, not the shipped Rounded field. The README says so; the shipped setting was not re-measured.
 - Not done here: closing items (tasks.md status line, DevLog entry, push) which the brief assigns to after approval.
 - Smoothing, revolve and hollow are not mentioned.
+
+## Iteration 2
+Pre-iteration HEAD f8777cedf871a4c76e1114f2e7c5f0f677b192d1. Fixed review finding: README image-size sentence now gives both ranges (two-view 0.707 to 0.716, three-view 0.828 to 0.850, from blender-head-results.json). Docs only, no tests run.

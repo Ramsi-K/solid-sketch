@@ -42,7 +42,7 @@ Extra volume (volume that is not in the true shape) of the strict hull, six test
 
 ![Bar chart of extra and cut-away volume for six shapes: strict hull from front and side, strict hull from three views, and round sections.](docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-chart.svg)
 
-On the head alone (`docs/kiro-workflows/reconstruction-core/checkpoint-c/blender-head-results.json`, 1024 px, 64 grid), the top view takes the strict hull from IoU 0.709 and 41% extra to IoU 0.841 and 18.9% extra. Image size from 1024 px down to 64 px moves the head's IoU by about 0.01.
+On the head alone (`docs/kiro-workflows/reconstruction-core/checkpoint-c/blender-head-results.json`, 1024 px, 64 grid), the top view takes the strict hull from IoU 0.709 and 41% extra to IoU 0.841 and 18.9% extra. Image size from 1024 px down to 64 px moves the two-view strict hull IoU by about 0.01 (0.707 to 0.716) and the three-view strict hull IoU by about 0.02 (0.828 to 0.850).
 
 Limits of these numbers, as recorded in `docs/kiro-workflows/reconstruction-core/checkpoint-c/README.md`:
 
