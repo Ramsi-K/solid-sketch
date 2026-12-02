@@ -32,7 +32,7 @@ Sizes stay 17 px text and 34 px icons (R7, decided).
 
 The layout stays as built. These task 5 review findings are handled when the styles are next touched:
 - Initial controls visibility: at 1440 × 900 the selected Front section showed only its header under the open Build section when the page opened. Fixed 2026-12-03 by compacting Build spacing in `src/ui/styles.css`; the first Front control now ends at 834 px inside a panel that ends at 848 px (`docs/kiro-workflows/ui-layout/task-6/coder-notes.md`). Status 2026-12-03: done, commit `fefe155`, review APPROVED (`docs/kiro-workflows/ui-layout/task-6/review.json`).
-- Uneven preview sizes: the Front and Side previews are small next to a larger Top preview with blank space below it.
+- Uneven preview sizes: the Front and Side previews were small next to a larger Top preview. Fixed 2026-12-04 by capping the Top preview at 240 px in `src/ui/styles.css`; Front and Side are now 84% (1440 × 900) and 72% (1280 × 800) of the Top height, from 63% and 54% (`docs/kiro-workflows/ui-layout/task-7/coder-notes.md`). Status 2026-12-04: done, review pending.
 - CSS cleanup: `.slot-head h3` and `.sel-tag` are declared in several blocks in `src/ui/styles.css`; merge them when those styles are touched.
 
 ## Estimate
