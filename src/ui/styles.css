@@ -139,7 +139,7 @@ h2 { font-size: 24px; margin: 0 0 6px; }
 .studio .input-slot.selected { border-color: var(--ws-accent); outline: 3px solid var(--ws-accent); outline-offset: 0; }
 .studio .slot-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 10px; background: var(--ws-bg); border-bottom: 1px solid var(--ws-line); }
 .studio .input-slot.selected .slot-head { background: var(--ws-accent); color: #fff; border-bottom-color: var(--ws-accent); }
-.studio .slot-head h3 { font-size: 19px; margin-right: auto; }
+.studio .slot-head h3 { font-size: 18px; margin-right: auto; }
 .studio .sel-tag { font-weight: 700; border-radius: 4px; padding: 0 8px; }
 .studio .slot-head .btn { min-height: 44px; padding: 4px 12px; font-size: var(--text-size); border-width: 1px; border-color: var(--ws-line); margin: 0; position: relative; color: var(--ws-text); }
 .studio .slot-head .btn:hover { background: var(--ws-accent-soft); }
@@ -158,7 +158,6 @@ h2 { font-size: 24px; margin: 0 0 6px; }
 .studio .drawings h2 { margin: 0 0 8px; }
 .studio .drawings .input-grid { gap: 10px; }
 .studio .slot-head { gap: 4px 6px; padding: 4px 6px; }
-.studio .slot-head h3 { font-size: 19px; }
 .studio .slot-head .btn { min-height: 38px; padding: 2px 8px; white-space: nowrap; }
 .studio .sel-tag { padding: 0 6px; }
 .studio .slot-body { padding: 2px 8px 8px; }
@@ -203,7 +202,7 @@ h2 { font-size: 24px; margin: 0 0 6px; }
 .studio .viewport-stage { flex: 1 1 auto; }
 .studio .slot-head { flex-wrap: nowrap; }
 .studio .slot-head h3 { margin-right: auto; }
-.studio .slot-head .btn.icon-only { width: 44px; min-height: 44px; padding: 0; justify-content: center; flex: none; }
+.studio .slot-head .btn.icon-only { width: 36px; min-height: 36px; padding: 0; justify-content: center; flex: none; }
 .studio .slot-head .file-btn input { position: absolute; inset: 0; }
 .studio .input-slot .filename { margin: 2px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; overflow-wrap: normal; }
 .studio .slot-body .mask-editor { max-width: 100%; width: 100%; }
@@ -213,10 +212,7 @@ h2 { font-size: 24px; margin: 0 0 6px; }
 .studio .drawings .input-slot .slot-head { padding: 2px 4px; gap: 3px; }
 .studio .slot-head h3 { font-size: 18px; min-width: 0; }
 .studio .slot-head .sel-tag { padding: 0 4px; }
-.studio .slot-head .btn.icon-only { width: 40px; min-height: 40px; }
-.studio .slot-head .btn.icon-only { width: 36px; min-height: 36px; }
 .studio .slot-head h3 { flex: none; }
 .studio .slot-head { justify-content: space-between; }
 .studio .input-slot .sel-tag { border-width: 1px; padding: 0 3px; }
-.studio .slot-head h3 { font-size: 18px; }
 .studio .drawings .input-slot .slot-head { gap: 2px; padding: 2px 3px; }

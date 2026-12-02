@@ -157,7 +157,8 @@ export function Studio() {
   const [revision,setRevision]=useState(0), [upscale,setUpscale]=useState(false), upscaleRef=useRef(false);
   const rev=useRef(0), tickets=useRef({front:0,side:0,top:0,example:0});
   const worker=useRef<Worker|null>(null);
-  const [busy,setBusy]=useState(false), [message,setMessage]=useState('Load an example or add your drawings.');
+  const [busy,setBusy]=useState(false), [note,setNote]=useState({text:'Load an example or add your drawings.',rev:0});
+  const message=note.text, setMessage=(text:string)=>setNote({text,rev:rev.current});
   const [result,setResult]=useState<{output:BuildOutput;revision:number;description:string;source:string|null;resolution:number}|null>(null);
   const [exporting,setExporting]=useState(false), sourceId=useRef<string|null>(null);
   const [mode,setMode]=useState<ShadeMode>('solid');
@@ -165,8 +166,7 @@ export function Studio() {
   const roundedField=surface==='smooth'&&rounded, fieldResolution=(current:number)=>current===8?8:ROUNDED_DEFAULT_RESOLUTION;
   const stale=!!result && result.revision!==revision;
   // One source of truth: while the shown model is older than the inputs, the status bar says so instead of a stale result message.
-  const resultMessage=/^(Model ready|The silhouettes have no shared volume|OBJ downloaded)/.test(message);
-  const statusText=stale&&!busy&&resultMessage?'Model out of date. Build model to update it.':message;
+  const statusText=stale&&!busy&&note.rev<revision?'Model out of date. Build model to update it.':message;
   function invalidate() {
     rev.current++;setRevision(rev.current);
     if(worker.current){worker.current.terminate();worker.current=null;setBusy(false);setMessage('Inputs changed. Build to update the model.');}

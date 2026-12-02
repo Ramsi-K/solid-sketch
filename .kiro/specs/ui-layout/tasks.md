@@ -20,7 +20,7 @@ Sizes stay 17 px text and 34 px icons (R7, decided).
   - Collapsible Build, selected view (headed Front, Side or Top), Views and Result sections with internal scrolling. Camera and Solid / Wireframe buttons over the viewport. Status bar with status text, resolution, counts, W/H/D. Out-of-date warning over the viewport.
   - Status: done, commit `8e8ccbe`, review APPROVED (`docs/kiro-workflows/ui-layout/task-4/review.json`, 5 non-blocking findings carried to checkpoint U and task 5). Records: `docs/kiro-workflows/ui-layout/task-4/`.
   - _Requirements: R2, R3, R6_
-- [x] **Review checkpoint U.** Ramsi tries the page. Stop. Record her changes.
+- [ ] **Review checkpoint U.** Ramsi tries the page. Stop. Record her changes.
   - 2026-12-02: feedback recorded verbatim in `docs/kiro-workflows/ui-layout/checkpoint-u-feedback.md` (8 items: compact viewport toolbar, bigger drawing previews with compact headers, selected drawing controls easy to reach, status bar shows out-of-date state with a browser test, warning moved out of the viewport, remove section numbers, tagline to top bar, better initial camera fit). Task 5 applies all of it.
 - [x] 5. Final pass
   - Fixes from checkpoint U. `docs/controls.md` locations (R8). Contrast check. Full `npm test`, typecheck, build, check:deps, check:kiro, `npm run e2e`. DevLog entry.
