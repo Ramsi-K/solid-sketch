@@ -592,3 +592,27 @@ test('selecting a drawing keeps a built model current and shows only that view\'
   await own('Top');
   await own('Front');
 });
+test('properties sections collapse with the keyboard, keep settings and show a warning count when closed', async ({ page }) => {
+  await page.getByRole('switch', { name: /Two-view mode/ }).click();
+  await expect(page.getByText(/Without a top view/)).toBeVisible();
+  const toggle = page.locator('button.sec-toggle', { hasText: 'Build' });
+  await toggle.focus();
+  await page.keyboard.press('Enter');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.getByText(/Without a top view/)).toBeHidden();
+  await expect(toggle).toContainText('1 warning');
+  await page.keyboard.press('Space');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('switch', { name: /Two-view mode: on/ })).toBeVisible();
+});
+test('at 1440 x 900 the page does not scroll and the viewport takes at least 40% of the width', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByLabel('Example', { exact: true }).selectOption('head');
+  await expect(page.getByText('Example ready. Build model to preview.')).toBeVisible();
+  await build(page).click();
+  await expect(ready(page)).toBeVisible();
+  const m = await page.evaluate(() => ({ scroll: document.documentElement.scrollHeight, inner: innerHeight, view: document.querySelector('.viewport')!.getBoundingClientRect().width / innerWidth }));
+  expect(m.scroll).toBeLessThanOrEqual(m.inner);
+  expect(m.view).toBeGreaterThanOrEqual(0.4);
+  for (const name of ['Build model', 'Download OBJ']) await expect(page.getByRole('button', { name, exact: true })).toBeInViewport();
+});

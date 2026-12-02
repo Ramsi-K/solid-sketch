@@ -20,6 +20,7 @@ import { linkedDimensions } from '../alignment/dimensions';
 import { meshExtents } from '../reconstruction/bounds';
 import { bandsForView, compareViews, PROFILE_LINES, type ViewBands, type ViewInput } from '../alignment/consistency';
 import { CompatPanel } from './CompatPanel';
+import { Section } from './Section';
 import type { BuildInput, BuildOutput } from '../workers/build';
 import { objParts, OBJ_MIME } from '../export/obj';
 import { ROUNDED_DEFAULT_RESOLUTION } from '../reconstruction/roundField';
@@ -312,7 +313,7 @@ export function Studio() {
   }
   const selectedView=(n:ViewName)=>{
     const slot=slots[n];
-    return <section className="side selected-view" aria-label={LABELS[n]+' controls'}><h2>{LABELS[n]}</h2>
+    return <>
       {!slot?<p className="note">{pending[n]?'Reading the '+LABELS[n].toLowerCase()+' drawing…':'Add the '+LABELS[n].toLowerCase()+' drawing to use its mask and frame controls.'}</p>:<>
         {slots[n]!.settings&&<div className="mask-controls">
           <p className="note">For best results, remove the background first.</p>
@@ -342,7 +343,7 @@ export function Studio() {
         <button className="btn" onClick={()=>{try{frame(n,tightFrame(slots[n]!.mask));}catch{setMessage('Cannot fit an empty mask.');}}}>Fit silhouette</button>
         <button className="btn" onClick={()=>frame(n,{x:0,y:0,w:slots[n]!.mask.width,h:slots[n]!.mask.height})}>Use full image</button></fieldset>
       </>}
-    </section>;
+    </>;
   };
   return <main className="studio">
     <header className="topbar"><h1>Solid Sketch</h1>
@@ -378,11 +379,14 @@ export function Studio() {
     </section>
     <section className="viewport" aria-label="Viewport">
     <h2>3. Inspect and finish in Blender</h2>
-    {result?<><div className="viewport-tools"><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/></div><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/><AxisLegend/></>
+    {result?<><div className="viewport-stage"><MeshView mesh={result.output.mesh} size={result.output.size} mode={mode} request={camera} resetKey={String(result.revision)} label="Reconstructed model"/>
+      <div className="viewport-tools"><CameraButtons request={camera} onRequest={setCamera}/><ShadeButtons mode={mode} onMode={setMode}/></div>
+      {stale&&<p className="warn viewport-stale">Inputs changed. The model below is the previous result. Build again before exporting.</p>}</div><AxisLegend/></>
     :<div className="voxel-host placeholder">Your model will appear here after building.</div>}
     </section>
     <aside className="properties" aria-label="Properties">
-    <h2>2. Build your model</h2><section className="side"><div className="row">
+    <h2>2. Build your model</h2>
+    <Section id="sec-build" title="Build" label="Build settings"><div className="row">
       <Switch label="Two-view mode" tip="Two-view mode: use front and side without a top drawing." on={twoView} onChange={v=>{invalidate();setTwoView(v);}}/>
       <Switch label="Rounded shapes" tip="Rounded shapes: assume oval sections; can remove boxy details." on={rounded} onChange={v=>{invalidate();setRounded(v);if(v&&surface==='smooth')setResolution(fieldResolution);}}/>
       <Switch label="Local depth" tip="Local depth: limit the depth of separated parts to their width." disabled={!roundedField} on={roundedField&&localDepth} onChange={v=>{invalidate();setLocalDepth(v);}}/>
@@ -399,22 +403,25 @@ export function Studio() {
       {surface==='voxel'&&smoothing>0&&<p className="note">Smoothing moves the surface slightly; inspect thin features and silhouette edges.</p>}
       
       {!!missing.length&&<p>Add {missing.map(n=>LABELS[n]).join(' and ')} to build.</p>}
-      {stale&&<p className="warn">Inputs changed. The model below is the previous result. Build again before exporting.</p>}
-    </section>
-    {selectedView(selected)}
-    <CompatPanel slots={NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))?{}:slots} twoView={twoView} dims={dims} depthTyped={depth!==''&&depthValid} emptyResult={!!result&&!stale&&result.output.count===0}/>
+    </Section>
+    <Section id="sec-selected" title={LABELS[selected]} label={LABELS[selected]+' controls'}>{selectedView(selected)}</Section>
+    {slots.front&&slots.side&&!NAMES.some(n=>slots[n]&&!hasInside(slots[n]!.mask))&&<Section id="sec-views" title="Views" label="Views">
+      <CompatPanel slots={slots} twoView={twoView} dims={dims} depthTyped={depth!==''&&depthValid} emptyResult={!!result&&!stale&&result.output.count===0}/></Section>}
+    <Section id="sec-result" title="Result" label="Result">
     {result&&<>
       <p data-testid="result-label">{resultLabel(result.output)}</p>
       <p data-testid="result-views">{resultViews(result.output)}</p>
       {result.output.path==='rounded-field'&&result.output.notes.map(t=><p key={t} className="note">{t}</p>)}
       <p>Occupied voxels: {result.output.count.toLocaleString()}</p>
-      <p>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · {(()=>{const b=meshExtents(result.output.mesh)??result.output.size;return <>Width {b.W.toFixed(3)}, height {b.H.toFixed(3)}, depth {b.D.toFixed(3)}</>;})()}</p>
       {result.output.warnings.filter(w=>!(dims&&w===dims.warning)).map(w=><p key={w} className="warn">{w}</p>)}
     </>}
+    {!result&&<p className="note">No model yet. Build model to see the result here.</p>}
     <p className="note">This creates an exterior base from silhouettes. Hidden cavities and internal details need additional modeling. Import the OBJ in Blender with Forward −Z and Up Y.</p>
+    </Section>
     </aside>
     </div>
-    <footer className="statusbar"><p role="status" aria-live="polite">{message}</p></footer>
+    <footer className="statusbar"><p role="status" aria-live="polite">{message}</p>
+      {result&&<p className="stats"><span>Resolution {result.resolution}³</span><span>{result.output.mesh.vertexCount.toLocaleString()} vertices · {result.output.mesh.triangleCount.toLocaleString()} triangles · {(()=>{const b=meshExtents(result.output.mesh)??result.output.size;return <>Width {b.W.toFixed(3)}, height {b.H.toFixed(3)}, depth {b.D.toFixed(3)}</>;})()}</span></p>}</footer>
   </main>;
 }
 
