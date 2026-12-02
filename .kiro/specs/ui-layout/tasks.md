@@ -24,6 +24,7 @@ Sizes stay 17 px text and 34 px icons (R7, decided).
   - 2026-12-02: feedback recorded verbatim in `docs/kiro-workflows/ui-layout/checkpoint-u-feedback.md` (8 items: compact viewport toolbar, bigger drawing previews with compact headers, selected drawing controls easy to reach, status bar shows out-of-date state with a browser test, warning moved out of the viewport, remove section numbers, tagline to top bar, better initial camera fit). Task 5 applies all of it.
 - [x] 5. Final pass
   - Fixes from checkpoint U. `docs/controls.md` locations (R8). Contrast check. Full `npm test`, typecheck, build, check:deps, check:kiro, `npm run e2e`. DevLog entry.
+  - Status: done, commits `39c7b98` and `75d51e1`, review APPROVED (`docs/kiro-workflows/ui-layout/task-5/review.json`, 4 non-blocking findings). Records: `docs/kiro-workflows/ui-layout/task-5/`. Full checks: `npm test` 376 passed, typecheck, check:deps, check:kiro clean, `npm run e2e` 41 passed. Review checkpoint U stays `[ ]` for Ramsi.
   - _Requirements: R1 to R8_
 
 ## Estimate
