@@ -101,7 +101,7 @@ I read all three files against `package.json`, `vite.config.ts`, `dist/`, `src/`
 - Where: Requirements Assumption 2; design section 7; R12.8; R15.6; `DEVLOG.md` line 166.
 - Problems:
   - Assumption 2 lists no Chromium, Wavefront, npm, Frankenstein, Solid Sketch, Ramsi or WordArt Revival. Design section 7 and `allowed-names.txt` add them. R7.3 says the file is the one source.
-  - `DEVLOG.md` line 166 and `docs/kiro-workflows/reconstruction-core/task-1/review.md` name `openai` (as a rejected test dependency). `devlog.md` says never mention other AI tools. R12.8 forbids rewriting old entries, and Spec 5 may not edit the records folder.
+  - `DEVLOG.md` line 166 and `docs/kiro-workflows/reconstruction-core/task-1/review.md` name an AI-service package (as a rejected test dependency). `devlog.md` says never mention other AI tools. R12.8 forbids rewriting old entries, and Spec 5 may not edit the records folder.
   - The screen ignores code spans and sentence starts, so these are not seen. R15.6 relies on a human read that has no owner.
 - Fix:
   - Make `allowed-names.txt` the only list and make Assumption 2 point to it.
@@ -188,7 +188,7 @@ I read all three files against `package.json`, `vite.config.ts`, `dist/`, `src/`
 - The Blender head fixture stores `front`, `side` and `top` as `rows` and `pixels`, so the sample PNG script is feasible.
 - The `devlog-after-task` hook exists with a `PostTaskExec` trigger.
 - The PST and IST conversions in the deadline, freeze and target lines are correct.
-- No other AI tool name appears outside code spans, apart from the `openai` mention in finding 7.
+- No other AI tool name appears outside code spans, apart from the package-name mention in finding 7.
 
 ## Unverified or wrong assumptions
 - **Wrong:** R2.2 says nothing is requested during `build`, while design section 10 allows worker and chunk requests (finding 4).

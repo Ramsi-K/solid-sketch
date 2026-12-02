@@ -15,7 +15,7 @@ Commit `683d9dd` (since pre-task HEAD `cc50e2b`) adds `docs/devpost/text.md`, `d
 - Used and unused Kiro features are separated. The DevLog entry names only Kiro, lists failures and limits, and has no opinions on quality.
 
 ## Constraints
-- Forbidden names: grep of the new docs and DEVLOG found no competitor product and no AI tool, model or provider other than Kiro. The only hit is the pre-existing `openai` in the check-deps entry at DEVLOG line 669, which is a package name and not part of this commit.
+- Forbidden names: grep of the new docs and DEVLOG found no competitor product and no AI tool, model or provider other than Kiro. The only hit is the pre-existing package name in the check-deps entry at DEVLOG line 669, which is a package name and not part of this commit.
 - `npm run check:deps` passes (13 packages, no new dependency). `.research/` is untracked and was not committed. `check-kiro-not-ignored` passes.
 - Open questions 11 and 15 are recorded as unanswered, and the task is marked `[-]` (partly done) rather than complete.
 

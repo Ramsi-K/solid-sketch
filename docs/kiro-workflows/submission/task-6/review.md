@@ -11,7 +11,7 @@ Commit reviewed: `9ecaed9` (pre-task HEAD `ec0e5f0`). Verdict: APPROVED. I did n
 - Zip of 263,732 bytes and 11 files with no `compare.html` match `task-1/coder-notes.md`.
 - 105 requests with 0 external match `task-2/coder-notes.md` and the page limits the claim to the local run.
 - The page says that the itch.io default size and real-frame sandbox are not measured, that nothing was uploaded, and that only Playwright Chromium was tested. Limits are honest.
-- The AI statement is limited to no AI in the app. Kiro is the only tool named. A grep of the page, DEVLOG and the task-6 notes for other AI tools, models and similar-product names found nothing in the new text (the one old `openai` hit at DEVLOG line 660 is pre-existing and about `check-deps`).
+- The AI statement is limited to no AI in the app. Kiro is the only tool named. A grep of the page, DEVLOG and the task-6 notes for other AI tools, models and similar-product names found nothing in the new text (the one old package-name hit at DEVLOG line 660 is pre-existing and about `check-deps`).
 
 ## Constraints
 - No dependency change (`package.json` and the lockfile are not in the diff). No `.research/` files are tracked. The commit touches only 4 paths, as expected.

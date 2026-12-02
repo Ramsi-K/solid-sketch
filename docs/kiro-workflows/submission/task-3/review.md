@@ -10,7 +10,7 @@ Commit e6268a0 (pre-task HEAD abb81c3). Verdict: APPROVED.
 ## Constraints
 - No dependency change: `package.json` is not in the commit and `check:deps` passed, as recorded.
 - Nothing from `.research/` is in the commit.
-- A git grep of the added docs, tools and DevLog for competitor and other-AI names found nothing. The one hit is an old DevLog line (`openai` as a check:deps test input), which predates this commit.
+- A git grep of the added docs, tools and DevLog for competitor and other-AI names found nothing. The one hit is an old DevLog line (an AI-service package name as a check:deps test input), which predates this commit.
 - DevLog entry is factual and has paths, numbers and limits. It lists Kiro features used and unused and says credit use is not known.
 - The spec task is marked `[-]` with a dated status line listing what is not done. The deviation (`docs/samples/` instead of `public/`, no hash test) is disclosed.
 - No UI changes.
