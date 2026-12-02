@@ -1,4 +1,10 @@
 # DevLog
+## 2026-12-04: Spec 7 ui-layout task 7, Front and Side previews balanced against Top
+- Kiro's coder subagent made a one-line CSS change in commit `e446957` (`src/ui/styles.css`): the Top preview cap went from 320 px to 240 px. Front and Side are now 84% of the Top height at 1440x900 (158 vs 189 px) and 72% at 1280x800 (137 vs 189 px), up from 63% and 54%. Notes: `docs/kiro-workflows/ui-layout/task-7/coder-notes.md`.
+- Ran: `vitest run src/ui` 29 passed; `npm run e2e` 41 passed. Labels, behaviour, text and icon sizes are unchanged; no dependency added.
+- Review: Kiro's reviewer subagent approved (`docs/kiro-workflows/ui-layout/task-7/review.json`, `review.md`) with no blocking findings. The reviewer recomputed the 84% and 72% figures from the recorded canvas sizes and did not re-run the tests.
+- Limits: the Top preview is centered in a full-width row, so blank space remains on both sides. The duplicate `.slot-head h3` and `.sel-tag` blocks stay in the carried CSS cleanup. The e2e run rewrote tracked screenshots under `docs/kiro-workflows/`; those were not committed.
+- Kiro features used: coder and reviewer subagents, the spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-03: Spec 7 ui-layout task 6, selected drawing controls show on open
 - Kiro's coder subagent made a CSS-only change in commit `fefe155` (`src/ui/styles.css`, one appended block of 4 rules): tighter Build row gap and margins, 44 px switch buttons. At 1440x900 the first Front control moved from 871-940 px to 766-834 px, inside a properties panel that ends at 848 px. Notes: `docs/kiro-workflows/ui-layout/task-6/coder-notes.md`.
 - Ran: `vitest run src/ui` 29 passed; `npx playwright test` 41 passed. Text and icon sizes, labels and behaviour are unchanged; no dependency added.
