@@ -168,8 +168,8 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Validate: `node tools/submission/check-docs.mjs --require-dist`; `npm run build`; a judge run from the README text, step by step, in the harness (the README steps are the test script's comments, line by line; the notes record any step that did not match).
   - Records: `docs/kiro-workflows/submission/task-9b/`.
   - _Requirements: R4, R6.3, R10, R17.3_
-- [ ] 10. Devpost notes and checks (waits for open questions 11 and 15)
-  - **Status 2026-11-27:** Not done.
+- [-] 10. Devpost notes and checks (waits for open questions 11 and 15)
+  - **Status 2026-12-04:** Partly done, reduced. Draft text in `docs/devpost/text.md` and the field list in `docs/devpost/fields.md` (Ramsi to map to the real form); records in `docs/kiro-workflows/submission/task-7/`. Not done: `devpost.mjs` checks, tests, the rules-page re-read, the checklist ticks. Open questions 11 and 15 not answered. Credits: only the number Ramsi reported, others not recorded.
   - `docs/devpost/README.md`: keep the existing checklist and index rows; mark each checklist item done with a proof path or link, or open with an owner; add the draft text per field (project description, how it was built with Kiro, what it does for judges, judge testing instructions, reused work and licenses), from the feature record and verified claims; the Kiro evidence index with a row or "unused" for specs, steering, hooks, each MCP server, property tests, powers, agents and workflows, from the DevLog's "Used:" lines and the other specs' evidence lists (read the task records of Specs 2 to 4; use only what they recorded); the credits table (numbers only from Ramsi, with a date, otherwise "not recorded"); the rules-page re-read (date and differences). The text names no other product.
   - `devpost.mjs` checks (R11.6) wired into `check-docs.mjs`; the review compares the index with the DevLog and the tool list (design section 8).
   - Tests: generated indexes and repos; a row marked used with no path, an unused row with a path, a credits number without a date, a done item without proof are each flagged exactly.
