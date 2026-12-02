@@ -13,7 +13,7 @@ Checkpoints G and H are not ticked. They are Ramsi's. Items marked "assumed, Ram
 | # | Item | Status | Evidence or next step |
 |---|---|---|---|
 | R1 | Working app, no AI at runtime, no new dependency | done | `npm run check:deps` passed in the task records (`docs/kiro-workflows/submission/task-9/coder-notes.md`) |
-| R2 | itch.io zip builds | done | `npm run itch:build` writes `scratch/itch/solid-sketch-itch.zip` (263,732 bytes, 11 files, `index.html` at root, no `compare.html`). Notes: `docs/kiro-workflows/submission/task-1/coder-notes.md` |
+| R2 | itch.io zip builds | done | `npm run itch:build` writes `scratch/itch/solid-sketch-itch.zip` (259,012 bytes, 10 files, `index.html` at root, no `compare.html` and no link to it). Notes: `docs/kiro-workflows/submission/task-1/coder-notes.md` |
 | R3 | Local itch-style frame run | done | `node tools/itch-harness.mjs` after the build: 5 examples build, 105 requests, 0 external. Notes: `docs/kiro-workflows/submission/task-2/` |
 | R4 | Upload the zip to itch.io | ready for Ramsi | Steps in Part 1 below |
 | R5 | Real-host run (download, layout, embed size) | waiting on Ramsi | Needs the upload. Not measured: the host's default embed size and frame attributes (`docs/submission/itch-page.md`) |
