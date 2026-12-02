@@ -12,8 +12,8 @@ What to paste into each field of the Devpost form.
 | Challenges | `docs/devpost/text.md`, "Challenges" |
 | What is next | `docs/devpost/text.md`, "What is next" |
 | Built with | Vite, React, TypeScript, Three.js, Vitest, fast-check, Playwright, Blender (for checking exports) |
-| Try it out | the itch.io page URL, and https://github.com/Ramsi-K/solid-sketch |
-| Judge testing instructions | `README.md`, "Try it" steps |
+| Try it out | https://ramsi-k.itch.io/solid-sketch and https://github.com/Ramsi-K/solid-sketch |
+| Judge testing instructions | `README.md`, "Try it in one minute" |
 | Demo video | the YouTube URL |
 | Licenses and reused work | `docs/submission/licenses.md` |
 | Blog post (optional) | `docs/blog/drafts/` |

@@ -1,4 +1,7 @@
 # DevLog
+## 2026-12-03: Published on itch.io, README rewritten
+- Ramsi published Solid Sketch at https://ramsi-k.itch.io/solid-sketch.
+- `README.md` rewritten in the style of the itch.io page: live link and turntable GIF at the top, five judge steps, what you can do, which settings to use, how it works (masks, visual hull, signed distance fields, oval sections, Gaussian field smoothing, marching cubes), the Checkpoint C tables, a new table of the Rounded preset against the old rounding (normal-angle p95 at 128 from `docs/kiro-workflows/reconstruction-quality/task-Q5/results-s4.json`), Built with Kiro, run locally, layout. Duplicate and outdated sections (early-development status, provisional name, the second editor guide, Goal, Principles) removed.
 ## 2026-12-03: itch.io page text and media
 - Ramsi rejected the first `docs/submission/itch-page.md` (planning notes, not paste-ready text) and gave her WordArt Revival page as the model. The file is now only the page text: a one-line short description, what it does, what you can do, how it works (classic geometry and image processing, no AI), Blender import settings, limits, Made with Kiro, credits.
 - New media capture: `tools/submission/itch-media.mjs` (Playwright, installed Chrome, dev server) writes 10 stills to `docs/images/itch/`; `tools/submission/make-gifs.py` (Pillow, development aid) writes `turntable-torso.gif` (48 frames, 1.9 MB) and `angular-rounded.gif` (2 frames). The capture run reported no page errors. Built-in examples only.

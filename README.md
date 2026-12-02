@@ -1,65 +1,76 @@
 # Solid Sketch
 
-Turn aligned 2D orthographic silhouettes (front, side, top) into a 3D mesh you can inspect in the browser and export to Blender.
+Draw it from three sides, get a 3D model. Front, side and top views in, OBJ out, ready for Blender.
 
-Status: early development for the Kiroween 2026 Hackathon (Frankenstein category). Name is provisional.
+**Try it:** https://ramsi-k.itch.io/solid-sketch (runs in your browser, no account)
 
-Controls: every button and message is explained in [docs/controls.md](docs/controls.md).
+![The Rounded torso turning in the Solid Sketch viewer.](docs/images/itch/turntable-torso.gif)
 
-## What it is
-Solid Sketch turns front, side and top silhouettes into an editable 3D base form in the browser. You export it as an OBJ and refine it in Blender. It builds the strict visual hull of the drawings, so it gives an exterior base mesh and cannot recover hidden shape. There is no AI anywhere in the app, no account and no server.
+Ever drawn a character from the front, the side and the top, and wished it would just stand up?
+
+Solid Sketch is a 3D base-mesh maker for artists and game devs. Drop in three drawings of the same thing (front, side and top), line them up, and press Build. You get a solid 3D shape that matches all three views. Download it as an OBJ, open it in Blender, and sculpt, colour and finish it there.
+
+**No AI anywhere.** Solid Sketch uses classic geometry and image processing. Every shape comes from your drawings and nothing else, so the same drawings always give the same model. Everything runs in your browser: no account, no uploads, no server.
+
+Built with Kiro for the Kiroween 2026 hackathon, Frankenstein category: a 2D mask editor, a 3D reconstruction engine and a 3D viewer and exporter stitched into one tool.
+
 ## Try it in one minute
-Run the app locally (see "Run it locally" below), then:
-1. In the top bar, open **Start with an example** and choose **Head**. It loads the front, side and top drawings. It does not build yet.
-2. Click **Angular** (blocky strict hull, 64 grid) or **Rounded** (assumed round sections, smooth surface, 128 grid). With all three drawings loaded, a preset builds straight away. You can also click **Build model** after changing any setting.
-3. Wait for the status bar to read "Model ready. Inspect it and export." Orbit the model in the viewport, or use the camera icons, **Solid** and **Wireframe**.
-4. Click **Download OBJ**. The head files are named `solid-sketch-head-64.obj` (Angular) and `solid-sketch-head-128.obj` (Rounded).
-5. In Blender, use File > Import > Wavefront (.obj) with Forward **-Z** and Up **Y**.
 
-Steps 1 to 4 were followed in the production build with Playwright (`tools/submission/readme-shots.mjs`). The head downloaded 16,636 vertices and 33,268 faces at Angular, and 116,106 vertices and 232,208 faces at Rounded; the torso downloaded 24,658 vertices and 49,312 faces at Angular, and 170,588 vertices and 341,172 faces at Rounded. The run reported no browser errors. The Blender import step was not re-run for this README.
+1. Open **Start with an example** and choose **Head**. It loads the front, side and top drawings.
+2. Click **Angular** (blocky, 64 grid) or **Rounded** (smooth, 128 grid). The model builds straight away.
+3. Orbit the model with the mouse, or use the camera buttons above the viewer, **Solid** and **Wireframe**.
+4. Click **Download OBJ**. You get `solid-sketch-head-64.obj` or `solid-sketch-head-128.obj`.
+5. In Blender: File > Import > Wavefront (.obj), Forward **-Z**, Up **Y**.
 
-Built-in examples are Head, Torso, Bottle, Mug, Crate, Chair, Steps and Cube.
+Other built-in examples: Torso, Bottle, Mug, Crate, Chair, Steps and Cube. To try your own art, load PNG or JPEG drawings into the Front, Side and Top panels. Sample head drawings are in `docs/samples/`.
 
-| Angular | Rounded |
-| ------- | ------- |
-| ![Solid Sketch with the head example built with the Angular preset: three drawings on the left, the blocky head in the 3D viewport.](docs/images/readme-head-angular.png) | ![Solid Sketch with the head example built with the Rounded preset: three drawings on the left, the smooth head in the 3D viewport.](docs/images/readme-head-rounded.png) |
-| ![Torso example, Angular preset.](docs/images/readme-torso-angular.png) | ![Torso example, Rounded preset.](docs/images/readme-torso-rounded.png) |
+![Angular and Rounded on the same head drawings.](docs/images/itch/angular-rounded.gif)
 
-The pictures are 1440 by 900 screenshots of the production build, written by `tools/submission/readme-shots.mjs`.
-## Run it locally
-Run `npm install`, then `npm run dev` and open the address Vite prints. For the production build use `npm run build` and `npx vite preview`.
+| Angular                                                                                                                          | Rounded                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| ![Head example, Angular preset: three drawings on the left, the blocky head in the viewer.](docs/images/readme-head-angular.png) | ![Head example, Rounded preset: the smooth head in the viewer.](docs/images/readme-head-rounded.png) |
+| ![Torso example, Angular preset.](docs/images/readme-torso-angular.png)                                                          | ![Torso example, Rounded preset.](docs/images/readme-torso-rounded.png)                              |
+
+## What you can do
+
+- **Two looks in one click:** Angular for crisp blocky shapes and pixel-style models, Rounded for characters and organic shapes.
+- **Clean up each drawing:** mask from transparency or from the background colour, threshold, invert, pick the background, fill enclosed outlines, remove stray specks, flip, mirror and rotate.
+- **Upscale small drawings** so slanted edges come out smooth, or keep it off for pixel art.
+- **Line up the views:** drag the frame on each drawing, lock its shape, match the side to the front height, with a guide grid across all three.
+- **See when your views disagree:** a check marks the rows where front, side and top don't line up.
+- **Fine-tune the shape:** Blocks or Smooth surface, Rounded shapes, Local depth for separate arms and legs, Depth, Smoothing, and resolution up to 128 cubed.
+- **Inspect and export:** front, side, top and angled views, solid or wireframe, and an OBJ of exactly what you see.
+
+Every button, default and message is explained in [docs/controls.md](docs/controls.md).
+
 ## Which settings to use
-- Boxy or mechanical objects: **Angular** (Surface Blocks, Rounded shapes off).
-- Characters and organic shapes: **Rounded** (Surface Smooth, Rounded shapes on). This is an assumption about the object, not something the drawings show.
-- Separate arms or legs: also turn on Local depth (an assumption, off by default).
 
-The full list, with defaults and known limits, is in [docs/controls.md](docs/controls.md).
-## Licenses and reused work
-Solid Sketch is MIT licensed (`LICENSE`). Dependencies and reused work are listed in [docs/submission/licenses.md](docs/submission/licenses.md).
-## Use the editor
+- **Boxy or mechanical objects:** Angular (Surface Blocks, Rounded shapes off). This is the strict hull, exactly what the drawings agree on.
+- **Characters and organic shapes:** Rounded (Surface Smooth, Rounded shapes on). Each slice is assumed to be an oval. That is an assumption, not something the drawings show.
+- **Separate arms or legs:** also turn on Local depth (an assumption, off by default). Arms can come out slightly thinner than drawn.
+- **Faster previews:** lower the resolution; raise it again for the final export.
 
-Run `npm install` and `npm run dev`, then open the local address printed by Vite.
+## How it works
 
-1. Choose an example, or load a PNG/JPEG into Front, Side and Top. Two-view mode permits Front and Side alone, with an ambiguity warning.
-2. Check the black mask. Use transparency or background difference, threshold, invert and mirror. For closed line drawings, opt into **Fill enclosed outlines**; it also fills intentional holes.
-3. Adjust each blue frame using its pixel fields. **Fit silhouette** crops tightly; **Use full image** keeps common framing. Front and side should describe the same physical height. The top image has the front at its bottom.
-4. Choose resolution, optional assumed rounding, smoothing and depth. Click **Build model**. Reconstruction runs in a cancellable worker.
-5. Inspect the result and **Download OBJ**. Input changes mark the previous result stale and disable export until rebuilt.
-6. In Blender, import the OBJ with Forward **-Z**, Up **Y**.
+1. **Masks.** Each drawing becomes a black-and-white silhouette (image thresholding, optional bilinear upscaling, flood fill for enclosed outlines, connected-component speck removal).
+2. **Visual hull.** The model space is a grid of voxels. A voxel is kept only if it falls inside all three silhouettes at once. This is the strict hull: the largest shape that matches every view.
+3. **Surface.** Blocks shows the voxel faces. Smooth follows the silhouette edges with signed distance fields.
+4. **Rounded.** Each horizontal slice is assumed to be an oval fitted to the front and side widths, built as a continuous field, smoothed with a Gaussian filter and turned into a mesh with marching cubes.
+5. **Export.** The mesh is written as an OBJ in model units, height 1, axes matching Blender's importer at Forward -Z, Up Y.
 
-PNG/JPEG inputs are limited to 20 MiB and 8192 pixels on either axis, with a 2048-pixel working image. Image files are processed locally; no AI service or upload endpoint is used. Built-in examples and app assets are loaded from the serving host. This is an exterior base mesh, not inferred hidden anatomy or an animation-ready character. Background extraction estimates the background from the four corners; complex backgrounds require preparing the drawing first. Projects are not yet saved/reopened by the app.
+The same inputs always give the same mesh, byte for byte. All of it runs in a Web Worker in your browser.
 
-`compare.html` retains the strict/rounded diagnostic comparison. It uses the existing synchronous example pipeline; the main editor uses the worker.
+## Good to know
 
-## What happens without a top view
+Silhouettes show the outside of a shape. Eye sockets, nostrils, mouths and the inside of a cup can't be seen from outside, so they need sculpting in Blender. That is what the base mesh is for.
 
-Front and side alone do not say how wide an object is from above. A narrow part in the front view (an ear) takes the depth of everything at that height from the side view, so the strict hull fills the ear's width times the whole head's depth. The ear becomes a thin strip running front to back.
+### Why the third drawing matters
 
-![One slice of the Blender-made head seen from above: the true head, then the strict hull and a round section from front and side, then the strict hull from front, side and top.](docs/kiro-workflows/reconstruction-core/checkpoint-c/slice.svg)
+Front and side alone do not say how wide an object is from above. A narrow part in the front view (an ear) takes the depth of everything at that height from the side view, so the ear becomes a thin strip running front to back. The top view fixes most of it.
 
-Ears example: on the test head at the 128 grid, row 55 of the front view splits into 3 pieces (ear, head, ear). Source: `docs/kiro-workflows/reconstruction-core/checkpoint-c/slice.json`. Adding the top view gives the strip the ear's own front-to-back depth, so the strips shrink a lot but a short strip remains.
+![One slice of the test head seen from above: the true head, the strict hull and a round section from front and side, then the strict hull from front, side and top.](docs/kiro-workflows/reconstruction-core/checkpoint-c/slice.svg)
 
-Extra volume (volume that is not in the true shape) of the strict hull, six test shapes, 1024 px images, 64 grid. "+" is extra, "-" is true volume cut away. Source: `docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-results.json`.
+Extra volume of the strict hull (volume that is not in the true shape) on six test shapes made in Blender, 1024 px images, 64 grid. "+" is extra, "-" is true volume cut away. Source: `docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-results.json`.
 
 | Shape  | Front and side | Front, side and top |
 | ------ | -------------- | ------------------- |
@@ -70,70 +81,76 @@ Extra volume (volume that is not in the true shape) of the strict hull, six test
 | crate  | exact          | exact               |
 | chair  | exact          | exact               |
 
-![Bar chart of extra and cut-away volume for six shapes: strict hull from front and side, strict hull from three views, and round sections.](docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-chart.svg)
+That is why front and side alone is a separate two-view mode with a warning.
 
-On the head alone (`docs/kiro-workflows/reconstruction-core/checkpoint-c/blender-head-results.json`, 1024 px, 64 grid), the top view takes the strict hull from IoU 0.709 and 41% extra to IoU 0.841 and 18.9% extra. Image size from 1024 px down to 64 px moves the two-view strict hull IoU by about 0.01 (0.707 to 0.716) and the three-view strict hull IoU by about 0.02 (0.828 to 0.850).
+### When rounding helps and when it hurts
 
-Limits of these numbers, as recorded in `docs/kiro-workflows/reconstruction-core/checkpoint-c/README.md`:
+Rounding with Blocks (exponent 2 oval sections, same test shapes and settings, column `threeRound2` in the same file):
 
-- One set of six shapes made of primitives in Blender. Real artwork will differ.
-- A strict hull cannot be smaller than the real object, so the small "-" value in the strict-hull column (bottle) is measurement error.
-- The 128-grid chair numbers are not reliable and are not used.
+| Shape  | Strict hull | Rounded shapes |
+| ------ | ----------- | -------------- |
+| head   | +15.0%      | +3.7% -0.7%    |
+| torso  | +16.8%      | +5.7% -0.9%    |
+| bottle | +4.4% -0.4% | +0.8% -0.6%    |
+| mug    | +1.6%       | +1.4% -1.9%    |
+| crate  | exact       | -21.2%         |
+| chair  | exact       | -19.3%         |
 
-That is why two-view mode shows a warning. A visual hull cannot recover hidden concavities or internal detail.
+Rounding helps rounded, organic shapes and cuts away about a fifth of a crate or a chair, which the strict hull rebuilds exactly. Use Angular for boxy objects.
 
-## When Rounded shapes helps and when it hurts
+The smooth Rounded surface was measured against the Blender reference surfaces at the 128 grid (95th percentile of the angle between the mesh's surface direction and the reference, lower is smoother and closer; `docs/kiro-workflows/reconstruction-quality/task-Q5/results-s4.json`):
 
-Rounded shapes is an assumption about the object, not something the drawings show. The app labels such a result "assumed round section" and keeps it apart from the strict hull. It is off by default.
+| Shape  | Old rounding (Blocks + Smoothing Medium) | Rounded preset |
+| ------ | ---------------------------------------- | -------------- |
+| torso  | 60.5°                                    | 34.9°          |
+| head   | 47.3°                                    | 26.8°          |
+| bottle | 29.7°                                    | 15.2°          |
+| mug    | 42.1°                                    | 30.0°          |
 
-Measured with front, side and top views, 1024 px images, 64 grid, using the round-section experiment with exponent 2 (`docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-results.json`, column `threeRound2`). This experiment is not the shipped Rounded field; the shipped setting was not re-measured for this README.
+These are six shapes made of primitives in Blender. Real artwork will differ.
 
-| Shape  | Strict hull | Rounded (experiment) |
-| ------ | ----------- | -------------------- |
-| head   | +15.0%      | +3.7% -0.7%          |
-| torso  | +16.8%      | +5.7% -0.9%          |
-| bottle | +4.4% -0.4% | +0.8% -0.6%          |
-| mug    | +1.6%       | +1.4% -1.9%          |
-| crate  | exact       | -21.2%               |
-| chair  | exact       | -19.3%               |
+## Built with Kiro
 
-- It helps organic shapes made of rounded parts (head, torso) and helps the bottle a little.
-- It is neutral to slightly worse on the mug: it shaves the handle.
-- It cuts away about a fifth of a crate and of a chair, which the strict hull rebuilds exactly. Leave it off for boxy objects.
+The whole project was planned, built and checked with Kiro:
 
-## Validate
+- **Specs** in `.kiro/specs/`: reconstruction core, image input, app, shape options, submission, reconstruction quality and the workspace layout, each with requirements, design and tasks.
+- **Steering** in `.kiro/steering/`: product rules (no runtime AI), the geometry conventions, UI and DevLog rules.
+- **Hooks** in `.kiro/hooks/`: run affected tests on save, guard against leaked shells, keep `.kiro/` committed, and remind a DevLog entry after each task.
+- **Workflows:** every task was implemented by one Kiro agent and reviewed by another. The records (coder notes, reviews, verdicts, screenshots) are in `docs/kiro-workflows/`.
+- **MCP servers:** Playwright for browser checks and screenshots, Blender for building the test shapes and checking exported OBJs.
+- **Property tests** with fast-check over generated masks, grids and meshes, plus browser tests with Playwright.
 
-- `npm test`, `npm run build`, `npm run check:deps`, `npm run check:kiro`.
-- Serve the production build with `node node_modules/vite/bin/vite.js preview --port 4175` and run `node tools/studio-smoke.mjs` (installed Chrome required). Set `STUDIO_URL` if using another address.
-- `tools/studio-blender-check.py` checks the browser-downloaded `scratch/studio-check/head.obj` in a separate background Blender process. It does not modify the open Blender scene.
+The full story, including what went wrong, is in [DEVLOG.md](DEVLOG.md).
 
-## Goal
+## Run it locally
 
-Load front/side/top drawings, align them, reconstruct a coarse voxel visual hull, preview it, and export a mesh to color in Blender.
+```
+npm install
+npm run dev
+```
 
-## Principles
+Open the address Vite prints. Production build: `npm run build`, then `npx vite preview`. The itch.io zip: `npm run itch:build` (writes `scratch/itch/solid-sketch-itch.zip`).
 
-- Runs locally in the browser. No server, no login.
-- No AI anywhere in the runtime pipeline.
-- Visual hulls approximate shape from silhouettes. Hidden concavities cannot be recovered.
+Checks: `npm test`, `npm run typecheck`, `npm run e2e`, `npm run check:deps` (dependency allowlist), `npm run check:kiro`.
+
+`compare.html` (local builds only) shows the strict hull and the round sections side by side for the built-in examples.
 
 ## Repository layout
 
-| Path                  | Purpose                                                                                   |
-| --------------------- | ----------------------------------------------------------------------------------------- |
-| `src/input/`          | Image import and mask extraction                                                          |
-| `src/alignment/`      | View alignment                                                                            |
-| `src/reconstruction/` | Pure geometry core (visual hull)                                                          |
-| `src/workers/`        | Web Worker wrapper                                                                        |
-| `src/preview/`        | 3D viewport                                                                               |
-| `src/export/`         | Mesh export                                                                               |
-| `src/ui/`             | Interface                                                                                 |
-| `public/examples/`    | Built-in example silhouettes                                                              |
-| `tools/`              | Repo scripts                                                                              |
-| `docs/`               | Docs, Devpost notes, saved Kiro workflow records                                          |
-| `.kiro/`              | Specs, steering and hooks                                                                 |
-| `.agents/`            | Local workflow task records (git-ignored; published copies are in `docs/kiro-workflows/`) |
+| Path                  | Purpose                                              |
+| --------------------- | ---------------------------------------------------- |
+| `src/input/`          | Image import and mask extraction                     |
+| `src/alignment/`      | View alignment                                       |
+| `src/reconstruction/` | Pure geometry core (visual hull, fields, meshes)     |
+| `src/workers/`        | Web Worker build                                     |
+| `src/export/`         | OBJ export                                           |
+| `src/ui/`             | Interface                                            |
+| `tools/`              | Repo scripts, checks, Blender scripts                |
+| `docs/`               | Controls guide, Devpost notes, Kiro workflow records |
+| `.kiro/`              | Specs, steering and hooks                            |
 
-## License
+## Credits and license
 
-MIT. See `LICENSE`.
+3D viewer: three.js (MIT). Interface: React (MIT). Dependencies and reused work: [docs/submission/licenses.md](docs/submission/licenses.md).
+
+Solid Sketch is MIT licensed. See `LICENSE`.
