@@ -5,6 +5,7 @@ Turn aligned 2D orthographic silhouettes (front, side, top) into a 3D mesh you c
 Status: early development for the Kiroween 2026 Hackathon (Frankenstein category). Name is provisional.
 
 Controls: every button and message is explained in [docs/controls.md](docs/controls.md).
+
 ## Use the editor
 
 Run `npm install` and `npm run dev`, then open the local address printed by Vite.
@@ -20,6 +21,56 @@ PNG/JPEG inputs are limited to 20 MiB and 8192 pixels on either axis, with a 204
 
 `compare.html` retains the strict/rounded diagnostic comparison. It uses the existing synchronous example pipeline; the main editor uses the worker.
 
+## What happens without a top view
+
+Front and side alone do not say how wide an object is from above. A narrow part in the front view (an ear) takes the depth of everything at that height from the side view, so the strict hull fills the ear's width times the whole head's depth. The ear becomes a thin strip running front to back.
+
+![One slice of the Blender-made head seen from above: the true head, then the strict hull and a round section from front and side, then the strict hull from front, side and top.](docs/kiro-workflows/reconstruction-core/checkpoint-c/slice.svg)
+
+Ears example: on the test head at the 128 grid, row 55 of the front view splits into 3 pieces (ear, head, ear). Source: `docs/kiro-workflows/reconstruction-core/checkpoint-c/slice.json`. Adding the top view gives the strip the ear's own front-to-back depth, so the strips shrink a lot but a short strip remains.
+
+Extra volume (volume that is not in the true shape) of the strict hull, six test shapes, 1024 px images, 64 grid. "+" is extra, "-" is true volume cut away. Source: `docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-results.json`.
+
+| Shape  | Front and side | Front, side and top |
+| ------ | -------------- | ------------------- |
+| head   | +36.5%         | +15.0%              |
+| torso  | +53.0%         | +16.8%              |
+| bottle | +27.8%         | +4.4% -0.4%         |
+| mug    | +49.8%         | +1.6%               |
+| crate  | exact          | exact               |
+| chair  | exact          | exact               |
+
+![Bar chart of extra and cut-away volume for six shapes: strict hull from front and side, strict hull from three views, and round sections.](docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-chart.svg)
+
+On the head alone (`docs/kiro-workflows/reconstruction-core/checkpoint-c/blender-head-results.json`, 1024 px, 64 grid), the top view takes the strict hull from IoU 0.709 and 41% extra to IoU 0.841 and 18.9% extra. Image size from 1024 px down to 64 px moves the head's IoU by about 0.01.
+
+Limits of these numbers, as recorded in `docs/kiro-workflows/reconstruction-core/checkpoint-c/README.md`:
+
+- One set of six shapes made of primitives in Blender. Real artwork will differ.
+- A strict hull cannot be smaller than the real object, so the small "-" value in the strict-hull column (bottle) is measurement error.
+- The 128-grid chair numbers are not reliable and are not used.
+
+That is why two-view mode shows a warning. A visual hull cannot recover hidden concavities or internal detail.
+
+## When Rounded shapes helps and when it hurts
+
+Rounded shapes is an assumption about the object, not something the drawings show. The app labels such a result "assumed round section" and keeps it apart from the strict hull. It is off by default.
+
+Measured with front, side and top views, 1024 px images, 64 grid, using the round-section experiment with exponent 2 (`docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-results.json`, column `threeRound2`). This experiment is not the shipped Rounded field; the shipped setting was not re-measured for this README.
+
+| Shape  | Strict hull | Rounded (experiment) |
+| ------ | ----------- | -------------------- |
+| head   | +15.0%      | +3.7% -0.7%          |
+| torso  | +16.8%      | +5.7% -0.9%          |
+| bottle | +4.4% -0.4% | +0.8% -0.6%          |
+| mug    | +1.6%       | +1.4% -1.9%          |
+| crate  | exact       | -21.2%               |
+| chair  | exact       | -19.3%               |
+
+- It helps organic shapes made of rounded parts (head, torso) and helps the bottle a little.
+- It is neutral to slightly worse on the mug: it shaves the handle.
+- It cuts away about a fifth of a crate and of a chair, which the strict hull rebuilds exactly. Leave it off for boxy objects.
+
 ## Validate
 
 - `npm test`, `npm run build`, `npm run check:deps`, `npm run check:kiro`.
@@ -27,28 +78,32 @@ PNG/JPEG inputs are limited to 20 MiB and 8192 pixels on either axis, with a 204
 - `tools/studio-blender-check.py` checks the browser-downloaded `scratch/studio-check/head.obj` in a separate background Blender process. It does not modify the open Blender scene.
 
 ## Goal
+
 Load front/side/top drawings, align them, reconstruct a coarse voxel visual hull, preview it, and export a mesh to color in Blender.
 
 ## Principles
+
 - Runs locally in the browser. No server, no login.
 - No AI anywhere in the runtime pipeline.
 - Visual hulls approximate shape from silhouettes. Hidden concavities cannot be recovered.
 
 ## Repository layout
-| Path | Purpose |
-|---|---|
-| `src/input/` | Image import and mask extraction |
-| `src/alignment/` | View alignment |
-| `src/reconstruction/` | Pure geometry core (visual hull) |
-| `src/workers/` | Web Worker wrapper |
-| `src/preview/` | 3D viewport |
-| `src/export/` | Mesh export |
-| `src/ui/` | Interface |
-| `public/examples/` | Built-in example silhouettes |
-| `tools/` | Repo scripts |
-| `docs/` | Docs, Devpost notes, saved Kiro workflow records |
-| `.kiro/` | Specs, steering and hooks |
-| `.agents/` | Local workflow task records (git-ignored; published copies are in `docs/kiro-workflows/`) |
+
+| Path                  | Purpose                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------- |
+| `src/input/`          | Image import and mask extraction                                                          |
+| `src/alignment/`      | View alignment                                                                            |
+| `src/reconstruction/` | Pure geometry core (visual hull)                                                          |
+| `src/workers/`        | Web Worker wrapper                                                                        |
+| `src/preview/`        | 3D viewport                                                                               |
+| `src/export/`         | Mesh export                                                                               |
+| `src/ui/`             | Interface                                                                                 |
+| `public/examples/`    | Built-in example silhouettes                                                              |
+| `tools/`              | Repo scripts                                                                              |
+| `docs/`               | Docs, Devpost notes, saved Kiro workflow records                                          |
+| `.kiro/`              | Specs, steering and hooks                                                                 |
+| `.agents/`            | Local workflow task records (git-ignored; published copies are in `docs/kiro-workflows/`) |
 
 ## License
+
 MIT. See `LICENSE`.
