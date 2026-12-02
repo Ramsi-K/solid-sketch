@@ -30,7 +30,7 @@ Each button sets the controls below to fixed values. Every control stays editabl
 
 When all required drawings are loaded and valid, a preset builds straight away with those values. Otherwise it only sets the controls and the status line reads *Preset set. Add the missing drawings, then Build.* A preset does not change Two-view mode or Depth. Any setting change, including a preset, cancels a running build.
 
-**Open the reconstruction comparison** (tool row)
+**Open the reconstruction comparison** (tool row; local and repository builds only, not in the itch.io build, which does not ship the comparison page)
 A link to `compare.html` (see the last section).
 
 ## Add and align your views (drawing boxes, tool row and the selected drawing's section)

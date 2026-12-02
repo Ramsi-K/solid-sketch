@@ -44,6 +44,7 @@ export function checkSite(names, read) {
   const problems = [];
   if (!names.includes('index.html')) problems.push('index.html is not at the root');
   if (names.some((n) => /(^|\/)compare[^/]*$/.test(n))) problems.push('compare file included');
+  for (const n of names) if (/\.(html|js)$/.test(n) && read(n).includes('compare.html')) problems.push(`${n} links to compare.html, which is not shipped`);
   if (!names.some((n) => /^assets\/reconstruct\.worker-[\w-]+\.js$/.test(n))) problems.push('worker file missing');
   for (const n of names) {
     if (!/\.(html|js|css)$/.test(n)) continue;

@@ -1,16 +1,16 @@
 // Packs the production build (dist/) for itch.io: scratch/itch/site/ and
-// scratch/itch/solid-sketch-itch.zip. Run `npm run build` first.
+// scratch/itch/solid-sketch-itch.zip. `npm run itch:build` builds dist-itch/ (vite --mode itch) first.
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkSite, listFiles, listZip, makeZip, reachable } from './submission/itch.mjs';
 
-const dist = 'dist';
+const dist = process.argv[2] ?? 'dist-itch';
 const outDir = join('scratch', 'itch');
 const site = join(outDir, 'site');
 const zipPath = join(outDir, 'solid-sketch-itch.zip');
 
 if (!existsSync(join(dist, 'index.html'))) {
-  console.error('dist/index.html not found. Run `npm run build` first.');
+  console.error(`${dist}/index.html not found. Run \`npm run itch:build\`.`);
   process.exit(1);
 }
 const read = (n) => readFileSync(join(dist, n), 'utf8');

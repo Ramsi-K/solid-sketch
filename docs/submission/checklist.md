@@ -49,7 +49,7 @@ Each part is self-contained. Do them in this order: Part 1, then Part 2, then Pa
 
 ### Part 1. itch.io upload (R4, R5, R6)
 
-1. In a terminal in the repository, run `npm run build`, then `npm run itch:build`. This writes `scratch/itch/solid-sketch-itch.zip`.
+1. In a terminal in the repository, run `npm run itch:build`. It builds the itch version (no comparison page and no link to it) and writes `scratch/itch/solid-sketch-itch.zip`.
 2. Sign in to itch.io (decision 1) and choose Upload new project.
 3. Set Kind of project to HTML.
 4. Upload `scratch/itch/solid-sketch-itch.zip`. Tick "This file will be played in the browser".

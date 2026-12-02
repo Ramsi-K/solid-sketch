@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-03: itch.io build drops the comparison link
+- Ramsi found that the packaged app still showed "Open the reconstruction comparison" although `compare.html` is left out of the itch.io zip, so the button led to a missing page.
+- Fix: `npm run itch:build` now runs `vite build --mode itch --outDir dist-itch`. In that mode `vite.config.ts` builds only the main page and `src/ui/Studio.tsx` does not render the link. The normal `npm run build` still ships `compare.html` and the link.
+- `tools/submission/itch.mjs` `checkSite` now fails when any shipped HTML or JS file contains `compare.html`; new test in `tools/submission/itch.test.mjs`.
+- Ran: `npm run itch:build` (zip 259,012 bytes, 10 files, no file mentions `compare.html`); `tools/itch-harness.mjs` (all steps passed, 92 requests, 0 external); submission tests; `npx vitest run` (376 passed); typecheck; check:deps.
 ## 2026-12-04: Spec 5 submission task 14 preparation (submission checklist) closed after review
 - Kiro's reviewer subagent approved commit `97e4024` (`docs/kiro-workflows/submission/task-11/review.json` is `APPROVED`, notes in `review.md`). `docs/submission/checklist.md` (103 lines) lists 18 required items, 7 optional extras, 3 numbered parts for Ramsi (itch upload, video, Devpost form) and 16 decisions for her. In `.kiro/specs/submission/tasks.md`, tasks 1, 3, 4 and 5 are marked `[-]` with the reason (assumed, Ramsi to confirm). `npm run check:kiro` passed at the coder step (38 paths). Notes: `docs/kiro-workflows/submission/task-11/coder-notes.md`.
 - Limits: docs only, no suites re-run. Task 14, task 0, Checkpoints G and H and the task 8a real-host run are unticked and Ramsi-owned. Open questions stay with the bracketed drafts (assumed, Ramsi to confirm).
