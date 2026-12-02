@@ -1,4 +1,8 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 2 closed after review
+- Kiro's reviewer subagent approved the itch embed harness (commit `1a00c99`; `docs/kiro-workflows/submission/task-2/review.json` is `APPROVED`, notes in `review.md`). Spec 5 tasks 6a, 6b and 7 in `.kiro/specs/submission/tasks.md` are marked `[-]` (partly done, reduced) with a dated status line, not ticked: the real-host run (8a), the keyboard run, the request analyser and `claims.json` are not done.
+- Limits: the review did not re-run the harness. Recommended embed 1280x800 with fullscreen fallback is assumed, Ramsi to confirm. Checkpoints G and H, task 8a and task 14 are untouched.
+- Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 5 submission task 2, itch embed harness
 - Kiro's coder subagent added `tools/itch-harness.mjs`. It serves `scratch/itch/site/` at `/html/12345/`, embeds it in an iframe from a second origin with `allow-scripts allow-same-origin allow-downloads allow-forms allow-popups`, and drives the app in Chrome. Run: `npm run itch:build`, then `node tools/itch-harness.mjs`. All steps passed.
 - Measured in the frame: the 5 examples (head, torso, bottle, crate, chair) build through the worker. Rounded head at 64 gives `solid-sketch-head-64.obj` with 28,884 vertices and 57,764 faces (980 ms); at 128, 116,106 vertices and 232,208 faces (1,977 ms). 105 requests recorded, 0 outside the local origins. No console or page errors. Record: `docs/kiro-workflows/submission/task-2/harness-report.json`.
