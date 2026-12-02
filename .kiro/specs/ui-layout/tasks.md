@@ -16,8 +16,9 @@ Sizes stay 17 px text and 34 px icons (R7, decided).
   - Front and Side side by side, Top below. Header with name, choose file, Clear. Panel messages inside the panel. Click or focus selects; blue outline. Per-view controls move to the properties panel's Selected view section.
   - Status: done, commits `ed7a9d6` and `5c1dae1`, review APPROVED (`docs/kiro-workflows/ui-layout/task-3/review.json`, 3 minor findings carried to tasks 4 and 5). Records: `docs/kiro-workflows/ui-layout/task-3/`.
   - _Requirements: R2, R4_
-- [ ] 4. Properties panel, viewport toolbar and status bar
+- [x] 4. Properties panel, viewport toolbar and status bar
   - Collapsible Build, selected view (headed Front, Side or Top), Views and Result sections with internal scrolling. Camera and Solid / Wireframe buttons over the viewport. Status bar with status text, resolution, counts, W/H/D. Out-of-date warning over the viewport.
+  - Status: done, commit `8e8ccbe`, review APPROVED (`docs/kiro-workflows/ui-layout/task-4/review.json`, 5 non-blocking findings carried to checkpoint U and task 5). Records: `docs/kiro-workflows/ui-layout/task-4/`.
   - _Requirements: R2, R3, R6_
 - [ ] **Review checkpoint U.** Ramsi tries the page. Stop. Record her changes.
 - [ ] 5. Final pass
