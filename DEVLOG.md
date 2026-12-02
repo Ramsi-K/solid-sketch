@@ -1,15 +1,27 @@
 # DevLog
+
+## 2026-12-04: Spec 5 submission task 8a, itch.io page text
+
+- Kiro's coder subagent wrote `docs/submission/itch-page.md`: a decisions table, a 7-step upload checklist, the measured embed size (1280 x 800, minimum 1280 x 720, from `docs/kiro-workflows/submission/task-2/`) and copy-ready page text. Its 5 judge steps match README lines 13 to 17 (checked line by line with `grep -F`, 5 of 5). `npm run check:kiro` passed. Notes: `docs/kiro-workflows/submission/task-6/coder-notes.md`.
+- Limits: nothing was uploaded and there was no real-host run. The itch.io default embed size and frame attributes are not measured. Open questions 1 to 4 use the bracketed drafts, marked "assumed, Ramsi to confirm". Account, page name and publish time are left to Ramsi. Spec 5 task 8a is marked `[-]`. Checkpoints G and H are untouched.
+- Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-04: Spec 5 submission task 9b closed after review
+
 - Kiro's reviewer subagent approved commit `0b6257e` (`docs/kiro-workflows/submission/task-5/review.json` is `APPROVED`, notes in `review.md`). It checked that the four images in `docs/images/` exist (131,515 / 161,107 / 136,946 / 182,666 bytes) and that the judge-step labels match `src/ui/Studio.tsx` and `src/ui/viewControls.tsx`. The earlier "review is pending" is now resolved.
 - Spec 5 task 9b in `.kiro/specs/submission/tasks.md` stays `[-]` (partly done, reduced) with a dated status line, not ticked: `readme-shots.spec.ts`, the Blender picture, the label checker and the privacy text from `claims.json` are not done.
 - Limits: the review did not re-run suites. The Blender import step was not re-run and no hosted URL is stated. The README "Use the editor" section still overlaps the new judge steps. Checkpoints G and H, task 8a and task 14 are untouched.
 - Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-04: Spec 5 submission task 9b, README judge steps and screenshots
+
 - Kiro's coder subagent added README sections "What it is", "Try it in one minute", "Run it locally", "Which settings to use" and "Licenses and reused work", plus four screenshots in `docs/images/` (head and torso, Angular and Rounded) written by `tools/submission/readme-shots.mjs`. Notes: `docs/kiro-workflows/submission/task-5/coder-notes.md`.
 - The script followed the judge steps in the production build: 4 builds, 4 OBJ downloads (head 64: 16,636 vertices; head 128: 116,106; torso 64: 24,658; torso 128: 170,588), 0 browser errors. `npm run check:deps` and `npm run check:kiro` passed.
 - Limits: the Blender import step and the hosted URL are not covered; full `npm test` and `npm run e2e` were not run; the review is pending. Spec 5 task 9b is marked `[-]` (partly done, reduced). Checkpoints G and H are untouched.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
+
 ## 2026-12-04: Spec 5 submission task 2 (README numbers) closed after review
+
 - Kiro's reviewer subagent approved the README sections "What happens without a top view" and "When Rounded shapes helps and when it hurts" (commits `f8777ce`, `1864781`; `docs/kiro-workflows/submission/task-4/review.json` is `APPROVED` on iteration 2). It matched every table cell to `shapes-results.json` (1024 px, grid 64), the head IoU figures to `blender-head-results.json` and the slice facts to `slice.json`. The first iteration's finding, an image-size IoU claim, was fixed: two-view 0.707 to 0.716 and three-view 0.828 to 0.850, recomputed over all 15 rows.
 - Spec 5 task 2 in `.kiro/specs/submission/tasks.md` is marked `[-]` (partly done, reduced) with a dated status line, not ticked: `numbers-source.mjs`, generated blocks, the two SVG pictures, the README stubs and tests are not done.
 - Limits: the review did not re-run `check:kiro`; it relied on the coder's recorded pass. Rounded numbers are the exponent-2 experiment, not the shipped field. The commit also reformatted unrelated README parts (layout table, blank lines). Checkpoints G and H, task 8a and task 14 are untouched.
