@@ -185,8 +185,8 @@ Budget: Must is about 2.55 working days over 7 calendar days (Task 0 is 0.1 day;
   - Records: `docs/kiro-workflows/submission/task-11/`.
   - Manual check: after the dry run, the task notes record whether every shot in the plan was shown and matches R13.2 (what the video shows); this cannot be automated.
   - _Requirements: R13, R3, R7_
-- [ ] 12. DevLog pass (after the freeze, after the other workflows have stopped writing)
-  - **Status 2026-11-27:** Not done.
+- [-] 12. DevLog pass (after the freeze, after the other workflows have stopped writing)
+  - **Status 2026-12-04 (manual pass only, reduced):** new top entry in `DEVLOG.md` for the submission work; one verified path fix ("(replaced)" after `make-head-fixture.py` in the 2026-11-27 entry). Not done: `devlog.mjs`, `check-docs.mjs` DevLog rules, tests. Notes: `docs/kiro-workflows/submission/task-10/coder-notes.md`.
   - `devlog.mjs` checks wired into `check-docs.mjs` (R12.1 to R12.7). Run and read the report: broken paths, entries without evidence tokens, credit lines without numbers, pronoun slips, unknown names, entries that record no failure.
   - Fix in place only broken paths (add "(replaced)" after the old path), typos, and the name of another AI tool or assistant. The expected in-place fix for DEVLOG.md line 54 (the `tools/blender/make-head-fixture.py` path, replaced by `make-shape-fixtures.py`) is to add "(replaced)" after it. Everything else is a new top entry (open question 13). Add the dated entry for the submission work: what the checks found, what failed, what was corrected, which Kiro features were used for this spec (specs, hooks that fired, MCP servers, property tests) and which were not (`unused`), with concrete evidence paths and numbers. No other AI tool is named. Credits per phase only with numbers Ramsi supplied.
   - Cross-check with the Devpost index (R12.7).
