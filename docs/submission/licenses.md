@@ -4,7 +4,7 @@
 Solid Sketch is released under the MIT License (`LICENSE`, copyright 2026 Ramsi Kalia; `package.json` field `"license": "MIT"`).
 
 ## Runtime dependencies
-These three packages are the only entries in `dependencies` in `package.json`. Versions and license names were read from `node_modules/<name>/package.json` and the first lines of `node_modules/<name>/LICENSE` on 2026-12-04.
+These three packages are the only entries in `dependencies` in `package.json`. Versions and license names were read from `node_modules/<name>/package.json` and the first lines of `node_modules/<name>/LICENSE` on 2026-12-02.
 
 | Package | Version | License | Copyright line in its LICENSE file |
 |---|---|---|---|

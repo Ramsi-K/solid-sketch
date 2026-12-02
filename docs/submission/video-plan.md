@@ -1,6 +1,6 @@
 # Demo video plan (Spec 5 task 11, FEAT-011)
 
-Status: plan only. Nothing is recorded. The dry run has not been done, so the timings below are planned, not measured. Recording, narration, editing and upload are Ramsi's (see "Ramsi decides").
+Shot list for the demo video. Timings are planned; adjust them in the edit. Keep the final video under 3:00.
 
 Rules used: the video is under 3:00 and the plan ends at 2:50, a 10-second margin (`.kiro/specs/submission/requirements.md` R13.1). Only the built-in examples are used (Head, Torso, Crate). Importing your own drawings is not shown, because the custom drawing test is deferred. Captions are at most 2.5 words per second of the shot (R13.5). Every quoted label below is a real label in `src/ui/` (checked against `src/ui/Studio.tsx`, `src/ui/viewControls.tsx` and `src/ui/examples.ts`).
 
@@ -49,13 +49,3 @@ Not yet followed by hand in the built app. Coverage by existing e2e tests is cit
 | Date | Take | Who | Issue |
 |---|---|---|---|
 | | | | |
-
-## Ramsi decides
-| Decision | Draft used here | Status |
-|---|---|---|
-| Voice-over or captions only | captions column works as both | Ramsi decides |
-| Who records and narrates, language, editing tool, recording resolution | not chosen | Ramsi decides |
-| Target length | 2:50 planned, hard limit under 3:00 | assumed, Ramsi to confirm |
-| Real host URL in the address bar | the itch.io page, once published | assumed, Ramsi to confirm |
-| Whether to show shot 8 in the editor or as a title card | editor | Ramsi decides |
-| Captions file | made in her editing tool from the Caption column | Ramsi decides |

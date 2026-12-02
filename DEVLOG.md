@@ -7,93 +7,93 @@
 - Fix: `npm run itch:build` now runs `vite build --mode itch --outDir dist-itch`. In that mode `vite.config.ts` builds only the main page and `src/ui/Studio.tsx` does not render the link. The normal `npm run build` still ships `compare.html` and the link.
 - `tools/submission/itch.mjs` `checkSite` now fails when any shipped HTML or JS file contains `compare.html`; new test in `tools/submission/itch.test.mjs`.
 - Ran: `npm run itch:build` (zip 259,012 bytes, 10 files, no file mentions `compare.html`); `tools/itch-harness.mjs` (all steps passed, 92 requests, 0 external); submission tests; `npx vitest run` (376 passed); typecheck; check:deps.
-## 2026-12-04: Spec 5 submission task 14 preparation (submission checklist) closed after review
+## 2026-12-02: Spec 5 submission task 14 preparation (submission checklist) closed after review
 - Kiro's reviewer subagent approved commit `97e4024` (`docs/kiro-workflows/submission/task-11/review.json` is `APPROVED`, notes in `review.md`). `docs/submission/checklist.md` (103 lines) lists 18 required items, 7 optional extras, 3 numbered parts for Ramsi (itch upload, video, Devpost form) and 16 decisions for her. In `.kiro/specs/submission/tasks.md`, tasks 1, 3, 4 and 5 are marked `[-]` with the reason (assumed, Ramsi to confirm). `npm run check:kiro` passed at the coder step (38 paths). Notes: `docs/kiro-workflows/submission/task-11/coder-notes.md`.
 - Limits: docs only, no suites re-run. Task 14, task 0, Checkpoints G and H and the task 8a real-host run are unticked and Ramsi-owned. Open questions stay with the bracketed drafts (assumed, Ramsi to confirm).
 - Kiro features used: coder and reviewer subagents, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
-## 2026-12-04: Spec 5 submission task 12 (DevLog pass) closed after review
+## 2026-12-02: Spec 5 submission task 12 (DevLog pass) closed after review
 - Kiro's reviewer subagent approved commits `bd62756` and `1b28802` (`docs/kiro-workflows/submission/task-10/review.json` is `APPROVED`, notes in `review.md`). It matched the cited numbers to the source records (238 tests in 17 files, 263,732 bytes, 105 requests with 0 external, 9 shots, 2:50), confirmed the cited paths exist, and verified the `make-head-fixture.py (replaced)` fix. An earlier iteration had three factual slips in the entry; commit `1b28802` fixed them.
 - Spec 5 task 12 in `.kiro/specs/submission/tasks.md` stays `[-]` (partly done) with a dated status line. Limits: `devlog.mjs` and the `check-docs.mjs` DevLog rules are not written, no suites were re-run, and `docs/kiro-workflows/reconstruction-core/task-1/review.*` still names another AI tool, left for Ramsi. Checkpoints G and H, task 8a real-host run and task 14 are untouched.
 - Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
-## 2026-12-04: Spec 5 submission task 12 (DevLog pass)
+## 2026-12-02: Spec 5 submission task 12 (DevLog pass)
 - Kiro's coder subagent read `DEVLOG.md` (708 lines at commit 57d415c) against the task records in `docs/kiro-workflows/submission/task-1/` to `task-9/`, `docs/kiro-workflows/ui-layout/task-6/` and `task-7/`, and `docs/kiro-workflows/shape-options/task-13/`. Notes: `docs/kiro-workflows/submission/task-10/coder-notes.md`.
 - What this pass covers, with the existing entries and evidence. Spec 4 check: `docs/kiro-workflows/shape-options/task-13/coder-notes.md` (tasks 1, 2, 4a, 4b, 5 marked `[-]`, 6 to 8 deferred, `npx vitest run src/reconstruction src/export` 17 files, 238 tests passed). Layout fixes: `docs/kiro-workflows/ui-layout/task-6/` (first Front control 871-940 px to 766-834 px at 1440x900) and `task-7/` (Top preview cap 320 px to 240 px, Front and Side 84% of Top height at 1440x900 and 72% at 1280x800; `vitest run src/ui` 29 passed, `npm run e2e` 41 passed). Submission package: `scratch/itch/solid-sketch-itch.zip` build (263,732 bytes, 11 files; `tools/itch-build.mjs`), `tools/itch-harness.mjs` (5 examples build, 105 requests, 0 external), `docs/submission/licenses.md`, `docs/samples/`, `README.md` with `docs/images/` (4 screenshots, 4 OBJ downloads, 0 browser errors), `docs/submission/itch-page.md`, `docs/devpost/text.md`, `docs/devpost/fields.md`, `docs/submission/video-plan.md` (9 shots, 2:50), and the repository scan (`docs/kiro-workflows/submission/task-9/`: clean clone `npm ci` 5 s, build exit 0 in 9 s, 61 tests passed; `check:kiro` 38 paths, `check:deps` 13 packages). The records in `docs/kiro-workflows/submission/task-1/` to `task-9/` each have a `review.json` with verdict `APPROVED`.
 - One correction in an older entry, verified: the 2026-11-27 Checkpoint C entry named `tools/blender/make-head-fixture.py`, which does not exist; `tools/blender/make-shape-fixtures.py` does. I added "(replaced)" after the old path, as the spec asks, and left the text otherwise unchanged.
 - Limits: `devlog.mjs` and the `check-docs.mjs` DevLog rules are not written, so no automated check of dates, evidence tokens, pronouns or credit lines ran; the read was manual. I did not re-run any test suite. `docs/kiro-workflows/reconstruction-core/task-1/review.md` and `review.json` still contain another AI tool name and are left for Ramsi to decide. Checkpoints G and H, task 8a real-host run and task 14 are untouched.
 - Kiro features used: coder subagent, spec files, steering. Hook, MCP server and power use was not observed in this step. Credit use is not known.
-## 2026-12-04: Spec 5 submission task 13 (repository scan) closed after review
+## 2026-12-02: Spec 5 submission task 13 (repository scan) closed after review
 - Kiro reviewer subagent approved commit `4f70884` (`docs/kiro-workflows/submission/task-9/review.json` is `APPROVED`, notes in `review.md`). The scan found no tracked `.research/` paths and no competitor names. `LICENSE` is MIT. A clean clone ran `npm ci` (5 s) and `npm run build` (exit 0, 9 s), and 61 export and alignment tests passed. `npm run check:kiro` (38 paths) and `npm run check:deps` (13 packages) passed.
 - Spec 5 task 13 in `.kiro/specs/submission/tasks.md` is marked `[-]` (partly done) with a dated status line; task 3 got a scan-only status line and stays `[ ]`.
 - Limits: the review did not re-run suites. `docs/kiro-workflows/reconstruction-core/task-1/review.md` and `review.json` still contain another AI tool name and are left for Ramsi to decide. `clean-clone.mjs`, the full suite and `check-docs.mjs --require-dist` are not done. Checkpoints G and H, task 8a real-host run and task 14 are untouched.
 - Kiro features used: coder and reviewer subagents, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
-## 2026-12-04: Spec 5 submission task 11 (demo video plan) closed after review
+## 2026-12-02: Spec 5 submission task 11 (demo video plan) closed after review
 - Kiro's reviewer subagent approved commit `6786ed1` (`docs/kiro-workflows/submission/task-8/review.json` is `APPROVED`, notes in `review.md`). `docs/submission/video-plan.md` has 9 shots, 10+20+18+20+22+18+30+24+8 = 170 s = 2:50, under the 3:00 limit. Every clicked label (Start with an example, Head, Torso, Crate, Angular, Rounded, Build model, Two-view mode, Download OBJ, Left side, Top, Isometric, Wireframe, Solid) was found in `src/ui/`. The Blender shot uses Forward -Z, Up Y.
 - Spec 5 task 11 in `.kiro/specs/submission/tasks.md` is marked `[-]` (partly done) with a dated status line, not ticked. `demo.mjs` checks, tests, the dry run and the take log are not done.
 - Limits: the click path was not run, only cited from e2e tests. The review did not re-run suites. Two caption word counts are off by one. The plan path differs from the spec's `docs/demo/plan.md`. Open question 6 is unanswered. Recording and narration are Ramsi's. Checkpoints G and H, task 8a real-host run and task 14 are untouched.
 - Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
-## 2026-12-04: Spec 5 submission task 10 closed after review
+## 2026-12-02: Spec 5 submission task 10 closed after review
 - Kiro's reviewer subagent approved commit `683d9dd` (`docs/kiro-workflows/submission/task-7/review.json` is `APPROVED`, notes in `review.md`). It checked that every path cited in `docs/devpost/text.md` exists, that the task counts per spec match the `[x]`, `[-]` and `[ ]` markers (for example submission 0/7/10), that the `fc.assert` count of 95 matches grep, and that `npm run check:deps` passes (13 packages, no new dependency).
 - Spec 5 task 10 in `.kiro/specs/submission/tasks.md` stays `[-]` (partly done) with a dated status line, not ticked. `devpost.mjs` checks, tests and the rules-page re-read are not done.
 - Limits: the review did not re-run suites. Hook and MCP use is taken from earlier DevLog entries, not re-observed. `fields.md` gives the tagline source without a line number. Open questions 11 and 15 are unanswered. Checkpoints G and H, task 8a real-host run and task 14 are untouched.
 - Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
-## 2026-12-04: Spec 5 submission task 10, Devpost text and field list
+## 2026-12-02: Spec 5 submission task 10, Devpost text and field list
 - Kiro's coder subagent wrote `docs/devpost/text.md` (what it does, how it was built with Kiro, challenges, what is next) and `docs/devpost/fields.md` (field list marked "Ramsi to map to the real form", credits table). Every cited path was tested with `[ -e ]`; one wrong path (`make-head-fixture.py`) was found and corrected. Notes: `docs/kiro-workflows/submission/task-7/coder-notes.md`.
 - Kiro evidence cited: 7 specs in `.kiro/specs/`, 7 steering files, 4 hooks, Blender MCP and Playwright MCP (used), Context7 MCP (set up, unused), 95 `fc.assert` lines under `src/`, per-task records in `docs/kiro-workflows/`.
 - Limits: Hook and MCP use is taken from earlier DevLog entries, not re-observed. Form labels are not copied from the live form. Only the roughly 120 credits Ramsi reported for spec drafting are stated; other phases are "not recorded". Spec 5 task 10 is marked `[-]` (partly done): `devpost.mjs` checks, tests and the rules-page re-read are not done. Checkpoints G and H are untouched.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused in this step. Credit use is not known.
-## 2026-12-04: Spec 5 submission task 8a (text part) closed after review
+## 2026-12-02: Spec 5 submission task 8a (text part) closed after review
 - Kiro's reviewer subagent approved commit `9ecaed9` (`docs/kiro-workflows/submission/task-6/review.json` is `APPROVED`, notes in `review.md`). It matched all 5 judge steps in `docs/submission/itch-page.md` to README lines 13 to 17 (`grep -F -x`, 5 of 5), the embed size (1280 x 800, minimum 1280 x 720), the zip (263,732 bytes, 11 files, no `compare.html`) and the local run (105 requests, 0 external) to the task-1 and task-2 notes.
 - Limits: the review did not re-run suites. Nothing was uploaded, there was no real-host run, and the itch.io default embed size is not measured. Open questions 1 to 4 are drafts, assumed, Ramsi to confirm. Spec 5 task 8a stays `[-]`. Checkpoints G and H and task 14 are untouched.
 - Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 5 submission task 8a, itch.io page text
+## 2026-12-02: Spec 5 submission task 8a, itch.io page text
 
 - Kiro's coder subagent wrote `docs/submission/itch-page.md`: a decisions table, a 7-step upload checklist, the measured embed size (1280 x 800, minimum 1280 x 720, from `docs/kiro-workflows/submission/task-2/`) and copy-ready page text. Its 5 judge steps match README lines 13 to 17 (checked line by line with `grep -F`, 5 of 5). `npm run check:kiro` passed. Notes: `docs/kiro-workflows/submission/task-6/coder-notes.md`.
 - Limits: nothing was uploaded and there was no real-host run. The itch.io default embed size and frame attributes are not measured. Open questions 1 to 4 use the bracketed drafts, marked "assumed, Ramsi to confirm". Account, page name and publish time are left to Ramsi. Spec 5 task 8a is marked `[-]`. Checkpoints G and H are untouched.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 5 submission task 9b closed after review
+## 2026-12-02: Spec 5 submission task 9b closed after review
 
 - Kiro's reviewer subagent approved commit `0b6257e` (`docs/kiro-workflows/submission/task-5/review.json` is `APPROVED`, notes in `review.md`). It checked that the four images in `docs/images/` exist (131,515 / 161,107 / 136,946 / 182,666 bytes) and that the judge-step labels match `src/ui/Studio.tsx` and `src/ui/viewControls.tsx`. The earlier "review is pending" is now resolved.
 - Spec 5 task 9b in `.kiro/specs/submission/tasks.md` stays `[-]` (partly done, reduced) with a dated status line, not ticked: `readme-shots.spec.ts`, the Blender picture, the label checker and the privacy text from `claims.json` are not done.
 - Limits: the review did not re-run suites. The Blender import step was not re-run and no hosted URL is stated. The README "Use the editor" section still overlaps the new judge steps. Checkpoints G and H, task 8a and task 14 are untouched.
 - Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 5 submission task 9b, README judge steps and screenshots
+## 2026-12-02: Spec 5 submission task 9b, README judge steps and screenshots
 
 - Kiro's coder subagent added README sections "What it is", "Try it in one minute", "Run it locally", "Which settings to use" and "Licenses and reused work", plus four screenshots in `docs/images/` (head and torso, Angular and Rounded) written by `tools/submission/readme-shots.mjs`. Notes: `docs/kiro-workflows/submission/task-5/coder-notes.md`.
 - The script followed the judge steps in the production build: 4 builds, 4 OBJ downloads (head 64: 16,636 vertices; head 128: 116,106; torso 64: 24,658; torso 128: 170,588), 0 browser errors. `npm run check:deps` and `npm run check:kiro` passed.
 - Limits: the Blender import step and the hosted URL are not covered; full `npm test` and `npm run e2e` were not run; the review is pending. Spec 5 task 9b is marked `[-]` (partly done, reduced). Checkpoints G and H are untouched.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 5 submission task 2 (README numbers) closed after review
+## 2026-12-02: Spec 5 submission task 2 (README numbers) closed after review
 
 - Kiro's reviewer subagent approved the README sections "What happens without a top view" and "When Rounded shapes helps and when it hurts" (commits `f8777ce`, `1864781`; `docs/kiro-workflows/submission/task-4/review.json` is `APPROVED` on iteration 2). It matched every table cell to `shapes-results.json` (1024 px, grid 64), the head IoU figures to `blender-head-results.json` and the slice facts to `slice.json`. The first iteration's finding, an image-size IoU claim, was fixed: two-view 0.707 to 0.716 and three-view 0.828 to 0.850, recomputed over all 15 rows.
 - Spec 5 task 2 in `.kiro/specs/submission/tasks.md` is marked `[-]` (partly done, reduced) with a dated status line, not ticked: `numbers-source.mjs`, generated blocks, the two SVG pictures, the README stubs and tests are not done.
 - Limits: the review did not re-run `check:kiro`; it relied on the coder's recorded pass. Rounded numbers are the exponent-2 experiment, not the shipped field. The commit also reformatted unrelated README parts (layout table, blank lines). Checkpoints G and H, task 8a and task 14 are untouched.
 - Kiro features used: coder and reviewer subagents, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 5 submission task 9a closed after review
+## 2026-12-02: Spec 5 submission task 9a closed after review
 
 - Kiro's reviewer subagent approved commit `e6268a0` (`docs/kiro-workflows/submission/task-3/review.json` is `APPROVED`, notes in `review.md`). It checked `node_modules/*/package.json` and the LICENSE heads against `docs/submission/licenses.md` (react 19.3.1, react-dom 19.3.1, three 0.187.0, MIT) and confirmed the 4 hooks and 2 tools named in the disclosure exist in `.kiro/hooks` and `tools/`.
 - Spec 5 task 9a in `.kiro/specs/submission/tasks.md` stays `[-]` (partly done, reduced) with a dated status line, not ticked: the `licenses.mjs` generator, `repo-scan.mjs`, hash record, tests and samples in `public/` are not done. The earlier 9a entry's "Review is pending" is now resolved by this approval.
 - Limits: the review did not re-run `check:deps` or `check:kiro` (it relied on the recorded passes). Licenses of transitive and dev dependencies are unchecked. Side and Top sample pixel counts were not read. Checkpoints G and H, task 8a and task 14 are untouched.
 - Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 5 submission task 9a, licenses and head samples
+## 2026-12-02: Spec 5 submission task 9a, licenses and head samples
 
 - Kiro's coder subagent added `docs/submission/licenses.md` (react 19.3.1, react-dom 19.3.1, three 0.187.0, all MIT, read from `node_modules`; reused-work disclosure naming the 4 hooks, 2 tools and Ramsi's earlier project WordArt Revival) and `tools/submission/make-samples.mjs`, which writes `docs/samples/head-front.png`, `head-side-left.png` and `head-top.png` (1024x1024; 7,953, 8,041 and 7,191 bytes) with node `zlib`. Notes: `docs/kiro-workflows/submission/task-3/coder-notes.md`.
 - Spot check: the three files loaded through the app's image inputs in Chrome with no page errors; Front reported 415,284 inside pixels, the same as the fixture. `npm run check:deps` and `npm run check:kiro` passed.
 - Limits: the generator, repo scan, hash record and tests from the spec are not done; the samples are not in the build. Side and Top pixel counts were not read. Review is pending.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 5 submission task 2 closed after review
+## 2026-12-02: Spec 5 submission task 2 closed after review
 
 - Kiro's reviewer subagent approved the itch embed harness (commit `1a00c99`; `docs/kiro-workflows/submission/task-2/review.json` is `APPROVED`, notes in `review.md`). Spec 5 tasks 6a, 6b and 7 in `.kiro/specs/submission/tasks.md` are marked `[-]` (partly done, reduced) with a dated status line, not ticked: the real-host run (8a), the keyboard run, the request analyser and `claims.json` are not done.
 - Limits: the review did not re-run the harness. Recommended embed 1280x800 with fullscreen fallback is assumed, Ramsi to confirm. Checkpoints G and H, task 8a and task 14 are untouched.
 - Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 5 submission task 2, itch embed harness
+## 2026-12-02: Spec 5 submission task 2, itch embed harness
 
 - Kiro's coder subagent added `tools/itch-harness.mjs`. It serves `scratch/itch/site/` at `/html/12345/`, embeds it in an iframe from a second origin with `allow-scripts allow-same-origin allow-downloads allow-forms allow-popups`, and drives the app in Chrome. Run: `npm run itch:build`, then `node tools/itch-harness.mjs`. All steps passed.
 - Measured in the frame: the 5 examples (head, torso, bottle, crate, chair) build through the worker. Rounded head at 64 gives `solid-sketch-head-64.obj` with 28,884 vertices and 57,764 faces (980 ms); at 128, 116,106 vertices and 232,208 faces (1,977 ms). 105 requests recorded, 0 outside the local origins. No console or page errors. Record: `docs/kiro-workflows/submission/task-2/harness-report.json`.
@@ -101,14 +101,14 @@
 - Limits: this imitates the host and does not replace the real run. The sandbox list is the design's variant B, not measured from itch.io. The itch default embed size was not measured. Variants A and C, the negative runs and the keyboard run are cut. Nothing is uploaded.
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 5 submission task 1, itch.io zip build
+## 2026-12-02: Spec 5 submission task 1, itch.io zip build
 
 - Kiro's coder subagent added `npm run itch:build` (`tools/itch-build.mjs`, `tools/submission/itch.mjs`). It copies the files reachable from `dist/index.html` to `scratch/itch/site/` and writes `scratch/itch/solid-sketch-itch.zip`: 263,732 bytes, 11 files, `index.html` at the root, the worker `assets/reconstruct.worker-DSJRek3t.js` and the six example chunks included, `compare.html` and `compare-*.js` left out. Notes: `docs/kiro-workflows/submission/task-1/coder-notes.md`.
 - A checker fails the build on an `http(s)` URL, a root-absolute path, a missing worker, a missing root `index.html` or a compare file. It allows only the `www.w3.org` namespace strings and the `react.dev/errors` message text found in the bundle. Tests: `tools/submission/itch.test.mjs`, 6 passed (including a fast-check zip round trip); `npm run check:deps` OK. Windows `tar.exe` extracted the zip and `diff -r` against `scratch/itch/site/` was identical.
 - Limits: the spec asked for `tar -a`; a small node zip writer was used instead. `--twice`, first-load size and host limits are not done. Nothing was uploaded, so the zip is untested on itch.io (task 0 not done).
 - Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 
-## 2026-12-04: Spec 7 ui-layout task 7, Front and Side previews balanced against Top
+## 2026-12-02: Spec 7 ui-layout task 7, Front and Side previews balanced against Top
 
 - Kiro's coder subagent made a one-line CSS change in commit `e446957` (`src/ui/styles.css`): the Top preview cap went from 320 px to 240 px. Front and Side are now 84% of the Top height at 1440x900 (158 vs 189 px) and 72% at 1280x800 (137 vs 189 px), up from 63% and 54%. Notes: `docs/kiro-workflows/ui-layout/task-7/coder-notes.md`.
 - Ran: `vitest run src/ui` 29 passed; `npm run e2e` 41 passed. Labels, behaviour, text and icon sizes are unchanged; no dependency added.

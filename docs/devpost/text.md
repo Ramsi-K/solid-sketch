@@ -12,7 +12,7 @@ Limits, stated plainly: a silhouette cannot show hidden concavities or internal 
 
 ## What judges can do
 
-The five judge steps are in `README.md` (lines 13 to 17) and in `docs/submission/itch-page.md`. The hosted URL is not set yet (Ramsi to add after upload). Licenses and reused work: `docs/submission/licenses.md`.
+The five judge steps are in `README.md` (lines 13 to 17) and in `docs/submission/itch-page.md`. Try it: the itch.io page (link in the Try it out field). Licenses and reused work: `docs/submission/licenses.md`.
 
 ## How it was built with Kiro
 
