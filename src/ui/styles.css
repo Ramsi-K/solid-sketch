@@ -216,3 +216,8 @@ h2 { font-size: 24px; margin: 0 0 6px; }
 .studio .slot-head { justify-content: space-between; }
 .studio .input-slot .sel-tag { border-width: 1px; padding: 0 3px; }
 .studio .drawings .input-slot .slot-head { gap: 2px; padding: 2px 3px; }
+/* Compact Build section so the selected drawing's first controls show on open (Spec 7 task 6) */
+.studio #sec-build .row { gap: 4px 12px; margin: 4px 0; }
+.studio #sec-build .row > label { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
+.studio #sec-build .row > label { margin: 0; }
+.studio #sec-build .row > .btn { min-height: 44px; }
