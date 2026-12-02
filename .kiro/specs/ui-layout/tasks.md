@@ -28,6 +28,13 @@ Sizes stay 17 px text and 34 px icons (R7, decided).
   - Status: done, commits `39c7b98` and `75d51e1`, review APPROVED (`docs/kiro-workflows/ui-layout/task-5/review.json`, 4 non-blocking findings). Records: `docs/kiro-workflows/ui-layout/task-5/`. Full checks: `npm test` 376 passed, typecheck, check:deps, check:kiro clean, `npm run e2e` 41 passed. Review checkpoint U stays `[ ]` for Ramsi.
   - _Requirements: R1 to R8_
 
+## Carried to the visual-style pass (Ramsi, 2026-12-02)
+
+The layout stays as built. These task 5 review findings are handled when the styles are next touched:
+- Initial controls visibility: at 1440 × 900 the selected Front section shows only its header under the open Build section when the page opens.
+- Uneven preview sizes: the Front and Side previews are small next to a larger Top preview with blank space below it.
+- CSS cleanup: `.slot-head h3` and `.sel-tag` are declared in several blocks in `src/ui/styles.css`; merge them when those styles are touched.
+
 ## Estimate
 
 About 5 small to medium tasks with reviews: roughly 125 to 250 credits. An estimate, not a cap.

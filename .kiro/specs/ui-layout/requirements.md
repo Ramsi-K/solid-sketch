@@ -82,7 +82,7 @@ _Property-test idea:_ a contrast check over the computed colours of every visibl
 
 ### R6. States stay visible
 
-1. THE SYSTEM SHALL keep every state visible in the new layout: no result, loading, building, cancelled, failed, out of date, empty result, invalid file, and model ready. The status line text appears in the status bar; the out-of-date warning also appears over the viewport.
+1. THE SYSTEM SHALL keep every state visible in the new layout: no result, loading, building, cancelled, failed, out of date, empty result, invalid file, and model ready. The status line text appears in the status bar, and the status bar states the out-of-date state. The out-of-date warning also appears in a strip above the panels, outside the model area (checkpoint U, Ramsi, 2026-12-02).
 2. Downloads keep matching the shown result (no change to the export rules).
 
 _Property-test idea:_ the existing Cancel, out of date, empty result and size-cap browser tests pass and find their texts in the new places.
