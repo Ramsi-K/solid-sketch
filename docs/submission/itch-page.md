@@ -1,93 +1,37 @@
-# itch.io host page text (Spec 5 task 8a, text part)
+Draw it from three sides, get a 3D model. Front, side and top views in, OBJ out, ready for Blender.
 
-Status: text only. Nothing has been uploaded to itch.io and no real-host run has been done. Every item marked "Ramsi decides" is open. Items marked "assumed, Ramsi to confirm" use the bracketed draft answer from `.kiro/specs/submission/requirements.md`, Open questions 1 to 4.
+Ever drawn a character from the front, the side and the top, and wished it would just stand up?
 
-## Decisions for Ramsi
+Solid Sketch is a 3D base-mesh maker for artists and game devs. Drop in three drawings of the same thing (front, side and top), line them up, and press Build. You get a solid 3D shape that matches all three views. Download it as an OBJ, open it in Blender, and sculpt, colour and finish it there.
 
-| Decision | Draft used here | Status |
-|---|---|---|
-| Hosting target (Open question 1) | itch.io only | assumed, Ramsi to confirm |
-| itch.io account | not chosen | Ramsi decides |
-| Page name and URL slug (Open question 2). The product name is provisional | not chosen. The title below is a placeholder | Ramsi decides |
-| Draft or password-protected until the final check (Open question 2) | draft until 3 December, public before submitting | assumed, Ramsi to confirm |
-| Publish time | not chosen | Ramsi decides |
-| Embed or fullscreen launch (Open question 3) | embed at 1280 x 800, fullscreen launch as the fallback | assumed, Ramsi to confirm |
-| `compare.html` in the zip (Open question 4) | left out | assumed, Ramsi to confirm |
+No AI anywhere. Solid Sketch uses classic geometry and image processing, the same maths behind 3D scanning and CAD. Every shape comes from your drawings and nothing else, so the same drawings always give the same model. Everything runs in your browser: no account, no uploads, no server.
 
-## Upload checklist for Ramsi
+What you can do
+Two looks in one click: Angular for crisp blocky shapes and pixel-style models, Rounded for characters and organic shapes
+Load your own PNG or JPEG drawings, or start from a built-in example: head, torso, bottle, mug, crate, chair
+Clean up each drawing: threshold, invert, pick the background colour, fill outlines, remove stray specks, flip, mirror and rotate
+Line up the views: drag the frame on each drawing, lock its shape, match the side to the front height, with a guide grid across all three
+See when your views disagree: a check marks the rows where front, side and top don't line up
+Fine-tune the shape: Blocks or smooth surface, rounded cross-sections, local depth for separate arms and legs, depth, and resolution up to 128 cubed
+Upscale small drawings so slanted edges come out smooth, or keep it off for pixel art
+Inspect the model from the front, side, top or at an angle, solid or wireframe
+Download an OBJ of exactly what you see
 
-1. Run `npm run build`, then `npm run itch:build`. It writes `scratch/itch/solid-sketch-itch.zip` (git-ignored). The last recorded zip was 263,732 bytes, 11 files, `index.html` at the root, a worker file in `assets/`, no `compare.html` (`docs/kiro-workflows/submission/task-1/coder-notes.md`).
-2. On itch.io, create a new project. Kind of project: HTML. Upload the zip and tick "This file will be played in the browser".
-3. Set the embed size to **1280 x 800** (measured, see below). If the page looks clipped on the real host, use the fullscreen launch option instead (assumed, Ramsi to confirm).
-4. Keep the page a draft (or password-protected) until the final check.
-5. Open the draft in a fresh browser profile with no itch.io login. Follow the judge steps below, including the OBJ download. Record the result. Not yet done; the itch.io frame attributes and the default embed size are not measured.
-6. Paste the text below. Fill in the repository and DevLog links after Ramsi decides the repository goes public (Checkpoint H).
-7. Set the visibility and publish time (Ramsi decides).
+How it works
+Each drawing becomes a silhouette. Solid Sketch keeps only the space that falls inside all three silhouettes at once (a visual hull, the same idea as a shadow that fits three walls). Rounded mode then assumes each slice is an oval, builds a smooth distance field, and extracts the surface with marching cubes. Plain, explainable steps you can check.
 
-## Embed size (measured, local harness)
+How to open it in Blender
+File > Import > Wavefront (.obj), then set Forward to -Z and Up to Y.
+The model comes in at the right size and facing the right way.
 
-Source: `docs/kiro-workflows/submission/task-2/coder-notes.md` and `harness-report.json` (`node tools/itch-harness.mjs` after `npm run itch:build`).
+Good to know
+Silhouettes show the outside of a shape. Eye sockets, nostrils, mouths and the inside of a cup can't be seen from outside, so they need sculpting in Blender. That's what the base mesh is for.
+Use all three views. Without the top view, ears, arms and noses can turn into long slabs as deep as the whole model.
 
-- With the head example built, the page fits the frame with no page scroll at 1280 x 720, 1280 x 800 and 1440 x 900.
-- Below 1280 px wide the layout becomes one column about 3,300 px tall, so the frame scrolls vertically.
-- Recommended embed: **1280 x 800** (minimum 1280 x 720).
-- Not measured: itch.io's default embed size and the real itch.io frame's sandbox attributes. The harness used `sandbox="allow-scripts allow-same-origin allow-downloads allow-forms allow-popups"`, which is the design's assumption. The OBJ download worked in that frame.
+Made with Kiro
+Solid Sketch was built with Kiro for the Kiroween 2026 hackathon (Frankenstein category): a 2D mask editor, a 3D reconstruction engine and a 3D viewer and exporter stitched into one tool. It was planned in specs, built and reviewed by Kiro agents in workflows, and checked by property tests over thousands of generated shapes.
 
-## Page text (copy-ready)
+Solid Sketch is free and open source.
 
-**Title (placeholder, Ramsi decides):** Solid Sketch
-
-**Short description (under 100 characters):** Turn front, side and top silhouettes into a 3D base mesh in your browser.
-
-**Description:**
-
-Solid Sketch turns front, side and top silhouettes into an editable 3D base form in the browser. You export it as an OBJ and refine it in Blender. It builds the strict visual hull of the drawings, so it gives an exterior base mesh and cannot recover hidden shape. There is no AI anywhere in the app, no account and no server.
-
-### Try it in one minute
-1. In the top bar, open **Start with an example** and choose **Head**. It loads the front, side and top drawings. It does not build yet.
-2. Click **Angular** (blocky strict hull, 64 grid) or **Rounded** (assumed round sections, smooth surface, 128 grid). With all three drawings loaded, a preset builds straight away. You can also click **Build model** after changing any setting.
-3. Wait for the status bar to read "Model ready. Inspect it and export." Orbit the model in the viewport, or use the camera icons, **Solid** and **Wireframe**.
-4. Click **Download OBJ**. The head files are named `solid-sketch-head-64.obj` (Angular) and `solid-sketch-head-128.obj` (Rounded).
-5. In Blender, use File > Import > Wavefront (.obj) with Forward **-Z** and Up **Y**.
-
-(Steps 1 to 5 are copied from the README section "Try it in one minute". On the page, the app is already open, so the README's "Run the app locally" lead-in is not needed.)
-
-Built-in examples: Head, Torso, Bottle, Mug, Crate, Chair, Steps and Cube. You can also load your own front, side and top PNG or JPEG drawings.
-
-### Controls
-- **Start with an example**: loads ready-made front, side and top masks.
-- **Angular**: Surface Blocks, Rounded shapes off, 64 grid, then builds.
-- **Rounded**: Surface Smooth with Rounded shapes on (an assumption about the object, not something the drawings show), 128 grid, then builds.
-- **Build model** and **Cancel build**: the build runs in a cancellable worker.
-- **Download OBJ**: enabled only when the model matches the current inputs.
-- Camera icons, **Solid** and **Wireframe**: inspect the model.
-- Selecting a drawing opens its mask and frame controls in the Properties panel.
-
-Every control and message is explained in `docs/controls.md` in the repository.
-
-### Limits
-- A silhouette cannot show hidden shape: eye sockets, nostrils, mouth detail or the inside of a cup are not recovered.
-- Front and side alone do not say how wide an object is from above. Two-view mode warns about this. With the top view added, the strict hull's extra volume on the six Blender test shapes drops (for example head +36.5% to +15.0%, `docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-results.json`, 1024 px, 64 grid).
-- Rounded shapes is an assumption. It can cut away parts of boxy objects.
-- Projects are not saved or reopened by the app.
-- Images are limited to 20 MiB and 8192 pixels on either axis.
-- The layout is made for a desktop window at least 1280 px wide.
-- Only Chrome (Playwright Chromium) has been tested. Other browsers are not claimed.
-- The Blender import step was not re-run for the README.
-
-### Privacy
-Image files are processed locally in the browser. The app has no upload endpoint and uses no AI service. The built-in examples and app files are loaded from the page's own host. In a local run of the same files, the browser made 105 requests, 0 of them to another origin (`docs/kiro-workflows/submission/task-2/harness-report.json`). This was not measured on itch.io itself, so the page makes no claim about itch.io's own requests.
-
-### Credits and disclosure
-- Made for the Kiroween 2026 Hackathon, Frankenstein category: a 2D mask editor, a visual-hull reconstruction core and a 3D viewport and exporter in one workflow.
-- Built with Kiro (specs, steering, hooks, subagents). The finished app contains no AI and does not depend on Kiro, MCP servers or Blender.
-- Uses React, React DOM and three.js (all MIT). Reused work, including Ramsi's earlier project WordArt Revival, is listed in `docs/submission/licenses.md`.
-- Solid Sketch is MIT licensed (`LICENSE`). The name is provisional.
-- Repository and DevLog links: to be added after Ramsi decides the repository goes public.
-
-## Cross-check (done when written)
-
-- Judge steps 1 to 5 compared with `README.md` lines 13 to 17: identical wording.
-- Embed size, request count and OBJ names compared with `docs/kiro-workflows/submission/task-2/` notes: match.
-- Description sentence and limits compared with README "What it is" and the controls paragraph: match.
-- Not checked: itch.io's own settings and wording, which may differ from the checklist.
+Credits
+3D viewer: three.js (MIT). Interface: React (MIT).

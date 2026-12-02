@@ -54,7 +54,8 @@ Each part is self-contained. Do them in this order: Part 1, then Part 2, then Pa
 3. Set Kind of project to HTML.
 4. Upload `scratch/itch/solid-sketch-itch.zip`. Tick "This file will be played in the browser".
 5. Set the embed size to 1280 x 800. If the page looks clipped, use the fullscreen launch option instead (assumed, Ramsi to confirm).
-6. Paste the title, short description and description from `docs/submission/itch-page.md`, "Page text (copy-ready)". Leave the repository and DevLog links until Part 3 step 1.
+6. Title: Solid Sketch. Short description: the first line of `docs/submission/itch-page.md`. Description: the rest of that file, pasted as it is. Add the repository link after Part 3 step 1.
+6b. Screenshots and GIFs: upload from `docs/images/itch/`: `turntable-torso.gif` (cover or first screenshot), `angular-rounded.gif`, `app-torso-rounded.png`, `app-head-angular.png`, `model-head-rounded.png`, `model-bottle-rounded.png`. Regenerate with `node tools/submission/itch-media.mjs` (dev server on port 5173) and `tools/submission/make-gifs.py` (Python with Pillow).
 7. Set visibility to Draft (or password-protected). Save.
 8. Open the draft in a private window with no itch.io login. Follow the judge steps: click Start with an example, choose Head, click Angular, click Download OBJ. Check that the OBJ file downloads.
 9. Write down what you saw: embed size, whether the download worked, any clipping. Add it to `docs/submission/itch-page.md` or tell Kiro, so the page text can be corrected.

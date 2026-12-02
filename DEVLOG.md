@@ -1,4 +1,7 @@
 # DevLog
+## 2026-12-03: itch.io page text and media
+- Ramsi rejected the first `docs/submission/itch-page.md` (planning notes, not paste-ready text) and gave her WordArt Revival page as the model. The file is now only the page text: a one-line short description, what it does, what you can do, how it works (classic geometry and image processing, no AI), Blender import settings, limits, Made with Kiro, credits.
+- New media capture: `tools/submission/itch-media.mjs` (Playwright, installed Chrome, dev server) writes 10 stills to `docs/images/itch/`; `tools/submission/make-gifs.py` (Pillow, development aid) writes `turntable-torso.gif` (48 frames, 1.9 MB) and `angular-rounded.gif` (2 frames). The capture run reported no page errors. Built-in examples only.
 ## 2026-12-03: itch.io build drops the comparison link
 - Ramsi found that the packaged app still showed "Open the reconstruction comparison" although `compare.html` is left out of the itch.io zip, so the button led to a missing page.
 - Fix: `npm run itch:build` now runs `vite build --mode itch --outDir dist-itch`. In that mode `vite.config.ts` builds only the main page and `src/ui/Studio.tsx` does not render the link. The normal `npm run build` still ships `compare.html` and the link.
