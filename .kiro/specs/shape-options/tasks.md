@@ -65,7 +65,7 @@ Must is about 0.85 day. Spec 5 needs the last day, so Stretch tasks start only i
 
 - [-] 2. Normals, smooth shading and the OBJ header
   - **Status 2026-11-27:** Not done: the viewer still uses flat shading and the OBJ has no normals.
-  - **Status 2026-12-02:** Deferred (Ramsi, 2026-12-02, time is up). Checked: no `normals.ts` in `src/reconstruction/`; `src/preview/MeshView.tsx` uses `flatShading: true`; `src/export/obj.ts` writes no `vn` or `s` lines. Not a submission blocker: the OBJ opens in Blender without normals, and the Smooth surface has its own surface.
+  - **Status 2026-12-02:** Deferred (Ramsi, 2026-12-02, time is up). Checked: no `normals.ts` in `src/reconstruction/`; `src/preview/MeshView.tsx` uses `flatShading: true`; `src/export/obj.ts` writes no `vn` or `s` lines. Not a submission blocker: the OBJ export writes no normals; the Blender check of smoothed OBJs was not done (see task 5).
   - `src/reconstruction/normals.ts`: `computeVertexNormals` per design section 5 (area-weighted, zero vector for zero area, validation of array lengths).
   - `src/preview/MeshView.tsx`: add `shading?: 'flat' | 'smooth'`, default `'flat'` with the current code path unchanged; smooth sets the normal attribute and turns off flat shading. Add `shading` to the geometry effect's dependency array (currently `[mesh, size, mode]`) so a shading change rebuilds the geometry, and expose `data-shading` on the viewer root. Add an analytic helper `scaleNormalsZ(normals, ratio)` (design section 5) for depth changes. No caller changes yet.
   - `src/export/obj.ts`: `ObjMeta.smooth?: boolean`; `s 1` only when true.

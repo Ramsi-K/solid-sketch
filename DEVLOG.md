@@ -1,10 +1,4 @@
 # DevLog
-## 2026-12-02: Spec 4 tasks checked against code (task 13, docs only)
-- Kiro's coder subagent compared every unticked task in `.kiro/specs/shape-options/tasks.md` (1, 2, 4a, 4b, 5, checkpoint F, 6, 7, 8) with the code. Notes and table: `docs/kiro-workflows/shape-options/task-13/coder-notes.md`.
-- Result: no task could honestly be ticked as specified. Tasks 1, 2, 4a, 4b and 5 are marked `[-]` with what shipped and what is missing; 6, 7 and 8 (Compare page, GLB) are marked deferred (Ramsi, 2026-12-02, time is up). Checkpoint F stays unticked because Ramsi owns it. The `[-]` marks on 1 to 5 are assumed, Ramsi to confirm.
-- Ran: `npx vitest run src/reconstruction src/export` 17 files, 238 tests passed.
-- Limits found: the viewer uses flat shading (`src/preview/MeshView.tsx`), the OBJ has no normals, the smoothing measurement gate and smoothing timing were never run, and there is no `e2e/shape-options/`. No submission blocker.
-- Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 7 ui-layout task 7, Front and Side previews balanced against Top
 - Kiro's coder subagent made a one-line CSS change in commit `e446957` (`src/ui/styles.css`): the Top preview cap went from 320 px to 240 px. Front and Side are now 84% of the Top height at 1440x900 (158 vs 189 px) and 72% at 1280x800 (137 vs 189 px), up from 63% and 54%. Notes: `docs/kiro-workflows/ui-layout/task-7/coder-notes.md`.
 - Ran: `vitest run src/ui` 29 passed; `npm run e2e` 41 passed. Labels, behaviour, text and icon sizes are unchanged; no dependency added.
@@ -53,6 +47,12 @@
 - Review: the reviewer subagent approved (`docs/kiro-workflows/ui-layout/task-1/review.json`) with three minor findings. The warning "The model below" still says "below" although the model is now in the centre viewport (task 4). The Top drawing panel is below the fold at 1440x900 (task 3, requirement R3.2). The screenshot shows the properties panel scrolled mid-way, so later screenshots are retaken at scroll top.
 - Limits: Build model, Cancel build and Download OBJ stay in the Build section until task 2; mask and frame controls stay in each panel until task 3; collapsible sections come in task 4. The preset is still named Blocky (rename to Angular is task 2). Task 1 is ticked `[x]` in `.kiro/specs/ui-layout/tasks.md`; Review checkpoint U stays `[ ]`.
 - Kiro features used: coder and reviewer subagents, the spec files, steering. MCP servers and powers were unused. Credit use is not known.
+## 2026-12-02: Spec 4 tasks checked against code (task 13, docs only)
+- Kiro's coder subagent compared every unticked task in `.kiro/specs/shape-options/tasks.md` (1, 2, 4a, 4b, 5, checkpoint F, 6, 7, 8) with the code. Notes and table: `docs/kiro-workflows/shape-options/task-13/coder-notes.md`.
+- Result: no task could honestly be ticked as specified. Tasks 1, 2, 4a, 4b and 5 are marked `[-]` with what shipped and what is missing; 6, 7 and 8 (Compare page, GLB) are marked deferred (Ramsi, 2026-12-02, time is up). Checkpoint F stays unticked because Ramsi owns it. The `[-]` marks on 1 to 5 are assumed, Ramsi to confirm.
+- Ran: `npx vitest run src/reconstruction src/export` 17 files, 238 tests passed.
+- Limits found: the viewer uses flat shading (`src/preview/MeshView.tsx`), the OBJ has no normals, the smoothing measurement gate and smoothing timing were never run, and there is no `e2e/shape-options/`. No submission blocker.
+- Kiro features used: coder subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-02: Spec 3 final verification
 - Kiro's coder subagent ran the full set once on `main` at `e367260`: `npm test` 37 files, 374 tests passed; `npm run typecheck` passed; `npm run build` passed (Vite chunk-size warning for one 804.86 kB chunk); `npm run check:deps` passed (13 packages); `npm run check:kiro` passed (36 paths); `npm run e2e` 35 passed (33.5 s). No source file changed and no fix was needed. Results: `docs/kiro-workflows/app/final-verify.md`.
 - The e2e run rewrote `docs/kiro-workflows/shape-options/task-9b/upscale-off.png` and `upscale-on.png`; both were restored to the committed versions.
