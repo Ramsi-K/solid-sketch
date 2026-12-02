@@ -1,4 +1,9 @@
 # DevLog
+## 2026-12-04: Spec 5 submission task 10 closed after review
+- Kiro's reviewer subagent approved commit `683d9dd` (`docs/kiro-workflows/submission/task-7/review.json` is `APPROVED`, notes in `review.md`). It checked that every path cited in `docs/devpost/text.md` exists, that the task counts per spec match the `[x]`, `[-]` and `[ ]` markers (for example submission 0/7/10), that the `fc.assert` count of 95 matches grep, and that `npm run check:deps` passes (13 packages, no new dependency).
+- Spec 5 task 10 in `.kiro/specs/submission/tasks.md` stays `[-]` (partly done) with a dated status line, not ticked. `devpost.mjs` checks, tests and the rules-page re-read are not done.
+- Limits: the review did not re-run suites. Hook and MCP use is taken from earlier DevLog entries, not re-observed. `fields.md` gives the tagline source without a line number. Open questions 11 and 15 are unanswered. Checkpoints G and H, task 8a real-host run and task 14 are untouched.
+- Kiro features used: reviewer subagent, spec files, steering. Hooks, MCP servers and powers were unused. Credit use is not known.
 ## 2026-12-04: Spec 5 submission task 10, Devpost text and field list
 - Kiro's coder subagent wrote `docs/devpost/text.md` (what it does, how it was built with Kiro, challenges, what is next) and `docs/devpost/fields.md` (field list marked "Ramsi to map to the real form", credits table). Every cited path was tested with `[ -e ]`; one wrong path (`make-head-fixture.py`) was found and corrected. Notes: `docs/kiro-workflows/submission/task-7/coder-notes.md`.
 - Kiro evidence cited: 7 specs in `.kiro/specs/`, 7 steering files, 4 hooks, Blender MCP and Playwright MCP (used), Context7 MCP (set up, unused), 95 `fc.assert` lines under `src/`, per-task records in `docs/kiro-workflows/`.
