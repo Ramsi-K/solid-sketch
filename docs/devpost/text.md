@@ -1,6 +1,6 @@
 # Devpost text (draft)
 
-Category: Frankenstein. Status: draft written 2026-12-04 from the repo at commit `cc50e2b`. Ramsi to read, edit and paste. Field mapping is in `docs/devpost/fields.md`. Every Kiro claim below cites a path that exists in the repo.
+Category: Frankenstein.
 
 ## What it does
 
@@ -32,8 +32,8 @@ The five judge steps are in `README.md`, "Try it in one minute". Try it: https:/
 - **Batching reviews.** Kiro tried to skip per-task reviews to save credits and was stopped; the admission is in `DEVLOG.md` ("Correction, and an admission").
 - **Credits ran out.** About 120 credits went to drafting specs 2 to 5 (Ramsi's report, `DEVLOG.md`). With 6 left, Ramsi finished the build herself (`docs/kiro-workflows/studio-integration/implementation.md`), so specs 2 to 5 were not implemented as written and some tasks are marked partly done.
 - **Windows shell leaks** from long agent sessions, handled by the hook and `tools/reap-shells.mjs`.
-- **Honest limits.** No upload to the real host, no real-host run, and no custom-drawing test have been done; the itch embed was only rehearsed locally with `tools/itch-harness.mjs` (`docs/kiro-workflows/submission/task-2/harness-report.json`: 105 requests, 0 outside the local origins).
+- **Honest limits.** The custom-drawing test with new artwork is deferred; the demo and screenshots use the built-in examples.
 
 ## What is next
 
-Out of scope for this submission: GLB export, smoothing, vertex colors projected from the drawings, revolve from one profile, hollow shapes (`docs/ideas.md`). The custom-drawing test is deferred.
+Out of scope for this submission: GLB export, vertex colors projected from the drawings, revolve from one profile, hollow shapes (`docs/ideas.md`). The custom-drawing test is deferred.
