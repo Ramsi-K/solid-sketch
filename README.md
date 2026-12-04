@@ -2,7 +2,12 @@
 
 Draw it from three sides, get a 3D model. Front, side and top views in, OBJ out, ready for Blender.
 
-**Try it:** https://ramsi-k.itch.io/solid-sketch (runs in your browser, no account)
+![Solid Sketch: front, side and top drawings turned into a 3D torso. Give your drawings another dimension.](docs/images/itch/cover-photo.png)
+
+- **Try it in your browser:** https://ramsi-k.itch.io/solid-sketch (no account, no install)
+- **Watch the demo:** https://youtu.be/jC18admb5wU
+- **Read the blog:** [Building Solid Sketch: from 2D silhouettes to 3D meshes](https://ramsi-k.itch.io/solid-sketch/devlog/1828019/building-solid-sketch-from-2d-silhouettes-to-3d-meshes)
+- **How it was built with Kiro:** [Built with Kiro](#built-with-kiro) below, the specs, steering and hooks in [`.kiro/`](.kiro/), and the full story in [DEVLOG.md](DEVLOG.md)
 
 ![The Rounded torso turning in the Solid Sketch viewer.](docs/images/itch/turntable-torso.gif)
 
@@ -70,7 +75,7 @@ Front and side alone do not say how wide an object is from above. A narrow part 
 
 ![One slice of the test head seen from above: the true head, the strict hull and a round section from front and side, then the strict hull from front, side and top.](docs/kiro-workflows/reconstruction-core/checkpoint-c/slice.svg)
 
-Extra volume of the strict hull (volume that is not in the true shape) on six test shapes made in Blender, 1024 px images, 64 grid. "+" is extra, "-" is true volume cut away. Source: `docs/kiro-workflows/reconstruction-core/checkpoint-c/shapes-results.json`.
+Extra volume (volume that is not in the true shape) on six test shapes made in Blender. "+" is extra, "-" is true volume cut away.
 
 | Shape  | Front and side | Front, side and top |
 | ------ | -------------- | ------------------- |
@@ -85,7 +90,7 @@ That is why front and side alone is a separate two-view mode with a warning.
 
 ### When rounding helps and when it hurts
 
-Rounding with Blocks (exponent 2 oval sections, same test shapes and settings, column `threeRound2` in the same file):
+Oval slices on the same six shapes:
 
 | Shape  | Strict hull | Rounded shapes |
 | ------ | ----------- | -------------- |
@@ -98,7 +103,7 @@ Rounding with Blocks (exponent 2 oval sections, same test shapes and settings, c
 
 Rounding helps rounded, organic shapes and cuts away about a fifth of a crate or a chair, which the strict hull rebuilds exactly. Use Angular for boxy objects.
 
-The smooth Rounded surface was measured against the Blender reference surfaces at the 128 grid (95th percentile of the angle between the mesh's surface direction and the reference, lower is smoother and closer; `docs/kiro-workflows/reconstruction-quality/task-Q5/results-s4.json`):
+Surface error of the Rounded preset against the true Blender shapes at the 128 grid (how far the surface direction is off, 95th percentile; lower is smoother and closer):
 
 | Shape  | Old rounding (Blocks + Smoothing Medium) | Rounded preset |
 | ------ | ---------------------------------------- | -------------- |
@@ -107,20 +112,20 @@ The smooth Rounded surface was measured against the Blender reference surfaces a
 | bottle | 29.7°                                    | 15.2°          |
 | mug    | 42.1°                                    | 30.0°          |
 
-These are six shapes made of primitives in Blender. Real artwork will differ.
+These are test shapes built in Blender. Real artwork will differ.
 
 ## Built with Kiro
 
 The whole project was planned, built and checked with Kiro:
 
-- **Specs** in `.kiro/specs/`: reconstruction core, image input, app, shape options, submission, reconstruction quality and the workspace layout, each with requirements, design and tasks.
+- **Specs** in `.kiro/specs/`: seven specs (reconstruction core, image input, app, shape options, reconstruction quality, workspace layout, submission), each with EARS requirements, a design and tasks. Every spec requires no AI at runtime.
 - **Steering** in `.kiro/steering/`: product rules (no runtime AI), the geometry conventions, UI and DevLog rules.
-- **Hooks** in `.kiro/hooks/`: run affected tests on save, guard against leaked shells, keep `.kiro/` committed, and remind a DevLog entry after each task.
-- **Workflows:** every task was implemented by one Kiro agent and reviewed by another. The records (coder notes, reviews, verdicts, screenshots) are in `docs/kiro-workflows/`.
-- **MCP servers:** Playwright for browser checks and screenshots, Blender for building the test shapes and checking exported OBJs.
-- **Property tests** with fast-check over generated masks, grids and meshes, plus browser tests with Playwright.
+- **Agent hooks** in `.kiro/hooks/`: run the affected tests on save, stop leaked shells from breaking long sessions, keep `.kiro/` committed, and ask for a DevLog entry after each task.
+- **Workflows:** every task was built by one Kiro agent and reviewed by another, with checkpoints for my decisions. The 67 review records are in `docs/kiro-workflows/`.
+- **MCP servers:** Blender for building the test shapes and checking the exported OBJs, Playwright for browser checks and screenshots.
+- **Property-based tests:** 108 fast-check properties over generated masks, grids and meshes, plus 376 unit tests and 41 browser tests.
 
-The full story, including what went wrong, is in [DEVLOG.md](DEVLOG.md).
+The full story is in the [blog post](https://ramsi-k.itch.io/solid-sketch/devlog/1828019/building-solid-sketch-from-2d-silhouettes-to-3d-meshes) and in [DEVLOG.md](DEVLOG.md).
 
 ## Run it locally
 
@@ -143,10 +148,12 @@ Checks: `npm test`, `npm run typecheck`, `npm run e2e`, `npm run check:deps` (de
 | `src/alignment/`      | View alignment                                       |
 | `src/reconstruction/` | Pure geometry core (visual hull, fields, meshes)     |
 | `src/workers/`        | Web Worker build                                     |
+| `src/preview/`        | 3D viewer                                            |
 | `src/export/`         | OBJ export                                           |
 | `src/ui/`             | Interface                                            |
+| `e2e/`                | Browser tests (Playwright)                           |
 | `tools/`              | Repo scripts, checks, Blender scripts                |
-| `docs/`               | Controls guide, Devpost notes, Kiro workflow records |
+| `docs/`               | Controls guide, images, Kiro workflow records        |
 | `.kiro/`              | Specs, steering and hooks                            |
 
 ## Credits and license
